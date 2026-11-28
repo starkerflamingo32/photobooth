@@ -29,6 +29,14 @@ final class Copy
     public ?string $decisionSource = null;
     /** @var list<array<string, mixed>> every applied decision for this copy, oldest first (FR-12b.10) */
     public array $decisions = [];
+    /**
+     * "Blatt verbraucht?" after an operator "Foto fehlt" (FR-8.10): state
+     * open | yes | no | dropped, when it was asked, and whether `LAYER_1` was
+     * reported for the attempt it is about (FR-8.15).
+     *
+     * @var array{state: string, t: float, layer1: bool}|null
+     */
+    public ?array $sheetQuestion = null;
 
     public function __construct(
         public readonly int $k,
@@ -52,6 +60,7 @@ final class Copy
             'decision' => $this->decision,
             'decision_source' => $this->decisionSource,
             'decisions' => $this->decisions,
+            'sheet_question' => $this->sheetQuestion,
         ];
     }
 
@@ -71,6 +80,8 @@ final class Copy
         $c->decision = $a['decision'] ?? null;
         $c->decisionSource = $a['decision_source'] ?? null;
         $c->decisions = $a['decisions'] ?? [];
+        $q = $a['sheet_question'] ?? null;
+        $c->sheetQuestion = is_array($q) ? ['state' => (string) ($q['state'] ?? 'dropped'), 't' => (float) ($q['t'] ?? 0.0), 'layer1' => (bool) ($q['layer1'] ?? false)] : null;
         return $c;
     }
 }

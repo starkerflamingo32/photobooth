@@ -49,7 +49,8 @@ const boothPrint = (function () {
 #booth-print-screen .bp-raw { font-size: 2.2vh; opacity: .8; font-family: monospace; }
 #booth-print-screen .bp-hint { font-size: 2.6vh; max-width: 70ch; padding: 1.5vh 2vw; border: 1px solid rgba(255,255,255,.5);
   border-radius: 1vh; background: rgba(255,255,255,.08); }
-#booth-print-screen .bp-hint::before { content: "Für das Personal: "; font-weight: 700; }
+#booth-print-screen .bp-hint::before, #booth-print-screen .bp-notice::before { content: "Für das Personal: "; font-weight: 700; }
+#booth-print-screen .bp-notice { font-size: 2.4vh; opacity: .9; }
 #booth-print-screen [hidden] { display: none; }
 .booth-print-disabled { opacity: .4 !important; filter: grayscale(1); }
 `;
@@ -70,7 +71,8 @@ const boothPrint = (function () {
             '<div class="bp-text" data-bp="text"></div>' +
             '<div class="bp-copies" data-bp="copies"></div>' +
             '<div class="bp-raw" data-bp="raw"></div>' +
-            '<div class="bp-hint" data-bp="hint"></div>';
+            '<div class="bp-hint" data-bp="hint"></div>' +
+            '<div class="bp-notice" data-bp="notice"></div>';
         document.body.appendChild(el);
         api.element = el;
         return el;
@@ -90,6 +92,8 @@ const boothPrint = (function () {
         setField(el, 'copies', screen.copies);
         setField(el, 'raw', screen.raw);
         setField(el, 'hint', screen.hint);
+        // FR-8.2, FR-8.4: counter staff notice; printing goes on (FR-8.13).
+        setField(el, 'notice', (screen.notice || []).join(' · '));
         if (el.hidden) {
             el.hidden = false;
             // Close upstream's overlays and dialogs underneath (copies dialog, print overlay).

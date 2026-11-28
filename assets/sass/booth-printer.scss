@@ -173,6 +173,68 @@ body {
   color: #fff;
 }
 
+.bp-actions--row {
+  flex-direction: row;
+}
+
+.bp-actions--row .bp-btn {
+  flex: 1;
+}
+
+.bp-card--ask {
+  border-top: 6px solid var(--bp-warn);
+}
+
+.bp-question {
+  margin: 0 0 4px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.bp-count {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+.bp-warn {
+  margin: 8px 0;
+  padding: 10px;
+  border-left: 4px solid var(--bp-warn);
+  background: #fffbeb;
+  font-weight: 600;
+}
+
+.bp-warn[data-level='empty'] {
+  border-left-color: var(--bp-error);
+  background: #fef2f2;
+}
+
+.bp-card[data-bp='supplies'] .bp-actions {
+  margin-top: 10px;
+}
+
+.bp-entry {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bp-entry label {
+  font-weight: 600;
+}
+
+.bp-entry input {
+  min-height: 48px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 2px solid var(--bp-text);
+  border-radius: 10px;
+  font: inherit;
+  font-size: 20px;
+}
+
 .bp-list {
   margin: 0;
   padding-left: 20px;

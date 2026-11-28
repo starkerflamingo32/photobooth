@@ -6,7 +6,8 @@ namespace Photobooth\Booth\Print\Web;
 
 /**
  * Shared checks of the operator endpoints (api/booth/decide.php,
- * api/booth/auto-resume.php): POST, operator access (FR-12b.2) and CSRF.
+ * auto-resume.php, supplies.php, sheet.php): POST, operator access
+ * (FR-12b.2) and CSRF.
  * A refused call is logged by booth-printd.
  */
 final class OperatorEndpoint

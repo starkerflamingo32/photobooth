@@ -18,12 +18,13 @@ $operator = OperatorAccess::allowed(ConfigurationService::getInstance()->getConf
 // Polled often: do not hold the session lock (print.php may hold it while it prepares an image).
 session_write_close();
 $state = ServiceClient::create()->readState();
-// Paper count for FR-8.6: increment 4.
 $out = [
     'ok' => $state !== null,
     'now' => microtime(true),
     'busy' => (bool) ($state['busy'] ?? false),
     'screen' => ScreenText::forState($state),
+    // Counter warnings for the printer status page, also while idle (FR-8.2, FR-8.4, FR-8.9).
+    'supply_notices' => ScreenText::supplyNotices(is_array($state['supplies'] ?? null) ? $state['supplies'] : null),
     'operator' => $operator,
 ];
 if ($operator) {

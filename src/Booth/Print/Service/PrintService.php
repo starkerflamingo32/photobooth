@@ -9,6 +9,7 @@ use Photobooth\Booth\Print\Cups\CupsClient;
 use Photobooth\Booth\Print\Cups\CupsPort;
 use Photobooth\Booth\Print\Query\HeldCopyEvidence;
 use Photobooth\Booth\Print\Query\QueryResult;
+use Photobooth\Booth\Print\Supply\Supplies;
 use Photobooth\Booth\Print\Timing;
 use Photobooth\Booth\Print\Tracker\Request;
 use Photobooth\Booth\Print\Tracker\Stage;
@@ -38,6 +39,7 @@ final class PrintService
     private array $jobMessage = [];
     private ?string $printFile = null;
     private bool $autoResume = true;
+    private Supplies $supplies;
     private HeldCopyEvidence $evidence;
     private ?string $evidenceFor = null;
     private ?Process $query = null;
@@ -71,6 +73,8 @@ final class PrintService
         $settings = $store->readSettings();
         // On by default (FR-12b.21), kept across restarts (FR-12b.36).
         $this->autoResume = (bool) ($settings['auto_resume'] ?? true);
+        // Kept across restarts (FR-8.5); unknown until first set (FR-8.7).
+        $this->supplies = Supplies::fromArray(is_array($settings['supplies'] ?? null) ? $settings['supplies'] : null);
     }
 
     /** @return list<string> */
@@ -185,10 +189,13 @@ final class PrintService
             'print' => $this->opPrint($req, $now),
             'decide' => $this->opDecide($req, $now),
             'set-auto-resume' => $this->opAutoResume($req, $now),
+            'set-supply' => $this->opSetSupply($req, $now),
+            'sheet' => $this->opSheet($req, $now),
             'state' => ['ok' => true, 'state' => $this->state($now)],
             'refused' => $this->opRefused($req, $now),
             'test-reset' => $this->opTestReset($now),
             'test-set' => $this->opTestSet($req),
+            'test-restart' => $this->opTestRestart(),
             'test-log' => getenv('BOOTH_PRINT_TEST_HOOKS') === '1' ? ['ok' => true, 'log' => $this->store->tailLog(2000)] : ['ok' => false, 'error' => 'test hooks off'],
             default => ['ok' => false, 'error' => 'unknown op'],
         };
@@ -307,6 +314,63 @@ final class PrintService
     }
 
     /**
+     * FR-8.3, FR-8.11: the operator enters a count, at any time (also during a
+     * print); logged with the old and new value (FR-8.12).
+     *
+     * @param array<string, mixed> $req
+     * @return array<string, mixed>
+     */
+    private function opSetSupply(array $req, float $now): array
+    {
+        $kind = (string) ($req['kind'] ?? '');
+        $value = $req['value'] ?? null;
+        if (!in_array($kind, [Supplies::PAPER, Supplies::PRINTS], true) || !is_int($value) || $value < 0 || $value > Supplies::MAX) {
+            $this->note($now, 'supply-set-refused', ['kind' => $kind, 'value' => $value, 'browser' => $req['browser'] ?? null]);
+            return ['ok' => false, 'error' => 'invalid'];
+        }
+        $before = $this->supplies->get($kind);
+        $this->supplies->set($kind, $value);
+        $this->saveSupplies();
+        $this->serviceLog[] = [
+            't' => $now, 'source' => Tracker::SRC_OPERATOR, 'event' => 'supply-set',
+            'kind' => $kind, 'value' => $value, 'before' => $before, 'browser' => $req['browser'] ?? null,
+        ];
+        $this->dirty = true;
+        return ['ok' => true, 'supplies' => $this->supplies->toArray()];
+    }
+
+    /**
+     * "Blatt verbraucht?" answered (FR-8.15, FR-8.16).
+     *
+     * @param array<string, mixed> $req
+     * @return array<string, mixed>
+     */
+    private function opSheet(array $req, float $now): array
+    {
+        $effects = $this->tracker->answerSheet(
+            (string) ($req['request'] ?? ''),
+            (int) ($req['copy'] ?? 0),
+            (bool) ($req['used'] ?? false),
+            $now,
+            array_filter(['browser' => $req['browser'] ?? null], fn ($v) => $v !== null),
+        );
+        $this->apply($effects ?? [], $now);
+        return ['ok' => $effects !== null, 'supplies' => $this->supplies->toArray()];
+    }
+
+    private function saveSupplies(): void
+    {
+        $this->store->writeSettings(['supplies' => $this->supplies->toArray()] + $this->store->readSettings());
+    }
+
+    /** A count changed by the booth itself (FR-8.1, FR-8.15), logged (FR-14.1). */
+    private function suppliesUsed(string $why, float $now, array $detail = []): void
+    {
+        $this->saveSupplies();
+        $this->note($now, 'supplies', ['reason' => $why] + $this->supplies->toArray() + $detail);
+    }
+
+    /**
      * Test stack only (BOOTH_PRINT_TEST_HOOKS=1): forget the request and the
      * settings, as after a fresh install. The simulator reset clears CUPS.
      */
@@ -327,11 +391,22 @@ final class PrintService
         $this->lastQuery = null;
         $this->jobMessage = [];
         $this->autoResume = true;
+        $this->supplies = new Supplies();
         $this->testPrepareDelay = 0.0;
         $this->store->writeSettings([]);
         $this->lastPoll = null;
         $this->note($now, 'test-reset');
         $this->poll($now);
+        return ['ok' => true];
+    }
+
+    /** Test stack only: leave the run loop; supervisor starts booth-printd again (FR-8.5, FR-5.13 tests). */
+    private function opTestRestart(): array
+    {
+        if (getenv('BOOTH_PRINT_TEST_HOOKS') !== '1') {
+            return ['ok' => false, 'error' => 'test hooks off'];
+        }
+        $this->running = false;
         return ['ok' => true];
     }
 
@@ -525,6 +600,14 @@ final class PrintService
                 case 'reconcile':
                     $this->reconcile((string) $effect[1], $effect[2] === null ? null : (int) $effect[2], $now);
                     break;
+                case 'done':
+                    $this->supplies->copyDone();
+                    $this->suppliesUsed('done', $now, ['copy' => $effect[1]]);
+                    break;
+                case 'sheet-used':
+                    $this->supplies->sheetUsed((bool) $effect[1]);
+                    $this->suppliesUsed('sheet-used', $now, ['layer1' => (bool) $effect[1]]);
+                    break;
                 case 'finished':
                     break;
             }
@@ -632,6 +715,32 @@ final class PrintService
         ];
     }
 
+    /**
+     * Counts with their level (FR-8.2, FR-8.4, FR-8.7) and the open
+     * "Blatt verbraucht?" question, if any (FR-8.10).
+     *
+     * @return array<string, mixed>
+     */
+    private function suppliesState(): array
+    {
+        $question = null;
+        $r = $this->tracker->request;
+        if ($r !== null && Tracker::questionOpen($r)) {
+            foreach ($r->copies as $c) {
+                if (($c->sheetQuestion['state'] ?? null) === 'open') {
+                    $question = ['request' => $r->id, 'k' => $c->k, 'n' => $r->n, 't' => $c->sheetQuestion['t']];
+                }
+            }
+        }
+        return $this->supplies->toArray() + [
+            'paper_level' => Supplies::level($this->supplies->paper),
+            'prints_level' => Supplies::level($this->supplies->prints),
+            'low_threshold' => Supplies::LOW_THRESHOLD,
+            'defaults' => Supplies::DEFAULTS,
+            'sheet_question' => $question,
+        ];
+    }
+
     /** @return list<array<string, mixed>> */
     private function historyState(): array
     {
@@ -658,6 +767,7 @@ final class PrintService
             ],
             'busy' => $this->busy(),
             'auto_resume' => $this->autoResume,
+            'supplies' => $this->suppliesState(),
             'request' => $r?->toArray(),
             'print_file' => $this->printFile,
             'query' => [

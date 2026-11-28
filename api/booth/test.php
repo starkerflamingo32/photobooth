@@ -1,7 +1,7 @@
 <?php
 
-// Test stack only: resets booth-printd between tests (?op=reset) and sets test
-// settings (?op=prepare-delay&s=3, ?op=time-scale&scale=1). booth-printd refuses unless it runs with
+// Test stack only: resets booth-printd between tests (?op=reset), restarts it
+// (?op=restart) and sets test settings (?op=prepare-delay&s=3, ?op=time-scale&scale=1). booth-printd refuses unless it runs with
 // BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -15,6 +15,7 @@ $ops = [
     'reset' => ['op' => 'test-reset'],
     'prepare-delay' => ['op' => 'test-set', 'prepare_delay' => (float) ($_GET['s'] ?? 0)],
     'log' => ['op' => 'test-log'],
+    'restart' => ['op' => 'test-restart'],
     'time-scale' => ['op' => 'test-set', 'time_scale' => (float) ($_GET['scale'] ?? 1)],
 ];
 $op = (string) ($_GET['op'] ?? '');

@@ -34,7 +34,7 @@ owner 2026-11-28). Namespace `Photobooth\Booth\Print`, directory `src/Booth/Prin
 | `Query/` | §9 | Printer status query: runs the fixed `sudo` command line, stops it after `T_query_hang`, classifies each answer (*printing* / *idle* / *error* / *no answer*). |
 | `Tracker/` | §5 | The job state model of §5.2 as a pure state machine: events in, state and log entries out, time from an injected clock. No I/O. |
 | `Gate/` | §6 | Busy Gate decision and reconciliation (FR-6.4), auto-resume (FR-6.15). |
-| `Supply/` | §8 | Paper and ink counters. |
+| `Supply/` | §8 | Paper and ink counters (`Supplies`, pure): lowered on the tracker's `done` and `sheet-used` effects, kept in `data/booth-print/settings.json`. |
 | `Image/` | §8b | Print image preparation. |
 | `Service/` | — | The daemon loop (`bin/booth-printd`): socket server, timers, polling, state file. |
 | `Web/` | §7, §12b | Code the web endpoints share: socket client, state reader, session checks; `ScreenText` holds the print screen wording (Appendix B) so the laptop and the phone show the same text. |
@@ -47,14 +47,16 @@ while busy, and loads the start page with `location.replace` when the request is
 - **One writer.** Only `booth-printd` changes print state. It keeps it in `data/booth-print/state.json` (written
   atomically: temp file + rename) and appends to `data/booth-print/print.log` (FR-14.1).
 - **Web → service** over the Unix socket `data/booth-print/printd.sock`: one JSON request, one JSON answer per
-  connection (`print`, `decide`, `set-counter`, `set-auto-resume`, `state`). The service answers a print request
+  connection (`print`, `decide`, `set-supply`, `sheet`, `set-auto-resume`, `state`). The service answers a print request
   only after the Busy Gate has decided, so two requests cannot both pass.
 - **Service → web** by polling: `api/booth/state.php` returns the state as JSON; the print screen and the printer
   status page poll it every 500 ms (`T_ui` 2 s).
 - **Printer status page** (§12b): `printer/index.php` (behind `admin/admin_boot.php`, so the admin panel's login
   rule), `assets/js/booth-printer.js`, `assets/sass/booth-printer.scss`. Decisions go to `api/booth/decide.php`, the
-  switch to `api/booth/auto-resume.php` (POST, CSRF, `Web/OperatorEndpoint`); refused calls are logged by the
-  service. booth-printd checks "Foto fehlt" against the prompt the evidence needs (power-cycle > wait > confirm,
+  switch to `api/booth/auto-resume.php`, counts to `api/booth/supplies.php`, the answer to "Blatt verbraucht?" to
+  `api/booth/sheet.php` (POST, CSRF, `Web/OperatorEndpoint`); refused calls are logged by the service. Counter
+  warnings are worded once in `ScreenText::supplyNotices` and shown on the page and as a staff notice on the print
+  screen. booth-printd checks "Foto fehlt" against the prompt the evidence needs (power-cycle > wait > confirm,
   FR-12b.22, FR-12b.40), so a stale page cannot skip one. `state.php` gives the full state only with operator access.
 - **Upstream hooks** stay minimal: `api/print.php` hands the request to the service; one `<script>` line each in
   `index.php`, `gallery/index.php` and `chroma/index.php`; the "Drucker" button in `login/menu.php`.
@@ -63,8 +65,9 @@ while busy, and loads the start page with `location.replace` when the request is
 - **Tests**: unit tests in `tests/Unit/Booth/Print/` (PHPUnit, the Tracker and the classifiers without I/O);
   integration and e2e tests against the virtual test setup ([test infrastructure](test-infrastructure.md)).
   `api/booth/test.php` (only with `BOOTH_PRINT_TEST_HOOKS=1`) resets the service and sets test-only values: a delay
-  before image preparation, and the tracker's time scale for a simulator clock other than `SIM_TIME_SCALE`; and
-  returns the service log (`?op=log`).
+  before image preparation, and the tracker's time scale for a simulator clock other than `SIM_TIME_SCALE`; returns
+  the service log (`?op=log`); and restarts the service (`?op=restart`: it leaves its loop and supervisor starts it
+  again). The reset also forgets the counts, as on a fresh install.
 
 ## Commands
 

@@ -58,7 +58,20 @@
         confirm: null,
         sending: false,
         // A decision this page sent, so it does not report it as "Bereits entschieden".
-        sent: null
+        sent: null,
+        // The open count entry: 'paper' | 'prints' (FR-8.3, FR-8.11).
+        entry: null,
+        notices: []
+    };
+
+    // Appendix C: counter card and entry (FR-8.3, FR-8.9, FR-8.11).
+    const SUPPLY = {
+        paper: { label: 'Papier', unit: () => 'Blatt', entry: 'Blatt im Papierfach' },
+        prints: {
+            label: 'Farbkassette',
+            unit: (n) => (n === 1 ? 'Druck' : 'Drucke'),
+            entry: 'Drucke auf der Farbkassette'
+        }
     };
 
     let browserId = '';
@@ -227,6 +240,91 @@
             });
     }
 
+    function renderSupplies(s) {
+        const sup = s.supplies || {};
+        ['paper', 'prints'].forEach((kind) => {
+            const n = sup[kind];
+            const t = SUPPLY[kind];
+            // FR-8.7: never set since installation.
+            $(kind).textContent = t.label + ': ' + (Number.isInteger(n) ? n + ' ' + t.unit(n) : 'unbekannt');
+        });
+        // FR-8.2, FR-8.4: wording from the server (Appendix B "Information").
+        const warn = $('supply-warnings');
+        warn.textContent = '';
+        page.notices.forEach((text) => {
+            const div = document.createElement('div');
+            div.textContent = text;
+            warn.appendChild(div);
+        });
+        warn.hidden = !page.notices.length;
+        warn.dataset.level = page.notices.some((t) => t.includes('laut Zähler leer')) ? 'empty' : 'low';
+
+        const entry = $('entry');
+        entry.hidden = !page.entry;
+        $('supply-buttons').hidden = Boolean(page.entry);
+        document.querySelectorAll('[data-supply]').forEach((b) => {
+            b.disabled = !page.connected;
+        });
+        $('entry-save').disabled = !page.connected || page.sending;
+
+        // FR-8.10: "Blatt verbraucht?" while the request is unfinished; FR-8.17: the resend does not wait.
+        const q = sup.sheet_question;
+        $('sheet').hidden = !q;
+        if (q) {
+            $('sheet').dataset.request = q.request;
+            $('sheet').dataset.k = String(q.k);
+            $('sheet-detail').textContent = 'Kopie ' + q.k + ' von ' + q.n + ', Foto fehlt um ' + hms(q.t);
+            document.querySelectorAll('[data-sheet]').forEach((b) => {
+                b.disabled = !page.connected || page.sending;
+            });
+        }
+    }
+
+    function openEntry(kind) {
+        const sup = (page.state && page.state.supplies) || {};
+        page.entry = kind;
+        $('entry-label').textContent = SUPPLY[kind].entry;
+        // FR-8.3, FR-8.11: a full tray / cassette offered.
+        $('entry-value').value = String((sup.defaults || {})[kind] ?? (kind === 'paper' ? 18 : 56));
+        render();
+        $('entry-value').focus();
+    }
+
+    async function saveEntry(ev) {
+        ev.preventDefault();
+        const kind = page.entry;
+        const value = $('entry-value').valueAsNumber;
+        if (!kind || page.sending || !Number.isInteger(value) || value < 0 || value > 999) {
+            return;
+        }
+        page.sending = true;
+        render();
+        try {
+            const r = await post('supplies.php', { kind, value });
+            if (r.ok) {
+                page.entry = null;
+            }
+        } finally {
+            page.sending = false;
+            await poll();
+        }
+    }
+
+    async function answerSheet(used) {
+        const box = $('sheet');
+        if (box.hidden || page.sending) {
+            return;
+        }
+        page.sending = true;
+        render();
+        try {
+            await post('sheet.php', { request: box.dataset.request, copy: Number(box.dataset.k), used });
+        } finally {
+            page.sending = false;
+            await poll();
+        }
+    }
+
     function renderConfirm(cur) {
         const box = $('confirm');
         const c = page.confirm;
@@ -300,6 +398,7 @@
         sw.setAttribute('aria-pressed', s.auto_resume ? 'true' : 'false');
         sw.textContent = 'Automatisch fortsetzen: ' + (s.auto_resume ? 'an' : 'aus');
         sw.disabled = !page.connected;
+        renderSupplies(s);
         renderHistory(s.history || []);
     }
 
@@ -371,6 +470,7 @@
             if (page.connected) {
                 page.state = data.state;
                 page.screen = data.screen;
+                page.notices = data.supply_notices || [];
             }
         } catch {
             page.connected = false;
@@ -389,6 +489,17 @@
         page.confirm = null;
         render();
     });
+    document
+        .querySelectorAll('[data-supply]')
+        .forEach((b) => b.addEventListener('click', () => openEntry(b.dataset.supply)));
+    $('entry').addEventListener('submit', saveEntry);
+    $('entry-cancel').addEventListener('click', () => {
+        page.entry = null;
+        render();
+    });
+    document
+        .querySelectorAll('[data-sheet]')
+        .forEach((b) => b.addEventListener('click', () => answerSheet(b.dataset.sheet === 'yes')));
     $('auto-resume').addEventListener('click', async () => {
         if (!page.state) {
             return;

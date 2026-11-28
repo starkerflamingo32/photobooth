@@ -35,3 +35,31 @@ export async function postDecision(page: Page, body: Record<string, unknown>, wi
         return { status: r.status, body: await r.json() };
     })()`)) as { status: number; body: Record<string, unknown> };
 }
+
+/** Set a supply count through the page's own endpoint (FR-8.3, FR-8.11). Needs the page open. */
+export async function postSupply(page: Page, kind: 'paper' | 'prints', value: number) {
+    const r = (await page.evaluate(`(async () => {
+        const r = await fetch(boothPrinterConfig.api + '/supplies.php', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ kind: ${JSON.stringify(kind)}, value: ${value}, csrf: boothPrinterConfig.csrf, browser: 'test-setup' }),
+        });
+        return r.json();
+    })()`)) as { ok: boolean };
+    expect(r.ok, `supply ${kind} set to ${value}`).toBe(true);
+}
+
+/** Set both counts before a test (FR-8.3, FR-8.11), through the page. */
+export async function setSupplies(page: Page, paper: number, prints: number) {
+    await openPrinterPage(page);
+    await postSupply(page, 'paper', paper);
+    await postSupply(page, 'prints', prints);
+    await expect(bp(page, 'paper')).toHaveText(`Papier: ${paper} Blatt`);
+}
+
+/** Enter a count the way the operator does: the button, then the default or a typed number, then "Speichern". */
+export async function enterSupply(page: Page, kind: 'paper' | 'prints', value?: number) {
+    await page.locator(`[data-supply="${kind}"]`).click();
+    if (value !== undefined) await bp(page, 'entry-value').fill(String(value));
+    await bp(page, 'entry-save').click();
+    await expect(bp(page, 'entry')).toBeHidden();
+}

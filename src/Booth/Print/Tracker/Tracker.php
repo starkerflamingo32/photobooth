@@ -16,6 +16,8 @@ use Photobooth\Booth\Print\Timing;
  *   ['submit', k]                 send copy k (prepare + new CUPS job)
  *   ['reconcile', 'cancel', job]  "Foto ist da": cancel the job if pending, re-enable (FR-6.4)
  *   ['reconcile', 'keep', job]    "Foto fehlt": keep the job, re-enable (FR-6.4)
+ *   ['done', k]                   copy k reached DONE (supply counters, FR-8.1)
+ *   ['sheet-used', layer1]        "Blatt verbraucht?" answered Ja (FR-8.15)
  *   ['finished']                  the request is finished (FR-6.1)
  */
 final class Tracker
@@ -222,8 +224,14 @@ final class Tracker
             case self::FOTO_DA:
                 $job = $copy->job;
                 $this->enter($copy, Stage::DONE, $t, $source, 'decision', $detail);
-                return array_merge([['reconcile', 'cancel', $job]], $this->afterDone($t));
+                return array_merge([['reconcile', 'cancel', $job], ['done', $copy->k]], $this->afterDone($t));
             case self::FOTO_FEHLT:
+                if ($source === self::SRC_OPERATOR) {
+                    // FR-8.10: asked about the attempt that failed; the resend does not wait (FR-8.17).
+                    $copy->sheetQuestion = ['state' => 'open', 't' => $t, 'layer1' => $copy->layer1Seen];
+                }
+                // The resent attempt reports its own layers.
+                $copy->layer1Seen = false;
                 if ($copy->job === null) {
                     // No CUPS job to keep (refused, or restart before acceptance): send it anew.
                     $copy->stage = null;
@@ -243,6 +251,40 @@ final class Tracker
         }
         $this->log($t, $source, 'decision-ignored', $detail + ['reason' => 'unknown decision'], $copy);
         return [];
+    }
+
+    /**
+     * The operator's answer to "Blatt verbraucht?" (FR-8.15, FR-8.16). Only an
+     * open question of the current, unfinished request counts; anything else
+     * is logged as ignored.
+     *
+     * @param array<string, mixed> $extra logged with the answer (browser)
+     * @return list<array<int, mixed>>|null effects, or null when the answer was ignored
+     */
+    public function answerSheet(string $requestId, int $k, bool $used, float $t, array $extra = []): ?array
+    {
+        $r = $this->request;
+        $copy = null;
+        foreach ($r?->copies ?? [] as $c) {
+            if ($c->k === $k) {
+                $copy = $c;
+            }
+        }
+        $detail = ['used' => $used, 'answer_request' => $requestId] + $extra;
+        if ($r === null || $r->id !== $requestId || !self::questionOpen($r) || $copy === null || ($copy->sheetQuestion['state'] ?? null) !== 'open') {
+            $this->log($t, self::SRC_OPERATOR, 'sheet-answer-ignored', $detail, $copy);
+            return null;
+        }
+        $q = $copy->sheetQuestion;
+        $copy->sheetQuestion = ['state' => $used ? 'yes' : 'no'] + $q;
+        $this->log($t, self::SRC_OPERATOR, 'sheet-answer', $detail + ['layer1' => $q['layer1']], $copy);
+        return $used ? [['sheet-used', $q['layer1']]] : [];
+    }
+
+    /** Whether the request still takes answers to "Blatt verbraucht?" (dropped when it finishes, FR-8.10). */
+    public static function questionOpen(Request $r): bool
+    {
+        return $r->isUnfinished();
     }
 
     /** A decision that was ignored because one was already applied (FR-12b.34). */
@@ -362,7 +404,7 @@ final class Tracker
             return [];
         }
         $this->enter($copy, Stage::DONE, $t, $source, 'done', ['text' => $text]);
-        return $this->afterDone($t);
+        return array_merge([['done', $copy->k]], $this->afterDone($t));
     }
 
     private function afterDone(float $t): array
@@ -376,7 +418,19 @@ final class Tracker
         $r->phase = Request::PHASE_FINISHING;
         $r->finishedAt = $t;
         $this->log($t, self::SRC_BOOTH, 'request-finished', ['copies' => $r->n]);
+        $this->dropSheetQuestions($t);
         return [['finished']];
+    }
+
+    /** FR-8.10, FR-8.16: an unanswered "Blatt verbraucht?" goes with the request, counts unchanged. */
+    private function dropSheetQuestions(float $t): void
+    {
+        foreach ($this->req()->copies as $c) {
+            if ($c->sheetQuestion !== null && $c->sheetQuestion['state'] === 'open') {
+                $c->sheetQuestion = ['state' => 'dropped'] + $c->sheetQuestion;
+                $this->log($t, self::SRC_BOOTH, 'sheet-question-dropped', [], $c);
+            }
+        }
     }
 
     private function finish(float $t): array
@@ -386,6 +440,7 @@ final class Tracker
         $r->nextAt = $t + $this->timing->takeHint;
         $r->finishedAt = $t;
         $this->log($t, self::SRC_BOOTH, 'request-finished', ['copies' => $r->n, 'cancelled' => true]);
+        $this->dropSheetQuestions($t);
         return [['finished']];
     }
 

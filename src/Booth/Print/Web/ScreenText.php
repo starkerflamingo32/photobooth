@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Photobooth\Booth\Print\Web;
 
+use Photobooth\Booth\Print\Supply\Supplies;
 use Photobooth\Booth\Print\Tracker\Request;
 use Photobooth\Booth\Print\Tracker\Stage;
 
@@ -59,6 +60,30 @@ final class ScreenText
     ];
 
     /**
+     * Counter warnings (FR-8.2, FR-8.4; Appendix B "Information"): shown on the
+     * printer status page and, as a staff notice, on the print screen.
+     *
+     * @param array<string, mixed>|null $supplies booth-printd's `supplies`
+     * @return list<string>
+     */
+    public static function supplyNotices(?array $supplies): array
+    {
+        $out = [];
+        foreach ([Supplies::PAPER, Supplies::PRINTS] as $kind) {
+            $n = $supplies[$kind] ?? null;
+            if (!is_int($n)) {
+                continue; // unknown: no warning (FR-8.7)
+            }
+            $out[] = match (Supplies::level($n)) {
+                Supplies::LEVEL_EMPTY => $kind === Supplies::PAPER ? 'Papier laut Zähler leer – bitte nachfüllen' : 'Farbkassette laut Zähler leer – bitte nachfüllen',
+                Supplies::LEVEL_LOW => $kind === Supplies::PAPER ? 'Papier fast leer – noch ' . $n . ' Blatt' : 'Farbkassette fast leer – noch ' . $n . ($n === 1 ? ' Druck' : ' Drucke'),
+                default => null,
+            };
+        }
+        return array_values(array_filter($out));
+    }
+
+    /**
      * Guest text, staff hint and raw message for a CUPS printer error (FR-7.5, FR-7.6, FR-7.7, FR-7.13).
      *
      * @param ?int $paperLeft null while the count is unknown (FR-8.7)
@@ -86,11 +111,13 @@ final class ScreenText
      * AWAIT_OPERATOR (FR-7.14) and the take hint (FR-7.18).
      *
      * @param array<string, mixed>|null $state
-     * @return array{request: string, open: bool, stage: ?string, tone: string, text: string, copies: ?string, hint: ?string, raw: ?string}|null
+     * @return array{request: string, open: bool, stage: ?string, tone: string, text: string, copies: ?string, hint: ?string, raw: ?string, notice: list<string>}|null
      */
-    public static function forState(?array $state, ?int $paperLeft = null): ?array
+    public static function forState(?array $state): ?array
     {
         $r = $state['request'] ?? null;
+        $supplies = is_array($state['supplies'] ?? null) ? $state['supplies'] : null;
+        $paperLeft = is_int($supplies['paper'] ?? null) ? $supplies['paper'] : null;
         if (!is_array($r) || ($r['phase'] ?? '') === Request::PHASE_FINISHED) {
             return null;
         }
@@ -108,6 +135,8 @@ final class ScreenText
             'copies' => $n > 1 ? self::copies($k, $n) : null,
             'hint' => null,
             'raw' => null,
+            // Staff notice of the counters (FR-8.2, FR-8.4); printing goes on (FR-8.13).
+            'notice' => self::supplyNotices($supplies),
         ];
         $phase = (string) $r['phase'];
         if ($phase === Request::PHASE_FINISHING || $phase === Request::PHASE_BETWEEN) {

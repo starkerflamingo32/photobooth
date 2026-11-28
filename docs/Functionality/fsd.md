@@ -1099,6 +1099,10 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Decision applied from this page v0.42, approved 2026-11-28 | Entschieden: Foto ist da / Foto fehlt |
 | Request list (FR-12b.10) v0.42, approved 2026-11-28 | hh:mm:ss *(photo)*: N bestellt · P gedruckt · F fehlgeschlagen *(· läuft / · abgebrochen)*; hh:mm:ss Kopie k: Foto fehlt (Bedienung / automatisch); Noch keine |
 | Guest print screen, staff hint label (§7) v0.42, approved 2026-11-28 | Für das Personal: *(hint)* |
+| Counter section (FR-8.9, FR-12b.11) v0.43, approved 2026-11-28 | Papier und Farbe · Papier: n Blatt / unbekannt · Farbkassette: n Drucke *(1 Druck)* / unbekannt |
+| Counter entry (FR-8.3, FR-8.11) v0.43, approved 2026-11-28 | Papier nachgefüllt · Farbkassette gewechselt · Blatt im Papierfach · Drucke auf der Farbkassette · Speichern · Abbrechen |
+| "Blatt verbraucht?" detail line (FR-8.10) v0.43, approved 2026-11-28 | Kopie k von N, Foto fehlt um hh:mm:ss |
+| Counter warnings, singular (FR-8.2) v0.43, approved 2026-11-28 | Farbkassette fast leer – noch 1 Druck *(instead of "1 Drucke")* |
 
 The panel texts (old Appendix C, first table) were removed with the panel in v0.16.
 
@@ -1106,7 +1110,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.42
+fsd_version: 0.43
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1244,6 +1248,8 @@ change_history:
       Appendix B
   - 2026-11-28 v0.42: Appendix C texts of the printer status page that §12b did not name, proposed (increment 3);
       FR-12b.2 access follows upstream's admin panel rule (login required only while upstream's login is enabled)
+  - 2026-11-28 v0.43: Appendix C texts of the counter section, entry and "Blatt verbraucht?" detail, and the
+      singular "noch 1 Druck" in the FR-8.2 ink warning; proposed (increment 4) and approved [user]
 superseded_requirements:
   # v0.30
   - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24

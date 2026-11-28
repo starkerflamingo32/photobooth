@@ -113,7 +113,7 @@ final class TrackerTest extends TestCase
         $time = $this->printThrough($t, self::JOB, 0.0, 'Printer state: Printing YELLOW', 'Printer state: Printing MAGENTA', 'Printer state: Printing CYAN', 'Printer state: Printing LAMINATE');
         $effects = $t->message(self::JOB, self::msg('Print complete (0 copies remaining)'), $time + 12.0);
         $this->assertSame(Stage::DONE, $this->stage($t));
-        $this->assertSame([['finished']], $effects);
+        $this->assertSame([['done', 1], ['finished']], $effects);
         $this->assertFalse($this->req($t)->isUnfinished());
     }
 
@@ -211,7 +211,7 @@ final class TrackerTest extends TestCase
         $t->accepted(self::JOB, 0.0);
         $t->printerError('Paper Feed (02)', 14.0);
         $effects = $t->decide(Tracker::FOTO_DA, Tracker::SRC_OPERATOR, 100.0);
-        $this->assertSame([['reconcile', 'cancel', self::JOB], ['finished']], $effects);
+        $this->assertSame([['reconcile', 'cancel', self::JOB], ['done', 1], ['finished']], $effects);
         $this->assertSame(Stage::DONE, $this->stage($t));
     }
 
@@ -225,7 +225,7 @@ final class TrackerTest extends TestCase
         $effects = $t->decide(Tracker::FOTO_FEHLT, Tracker::SRC_OPERATOR, 100.0);
         $this->assertSame([['reconcile', 'keep', self::JOB]], $effects);
         $this->assertSame(Stage::SENT, $this->stage($t));
-        $this->assertTrue($this->copy($t)->layer1Seen, 'kept for "Blatt verbraucht?" (FR-8.15)');
+        $this->assertTrue($this->copy($t)->sheetQuestion['layer1'] ?? false, 'kept for "Blatt verbraucht?" (FR-8.15)');
         $t->tick(140.0);
         $this->assertSame(Stage::SENT, $this->stage($t), 'stall limit restarts at the decision');
     }
@@ -282,7 +282,7 @@ final class TrackerTest extends TestCase
         $t = $this->tracker(2);
         $t->accepted(self::JOB, 0.0);
         $time = $this->printThrough($t, self::JOB, 0.0, 'Printer state: Printing YELLOW', 'Printer state: Printing MAGENTA', 'Printer state: Printing CYAN', 'Printer state: Printing LAMINATE');
-        $this->assertSame([], $t->message(self::JOB, self::msg('Print complete (0 copies remaining)'), $time));
+        $this->assertSame([['done', 1]], $t->message(self::JOB, self::msg('Print complete (0 copies remaining)'), $time));
         $this->assertSame(Request::PHASE_BETWEEN, $this->req($t)->phase);
         $this->assertTrue($this->req($t)->isUnfinished());
         $this->assertSame([], $t->tick($time + 2.9));
@@ -328,5 +328,52 @@ final class TrackerTest extends TestCase
         $t->accepted(self::JOB, 1.5);
         $entry = $t->drainLog()[1];
         $this->assertSame(['t' => 1.5, 'source' => 'cups', 'event' => 'accepted', 'request' => 'r1', 'copy' => '1/2', 'job' => self::JOB], array_intersect_key($entry, array_flip(['t', 'source', 'event', 'request', 'copy', 'job'])));
+    }
+
+    /** FR-8.10, FR-8.15: operator "Foto fehlt" after `LAYER_1` opens the question with layer1; "Ja" asks for both counts. */
+    public function testSheetQuestionAfterLayer1(): void
+    {
+        $t = $this->tracker();
+        $t->accepted(self::JOB, 0.0);
+        $time = $this->printThrough($t, self::JOB, 0.0, 'Printer state: Printing YELLOW', 'Printer state: Printing MAGENTA');
+        $t->printerError('Paper jam (0b)', $time + 1);
+        $t->decide(Tracker::FOTO_FEHLT, Tracker::SRC_OPERATOR, $time + 5);
+        $this->assertSame('open', $this->copy($t)->sheetQuestion['state'] ?? null);
+        $this->assertTrue($this->copy($t)->sheetQuestion['layer1']);
+        $this->assertFalse($this->copy($t)->layer1Seen, 'the resent attempt reports its own layers');
+        $this->assertNull($t->answerSheet('other', 1, true, $time + 6), 'another request: ignored');
+        $this->assertSame([['sheet-used', true]], $t->answerSheet('r1', 1, true, $time + 7));
+        $this->assertSame('yes', $this->copy($t)->sheetQuestion['state'] ?? null);
+        $this->assertNull($t->answerSheet('r1', 1, true, $time + 8), 'answered once only');
+    }
+
+    /** FR-8.15 unit row: `Paper Feed (02)` in SENT, no layer reported → "Ja" lowers paper only. */
+    public function testSheetQuestionWithoutLayer(): void
+    {
+        $t = $this->tracker();
+        $t->accepted(self::JOB, 0.0);
+        $t->printerError('Paper Feed (02)', 2.0);
+        $t->decide(Tracker::FOTO_FEHLT, Tracker::SRC_OPERATOR, 5.0);
+        $this->assertSame([['sheet-used', false]], $t->answerSheet('r1', 1, true, 6.0));
+    }
+
+    /** FR-8.10, FR-8.16: no question after an automatic decision; an open one is dropped when the request finishes. */
+    public function testSheetQuestionDroppedAtFinish(): void
+    {
+        $t = $this->tracker();
+        $t->accepted(self::JOB, 0.0);
+        $t->printerError('Paper Feed (02)', 2.0);
+        $t->decide(Tracker::FOTO_FEHLT, Tracker::SRC_QUERY, 5.0);
+        $this->assertNull($this->copy($t)->sheetQuestion, 'automatic decision: no question');
+        $t->printerError('Paper Feed (02)', 6.0);
+        $t->decide(Tracker::FOTO_FEHLT, Tracker::SRC_OPERATOR, 7.0);
+        $this->assertSame([], $t->answerSheet('r1', 1, false, 7.5), '"Nein": no effect');
+        $t->printerError('Paper Feed (02)', 8.0);
+        $t->decide(Tracker::FOTO_FEHLT, Tracker::SRC_OPERATOR, 9.0);
+        $time = $this->printThrough($t, self::JOB, 9.0, 'Printer state: Printing YELLOW', 'Printer state: Printing MAGENTA', 'Printer state: Printing CYAN', 'Printer state: Printing LAMINATE');
+        $t->message(self::JOB, self::msg('Print complete (0 copies remaining)'), $time + 1);
+        $this->assertSame('dropped', $this->copy($t)->sheetQuestion['state'] ?? null);
+        $this->assertNull($t->answerSheet('r1', 1, true, $time + 2), 'too late');
+        $this->assertContains('sheet-question-dropped', array_column($t->drainLog(), 'event'));
     }
 }

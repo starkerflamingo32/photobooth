@@ -175,4 +175,26 @@ final class ScreenTextTest extends TestCase
         $this->assertSame('Drucker reagiert nicht – bitte Personal rufen', ScreenText::forState(self::state(['stage' => 'AWAIT_OPERATOR', 'cause' => 'stall']))['text'] ?? null);
         $this->assertSame('Druckstatus unklar – bitte Personal rufen', ScreenText::forState(self::state(['stage' => 'AWAIT_OPERATOR', 'cause' => 'status-unclear']))['text'] ?? null);
     }
+
+    /** FR-8.6 through the state: the count booth-printd reports picks the `02` text. */
+    public function testPaperFeedFromStateCount(): void
+    {
+        $s = self::state(['stage' => 'ERROR', 'error' => 'Paper Feed (02)']);
+        $this->assertSame('Papier leer', ScreenText::forState($s + ['supplies' => ['paper' => 0, 'prints' => 5]])['text'] ?? null);
+        $this->assertSame('Papiereinzug gestört', ScreenText::forState($s + ['supplies' => ['paper' => 5, 'prints' => 5]])['text'] ?? null);
+        $this->assertSame('Papier leer oder Papiereinzug gestört', ScreenText::forState($s + ['supplies' => ['paper' => null, 'prints' => null]])['text'] ?? null);
+    }
+
+    /** FR-8.2, FR-8.4, FR-8.7: counter notices match Appendix B "Information", none for unknown or plenty. */
+    public function testSupplyNotices(): void
+    {
+        $fsd = (string) file_get_contents(self::FSD);
+        $this->assertStringContainsString('| Counter | low (FR-8.2) | Papier fast leer – noch n Blatt / Farbkassette fast leer – noch n Drucke', $fsd);
+        $this->assertStringContainsString('| Counter | zero (FR-8.4) | Papier laut Zähler leer / Farbkassette laut Zähler leer – bitte nachfüllen', $fsd);
+        $this->assertSame(['Papier fast leer – noch 3 Blatt', 'Farbkassette fast leer – noch 2 Drucke'], ScreenText::supplyNotices(['paper' => 3, 'prints' => 2]));
+        $this->assertSame(['Farbkassette fast leer – noch 1 Druck'], ScreenText::supplyNotices(['paper' => 4, 'prints' => 1]));
+        $this->assertSame(['Papier laut Zähler leer – bitte nachfüllen', 'Farbkassette laut Zähler leer – bitte nachfüllen'], ScreenText::supplyNotices(['paper' => 0, 'prints' => 0]));
+        $this->assertSame([], ScreenText::supplyNotices(['paper' => null, 'prints' => 40]));
+        $this->assertSame(['Papier fast leer – noch 1 Blatt'], ScreenText::forState(self::state(['stage' => 'LAYER_2']) + ['supplies' => ['paper' => 1, 'prints' => null]])['notice'] ?? null);
+    }
 }

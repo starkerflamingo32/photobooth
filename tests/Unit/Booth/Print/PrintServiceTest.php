@@ -131,6 +131,54 @@ final class PrintServiceTest extends TestCase
         $this->assertSame(['requested' => 1, 'printed' => 0, 'failed' => 1], array_intersect_key($h[0], array_flip(['requested', 'printed', 'failed'])));
         $this->assertSame('foto-fehlt', $h[0]['decisions'][0]['decision']);
     }
+
+    /** FR-8.12, FR-8.5: operator entries are logged with old and new value and survive a restart; junk is refused. */
+    public function testSupplyEntryLoggedAndKept(): void
+    {
+        $s = $this->service('Idle');
+        $this->assertTrue($s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 18, 'browser' => 'A'], microtime(true))['ok']);
+        $this->assertTrue($s->handle(['op' => 'set-supply', 'kind' => 'prints', 'value' => 30, 'browser' => 'A'], microtime(true))['ok']);
+        $this->assertFalse($s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => -1], microtime(true))['ok']);
+        $this->assertFalse($s->handle(['op' => 'set-supply', 'kind' => 'ink', 'value' => 3], microtime(true))['ok']);
+        $set = array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'supply-set'));
+        $this->assertCount(2, $set);
+        $this->assertSame(['source' => 'operator', 'kind' => 'paper', 'value' => 18, 'before' => null, 'browser' => 'A'], array_intersect_key($set[0], array_flip(['source', 'kind', 'value', 'before', 'browser'])));
+        $this->assertArrayHasKey('time', $set[1]);
+        $again = $this->service('Idle');
+        $sup = $again->state(microtime(true))['supplies'];
+        $this->assertSame([18, 30, 'ok'], [$sup['paper'], $sup['prints'], $sup['paper_level']]);
+    }
+
+    /** FR-8.10, FR-8.15, FR-8.17: "Foto fehlt" → question shown, the copy already resent; "Ja" lowers paper. */
+    public function testSheetQuestionAnswered(): void
+    {
+        $s = $this->service('Idle');
+        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 10], microtime(true));
+        $s->handle(['op' => 'set-supply', 'kind' => 'prints', 'value' => 10], microtime(true));
+        $id = $this->inError($s);
+        $this->assertTrue($s->handle(['op' => 'decide', 'decision' => 'foto-fehlt', 'request' => $id, 'copy' => 1, 'via' => 'wait'], microtime(true))['ok']);
+        $state = $s->state(microtime(true));
+        $this->assertSame(['request' => $id, 'k' => 1, 'n' => 1], array_intersect_key((array) $state['supplies']['sheet_question'], array_flip(['request', 'k', 'n'])));
+        $this->assertSame('SENT', $state['request']['copies'][0]['stage'], 'resent without waiting for the answer');
+        $r = $s->handle(['op' => 'sheet', 'request' => $id, 'copy' => 1, 'used' => true, 'browser' => 'A'], microtime(true));
+        $this->assertTrue($r['ok']);
+        $this->assertSame(['paper' => 9, 'prints' => 10], $r['supplies'], 'no layer reported: ink unchanged');
+        $this->assertNull($s->state(microtime(true))['supplies']['sheet_question']);
+        $this->assertFalse($s->handle(['op' => 'sheet', 'request' => $id, 'copy' => 1, 'used' => true], microtime(true))['ok']);
+    }
+
+    /** FR-8.1: "Foto ist da" makes the copy DONE and lowers both counts once. */
+    public function testDoneLowersCounts(): void
+    {
+        $s = $this->service('Idle');
+        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 4], microtime(true));
+        $id = $this->inError($s);
+        $s->handle(['op' => 'decide', 'decision' => 'foto-da', 'request' => $id, 'copy' => 1], microtime(true));
+        $sup = $s->state(microtime(true))['supplies'];
+        $this->assertSame([3, null, 'low', 'unknown'], [$sup['paper'], $sup['prints'], $sup['paper_level'], $sup['prints_level']]);
+        $used = array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'supplies'));
+        $this->assertSame('done', $used[0]['reason'] ?? null);
+    }
 }
 
 /** CUPS as the service sees it: one printer, jobs accepted and left pending. */
