@@ -37,7 +37,15 @@ final class PrintEntry
         } catch (ServiceUnavailable) {
             return self::unavailable();
         }
-        return ($r['busy'] ?? false) ? self::busy() : null;
+        if ($r['busy'] ?? false) {
+            return self::busy();
+        }
+        // Test stack only: a slow image preparation (FR-7.21 test, BOOTH_PRINT_TEST_HOOKS).
+        $delay = (float) ($r['test_prepare_delay'] ?? 0);
+        if ($delay > 0) {
+            usleep((int) ($delay * 1_000_000));
+        }
+        return null;
     }
 
     /** @return array<string, mixed> the JSON answer for the browser */

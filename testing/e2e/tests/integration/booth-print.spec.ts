@@ -5,17 +5,28 @@ import type { Page } from '@playwright/test';
 import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint, type BoothState } from '../../lib/booth-print';
-import { openBooth, printFromResult, resultPhoto, takePhoto } from '../../lib/booth';
+import { openBooth, printFromResult, resultPhoto, takePhoto, withMaxMulti } from '../../lib/booth';
 
 /** A print request the way the result screen sends it (same session, CSRF token), from any open page. */
 async function apiPrint(page: Page, filename: string, copies = 1) {
     // `csrf` is a top-level const of the page (not a window property), so the code runs as a string.
     const args = JSON.stringify({ filename, copies: String(copies) });
-    return page.evaluate(`(async () => {
+    const code = `(async () => {
         const q = new URLSearchParams({ ...${args}, [csrf.key]: csrf.token });
         const r = await fetch('/api/print.php?' + q.toString());
         return r.json();
-    })()`) as Promise<{ status: string; busy?: boolean; error?: string; request?: string }>;
+    })()`;
+    // The print screen loads the start page when a request finishes (FR-7.15);
+    // a request sent from a page that is just being replaced is sent again.
+    for (let attempt = 0; ; attempt++) {
+        try {
+            await page.waitForLoadState();
+            return (await page.evaluate(code)) as { status: string; busy?: boolean; error?: string; request?: string };
+        } catch (e) {
+            if (attempt >= 3 || !/context was destroyed|navigat/i.test(String(e))) throw e;
+            await page.waitForTimeout(500);
+        }
+    }
 }
 
 const copyOf = (s: BoothState) => s.request?.copies.at(-1) ?? null;
@@ -88,9 +99,13 @@ test('T-9-b Paper Feed (02) reaches the tracker with its text; new requests reje
     expect((await sim.state()).received).toHaveLength(1);
 });
 
-test('T-5-i three copies: one CUPS job at a time, three photos (FR-5.11)', async ({ booth }) => {
-    test.setTimeout(120_000);
+test('T-5-i three copies: one CUPS job at a time, three photos (FR-5.11)', async ({ booth, admin }) => {
+    test.setTimeout(150_000);
     await sim.scenario('normal');
+    await withMaxMulti(admin, 3, () => fiveI(booth));
+});
+
+async function fiveI(booth: Page) {
     const name = await photo(booth);
     expect((await apiPrint(booth, name, 3)).status).toBe('ok');
     let maxJobs = 0;
@@ -105,7 +120,7 @@ test('T-5-i three copies: one CUPS job at a time, three photos (FR-5.11)', async
     const s = await sim.waitFor((x) => x.state === 'idle' && x.outputs.length === 3, 'three photos out');
     expect(s.received).toHaveLength(3);
     expect((await boothPrint.state()).request?.copies.map((c) => c.stage)).toEqual(['DONE', 'DONE', 'DONE']);
-});
+}
 
 test('T-6-l auto-resume: held photo printed after the refill, "Foto ist da" applied, job cancelled, one photo (FR-6.15, FR-6.4)', async ({ booth }) => {
     await sim.scenario('empty-tray');

@@ -1,0 +1,176 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Photobooth\Tests\Unit\Booth\Print;
+
+use Photobooth\Booth\Print\Web\ScreenText;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Print screen texts, FSD §7 unit rows (FR-7.4, 7.5, 7.6, 7.7, 7.9, 7.10, 7.13, FR-8.6)
+ * against Appendix B.
+ */
+final class ScreenTextTest extends TestCase
+{
+    private const FSD = __DIR__ . '/../../../../docs/Functionality/fsd.md';
+
+    /**
+     * @param array<string, mixed> $copy
+     * @return array<string, mixed>
+     */
+    private static function state(array $copy, int $n = 1, string $phase = 'printing', int $k = 1): array
+    {
+        return ['busy' => true, 'request' => [
+            'id' => 'r1', 'photo' => 'p.jpg', 'n' => $n, 'phase' => $phase,
+            'copies' => [$copy + ['k' => $k, 'cause' => null, 'error' => null]],
+        ]];
+    }
+
+    /** @return array<string, string> Appendix B stage table: state → text */
+    private static function appendixStages(): array
+    {
+        $fsd = (string) file_get_contents(self::FSD);
+        $part = substr($fsd, (int) strpos($fsd, '## Appendix B'));
+        preg_match_all('/^\| `([A-Z_0-9]+)` \| ([^|]+) \|$/m', substr($part, 0, (int) strpos($part, '**Printer errors')), $m, PREG_SET_ORDER);
+        $out = [];
+        foreach ($m as [, $state, $text]) {
+            $out[$state] = trim($text);
+        }
+        return $out;
+    }
+
+    /**
+     * Appendix B printer error rows: code → [guest text, staff hint] (markdown and remarks stripped).
+     *
+     * @return array<string, array{0: string, 1: string}>
+     */
+    private static function appendixErrors(): array
+    {
+        $fsd = (string) file_get_contents(self::FSD);
+        $part = substr($fsd, (int) strpos($fsd, '**Printer errors'));
+        $part = substr($part, 0, (int) strpos($part, '**Information'));
+        $out = [];
+        foreach (explode("\n", $part) as $line) {
+            $cells = array_map('trim', explode('|', $line));
+            if (count($cells) < 5 || !preg_match('/\((0[0-9a-f])\)`/', $cells[1], $m)) {
+                continue;
+            }
+            $key = $m[1];
+            if ($key === '02') {
+                $key .= str_contains($cells[1], 'paper left 0') ? '-empty' : (str_contains($cells[1], '> 0') ? '-left' : '-unknown');
+            }
+            $hint = trim((string) preg_replace('/\s*\*\(.*\)\*\s*$/', '', $cells[3]));
+            $out[$key] = [$cells[2], str_replace('*', '', $hint)];
+        }
+        return $out;
+    }
+
+    /** FR-7.9: each stage text equals Appendix B character for character. */
+    public function testStageTextsMatchAppendixB(): void
+    {
+        $b = self::appendixStages();
+        foreach (['SENT', 'FEEDING', 'LAYER_1', 'LAYER_2', 'LAYER_3', 'LAYER_4', 'AWAIT_OPERATOR', 'CANCELLED'] as $stage) {
+            $this->assertSame($b[$stage], ScreenText::forState(self::state(['stage' => $stage]))['text'] ?? null, $stage);
+        }
+    }
+
+    /** FR-7.4: the 4th layer is Schutzschicht, never black. */
+    public function testLayer4IsSchutzschicht(): void
+    {
+        $text = (string) (ScreenText::forState(self::state(['stage' => 'LAYER_4']))['text'] ?? '');
+        $this->assertStringContainsString('Schutzschicht', $text);
+        $this->assertDoesNotMatchRegularExpression('/Schwarz|\bK\b|Laminate/i', $text);
+    }
+
+    /** FR-7.5, FR-7.7, FR-7.9, FR-7.13: every known error with its own guest text and hint, as in Appendix B. */
+    public function testKnownErrorsMatchAppendixB(): void
+    {
+        $rows = self::appendixErrors();
+        $this->assertCount(12, $rows, 'Appendix B error rows parsed');
+        $hints = [];
+        foreach ($rows as $key => [$text, $hint]) {
+            [$code, $count] = array_pad(explode('-', $key), 2, null);
+            $paper = match ($count) { 'empty' => 0, 'left' => 5, default => null };
+            $e = ScreenText::error('Printer error: Something (' . $code . ')', $paper);
+            $this->assertSame($text, $e['text'], $key);
+            $this->assertSame($hint, $e['hint'], $key);
+            $this->assertNull($e['raw']);
+            $hints[] = $e['hint'];
+        }
+        $this->assertSame($hints, array_unique($hints), 'each error has its own hint');
+    }
+
+    public function testInkCassetteEmpty(): void
+    {
+        $this->assertSame('Farbkassette leer', ScreenText::error('Ink Cassette Empty (06)')['text']);
+    }
+
+    /** FR-7.7: no "Drucktaste" as the first step for paper / ink errors. */
+    public function testPrintButtonNeverFirstStep(): void
+    {
+        foreach (['02', '03', '07', '09', '06'] as $code) {
+            $hint = (string) ScreenText::error('X (' . $code . ')')['hint'];
+            $this->assertStringStartsNotWith('Drucktaste', $hint);
+            $this->assertStringEndsWith('ob das Foto da ist.', $hint);
+        }
+    }
+
+    /** FR-7.6: unknown error → generic text large, the CUPS message small. */
+    public function testUnknownError(): void
+    {
+        $e = ScreenText::error('Unknown Error (0d)');
+        $this->assertSame('Druckerproblem – bitte Personal rufen', $e['text']);
+        $this->assertSame('Unknown Error (0d)', $e['raw']);
+        $s = ScreenText::forState(self::state(['stage' => 'ERROR', 'error' => 'Unknown Error (0d)']));
+        $this->assertSame('error', $s['tone'] ?? null);
+        $this->assertSame('Unknown Error (0d)', $s['raw'] ?? null);
+    }
+
+    /** `Unknown Error (08)` is known: the event's wrong ink (Appendix B). */
+    public function testUnknownError08IsKnown(): void
+    {
+        $this->assertSame('Falsche Farbkassette', ScreenText::error('Unknown Error (08)')['text']);
+    }
+
+    /** FR-8.6: Paper Feed (02) by paper count. */
+    public function testPaperFeedByCount(): void
+    {
+        $this->assertSame('Papier leer', ScreenText::error('Paper Feed (02)', 0)['text']);
+        $this->assertSame('Papiereinzug gestört', ScreenText::error('Paper Feed (02)', 5)['text']);
+        $this->assertSame('Papier leer oder Papiereinzug gestört', ScreenText::error('Paper Feed (02)')['text']);
+    }
+
+    /** FR-7.10: "Kopie k von N" with N > 1 only. */
+    public function testCopyCount(): void
+    {
+        $this->assertSame('Kopie 2 von 3', ScreenText::forState(self::state(['stage' => 'LAYER_2'], 3, 'printing', 2))['copies'] ?? null);
+        $one = ScreenText::forState(self::state(['stage' => 'LAYER_2']));
+        $this->assertNotNull($one);
+        $this->assertNull($one['copies']);
+    }
+
+    /** FR-7.18, FR-7.19: take hints; the screen closes when the request is finished. */
+    public function testTakeHintsAndClose(): void
+    {
+        $this->assertSame('Fertig – bitte Foto entnehmen', ScreenText::forState(self::state(['stage' => 'DONE'], 1, 'finishing'))['text'] ?? null);
+        $this->assertSame('Kopie 1 von 2 fertig – bitte Foto entnehmen', ScreenText::forState(self::state(['stage' => 'DONE'], 2, 'between'))['text'] ?? null);
+        $this->assertNull(ScreenText::forState(self::state(['stage' => 'DONE'], 1, 'finished')));
+        $this->assertNull(ScreenText::forState(['busy' => false, 'request' => null]));
+        $this->assertNull(ScreenText::forState(null));
+    }
+
+    /** FR-7.21: during image preparation (no job yet) the SENT text. */
+    public function testPreparationShowsSent(): void
+    {
+        $s = ['busy' => true, 'request' => ['id' => 'r', 'photo' => 'p', 'n' => 1, 'phase' => 'submitting', 'copies' => [['k' => 1, 'stage' => null]]]];
+        $this->assertSame('Druckauftrag gesendet', ScreenText::forState($s)['text'] ?? null);
+    }
+
+    /** Appendix B information texts for AWAIT_OPERATOR causes (FR-5.4, FR-5.5). */
+    public function testAwaitOperatorCauses(): void
+    {
+        $this->assertSame('Drucker reagiert nicht – bitte Personal rufen', ScreenText::forState(self::state(['stage' => 'AWAIT_OPERATOR', 'cause' => 'stall']))['text'] ?? null);
+        $this->assertSame('Druckstatus unklar – bitte Personal rufen', ScreenText::forState(self::state(['stage' => 'AWAIT_OPERATOR', 'cause' => 'status-unclear']))['text'] ?? null);
+    }
+}

@@ -31,6 +31,8 @@ include PathUtility::getAbsolutePath('template/components/main.head.php');
     <script src="<?=$assetService->getUrl('resources/js/virtualKeyboard.js')?>"></script>
     <script src="<?=$assetService->getUrl('resources/js/screensaver.js')?>"></script>
     <script src="<?=$assetService->getUrl('resources/js/core.js')?>"></script>
+    <!-- booth: print screen and print buttons (FSD §7) -->
+    <script src="<?=$assetService->getUrl('resources/js/booth-print.js')?>"></script>
     <script src="<?=$assetService->getUrl('resources/js/gallery.js')?>"></script>
     <?php if ($config['gallery']['db_check_enabled']): ?>
     <script src="<?=$assetService->getUrl('resources/js/gallery-updatecheck.js')?>"></script>

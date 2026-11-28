@@ -60,7 +60,8 @@ try {
     if ($vars['fileName'] === '' || !preg_match('/^[A-Za-z0-9._-]+$/', $vars['fileName'])) {
         throw new \Exception('Invalid filename provided.');
     }
-    $vars['copies'] = max(1, (int) $_GET['copies']);
+    // FR-7.16: 1…print.max_multi, as the copies dialog offers.
+    $vars['copies'] = min(max(1, (int) $config['print']['max_multi']), max(1, (int) $_GET['copies']));
     $vars['uniqueName'] = substr($vars['fileName'], 0, -4) . '-' . $vars['randomName'];
     $vars['sourceFile'] = FolderEnum::IMAGES->absolute() . DIRECTORY_SEPARATOR . $vars['fileName'];
     $vars['printFile'] = FolderEnum::PRINT->absolute() . DIRECTORY_SEPARATOR . $vars['uniqueName'];

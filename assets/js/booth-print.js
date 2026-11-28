@@ -1,0 +1,252 @@
+/* eslint n/no-unsupported-features/node-builtins: "off" */
+/* globals photoBooth photoboothTools csrf */
+/* exported boothPrint */
+
+// Booth print screen (FSD §7) and print buttons (FR-6.9, FR-6.16, FR-6.17).
+// Polls booth-printd's state (api/booth/state.php, FSD §2.3) and replaces
+// upstream's photoboothTools.printImage. All texts come from the server
+// (Appendix B, src/Booth/Print/Web/ScreenText.php).
+const boothPrint = (function () {
+    const POLL_MS = 500; // T_ui is 2 s (Appendix A)
+    const BUSY_NOTICE_MS = 3000; // T_busy_notice
+    const BLOCKED = [
+        'keydown',
+        'keyup',
+        'keypress',
+        'click',
+        'dblclick',
+        'mousedown',
+        'mouseup',
+        'pointerdown',
+        'pointerup',
+        'touchstart',
+        'touchend',
+        'contextmenu',
+        'wheel',
+        'submit'
+    ];
+
+    const api = {
+        busy: false,
+        screen: null,
+        // A print request from this page is on its way to the server (image preparation).
+        pending: false,
+        // The screen was open on this page: when it closes, go to the start screen (FR-7.15, FR-7.22).
+        shown: false,
+        element: null,
+        // Time of the last poll answer; exposed for tests.
+        polledAt: 0
+    };
+
+    const style = `
+#booth-print-screen { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 3vh; padding: 6vh 6vw; text-align: center;
+  background: rgba(0, 0, 0, .92); color: #fff; font-family: inherit; cursor: default; user-select: none; }
+#booth-print-screen[data-tone="error"] { background: rgba(110, 0, 0, .95); }
+#booth-print-screen[data-tone="done"] { background: rgba(0, 70, 20, .95); }
+#booth-print-screen .bp-text { font-size: 6vh; font-weight: 700; line-height: 1.2; }
+#booth-print-screen .bp-copies { font-size: 4vh; }
+#booth-print-screen .bp-raw { font-size: 2.2vh; opacity: .8; font-family: monospace; }
+#booth-print-screen .bp-hint { font-size: 2.6vh; max-width: 70ch; padding: 1.5vh 2vw; border: 1px solid rgba(255,255,255,.5);
+  border-radius: 1vh; background: rgba(255,255,255,.08); }
+#booth-print-screen .bp-hint::before { content: "Für das Personal: "; font-weight: 700; }
+#booth-print-screen [hidden] { display: none; }
+.booth-print-disabled { opacity: .4 !important; filter: grayscale(1); }
+`;
+
+    function ensureElement() {
+        if (api.element) {
+            return api.element;
+        }
+        const css = document.createElement('style');
+        css.textContent = style;
+        document.head.appendChild(css);
+        const el = document.createElement('div');
+        el.id = 'booth-print-screen';
+        el.setAttribute('role', 'alertdialog');
+        el.setAttribute('aria-live', 'assertive');
+        el.hidden = true;
+        el.innerHTML =
+            '<div class="bp-text" data-bp="text"></div>' +
+            '<div class="bp-copies" data-bp="copies"></div>' +
+            '<div class="bp-raw" data-bp="raw"></div>' +
+            '<div class="bp-hint" data-bp="hint"></div>';
+        document.body.appendChild(el);
+        api.element = el;
+        return el;
+    }
+
+    function setField(el, name, value) {
+        const node = el.querySelector('[data-bp="' + name + '"]');
+        node.textContent = value || '';
+        node.hidden = !value;
+    }
+
+    function render(screen) {
+        const el = ensureElement();
+        el.dataset.tone = screen.tone;
+        el.dataset.stage = screen.stage || '';
+        setField(el, 'text', screen.text);
+        setField(el, 'copies', screen.copies);
+        setField(el, 'raw', screen.raw);
+        setField(el, 'hint', screen.hint);
+        if (el.hidden) {
+            el.hidden = false;
+            // Close upstream's overlays and dialogs underneath (copies dialog, print overlay).
+            photoboothTools.overlay.close();
+            document.querySelectorAll('dialog[open]').forEach((d) => d.close());
+        }
+        api.shown = true;
+        photoboothTools.isPrinting = true;
+    }
+
+    // FR-7.14: while the screen is open, no input reaches the page.
+    function block(ev) {
+        if (api.element && !api.element.hidden) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+        }
+    }
+    BLOCKED.forEach((type) => window.addEventListener(type, block, { capture: true, passive: false }));
+
+    function goToStart() {
+        // replace(): the result view is not in the history (FR-7.22).
+        const url = new URL(window.location.href);
+        url.searchParams.set('refresh', '1');
+        window.location.replace(url.toString());
+    }
+
+    // FR-6.9, FR-6.16: print buttons look disabled while the booth is busy.
+    function markButtons() {
+        document.querySelectorAll('[data-command="printbtn"], .pswp__button--print').forEach((b) => {
+            b.classList.toggle('booth-print-disabled', api.busy);
+            b.setAttribute('aria-disabled', api.busy ? 'true' : 'false');
+        });
+    }
+
+    function apply(answer) {
+        api.polledAt = Date.now();
+        if (!answer || !answer.ok) {
+            return;
+        }
+        api.busy = Boolean(answer.busy);
+        api.screen = answer.screen;
+        if (answer.screen) {
+            api.pending = false;
+            render(answer.screen);
+        } else if (api.shown && !api.pending) {
+            goToStart();
+            return;
+        }
+        markButtons();
+    }
+
+    let polling = false;
+    async function poll() {
+        if (polling) {
+            return;
+        }
+        polling = true;
+        try {
+            const r = await fetch(environment.publicFolders.api + '/booth/state.php', {
+                cache: 'no-store',
+                credentials: 'same-origin'
+            });
+            apply(await r.json());
+        } catch (e) {
+            photoboothTools.console.log('booth print state: ' + e);
+        } finally {
+            polling = false;
+        }
+    }
+
+    function busyNotice(text) {
+        photoboothTools.overlay.showWarning(text);
+        setTimeout(() => photoboothTools.overlay.close(), BUSY_NOTICE_MS);
+    }
+
+    // Replaces upstream's printImage: the request goes to api/print.php,
+    // which checks the Busy Gate and hands it to booth-printd.
+    api.printImage = function (imageSrc, copies, cb) {
+        const done = typeof cb === 'function' ? cb : () => undefined;
+        if (photoboothTools.isVideoFile(imageSrc)) {
+            photoboothTools.overlay.showError(photoboothTools.getTranslation('no_printing'));
+            setTimeout(() => photoboothTools.overlay.close(), BUSY_NOTICE_MS);
+            done();
+            return;
+        }
+        if (api.pending || api.isOpen()) {
+            return;
+        }
+        const wasBusy = api.busy;
+        if (!wasBusy) {
+            // FR-7.21: the SENT text from the press on, during image preparation.
+            api.pending = true;
+            render({
+                tone: 'info',
+                stage: null,
+                text: 'Druckauftrag gesendet',
+                copies: copies > 1 ? 'Kopie 1 von ' + copies : null,
+                raw: null,
+                hint: null
+            });
+        }
+        const q = new URLSearchParams({ filename: imageSrc, copies: String(copies), [csrf.key]: csrf.token });
+        fetch(environment.publicFolders.api + '/print.php?' + q.toString(), { credentials: 'same-origin' })
+            .then((r) => r.json())
+            .then((data) => {
+                if (data.status === 'ok') {
+                    poll();
+                    return;
+                }
+                closeOptimistic();
+                if (data.busy) {
+                    busyNotice(data.error);
+                } else {
+                    photoboothTools.overlay.showError(data.error || photoboothTools.getTranslation('error'));
+                    setTimeout(() => photoboothTools.overlay.close(), BUSY_NOTICE_MS);
+                }
+                done();
+                poll();
+            })
+            .catch((e) => {
+                photoboothTools.console.log('print request failed: ' + e);
+                closeOptimistic();
+                photoboothTools.overlay.showError(photoboothTools.getTranslation('error'));
+                setTimeout(() => photoboothTools.overlay.close(), BUSY_NOTICE_MS);
+                done();
+            });
+    };
+
+    function closeOptimistic() {
+        if (api.pending) {
+            api.pending = false;
+            api.shown = false;
+            photoboothTools.isPrinting = false;
+            if (api.element) {
+                api.element.hidden = true;
+            }
+        }
+    }
+
+    api.isOpen = () => Boolean(api.element && !api.element.hidden);
+
+    api.start = function () {
+        photoboothTools.printImage = api.printImage;
+        // FR-7.14: no photo starts while the print screen is open, also not
+        // from upstream's own triggers (remote buzzer, keys handled in core.js).
+        // core.js calls api.thrill on the same object, so this covers them.
+        if (typeof photoBooth !== 'undefined' && typeof photoBooth.thrill === 'function') {
+            const thrill = photoBooth.thrill;
+            photoBooth.thrill = (...args) => (api.isOpen() ? undefined : thrill(...args));
+        }
+        poll();
+        setInterval(poll, POLL_MS);
+    };
+
+    return api;
+})();
+
+$(function () {
+    boothPrint.start();
+});

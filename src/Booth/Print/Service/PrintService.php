@@ -48,6 +48,10 @@ final class PrintService
     private float $startedAt;
     private bool $dirty = true;
     private bool $running = true;
+    /** Test stack only: seconds the web side waits before preparing the image (FR-7.21 test). */
+    private float $testPrepareDelay = 0.0;
+    /** The timing from the environment; test-set may replace $timing until the next test-reset. */
+    private Timing $baseTiming;
     /** @var list<array<string, mixed>> */
     private array $serviceLog = [];
 
@@ -57,9 +61,10 @@ final class PrintService
     public function __construct(
         private readonly CupsPort $cups,
         private readonly StateStore $store,
-        private readonly Timing $timing,
+        private Timing $timing,
         private readonly array $queryCommand,
     ) {
+        $this->baseTiming = $timing;
         $this->tracker = new Tracker($timing);
         $this->evidence = new HeldCopyEvidence();
         $this->startedAt = microtime(true);
@@ -176,12 +181,13 @@ final class PrintService
     public function handle(array $req, float $now): array
     {
         $resp = match ($req['op'] ?? '') {
-            'gate' => ['ok' => true, 'busy' => $this->busy()],
+            'gate' => ['ok' => true, 'busy' => $this->busy()] + ($this->testPrepareDelay > 0 ? ['test_prepare_delay' => $this->testPrepareDelay] : []),
             'print' => $this->opPrint($req, $now),
             'decide' => $this->opDecide($req, $now),
             'set-auto-resume' => $this->opAutoResume($req, $now),
             'state' => ['ok' => true, 'state' => $this->state($now)],
             'test-reset' => $this->opTestReset($now),
+            'test-set' => $this->opTestSet($req),
             default => ['ok' => false, 'error' => 'unknown op'],
         };
         $this->flush($now);
@@ -263,6 +269,7 @@ final class PrintService
         }
         $this->stopQuery($now, 'test reset');
         $this->tracker->drainLog();
+        $this->timing = $this->baseTiming;
         $this->tracker = new Tracker($this->timing);
         $this->printFile = null;
         $this->history = [];
@@ -272,10 +279,36 @@ final class PrintService
         $this->lastQuery = null;
         $this->jobMessage = [];
         $this->autoResume = true;
+        $this->testPrepareDelay = 0.0;
         $this->store->writeSettings([]);
         $this->lastPoll = null;
         $this->note($now, 'test-reset');
         $this->poll($now);
+        return ['ok' => true];
+    }
+
+    /**
+     * Test stack only: test settings that live until the next test-reset.
+     *
+     * @param array<string, mixed> $req
+     * @return array<string, mixed>
+     */
+    private function opTestSet(array $req): array
+    {
+        if (getenv('BOOTH_PRINT_TEST_HOOKS') !== '1') {
+            return ['ok' => false, 'error' => 'test hooks off'];
+        }
+        if (isset($req['prepare_delay'])) {
+            $this->testPrepareDelay = max(0.0, min(30.0, (float) $req['prepare_delay']));
+        }
+        if (isset($req['time_scale'])) {
+            // Tracker limits for a simulator clock other than SIM_TIME_SCALE; only between requests.
+            if ($this->tracker->request?->isUnfinished()) {
+                return ['ok' => false, 'error' => 'a request is unfinished'];
+            }
+            $this->timing = Timing::scaled(max(0.01, min(1.0, (float) $req['time_scale'])));
+            $this->tracker = new Tracker($this->timing);
+        }
         return ['ok' => true];
     }
 

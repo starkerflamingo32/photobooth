@@ -9,6 +9,7 @@ export type BoothCopy = {
     k: number;
     job: number | null;
     stage: string | null;
+    stage_since: number;
     cause: string | null;
     error: string | null;
     media_mismatch: boolean;
@@ -22,7 +23,7 @@ export type BoothState = {
     busy: boolean;
     auto_resume: boolean;
     cups: { queue_stopped: boolean; printer_message: string; reachable: boolean };
-    request: null | { id: string; n: number; phase: string; copies: BoothCopy[] };
+    request: null | { id: string; n: number; phase: string; created_at: number; finished_at: number | null; copies: BoothCopy[] };
     query: { running: boolean; last: string | null; outcome: string | null };
     history: unknown[];
 };
@@ -44,6 +45,16 @@ export const boothPrint = {
         if (!(await boothPrint.present())) return;
         const r = await fetch(base + '/api/booth/test.php?op=reset', { method: 'POST' });
         expect(r.status, 'booth-printd test reset: ' + (await r.text())).toBe(200);
+    },
+    /** Test stack only: the web side waits this long before preparing the print image (FR-7.21). */
+    prepareDelay: async (seconds: number) => {
+        const r = await fetch(BASE + '/api/booth/test.php?op=prepare-delay&s=' + seconds, { method: 'POST' });
+        expect(r.status, 'booth-printd prepare delay: ' + (await r.text())).toBe(200);
+    },
+    /** Test stack only: booth-printd's stall limits for a simulator clock scale other than SIM_TIME_SCALE. */
+    timeScale: async (scale: number) => {
+        const r = await fetch(BASE + '/api/booth/test.php?op=time-scale&scale=' + scale, { method: 'POST' });
+        expect(r.status, 'booth-printd time scale: ' + (await r.text())).toBe(200);
     },
     state: async (): Promise<BoothState> => {
         const body = await (await get('/api/booth/state.php')).json();

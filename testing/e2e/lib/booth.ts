@@ -88,3 +88,49 @@ export async function adminReset(page: Page, opts: { remove_print_db: boolean })
     expect(res.ok()).toBe(true);
     await page.waitForLoadState();
 }
+
+/** The booth print screen (FSD §7, assets/js/booth-print.js). */
+export const printScreen = (page: Page) => page.locator('#booth-print-screen');
+
+export type ScreenEntry = { t: number; text: string; url: string };
+
+const OBSERVER = `(() => {
+    if (window.__bpObserving) return;
+    window.__bpObserving = true;
+    const start = () => {
+        let last = null;
+        const snap = () => {
+            const el = document.getElementById('booth-print-screen');
+            const t = el && !el.hidden ? el.querySelector('[data-bp="text"]').textContent : '';
+            if (t !== last) { last = t; window.__bpRecord(Date.now(), t, location.href); }
+        };
+        new MutationObserver(snap).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true });
+        snap();
+    };
+    if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})()`;
+
+/**
+ * Record every text the print screen shows ('' = closed), with the browser
+ * time it appeared (ms epoch; the stack's containers share the host clock with
+ * booth-printd). The log lives in the test, so it survives page loads.
+ */
+export async function recordPrintScreen(page: Page): Promise<ScreenEntry[]> {
+    const log: ScreenEntry[] = [];
+    await page.exposeFunction('__bpRecord', (t: number, text: string, url: string) => {
+        log.push({ t, text, url });
+    });
+    await page.addInitScript(OBSERVER);
+    await page.evaluate(OBSERVER);
+    return log;
+}
+
+/** Set print.max_multi for one test, and back to 1 afterwards (other tests expect no copies dialog). */
+export async function withMaxMulti<T>(admin: Page, n: number, fn: () => Promise<T>): Promise<T> {
+    await adminSet(admin, { 'print[max_multi]': n });
+    try {
+        return await fn();
+    } finally {
+        await adminSet(admin, { 'print[max_multi]': 1 });
+    }
+}

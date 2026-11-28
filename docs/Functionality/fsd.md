@@ -420,7 +420,7 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.22 | Must | After the print screen closes, the result view of that photo, with its print button, shall not be shown again. `[user]` (split from FR-7.15 v0.36) | approved |
 | FR-7.18 | Must | After the last copy of a request is `DONE` (single or multi-copy), the print screen shall show "Fertig – bitte Foto entnehmen" for {{T_take_hint}} and then close. `[user]` | approved |
 | FR-7.19 | Must | Between copies of a multi-copy request, the print screen shall show "Kopie k von N fertig – bitte Foto entnehmen" for {{T_take_hint}} and then send copy k+1, whether or not the photo has been taken. `[user]` A8 | approved |
-| FR-7.16 | Must | With `print.max_multi` > 1, the guest shall choose the number of copies in upstream's existing copies dialog (minus/plus, 1…`print.max_multi`, "Drucken" / "Abbrechen"; `assets/js/tools.js` `askCopies`). How the chosen number reaches the print stack is not yet decided. `print.max_multi` stays an admin-panel setting, unchanged. `[user]` | approved |
+| FR-7.16 | Must | With `print.max_multi` > 1, the guest shall choose the number of copies in upstream's existing copies dialog (minus/plus, 1…`print.max_multi`, "Drucken" / "Abbrechen"; `assets/js/tools.js` `askCopies`). The chosen number goes with the print request to `api/print.php` (limited to 1…`print.max_multi` there) and booth-printd sends the copies one after another (FR-5.11). `print.max_multi` stays an admin-panel setting, unchanged. `[user]` | approved |
 | FR-7.17 | Must | Printing a photo again from the gallery shall stay possible, subject to the Busy Gate (§6); staff use it for reprints and can hide the gallery button in the admin panel. `[user]` | approved |
 | FR-7.21 | Must | From the press of Drucken (or the start of copy k+1, FR-7.19) until the copy's job is accepted by CUPS (`SENT`), the print screen shall show the `SENT` text "Druckauftrag gesendet (Kopie k von N)". `[user]` (stall limit before `SENT`: FR-5.21) | approved |
 | FR-7.2 | Must | Stage changes shall appear on screen within {{T_ui}} of the event reaching the booth. `[derived]` FR-7.1, T_ui | approved |
@@ -448,7 +448,7 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.17 | Photo printed before, booth idle · print it from the gallery | printed once more | print refused because printed before | integration |
 | FR-7.4 | `LAYER_4` | "Schutzschicht" | "Schwarz", "K", "Laminate" | unit |
 | FR-7.5 | CUPS reason `Ink Cassette Empty (06)` | "Farbkassette leer" | raw message only | unit |
-| FR-7.6 | CUPS reason `Unknown Error (08)` | generic text + "Unknown Error (08)" | blank or only "Fehler" | unit |
+| FR-7.6 | CUPS reason `Unknown Error (0d)` (a code not in Appendix B) | generic text + "Unknown Error (0d)" | blank or only "Fehler" | unit |
 | FR-7.7 | Each Appendix B printer error | its own hint as in Appendix B, ending with confirming on the phone | the same generic hint for every error; "Drucktaste" as the first step for paper/ink errors | unit |
 | FR-7.10 | 3 copies, copy 2 printing | "Kopie 2 von 3" | missing or wrong count | unit |
 | FR-7.2 | Print screen open, `LAYER_1` · simulated backend emits `Printing MAGENTA` | "Magenta wird gedruckt (2/4)" within T_ui of the message reaching the tracker, without a reload | previous stage still shown after T_ui; a stage skipped | integration |
@@ -1098,7 +1098,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.40
+fsd_version: 0.41
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1231,6 +1231,9 @@ change_history:
   - 2026-11-28 v0.40: §2.3 decided — booth-printd (PHP service) and polling [user]; NFR-15.4 names cupsenable /
       cupsdisable [user]; FR-12b.40–12b.42 wait prompt before "Foto fehlt" while the printer is Idle but has not
       printed since the error [user], T_selfprint_wait 20 s [user], Appendix C text proposed
+  - 2026-11-28 v0.41: Appendix C wait-prompt text approved [user]; FR-7.16 how the copies reach the print stack
+      (decided by the implementation); FR-7.6 contract example `Unknown Error (0d)`, since `08` is a known error in
+      Appendix B
 superseded_requirements:
   # v0.30
   - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24
