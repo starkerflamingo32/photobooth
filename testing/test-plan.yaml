@@ -12,7 +12,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-b
@@ -25,7 +25,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-c
@@ -38,7 +38,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-d
@@ -51,7 +51,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-e
@@ -64,7 +64,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-f
@@ -77,7 +77,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-g
@@ -90,7 +90,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-h
@@ -103,7 +103,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-i
@@ -116,7 +116,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-j
@@ -129,7 +129,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-k
@@ -269,12 +269,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 70a028f4
+    where: local VM Docker
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-j
   verifies:
   - FR-5.12
@@ -386,12 +386,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 70a028f4
+    where: local VM Docker
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-b
   verifies:
   - FR-6.12
@@ -529,12 +529,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 70a028f4
+    where: local VM Docker
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-m
   verifies:
   - FR-6.15
@@ -542,12 +542,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 70a028f4
+    where: local VM Docker
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-n
   verifies:
   - FR-6.15
@@ -1192,12 +1192,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 70a028f4
+    where: local VM Docker
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-c
   verifies:
   - FR-9.3
@@ -1257,12 +1257,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 70a028f4
+    where: local VM Docker
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-h
   verifies:
   - FR-9.14
@@ -1283,12 +1283,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 70a028f4
+    where: local VM Docker
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-j
   verifies:
   - FR-9.11
@@ -1936,7 +1936,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: cc084df4+dirty
+    commit: 70a028f4
     where: local VM Docker
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-b
