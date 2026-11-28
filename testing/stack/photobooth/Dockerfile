@@ -48,3 +48,8 @@ RUN git config --global --add safe.directory /app \
     && touch welcome/.skip_welcome
 
 USER root
+# booth-printd, the booth's print service (FSD §2.3), as a supervisor program.
+# Upstream refs built for characterisation (§17.5) have none.
+RUN if [ -f /app/resources/booth-print/supervisor.conf ]; then \
+        cp /app/resources/booth-print/supervisor.conf /opt/docker/etc/supervisor.d/booth-printd.conf; \
+    fi

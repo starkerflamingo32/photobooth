@@ -1,0 +1,161 @@
+// Booth print stack (Phase 2, increment 1): booth-printd driving real CUPS and
+// the simulated SELPHY, entered through upstream's api/print.php. Test IDs are
+// the test plan's (testing/test-plan.yaml).
+import type { Page } from '@playwright/test';
+import { test, expect } from '../../lib/fixtures';
+import { sim } from '../../lib/sim';
+import { boothPrint, type BoothState } from '../../lib/booth-print';
+import { openBooth, printFromResult, resultPhoto, takePhoto } from '../../lib/booth';
+
+/** A print request the way the result screen sends it (same session, CSRF token), from any open page. */
+async function apiPrint(page: Page, filename: string, copies = 1) {
+    // `csrf` is a top-level const of the page (not a window property), so the code runs as a string.
+    const args = JSON.stringify({ filename, copies: String(copies) });
+    return page.evaluate(`(async () => {
+        const q = new URLSearchParams({ ...${args}, [csrf.key]: csrf.token });
+        const r = await fetch('/api/print.php?' + q.toString());
+        return r.json();
+    })()`) as Promise<{ status: string; busy?: boolean; error?: string; request?: string }>;
+}
+
+const copyOf = (s: BoothState) => s.request?.copies.at(-1) ?? null;
+const finished = (s: BoothState) => s.request?.phase === 'finished' || s.request?.phase === 'finishing';
+
+async function photo(booth: Page) {
+    await openBooth(booth);
+    await takePhoto(booth);
+    return resultPhoto(booth);
+}
+
+test('T-9-g one print through the result screen: each backend stage reaches the tracker in order, DONE, one photo (FR-9.10, FR-5.2, FR-5.3)', async ({ booth }) => {
+    await sim.scenario('normal');
+    await openBooth(booth);
+    await takePhoto(booth);
+    const answer = await printFromResult(booth);
+    expect(answer.body.status).toBe('ok');
+    const stages: string[] = [];
+    const s = await boothPrint.waitFor((s) => {
+        const st = copyOf(s)?.stage;
+        if (st && stages.at(-1) !== st) stages.push(st);
+        return finished(s);
+    }, 'request finished');
+    // Polled every 250 ms: the short SENT / FEEDING steps (0.1 s at SIM_TIME_SCALE 0.1) may be
+    // between two polls, the ~1.1 s layers may not. Order must be the canonical one.
+    const order = ['SENT', 'FEEDING', 'LAYER_1', 'LAYER_2', 'LAYER_3', 'LAYER_4', 'DONE'];
+    expect(stages).toEqual(order.filter((x) => stages.includes(x)));
+    expect(stages).toEqual(expect.arrayContaining(['LAYER_1', 'LAYER_2', 'LAYER_3', 'LAYER_4', 'DONE']));
+    expect(stages.at(-1)).toBe('DONE');
+    expect(s.busy).toBe(false);
+    const sim1 = await sim.waitFor((x) => x.state === 'idle' && x.outputs.length === 1, 'photo out');
+    expect(sim1.received).toHaveLength(1);
+});
+
+test('T-6-a a second request while a print runs is rejected and creates no CUPS job (FR-6.1, FR-6.10)', async ({ booth }) => {
+    await sim.scenario('normal');
+    const name = await photo(booth);
+    expect((await apiPrint(booth, name)).status).toBe('ok');
+    await boothPrint.waitFor((s) => copyOf(s)?.stage === 'LAYER_1', 'printing');
+    const second = await apiPrint(booth, name);
+    expect(second.status).toBe('error');
+    expect(second.busy).toBe(true);
+    expect(second.error).toBe('Drucker beschäftigt – bitte warten, bis der aktuelle Druck fertig ist');
+    await boothPrint.waitFor(finished, 'first request finished');
+    const s = await sim.waitFor((x) => x.state === 'idle' && x.outputs.length === 1, 'photo out');
+    expect(s.received).toHaveLength(1);
+});
+
+test('stale page: a request from a page loaded before the print started is rejected on the server (part of FR-6.8)', async ({ booth, stale }) => {
+    await sim.scenario('normal');
+    const name = await photo(booth);
+    await openBooth(stale);
+    expect((await apiPrint(booth, name)).status).toBe('ok');
+    await boothPrint.waitFor((s) => copyOf(s)?.stage === 'FEEDING' || copyOf(s)?.stage === 'LAYER_1', 'printing');
+    const fromStale = await apiPrint(stale, name);
+    expect(fromStale.busy).toBe(true);
+    await boothPrint.waitFor(finished, 'request finished');
+    expect((await sim.state()).received).toHaveLength(1);
+});
+
+test('T-9-b Paper Feed (02) reaches the tracker with its text; new requests rejected without a CUPS job (FR-9.2, FR-6.12)', async ({ booth }) => {
+    await sim.scenario('empty-tray');
+    const name = await photo(booth);
+    expect((await apiPrint(booth, name)).status).toBe('ok');
+    // The backend's error message reaches the tracker just before CUPS stops the queue.
+    const s = await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR' && s.cups.queue_stopped, 'ERROR, queue stopped', 10_000);
+    expect(copyOf(s)?.error).toBe('Paper Feed (02)');
+    const again = await apiPrint(booth, name);
+    expect(again.busy).toBe(true);
+    expect((await sim.state()).received).toHaveLength(1);
+});
+
+test('T-5-i three copies: one CUPS job at a time, three photos (FR-5.11)', async ({ booth }) => {
+    test.setTimeout(120_000);
+    await sim.scenario('normal');
+    const name = await photo(booth);
+    expect((await apiPrint(booth, name, 3)).status).toBe('ok');
+    let maxJobs = 0;
+    const end = Date.now() + 90_000;
+    while (Date.now() < end) {
+        const pending = (await sim.cupsStatus()).jobs_not_completed.trim();
+        maxJobs = Math.max(maxJobs, pending ? pending.split('\n').length : 0);
+        if (finished(await boothPrint.state())) break;
+        await new Promise((r) => setTimeout(r, 200));
+    }
+    expect(maxJobs).toBe(1);
+    const s = await sim.waitFor((x) => x.state === 'idle' && x.outputs.length === 3, 'three photos out');
+    expect(s.received).toHaveLength(3);
+    expect((await boothPrint.state()).request?.copies.map((c) => c.stage)).toEqual(['DONE', 'DONE', 'DONE']);
+});
+
+test('T-6-l auto-resume: held photo printed after the refill, "Foto ist da" applied, job cancelled, one photo (FR-6.15, FR-6.4)', async ({ booth }) => {
+    await sim.scenario('empty-tray');
+    const name = await photo(booth);
+    expect((await apiPrint(booth, name)).status).toBe('ok');
+    await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR');
+    // Queries run while the queue is stopped: the printer still reports the error.
+    await boothPrint.waitFor((s) => (copyOf(s)?.evidence ?? []).some((e) => e.source === 'printer-query'), 'query evidence');
+    await sim.action('refill_paper');
+    const s = await boothPrint.waitFor(finished, 'request finished by auto-resume', 90_000);
+    const copy = copyOf(s)!;
+    expect(copy.stage).toBe('DONE');
+    expect(copy.decision).toBe('foto-da');
+    expect(copy.decision_source).toBe('printer-query');
+    const x = await sim.waitFor((x) => x.state === 'idle', 'printer idle');
+    expect(x.outputs).toHaveLength(1);
+    expect(x.received).toHaveLength(1);
+    await expect.poll(async () => (await sim.cupsStatus()).enabled, { timeout: 10_000 }).toBe(true);
+    expect((await sim.cupsStatus()).jobs_not_completed.trim()).toBe('');
+    // A new request is accepted afterwards.
+    expect((await apiPrint(booth, name)).status).toBe('ok');
+    await boothPrint.waitFor(finished, 'next request finished');
+});
+
+test('T-6-m auto-resume: ink sheet error, power cycle, "Foto fehlt" applied, copy printed once (FR-6.15)', async ({ booth }) => {
+    test.setTimeout(120_000);
+    await sim.scenario('ink-sheet-0c');
+    const name = await photo(booth);
+    expect((await apiPrint(booth, name)).status).toBe('ok');
+    await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR');
+    expect(copyOf(await boothPrint.state())?.error).toBe('Unknown Error (0c)');
+    await sim.action('fix');
+    // Switched off: the query cannot find the printer; then on again, Idle, held photo lost.
+    await sim.action('unplug');
+    await boothPrint.waitFor((s) => (copyOf(s)?.evidence ?? []).some((e) => e.text.includes('printer not found')), 'unreachable seen');
+    await sim.action('power_cycle');
+    await sim.action('plug');
+    const s = await boothPrint.waitFor(finished, 'request finished after the resend', 90_000);
+    const copy = copyOf(s)!;
+    expect(copy.decision).toBe('foto-fehlt');
+    expect(copy.decision_source).toBe('printer-query');
+    const x = await sim.waitFor((x) => x.state === 'idle' && x.outputs.length === 1, 'one photo out');
+    expect(x.outputs).toHaveLength(1);
+});
+
+test('T-9-i no printer status query while the queue is enabled or a backend is attached (FR-9.11)', async ({ booth }) => {
+    await sim.scenario('normal');
+    const name = await photo(booth);
+    expect((await apiPrint(booth, name)).status).toBe('ok');
+    await boothPrint.waitFor(finished, 'request finished');
+    // The rig fails the test on any recorded violation; also no query at all here.
+    expect((await sim.state()).queries).toHaveLength(0);
+});

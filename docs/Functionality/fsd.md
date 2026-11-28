@@ -49,7 +49,7 @@ The goal: each photo is printed exactly once, only one print runs at a time, and
 
 ### 1.4 Non-goals
 
-- Choosing implementation or code structure — decided later. `[user]`
+- Choosing code structure beyond the decisions in §2.3 (it is in the Method). `[user]`
 - Sensors on the paper path (ESP32 unit, IR barriers) and a hardware operator panel: removed in v0.16. `[user]`
 - Languages other than German. `[user]`
 - Supporting printers other than the SELPHY CP1300. `[user]` (A2)
@@ -115,9 +115,12 @@ The phone is the operator's main interface; the same page on the booth laptop is
 
 ### 2.3 Software architecture
 
-**Mostly open.** Which process reads CUPS and queries the printer, where the tracker runs, and how the UI gets updates are HOW decisions, to be made after this FSD is accepted. `[user]` This FSD fixes the observable behaviour and the information each interface must deliver.
+This FSD fixes the observable behaviour and the information each interface must deliver; the code structure is in the Method (`project/booth.md` → Source layout).
 
 Decided:
+
+- The Print Status Tracker, Busy Gate state, Supply Counters and the CUPS Status Interface run in one long-running PHP command-line service of this fork on the booth host (systemd on the laptop; a second process in the Photobooth container of the Docker stack). It owns the print state and writes it to a state file; the web side (print entry points, print screen, operator web UI) reads that state and hands requests and decisions to the service. `[user]` 2026-11-28
+- The print screen and the operator web UI get updates by polling a state endpoint of the booth, not by a push channel. `[user]` 2026-11-28
 
 - No ESP32 unit, no IR barriers, no hardware operator panel. Print status comes from CUPS (job state and the backend's printer-state messages) and, while the queue is stopped, from the booth laptop querying the printer itself. `[user]` 2026-11-27
 - Each copy of a photo is its own CUPS job; copies are sent one after another. `[user]`
@@ -173,7 +176,7 @@ Dependencies point downward only. §10–§12 (unit interface, ESP32 sensor unit
 | R13 | The fork is public and photobooth-setup is private: the fork's CI needs a token to build the stack, and test artifacts are visible to others. | Read-only fine-grained token on photobooth-setup only, as an Actions secret; synthetic test data only (§17.1.1, §17.2). |
 | R14 | While the queue is stopped, only a standalone status query (`gutenprint53+usb -s`) can see the printer print the held photo `[code]` P-1. It reconnects to the printer each time and twice per print hung ~17 s (`libusb error -7`) at a layer change; layer names around a hang were wrong. A query on the USB device while a CUPS backend prints could disturb the print. It needs root. | Use only *printing → Idle* from it, never layer names (FR-9.8); query only while the queue is disabled, never while a backend is attached or during `cupsenable` (FR-9.11); a hang is not an error (FR-9.9); root limited to this one command (NFR-15.4). It also shows a lost photo: after the ink-sheet error and a power cycle the printer went straight to *Idle* without printing (P-1 job 123). Decides on its own only on clean evidence and with the switch on (FR-6.15). |
 | R15 | Provoking a jam by hand does not give a clean jam: holding the sheet made the gears slip and **tore the ink sheet** (P-1 job 123), costing a cassette. `[code]` | No provoked jam of any kind in B-1 (no hand-held sheet, no spent cassette); a real jam is recorded if one happens during any print (§17.3). `[user]` approved |
-| R18 | **A job the printer already holds cannot be cancelled from CUPS.** `cancel` removes the job only from CUPS; the printer keeps it and prints it as soon as the cause is fixed. B-1 job 126: resent by `cupsenable` into a missing tray (`No Paper (03)`), cancelled in CUPS, tray back in → the printer printed it a second time. Only a power cycle clears a held job (A4, P-1 job 123, owner report on jams). `[code]` | Never resend a copy while the printer may still hold it (FR-6.4). A manual "Foto fehlt" while the printer query does not show *Idle* without an error is at risk: the printer may still print the held photo after the fix, and the resend duplicates it. Before a manual "Foto fehlt" is applied while the printer is not *Idle* without an error, the operator is asked to switch the printer off and on first (FR-12b.22). `[user]` approved |
+| R18 | **A job the printer already holds cannot be cancelled from CUPS.** `cancel` removes the job only from CUPS; the printer keeps it and prints it as soon as the cause is fixed. B-1 job 126: resent by `cupsenable` into a missing tray (`No Paper (03)`), cancelled in CUPS, tray back in → the printer printed it a second time. Only a power cycle clears a held job (A4, P-1 job 123, owner report on jams). `[code]` | Never resend a copy while the printer may still hold it (FR-6.4). A manual "Foto fehlt" while the printer query does not show *Idle* without an error is at risk: the printer may still print the held photo after the fix, and the resend duplicates it. Before a manual "Foto fehlt" is applied while the printer is not *Idle* without an error, the operator is asked to switch the printer off and on first (FR-12b.22). While it is *Idle* but has not printed since the error, it may still be about to print the held photo by itself: the operator is asked to wait {{T_selfprint_wait}} first, or to send anyway (FR-12b.40, FR-12b.41). `[user]` approved; wait prompt 2026-11-28 |
 | R17 | Stages and "done" now rest on the backend's message texts (`Printing YELLOW`, `Print complete`, …); a Gutenprint update could change them. `[derived]` | Gutenprint version pinned on the booth (§4.3); texts recorded in P-1/B-1 are test fixtures (§17.1); unknown messages are logged and never move a copy to `DONE` (FR-5.4). |
 
 R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP32 unit in v0.16; R16 (photo left on the tray) in v0.17, since it does no harm (A8).
@@ -194,7 +197,7 @@ R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP3
 
 - photobooth-setup `native/setup-printer.sh` (queue options) and the CUPS `SetEnv FAST_RETURN 0` setting (NFR-13.2) in `/etc/cups/cups-files.conf`. CUPS 2.4 ignores `SetEnv` in `cupsd.conf` (only an info line "Please move … to cups-files.conf" in `error_log`), although the installed `cupsd.conf(5)` still lists it. `[code]` P-1
 - Gutenprint 5.3.4 as installed (Debian 12); an upgrade needs the backend messages re-checked (R17).
-- Root rights without a password for the few fixed commands that need them, i.e. the printer status query (NFR-15.4); set up by photobooth-setup.
+- Root rights without a password for the few fixed commands that need them: the printer status query, `cupsenable selphy` and `cupsdisable selphy` (NFR-15.4); set up by photobooth-setup. In the Docker stack, where CUPS runs in its own container, its policy lets the stack network stop and re-enable the queue instead. `[user]` 2026-11-28
 - `selphy-autoresume` must stay disabled: it re-enables the queue without reconciliation and would cause duplicates (FR-6.11).
 
 ### 4.4 Open decisions
@@ -636,6 +639,9 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.22 | Must | When the operator chooses "Foto fehlt" and the latest printer status query result is anything other than *Idle* with no printer error (error still active, *printing*, *no answer*, or no result yet), the printer status page shall show the power-cycle prompt (Appendix C) instead of the normal confirmation. `[user]` R18 | approved |
 | FR-12b.23 | Must | After the power-cycle prompt (FR-12b.22), the booth shall apply "Foto fehlt" only when the operator confirms that the printer was switched off and on; closing the prompt leaves the copy in its state. `[user]` R18 | approved |
 | FR-12b.24 | Must | A "Foto fehlt" applied through the power-cycle prompt shall be logged with the operator's power-cycle confirmation (FR-14.1). `[user]` R18 | approved |
+| FR-12b.40 | Must | When the operator chooses "Foto fehlt", the latest printer status query result is *Idle* with no printer error, *printing* has not been seen since the copy's error, and the printer has not been unreachable (switched off) since, the printer status page shall show the wait prompt (Appendix C), which asks whether the photo really did not print and suggests waiting {{T_selfprint_wait}}, instead of the normal confirmation. `[user]` 2026-11-28, R18 (after a paper or ink fix the printer is *Idle* for up to ~16 s before it prints the held photo by itself, B-1; the simulator models this) | approved |
+| FR-12b.41 | Must | The wait prompt shall offer "Abbrechen und warten", which closes it, sends nothing and leaves the copy in its state, and "Trotzdem senden", which applies "Foto fehlt" at once without a further confirmation step. `[user]` 2026-11-28 | approved |
+| FR-12b.42 | Must | A "Foto fehlt" applied through the wait prompt shall be logged as sent through it (FR-14.1). `[derived]` FR-12b.24 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -671,6 +677,11 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.23 | Power-cycle prompt shown · operator confirms "aus- und eingeschaltet" | "Foto fehlt" applied, copy resent once | copy resent before the confirmation; resent twice | integration |
 | FR-12b.23 | Power-cycle prompt shown · operator closes it | copy stays in `ERROR`, nothing resent | copy resent; decision applied or logged | integration |
 | FR-12b.24 | Prompt confirmed | log entry for the decision carries the power-cycle confirmation, time and browser | decision logged without it | unit |
+| FR-12b.40 | `ERROR` `Paper Feed (02)`, paper refilled, simulated printer holds the photo for its self-print delay (query: error, then *Idle*) · operator "Foto fehlt" during the delay | wait prompt (Appendix C) | normal confirmation; copy resent | integration |
+| FR-12b.40 | `ERROR` `Unknown Error (0c)`, auto-resume off · power cycle (query: unreachable, then *Idle*) · operator "Foto fehlt" | normal confirmation, no wait prompt | wait prompt; power-cycle prompt | integration |
+| FR-12b.41 | Wait prompt shown · "Abbrechen und warten"; the printer then prints the held photo | nothing sent; copy stays in `ERROR`; evidence "Drucker hat gedruckt"; exactly one photo | copy resent; duplicate photo | integration |
+| FR-12b.41 | Wait prompt shown · "Trotzdem senden" | "Foto fehlt" applied at once, copy resent once | another confirmation step; decision not applied | integration |
+| FR-12b.42 | "Trotzdem senden" | log entry for the decision marks the wait prompt, with time and browser | decision logged without it | unit |
 | FR-12b.1 | Mobile browser (360×800 viewport) on the booth network, nothing installed · open `login/`, log in, menu → "Drucker" | printer status page shown | app, plugin or desktop browser needed | e2e |
 | FR-12b.1 | Real booth, operator phone on the booth Wi-Fi · type the address from the label inside the booth | upstream login page loads | label missing or its address wrong | bench |
 | FR-12b.9 | Every printer status page state (idle, printing, `ERROR` with decisions, confirmation, power-cycle prompt, "Blatt verbraucht?", counter entry) | all text German (Appendix C; raw CUPS message excepted) | English text | e2e |
@@ -732,7 +743,7 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.2 | Must | The operator web UI shall require the upstream admin login (FR-12b.2), also from the booth Wi-Fi. A localhost exception for the booth laptop itself (`protect.localhost_admin` off) is allowed, as for the admin panel. `[derived]` R11 | approved |
 | NFR-15.6 | Must | At events, `login.enabled` and admin protection (`protect.admin`) shall be on. `[derived]` R11 (split from NFR-15.2 v0.36) | approved |
 | NFR-15.3 | Must | The operator web UI shall not be reachable from the internet (no port forwarding, not exposed through the public photo/QR host). `[derived]` | approved |
-| NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup installs. `[user]` R14 | approved |
+| NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup installs. `[user]` R14; queue lines 2026-11-28 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1003,6 +1014,7 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_printer_poll` | pause from the end of one printer status query to the start of the next, while the queue is stopped | **1 s ± 10 %** `[user]` (as in P-1; tolerance v0.35) |
 | `T_query_hang` | a printer status query running longer than this is stopped and retried | **25 s** `[user]` (B-1 hangs 18.0–18.1 s, 3×; P-1 ~17 s) |
 | `T_prepare` | max time to prepare a copy's print image (§8b) before falling back (FR-8b.4) | **10 s** `[user]` (B-1: 2.6 s on the booth laptop) |
+| `T_selfprint_wait` | how long the wait prompt suggests waiting before "Foto fehlt" (FR-12b.40) | **20 s** `[user]` 2026-11-28 (B-1: first pass 16 s after a paper fix, 8 s after an ink fix) |
 | `T_ui` | max delay from event to screen (booth screen and operator web UI), and for print buttons to change state | **2 s** `[user]` |
 | `T_resume` | max delay from operator confirmation to queue enabled (incl. stopping a running printer query) | **5 s** `[user]` |
 | `T_busy_notice` | how long the busy notice stays on screen (FR-6.17) | **3 s** `[user]` (v0.36) |
@@ -1077,6 +1089,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Auto-resume switch (FR-12b.21) | Automatisch fortsetzen: an / aus |
 | FAST_RETURN missing (FR-12b.19) | Druckstatus unzuverlässig – FAST_RETURN nicht gesetzt |
 | Power cycle before "Foto fehlt" (FR-12b.22, FR-12b.23) `[user]` v0.32 | Der Drucker hat das Foto vielleicht noch und druckt es nach dem Beheben. Bitte Drucker aus- und wieder einschalten. · Drucker wurde aus- und eingeschaltet – Foto fehlt bestätigen |
+| Wait before "Foto fehlt" (FR-12b.40, FR-12b.41) `[user]` 2026-11-28, wording proposed | Hat der Drucker wirklich nicht gedruckt? Nach dem Beheben druckt er das Foto oft erst nach bis zu 20 Sekunden von selbst. Bitte 20 Sekunden warten. · Abbrechen und warten · Trotzdem senden |
 | After "Foto fehlt" (FR-8.10) | Blatt verbraucht? · Ja / Nein *(Ja: Papier −1, bei begonnenem Druck auch Farbe −1)* |
 
 The panel texts (old Appendix C, first table) were removed with the panel in v0.16.
@@ -1085,7 +1098,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.39
+fsd_version: 0.40
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1215,6 +1228,9 @@ change_history:
   - 2026-11-28 v0.39: Phase 1 done (suites green in GitHub Actions); §17.5.1 replaced by runs V-2 in Actions against
       49b09a94, 76d76e36^ and booth: L-Q1…L-Q4 answered (event failure reproduced on 76d76e36^, fixed by #1667);
       photobooth-setup de216d07 sets FAST_RETURN=0 in cups-files.conf (NFR-13.2, T-13-a)
+  - 2026-11-28 v0.40: §2.3 decided — booth-printd (PHP service) and polling [user]; NFR-15.4 names cupsenable /
+      cupsdisable [user]; FR-12b.40–12b.42 wait prompt before "Foto fehlt" while the printer is Idle but has not
+      printed since the error [user], T_selfprint_wait 20 s [user], Appendix C text proposed
 superseded_requirements:
   # v0.30
   - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24

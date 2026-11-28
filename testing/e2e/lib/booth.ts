@@ -25,14 +25,12 @@ export async function printFromResult(page: Page) {
     return { status: res.status(), body: await res.json().catch(async () => ({ raw: await res.text() })) };
 }
 
-/** Filenames of the photos in the booth (newest first), from the gallery API. */
-export async function latestImage(page: Page): Promise<string> {
-    const res = await page.request.get('/api/gallery.php');
-    expect(res.ok()).toBe(true);
-    const body = await res.json().catch(() => null);
-    const names: string[] = JSON.stringify(body ?? '').match(/[A-Za-z0-9_-]+\.jpg/g) ?? [];
-    expect(names.length, 'a photo exists').toBeGreaterThan(0);
-    return names[0];
+/** File name of the photo on the result screen (what its print button sends). */
+export async function resultPhoto(page: Page): Promise<string> {
+    // core.js keeps it in a top-level const, which is not a window property.
+    const name = (await page.evaluate('photoBooth.filename')) as string;
+    expect(name, 'a photo on the result screen').toMatch(/^[A-Za-z0-9._-]+\.jpg$/);
+    return name;
 }
 
 /**

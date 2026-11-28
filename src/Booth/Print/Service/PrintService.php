@@ -1,0 +1,533 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Photobooth\Booth\Print\Service;
+
+use Photobooth\Booth\Print\Cups\BackendMessage;
+use Photobooth\Booth\Print\Cups\CupsClient;
+use Photobooth\Booth\Print\Cups\CupsPort;
+use Photobooth\Booth\Print\Query\HeldCopyEvidence;
+use Photobooth\Booth\Print\Query\QueryResult;
+use Photobooth\Booth\Print\Timing;
+use Photobooth\Booth\Print\Tracker\Request;
+use Photobooth\Booth\Print\Tracker\Stage;
+use Photobooth\Booth\Print\Tracker\Tracker;
+
+/**
+ * booth-printd: the one writer of print state (FSD §2.3, Method → Source
+ * layout). Polls CUPS (§9), drives the tracker (§5), keeps the Busy Gate (§6),
+ * runs the printer status query while the queue is stopped (FR-9.7) and
+ * answers the web side over a Unix socket.
+ */
+final class PrintService
+{
+    /** Fallback job options, as upstream prints (FR-8b.4). */
+    public const UPSTREAM_OPTIONS = ['-o', 'landscape', '-o', 'fit-to-page'];
+
+    private Tracker $tracker;
+    private bool $queueStopped = false;
+    /** The booth itself stopped the queue (restart hold, FR-5.13): not a printer error. */
+    private bool $heldByBooth = false;
+    private bool $accepting = true;
+    private int $printerState = 0;
+    private string $printerMessage = '';
+    private bool $cupsReachable = false;
+    private ?float $lastPoll = null;
+    /** @var array<int, string> last job-printer-state-message per job */
+    private array $jobMessage = [];
+    private ?string $printFile = null;
+    private bool $autoResume = true;
+    private HeldCopyEvidence $evidence;
+    private ?string $evidenceFor = null;
+    private ?Process $query = null;
+    private float $queryEndedAt = 0.0;
+    private ?QueryResult $lastQuery = null;
+    /** @var list<array<string, mixed>> requests since the service started (FR-12b.10) */
+    private array $history = [];
+    private float $startedAt;
+    private bool $dirty = true;
+    private bool $running = true;
+    /** @var list<array<string, mixed>> */
+    private array $serviceLog = [];
+
+    /**
+     * @param list<string> $queryCommand the fixed printer status query command line (NFR-15.4)
+     */
+    public function __construct(
+        private readonly CupsPort $cups,
+        private readonly StateStore $store,
+        private readonly Timing $timing,
+        private readonly array $queryCommand,
+    ) {
+        $this->tracker = new Tracker($timing);
+        $this->evidence = new HeldCopyEvidence();
+        $this->startedAt = microtime(true);
+        $settings = $store->readSettings();
+        // On by default (FR-12b.21), kept across restarts (FR-12b.36).
+        $this->autoResume = (bool) ($settings['auto_resume'] ?? true);
+    }
+
+    /** @return list<string> */
+    public static function defaultQueryCommand(): array
+    {
+        $prefix = self::adminPrefix();
+        return array_merge($prefix, ['/usr/bin/env', 'BACKEND=canonselphyneo', '/usr/lib/cups/backend/gutenprint53+usb', '-s']);
+    }
+
+    /** `sudo -n` on the laptop (BOOTH_PRINT_SUDO=1), nothing in Docker. @return list<string> */
+    public static function adminPrefix(): array
+    {
+        return getenv('BOOTH_PRINT_SUDO') === '1' ? ['sudo', '-n'] : [];
+    }
+
+    public static function fromEnvironment(): self
+    {
+        $scale = getenv('BOOTH_PRINT_TIME_SCALE');
+        $timing = is_string($scale) && $scale !== '' ? Timing::scaled((float) $scale) : new Timing();
+        return new self(
+            new CupsClient('selphy', null, self::adminPrefix()),
+            new StateStore(StateStore::defaultDir()),
+            $timing,
+            self::defaultQueryCommand(),
+        );
+    }
+
+    /** Startup: restore the request and hold anything unfinished (FR-5.13). */
+    public function boot(float $now): void
+    {
+        $saved = $this->store->readState();
+        if (is_array($saved['request'] ?? null)) {
+            $this->tracker->request = Request::fromArray($saved['request']);
+            $this->printFile = $saved['print_file'] ?? null;
+        }
+        $unfinished = [];
+        try {
+            $unfinished = array_map(fn (array $j) => $j['id'], $this->cups->unfinishedJobs());
+        } catch (\Throwable $e) {
+            $this->note($now, 'cups-unreachable', ['error' => $e->getMessage()]);
+        }
+        $this->apply($this->tracker->restart($unfinished, $now), $now);
+        $copy = $this->tracker->currentCopy();
+        if ($unfinished !== [] || ($copy !== null && ($copy->stage?->isWaiting() ?? false))) {
+            // Nothing may reach the printer before the operator decides.
+            $ok = $this->cups->disable();
+            $this->heldByBooth = $ok;
+            $this->note($now, 'queue-disabled', ['reason' => 'restart', 'ok' => $ok, 'jobs' => $unfinished]);
+        }
+        $this->note($now, 'service-start', ['auto_resume' => $this->autoResume]);
+        $this->flush($now);
+    }
+
+    public function run(): void
+    {
+        $path = $this->store->socketPath();
+        @unlink($path);
+        $server = @stream_socket_server('unix://' . $path, $errno, $errstr);
+        if ($server === false) {
+            throw new \RuntimeException('cannot listen on ' . $path . ': ' . $errstr);
+        }
+        @chmod($path, 0660);
+        $this->boot(microtime(true));
+        if (function_exists('pcntl_async_signals')) {
+            pcntl_async_signals(true);
+            foreach ([SIGTERM, SIGINT] as $sig) {
+                pcntl_signal($sig, function () {
+                    $this->running = false;
+                });
+            }
+        }
+        while ($this->running) {
+            $read = [$server];
+            $write = null;
+            $except = null;
+            if (@stream_select($read, $write, $except, 0, 100000) > 0) {
+                $conn = @stream_socket_accept($server, 0.5);
+                if ($conn !== false) {
+                    $this->serve($conn);
+                }
+            }
+            $this->step(microtime(true));
+        }
+        $this->stopQuery(microtime(true), 'service stop');
+        $this->note(microtime(true), 'service-stop');
+        $this->flush(microtime(true));
+        fclose($server);
+        @unlink($path);
+    }
+
+    /** @param resource $conn */
+    private function serve($conn): void
+    {
+        stream_set_timeout($conn, 2);
+        $line = fgets($conn, 65536);
+        $req = is_string($line) ? json_decode($line, true) : null;
+        $resp = is_array($req) ? $this->handle($req, microtime(true)) : ['ok' => false, 'error' => 'bad request'];
+        fwrite($conn, json_encode($resp, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+        fclose($conn);
+    }
+
+    /**
+     * One request from the web side.
+     *
+     * @param array<string, mixed> $req
+     * @return array<string, mixed>
+     */
+    public function handle(array $req, float $now): array
+    {
+        $resp = match ($req['op'] ?? '') {
+            'gate' => ['ok' => true, 'busy' => $this->busy()],
+            'print' => $this->opPrint($req, $now),
+            'decide' => $this->opDecide($req, $now),
+            'set-auto-resume' => $this->opAutoResume($req, $now),
+            'state' => ['ok' => true, 'state' => $this->state($now)],
+            'test-reset' => $this->opTestReset($now),
+            default => ['ok' => false, 'error' => 'unknown op'],
+        };
+        $this->flush($now);
+        return $resp;
+    }
+
+    /** Busy Gate (FR-6.1, FR-6.12): a request unfinished, or a printer error / stopped queue. */
+    public function busy(): bool
+    {
+        $r = $this->tracker->request;
+        return ($r !== null && $r->isUnfinished()) || $this->queueStopped;
+    }
+
+    /** @param array<string, mixed> $req */
+    private function opPrint(array $req, float $now): array
+    {
+        $file = (string) ($req['file'] ?? '');
+        if ($this->busy()) {
+            $this->note($now, 'print-rejected', ['photo' => $req['photo'] ?? null, 'reason' => 'busy']);
+            return ['ok' => false, 'busy' => true];
+        }
+        if ($file === '' || !is_file($file)) {
+            return ['ok' => false, 'error' => 'print file missing'];
+        }
+        $this->printFile = $file;
+        $id = date('His', (int) $now) . '-' . substr(bin2hex(random_bytes(3)), 0, 6);
+        $copies = max(1, min(99, (int) ($req['copies'] ?? 1)));
+        $this->apply($this->tracker->start($id, (string) ($req['photo'] ?? basename($file)), $copies, $now), $now);
+        $this->history[] = ['id' => $id, 'photo' => $req['photo'] ?? null, 'copies' => $copies, 'created_at' => $now];
+        return ['ok' => true, 'request' => $id];
+    }
+
+    /** @param array<string, mixed> $req */
+    private function opDecide(array $req, float $now): array
+    {
+        $decision = (string) ($req['decision'] ?? '');
+        $extra = array_filter([
+            'browser' => $req['browser'] ?? null,
+            'power_cycle_confirmed' => $req['power_cycle_confirmed'] ?? null,
+        ], fn ($v) => $v !== null);
+        $copy = $this->tracker->currentCopy();
+        $k = (int) ($req['copy'] ?? 0);
+        if ($copy === null || ($k !== 0 && $copy->k !== $k) || !($copy->stage?->isWaiting() ?? false)) {
+            if ($copy !== null && $copy->decision !== null) {
+                $this->tracker->lateDecision($decision, Tracker::SRC_OPERATOR, $now, $extra);
+                $this->flushTrackerLog();
+                return ['ok' => false, 'decided' => $copy->decision, 'decided_by' => $copy->decisionSource];
+            }
+            $this->apply($this->tracker->decide($decision, Tracker::SRC_OPERATOR, $now, $extra), $now);
+            return ['ok' => false, 'error' => 'no copy waiting'];
+        }
+        $effects = $this->tracker->decide($decision, Tracker::SRC_OPERATOR, $now, $extra);
+        $applied = $copy->decision === $decision;
+        $this->apply($effects, $now);
+        return ['ok' => $applied];
+    }
+
+    /** @param array<string, mixed> $req */
+    private function opAutoResume(array $req, float $now): array
+    {
+        $this->autoResume = (bool) ($req['on'] ?? true);
+        $this->store->writeSettings(['auto_resume' => $this->autoResume] + $this->store->readSettings());
+        $this->note($now, 'auto-resume', ['on' => $this->autoResume, 'browser' => $req['browser'] ?? null]);
+        if ($this->autoResume) {
+            // FR-12b.37: a copy already waiting is evaluated again.
+            $this->autoDecide($now);
+        }
+        return ['ok' => true, 'auto_resume' => $this->autoResume];
+    }
+
+    /**
+     * Test stack only (BOOTH_PRINT_TEST_HOOKS=1): forget the request and the
+     * settings, as after a fresh install. The simulator reset clears CUPS.
+     */
+    private function opTestReset(float $now): array
+    {
+        if (getenv('BOOTH_PRINT_TEST_HOOKS') !== '1') {
+            return ['ok' => false, 'error' => 'test hooks off'];
+        }
+        $this->stopQuery($now, 'test reset');
+        $this->tracker->drainLog();
+        $this->tracker = new Tracker($this->timing);
+        $this->printFile = null;
+        $this->history = [];
+        $this->heldByBooth = false;
+        $this->evidence = new HeldCopyEvidence();
+        $this->evidenceFor = null;
+        $this->lastQuery = null;
+        $this->jobMessage = [];
+        $this->autoResume = true;
+        $this->store->writeSettings([]);
+        $this->lastPoll = null;
+        $this->note($now, 'test-reset');
+        $this->poll($now);
+        return ['ok' => true];
+    }
+
+    /** One loop iteration: poll CUPS, run timers and the printer query. */
+    public function step(float $now): void
+    {
+        if ($this->lastPoll === null || $now - $this->lastPoll >= $this->timing->cupsPoll) {
+            $this->lastPoll = $now;
+            $this->poll($now);
+        }
+        $this->apply($this->tracker->tick($now), $now);
+        $this->runQuery($now);
+        $this->flush($now);
+    }
+
+    private function poll(float $now): void
+    {
+        try {
+            $p = $this->cups->printer();
+        } catch (\Throwable $e) {
+            // FR-9.4: a failed status read is not a printer error.
+            if ($this->cupsReachable) {
+                $this->note($now, 'cups-read-failed', ['error' => $e->getMessage()]);
+            }
+            $this->cupsReachable = false;
+            return;
+        }
+        $this->cupsReachable = true;
+        $stopped = $p['state'] === CupsClient::PRINTER_STOPPED;
+        $printerError = BackendMessage::parse($p['message'])->kind === BackendMessage::KIND_ERROR;
+        // A stop counts as a printer error unless the booth stopped the queue itself.
+        $errorStop = $stopped && (!$this->heldByBooth || $printerError);
+        $changed = $stopped !== $this->queueStopped || $p['message'] !== $this->printerMessage;
+        if ($changed) {
+            $this->dirty = true;
+        }
+        $this->queueStopped = $stopped;
+        $this->accepting = $p['accepting'];
+        $this->printerState = $p['state'];
+        $this->printerMessage = $p['message'];
+
+        $copy = $this->tracker->currentCopy();
+        $job = $copy?->job;
+        if ($copy === null || $job === null || $copy->stage === null || $copy->stage->isFinal()) {
+            if ($errorStop && $changed) {
+                $this->apply($this->tracker->printerError(self::errorText($p['message']), $now), $now);
+            }
+            return;
+        }
+        try {
+            $j = $this->cups->job($job);
+        } catch (\Throwable $e) {
+            $this->note($now, 'cups-read-failed', ['error' => $e->getMessage(), 'job' => $job]);
+            return;
+        }
+        if ($j === null) {
+            return;
+        }
+        $newMessage = $j['message'] !== '' && ($this->jobMessage[$job] ?? null) !== $j['message'];
+        if ($newMessage) {
+            $this->jobMessage[$job] = $j['message'];
+            $msg = BackendMessage::parse($j['message']);
+            if ($msg->kind !== BackendMessage::KIND_ERROR) {
+                $this->apply($this->tracker->message($job, $msg, $now), $now);
+            }
+        }
+        switch ($j['state']) {
+            case CupsClient::JOB_COMPLETED:
+                $this->apply($this->tracker->completed($job, $now), $now);
+                return;
+            case CupsClient::JOB_CANCELED:
+            case CupsClient::JOB_ABORTED:
+                $this->apply($this->tracker->cancelled($job, $j['message'], $now), $now);
+                return;
+        }
+        $jobError = BackendMessage::parse($j['message']);
+        // A stale error message stays on the job after a re-enable; only a new one counts.
+        if ($copy->stage !== Stage::ERROR && ($errorStop || ($newMessage && $jobError->kind === BackendMessage::KIND_ERROR))) {
+            $text = $jobError->kind === BackendMessage::KIND_ERROR ? (string) $jobError->error : self::errorText($p['message']);
+            $this->apply($this->tracker->printerError($text, $now), $now);
+        }
+    }
+
+    private static function errorText(string $printerMessage): string
+    {
+        $m = BackendMessage::parse($printerMessage);
+        if ($m->kind === BackendMessage::KIND_ERROR) {
+            return (string) $m->error;
+        }
+        return $printerMessage !== '' ? $printerMessage : 'Druckwarteschlange angehalten';
+    }
+
+    /** FR-9.7, FR-9.11, FR-9.13: the printer status query while the queue is stopped. */
+    private function runQuery(float $now): void
+    {
+        $copy = $this->tracker->currentCopy();
+        $waiting = $copy !== null && ($copy->stage?->isWaiting() ?? false);
+        $key = $waiting ? ($this->tracker->request?->id . '/' . $copy->k . '@' . $copy->stageSince) : null;
+        if ($key !== $this->evidenceFor) {
+            $this->evidenceFor = $key;
+            $this->evidence = new HeldCopyEvidence();
+        }
+        $allowed = $waiting && $this->queueStopped && $this->printerState !== CupsClient::PRINTER_PROCESSING;
+        if ($this->query !== null) {
+            if (!$allowed) {
+                $this->stopQuery($now, 'not allowed');
+                return;
+            }
+            $stopped = false;
+            if (!$this->query->poll()) {
+                if ($this->query->runningFor() <= $this->timing->queryHang) {
+                    return;
+                }
+                $this->query->kill();
+                $stopped = true;
+            }
+            $lines = preg_split('/\r?\n/', trim($this->query->stderr() . "\n" . $this->query->stdout())) ?: [];
+            $result = QueryResult::classify($lines, (int) $this->query->exit(), $stopped);
+            $this->query = null;
+            $this->queryEndedAt = $now;
+            $this->lastQuery = $result;
+            $this->evidence->add($result);
+            $this->apply($this->tracker->query($result->kind, $now, $result->text), $now);
+            $this->dirty = true;
+            $this->autoDecide($now);
+            return;
+        }
+        if ($allowed && $now - $this->queryEndedAt >= $this->timing->printerPoll) {
+            $this->query = new Process($this->queryCommand);
+        }
+    }
+
+    private function stopQuery(float $now, string $why): void
+    {
+        if ($this->query !== null) {
+            $this->query->kill();
+            $this->query = null;
+            $this->queryEndedAt = $now;
+            $this->note($now, 'query-stopped', ['why' => $why]);
+        }
+    }
+
+    /** FR-6.15: decide by itself on clean evidence, only from ERROR after a CUPS printer error. */
+    private function autoDecide(float $now): void
+    {
+        $copy = $this->tracker->currentCopy();
+        if (!$this->autoResume || $copy === null || $copy->stage !== Stage::ERROR || $copy->mediaMismatch || $copy->job === null) {
+            return;
+        }
+        $decision = $this->evidence->autoDecision();
+        if ($decision === null) {
+            return;
+        }
+        $reason = $decision === Tracker::FOTO_DA ? 'Drucker hat gedruckt' : 'Drucker meldet keinen Druck';
+        $this->apply($this->tracker->decide($decision, Tracker::SRC_QUERY, $now, ['reason' => $reason]), $now);
+    }
+
+    /** @param list<array<int, mixed>> $effects */
+    private function apply(array $effects, float $now): void
+    {
+        foreach ($effects as $effect) {
+            switch ($effect[0]) {
+                case 'submit':
+                    $this->submit($now);
+                    break;
+                case 'reconcile':
+                    $this->reconcile((string) $effect[1], $effect[2] === null ? null : (int) $effect[2], $now);
+                    break;
+                case 'finished':
+                    break;
+            }
+        }
+        $this->flushTrackerLog();
+        $this->dirty = true;
+    }
+
+    private function submit(float $now): void
+    {
+        $file = (string) $this->printFile;
+        $r = $this->cups->submit($file, self::UPSTREAM_OPTIONS);
+        if ($r['ok'] && $r['job'] !== null) {
+            $this->apply($this->tracker->accepted($r['job'], $now), $now);
+        } else {
+            $this->apply($this->tracker->refused($r['error'], $now), $now);
+        }
+    }
+
+    /** FR-6.4: stop the query, make CUPS match the decision, then re-enable the queue. */
+    private function reconcile(string $mode, ?int $job, float $now): void
+    {
+        $this->stopQuery($now, 'decision');
+        $cancelled = null;
+        if ($mode === 'cancel' && $job !== null) {
+            $j = $this->cups->job($job);
+            if ($j !== null && in_array($j['state'], [CupsClient::JOB_PENDING, CupsClient::JOB_HELD, CupsClient::JOB_STOPPED, CupsClient::JOB_PROCESSING], true)) {
+                $cancelled = $this->cups->cancel($job);
+            }
+        }
+        $enabled = $this->cups->enable();
+        $this->queueStopped = !$enabled && $this->queueStopped;
+        if ($enabled) {
+            $this->heldByBooth = false;
+        }
+        $this->note($now, 'reconcile', ['mode' => $mode, 'job' => $job, 'cancelled' => $cancelled, 'enabled' => $enabled]);
+    }
+
+    private function note(float $t, string $event, array $detail = []): void
+    {
+        $this->serviceLog[] = ['t' => $t, 'source' => Tracker::SRC_BOOTH, 'event' => $event] + $detail;
+        $this->dirty = true;
+    }
+
+    private function flushTrackerLog(): void
+    {
+        $this->serviceLog = array_merge($this->serviceLog, $this->tracker->drainLog());
+    }
+
+    private function flush(float $now): void
+    {
+        $this->flushTrackerLog();
+        $this->store->appendLog($this->serviceLog);
+        $this->serviceLog = [];
+        if ($this->dirty) {
+            $this->dirty = false;
+            $this->store->writeState($this->state($now));
+        }
+    }
+
+    /** @return array<string, mixed> */
+    public function state(float $now): array
+    {
+        $r = $this->tracker->request;
+        return [
+            'updated_at' => $now,
+            'service' => ['started_at' => $this->startedAt, 'pid' => getmypid()],
+            'cups' => [
+                'reachable' => $this->cupsReachable,
+                'queue_stopped' => $this->queueStopped,
+                'accepting' => $this->accepting,
+                'printer_state' => $this->printerState,
+                'printer_message' => $this->printerMessage,
+            ],
+            'busy' => $this->busy(),
+            'auto_resume' => $this->autoResume,
+            'request' => $r?->toArray(),
+            'print_file' => $this->printFile,
+            'query' => [
+                'running' => $this->query !== null,
+                'last' => $this->lastQuery?->label(),
+                'outcome' => $this->evidence->outcome(),
+            ],
+            'history' => $this->history,
+        ];
+    }
+}

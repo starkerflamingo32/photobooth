@@ -4,6 +4,7 @@
 
 require_once '../lib/boot.php';
 
+use Photobooth\Booth\Print\Web\PrintEntry;
 use Photobooth\Enum\FolderEnum;
 use Photobooth\Image;
 use Photobooth\Processor\PrintProcessor;
@@ -67,6 +68,13 @@ try {
     // exit with error if file does not exist
     if (!file_exists($vars['sourceFile'])) {
         throw new \Exception('File ' . $vars['fileName'] . ' not found.');
+    }
+
+    // Booth print stack: Busy Gate before any image work (FSD FR-6.8, FR-6.10).
+    $boothGate = PrintEntry::create()->gate();
+    if ($boothGate !== null) {
+        echo json_encode($boothGate);
+        die();
     }
 
     if ($config['print']['limit'] > 0) {
@@ -229,7 +237,14 @@ if (!file_exists($vars['printFile'])) {
     }
 }
 
+// Booth print stack: booth-printd sends the copies one after another (FSD §5).
+echo json_encode(PrintEntry::create()->print($vars['printFile'], $vars['fileName'], (int) $vars['copies']));
+die();
+
+// Upstream's print path below is kept unchanged so merges stay small; it is
+// not reached on the booth.
 // print image
+// @phpstan-ignore deadCode.unreachable
 $status = 'ok';
 
 if ($config['print']['max_multi'] > 1) {

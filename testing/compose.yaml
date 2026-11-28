@@ -82,6 +82,10 @@ services:
       FTP_PASSWORD: test-only-ftp
       SIM_QUERY_URL: http://cups:8631
       SIM_TIME_SCALE: ${SIM_TIME_SCALE:-0.1}
+      # booth-printd scales the printer-side limits (Appendix A) with the simulator.
+      BOOTH_PRINT_TIME_SCALE: ${SIM_TIME_SCALE:-0.1}
+      # Lets the rig reset booth-printd between tests (api/booth/test.php).
+      BOOTH_PRINT_TEST_HOOKS: "1"
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/"]
       interval: 3s

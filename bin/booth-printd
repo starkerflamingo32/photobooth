@@ -1,0 +1,13 @@
+#!/usr/bin/env php
+<?php
+
+// booth-printd: the booth's print service (FSD §2.3; Method → Source layout).
+// Run by systemd on the laptop, by supervisor in the Docker image.
+
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+use Photobooth\Booth\Print\Service\PrintService;
+
+PrintService::fromEnvironment()->run();

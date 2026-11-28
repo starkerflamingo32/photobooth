@@ -2226,3 +2226,68 @@ tests:
     commit: 1c45f93c
     where: GitHub Actions run 46137659133 (refs 49b09a94, 76d76e36^, booth; all passed)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
+- id: T-12b-aq
+  verifies:
+  - FR-12b.40
+  contract: '`ERROR` `Paper Feed (02)`, paper refilled, simulated printer holds the photo for its self-print delay (query: error, then *Idle*) · operator "Foto fehlt" during the delay → wait prompt (Appendix C)'
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-ar
+  verifies:
+  - FR-12b.40
+  contract: '`ERROR` `Unknown Error (0c)`, auto-resume off · power cycle (query: unreachable, then *Idle*) · operator "Foto fehlt" → normal confirmation, no wait prompt'
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-as
+  verifies:
+  - FR-12b.41
+  contract: Wait prompt shown · "Abbrechen und warten"; the printer then prints the held photo → nothing sent; copy stays in `ERROR`; evidence "Drucker hat gedruckt"; exactly one photo
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-at
+  verifies:
+  - FR-12b.41
+  contract: Wait prompt shown · "Trotzdem senden" → "Foto fehlt" applied at once, copy resent once
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-au
+  verifies:
+  - FR-12b.42
+  contract: '"Trotzdem senden" → log entry for the decision marks the wait prompt, with time and browser'
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null

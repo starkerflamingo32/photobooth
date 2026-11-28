@@ -68,7 +68,8 @@ def fsd_contracts():
             if tier in tier_text:
                 yield reqs, data["id"], tier
     # §17.5 characterisation scenarios.
-    sec = text.split("### 17.5", 1)[1].split("\n### 17.6", 1)[0]
+    # Only the scenario table, not the result tables of the runs (§17.5.1).
+    sec = text.split("### 17.5", 1)[1].split("**Evidence per scenario", 1)[0]
     for m in re.finditer(r"^\| (S\d) \| (.*?) \| (.*?) \|$", sec, re.M):
         yield [q.strip() for q in m.group(3).split(",")], "%s: %s" % (
             m.group(1),

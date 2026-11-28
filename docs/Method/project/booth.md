@@ -23,8 +23,35 @@
 The component layers are defined in the FSD ([§2.4](../../Functionality/fsd.md#24-component-layering)): L2
 application logic → L1 interfaces → L0 foundation, dependencies pointing downward only.
 
-**Source layout: not decided yet.** Which process reads CUPS and queries the printer, where the tracker runs and how
-the UI gets updates are open (FSD §2.3). This section names the directory per component once that is decided.
+### Source layout
+
+The print stack is one long-running PHP service, `booth-printd`, plus thin web endpoints (FSD §2.3, decided by the
+owner 2026-11-28). Namespace `Photobooth\Booth\Print`, directory `src/Booth/Print/`:
+
+| Path | FSD | Role |
+|---|---|---|
+| `Cups/` | §9 | CUPS status interface: job, queue and printer state through `ipptool` (IPP `Get-Jobs`, `Get-Job-Attributes`, `Get-Printer-Attributes`); job submission with `lp`; `cupsenable` / `cancel` for reconciliation only. |
+| `Query/` | §9 | Printer status query: runs the fixed `sudo` command line, stops it after `T_query_hang`, classifies each answer (*printing* / *idle* / *error* / *no answer*). |
+| `Tracker/` | §5 | The job state model of §5.2 as a pure state machine: events in, state and log entries out, time from an injected clock. No I/O. |
+| `Gate/` | §6 | Busy Gate decision and reconciliation (FR-6.4), auto-resume (FR-6.15). |
+| `Supply/` | §8 | Paper and ink counters. |
+| `Image/` | §8b | Print image preparation. |
+| `Service/` | — | The daemon loop (`bin/booth-printd`): socket server, timers, polling, state file. |
+| `Web/` | §7, §12b | Code the web endpoints share: socket client, state reader, session checks. |
+
+- **One writer.** Only `booth-printd` changes print state. It keeps it in `data/booth-print/state.json` (written
+  atomically: temp file + rename) and appends to `data/booth-print/print.log` (FR-14.1).
+- **Web → service** over the Unix socket `data/booth-print/printd.sock`: one JSON request, one JSON answer per
+  connection (`print`, `decide`, `set-counter`, `set-auto-resume`, `state`). The service answers a print request
+  only after the Busy Gate has decided, so two requests cannot both pass.
+- **Service → web** by polling: `api/booth/state.php` returns the state as JSON; the print screen and the printer
+  status page poll it every 500 ms (`T_ui` 2 s).
+- **Upstream hooks** stay minimal: `api/print.php` hands the request to the service, the gallery and result-screen
+  print buttons read the busy state, `login/menu.php` gets the "Drucker" button.
+- **Running it**: systemd unit on the laptop (installed by photobooth-setup); in the Docker images a supervisor
+  program next to Apache/PHP.
+- **Tests**: unit tests in `tests/Unit/Booth/Print/` (PHPUnit, the Tracker and the classifiers without I/O);
+  integration and e2e tests against the virtual test setup ([test infrastructure](test-infrastructure.md)).
 
 ## Commands
 

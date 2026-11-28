@@ -1,0 +1,168 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Photobooth\Tests\Unit\Booth\Print;
+
+use Photobooth\Booth\Print\Query\HeldCopyEvidence;
+use Photobooth\Booth\Print\Query\QueryResult;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * Printer status query, FSD FR-9.8, FR-9.9, FR-9.12 and the FR-6.15 unit rows.
+ * Lines as the real query printed them in P-1 (and the simulator replays).
+ */
+final class QueryTest extends TestCase
+{
+    private const PREAMBLE = [
+        'STATE: +connecting-to-device',
+        'DEBUG: Initializing \'Canon SELPHY CP (new)\' backend (version 0.22)',
+    ];
+
+    private static function answer(string $state, ?string $error = null): QueryResult
+    {
+        $lines = array_merge(self::PREAMBLE, ['INFO: Printer state: ' . $state, 'INFO: Media type: P']);
+        if ($error !== null) {
+            $lines[] = 'INFO: Printer error: ' . $error;
+        }
+        return QueryResult::classify($lines, 0);
+    }
+
+    private static function hang(): QueryResult
+    {
+        return QueryResult::classify(array_merge(self::PREAMBLE, [
+            'ERROR: Failure to receive data from printer (libusb error -7: (0/12 from 0x82))',
+            'ERROR: Unable to attach to printer!',
+        ]), 1);
+    }
+
+    private static function unreachable(): QueryResult
+    {
+        return QueryResult::classify(['STATE: +connecting-to-device', 'ERROR: Printer open failure (No matching printers found!)'], 1);
+    }
+
+    /** FR-9.8: a printing state is *printing*; the layer name is not reported. */
+    public function testPrintingWithoutLayerName(): void
+    {
+        $r = self::answer('Printing MAGENTA');
+        $this->assertSame(QueryResult::PRINTING, $r->kind);
+        $this->assertNull($r->text);
+        $this->assertSame(QueryResult::PRINTING, self::answer('Feeding Paper')->kind);
+    }
+
+    public function testIdleAndError(): void
+    {
+        $this->assertSame(QueryResult::IDLE, self::answer('Idle')->kind);
+        $e = self::answer('Feeding Paper', 'Paper Feed');
+        $this->assertSame(QueryResult::ERROR, $e->kind);
+        $this->assertSame('Paper Feed', $e->text);
+    }
+
+    /** FR-9.9: a hang with libusb error -7 is *no answer*, never a printer error. */
+    public function testHangIsNoAnswer(): void
+    {
+        $r = self::hang();
+        $this->assertSame(QueryResult::NO_ANSWER, $r->kind);
+        $this->assertSame(QueryResult::WHY_HANG, $r->why);
+        $this->assertStringContainsString('libusb error -7', (string) $r->text);
+        $stopped = QueryResult::classify([], -1, true);
+        $this->assertSame(QueryResult::NO_ANSWER, $stopped->kind);
+    }
+
+    public function testUnreachable(): void
+    {
+        $r = self::unreachable();
+        $this->assertSame(QueryResult::NO_ANSWER, $r->kind);
+        $this->assertSame(QueryResult::WHY_UNREACHABLE, $r->why);
+    }
+
+    /** FR-9.12: Feeding, Printing, Idle → *printed*. */
+    public function testPrinted(): void
+    {
+        $e = new HeldCopyEvidence();
+        foreach ([self::answer('Feeding Paper'), self::answer('Printing YELLOW'), self::answer('Idle')] as $r) {
+            $e->add($r);
+        }
+        $this->assertSame(HeldCopyEvidence::PRINTED, $e->outcome());
+    }
+
+    /** FR-9.12: Idle only (power cycle) → *nothing printed*. */
+    public function testNothingPrinted(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::unreachable());
+        $e->add(self::answer('Idle'));
+        $this->assertSame(HeldCopyEvidence::NOTHING_PRINTED, $e->outcome());
+    }
+
+    /** FR-6.15 (a): printing, Idle, no gap → "Foto ist da". */
+    public function testAutoFotoDa(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::answer('Feeding Paper', 'Paper Feed'));
+        $e->add(self::answer('Printing YELLOW'));
+        $e->add(self::answer('Printing CYAN'));
+        $this->assertNull($e->autoDecision(), 'no decision before Idle');
+        $e->add(self::answer('Idle'));
+        $this->assertSame('foto-da', $e->autoDecision());
+    }
+
+    /** After a refill the printer reports Idle for a moment before it prints the held photo (T-6-d). */
+    public function testIdleBeforeTheHeldPrintDecidesNothing(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::answer('Feeding Paper', 'Paper Feed'));
+        $e->add(self::answer('Idle'));
+        $this->assertNull($e->autoDecision(), 'no power cycle: the operator would decide here');
+        $this->assertSame(HeldCopyEvidence::NOTHING_PRINTED, $e->outcome());
+        $e->add(self::answer('Printing YELLOW'));
+        $this->assertNull($e->outcome(), 'printing again: not decided yet');
+        $e->add(self::answer('Printing LAMINATE'));
+        $e->add(self::answer('Idle'));
+        $this->assertSame(HeldCopyEvidence::PRINTED, $e->outcome());
+        $this->assertSame('foto-da', $e->autoDecision());
+    }
+
+    /** FR-6.15 unit row: printing, 17 s hang, Idle → operator asked. */
+    public function testHangBetweenPrintingAndIdleAsksOperator(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::answer('Printing YELLOW'));
+        $e->add(self::hang());
+        $e->add(self::answer('Printing MAGENTA'));
+        $e->add(self::answer('Idle'));
+        $this->assertNull($e->autoDecision());
+        $this->assertSame(HeldCopyEvidence::PRINTED, $e->outcome(), 'still evidence for the operator');
+    }
+
+    /** FR-6.15 (b): unreachable (power cycle), Idle, never printing → "Foto fehlt". */
+    public function testAutoFotoFehlt(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::answer('Idle', 'Unknown Error'));
+        $e->add(self::unreachable());
+        $e->add(self::unreachable());
+        $e->add(self::answer('Idle'));
+        $this->assertSame('foto-fehlt', $e->autoDecision());
+    }
+
+    public function testIdleWithoutPowerCycleAsksOperator(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::answer('Idle'));
+        $this->assertNull($e->autoDecision());
+        $e2 = new HeldCopyEvidence();
+        $e2->add(self::unreachable());
+        $e2->add(self::hang());
+        $e2->add(self::answer('Idle'));
+        $this->assertNull($e2->autoDecision(), 'a hang since the error rules (b) out');
+    }
+
+    public function testErrorStillActiveAsksOperator(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::answer('Printing YELLOW'));
+        $e->add(self::answer('Feeding Paper', 'Paper Feed'));
+        $this->assertNull($e->autoDecision());
+    }
+}

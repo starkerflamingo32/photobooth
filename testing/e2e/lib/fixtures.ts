@@ -3,6 +3,7 @@
 // gets its own browser context, video and trace.
 import { test as base, devices, type BrowserContext, type Page } from '@playwright/test';
 import { sim } from './sim';
+import { boothPrint } from './booth-print';
 
 type Roles = {
     /** Guest at the booth: Acer Switch 3 screen (1920×1200), kiosk page. */
@@ -51,11 +52,13 @@ export const test = base.extend<Roles & { rig: void }>({
     rig: [
         async ({}, use, testInfo) => {
             await sim.reset();
+            await boothPrint.reset(testInfo.project.use.baseURL!);
             await use();
             const state = await sim.state();
             await testInfo.attach('simulator-state.json', { body: JSON.stringify(state, null, 1), contentType: 'application/json' });
             await testInfo.attach('cups-error_log.txt', { body: await sim.errorLog(), contentType: 'text/plain' });
             await testInfo.attach('cups-status.json', { body: JSON.stringify(await sim.cupsStatus(), null, 1), contentType: 'application/json' });
+            await boothPrint.attachEvidence(testInfo);
             if (state.violations.length) {
                 throw new Error('simulator recorded violations: ' + JSON.stringify(state.violations));
             }

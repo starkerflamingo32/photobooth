@@ -51,6 +51,9 @@ collect() {
         compose cp "photobooth:/app/data/$f" "$out/$f" 2>/dev/null || echo "(absent)" > "$out/$f.absent"
     done
     compose cp photobooth:/app/var/log "$out/photobooth-log" 2>/dev/null || true
+    # booth-printd: tracker / decision log (FR-14.1) and its last state.
+    compose cp photobooth:/app/data/booth-print/print.log "$out/booth-print.log" 2>/dev/null || true
+    compose cp photobooth:/app/data/booth-print/state.json "$out/booth-print-state.json" 2>/dev/null || true
     compose exec -T photobooth cat /app/config/my.config.inc.php > "$out/my.config.inc.php" 2>/dev/null || true
     # Test data only: no secrets beyond the fixed test passwords in compose.yaml.
     echo "evidence in $out"
