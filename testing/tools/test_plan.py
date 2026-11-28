@@ -264,14 +264,16 @@ def record(results_path, where):
 
     def walk(suite):
         for spec in suite.get("specs", []):
-            m = re.match(r"(T-[\w.]+-[a-z]+)\b", spec["title"])
+            # One or more leading IDs: "T-6-d, T-6-e title…"
+            m = re.match(r"(T-[\w.]+-[a-z]+(?:,\s*T-[\w.]+-[a-z]+)*)\b", spec["title"])
             if not m:
                 continue
+            ids = [i.strip() for i in m.group(1).split(",")]
             for t in spec.get("tests", []):
                 for r in t.get("results", []):
                     ok = r.get("status") in ("passed",)
-                    prev = outcome.get(m.group(1), True)
-                    outcome[m.group(1)] = prev and ok
+                    for i in ids:
+                        outcome[i] = outcome.get(i, True) and ok
         for s in suite.get("suites", []):
             walk(s)
 
