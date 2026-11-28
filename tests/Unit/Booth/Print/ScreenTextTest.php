@@ -91,7 +91,9 @@ final class ScreenTextTest extends TestCase
         $hints = [];
         foreach ($rows as $key => [$text, $hint]) {
             [$code, $count] = array_pad(explode('-', $key), 2, null);
-            $paper = match ($count) { 'empty' => 0, 'left' => 5, default => null };
+            $paper = match ($count) {
+                'empty' => 0, 'left' => 5, default => null
+            };
             $e = ScreenText::error('Printer error: Something (' . $code . ')', $paper);
             $this->assertSame($text, $e['text'], $key);
             $this->assertSame($hint, $e['hint'], $key);
