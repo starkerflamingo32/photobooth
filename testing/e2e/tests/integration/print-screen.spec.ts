@@ -231,10 +231,12 @@ test('T-6-d, T-6-e gallery print buttons disabled within T_ui while a print runs
     await expect(button).toHaveAttribute('aria-disabled', 'true');
     // The gallery page showed the print screen too, so when the request is
     // finished it loads itself again (FR-7.15): the viewer is closed then.
-    const reloaded = stale.waitForEvent('load', { timeout: T_TAKE_HINT + T_UI + 5_000 });
+    // Listen from now, but measure from the request's end (the print itself takes a while).
+    const reloaded = stale.waitForEvent('load', { timeout: 90_000 });
     await boothPrint.waitFor(finished, 'request finished');
     const freeAt = Date.now();
     await reloaded;
+    expect(Date.now() - freeAt, 'gallery reloaded after the request finished').toBeLessThanOrEqual(T_TAKE_HINT + T_UI + 5_000);
     await stale.locator('[data-pswp-width], .gallery__img, .gallery-list a').first().click();
     await expect(button).toBeVisible();
     await expect(button).not.toHaveClass(/booth-print-disabled/, { timeout: T_UI });

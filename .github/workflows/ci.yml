@@ -39,3 +39,7 @@ jobs:
           python testing/tools/test_plan.py coverage >> "$GITHUB_STEP_SUMMARY"
       - name: Shellcheck test scripts
         run: shellcheck testing/run.sh testing/stack/cups-sim/sim-entrypoint.sh
+      - name: Print image preparation (FSD §8b, T-8b-b, T-8b-e)
+        run: |
+          pip install pillow==12.0.0
+          python -m unittest discover -s testing/unit -v

@@ -7,6 +7,7 @@ namespace Photobooth\Booth\Print\Service;
 use Photobooth\Booth\Print\Cups\BackendMessage;
 use Photobooth\Booth\Print\Cups\CupsClient;
 use Photobooth\Booth\Print\Cups\CupsPort;
+use Photobooth\Booth\Print\Image\PrintImage;
 use Photobooth\Booth\Print\Query\HeldCopyEvidence;
 use Photobooth\Booth\Print\Query\QueryResult;
 use Photobooth\Booth\Print\Supply\Supplies;
@@ -24,7 +25,7 @@ use Photobooth\Booth\Print\Tracker\Tracker;
 final class PrintService
 {
     /** Fallback job options, as upstream prints (FR-8b.4). */
-    public const UPSTREAM_OPTIONS = ['-o', 'landscape', '-o', 'fit-to-page'];
+    public const UPSTREAM_OPTIONS = PrintImage::UPSTREAM_OPTIONS;
 
     private Tracker $tracker;
     private bool $queueStopped = false;
@@ -38,6 +39,14 @@ final class PrintService
     /** @var array<int, string> last job-printer-state-message per job */
     private array $jobMessage = [];
     private ?string $printFile = null;
+    /** The current request's prepared print image (§8b); null without an image command. */
+    private ?PrintImage $image = null;
+    /** A 'submit' waits for the image preparation to end. */
+    private bool $submitWaiting = false;
+    /** Test stack only: seconds the image preparation sleeps first (T-8b-c timeout). */
+    private float $testImageDelay = 0.0;
+    /** Test stack only: the image preparation reads a file that does not exist (T-8b-c unreadable). */
+    private bool $testImageUnreadable = false;
     private bool $autoResume = true;
     private Supplies $supplies;
     private HeldCopyEvidence $evidence;
@@ -59,12 +68,15 @@ final class PrintService
 
     /**
      * @param list<string> $queryCommand the fixed printer status query command line (NFR-15.4)
+     * @param list<string>|null $imageCommand the print image preparation (§8b); null sends
+     *                                        upstream's print image unprepared (unit tests only)
      */
     public function __construct(
         private readonly CupsPort $cups,
         private readonly StateStore $store,
         private Timing $timing,
         private readonly array $queryCommand,
+        private readonly ?array $imageCommand = null,
     ) {
         $this->baseTiming = $timing;
         $this->tracker = new Tracker($timing);
@@ -99,7 +111,14 @@ final class PrintService
             new StateStore(StateStore::defaultDir()),
             $timing,
             self::defaultQueryCommand(),
+            self::defaultImageCommand(),
         );
+    }
+
+    /** @return list<string> */
+    public static function defaultImageCommand(): array
+    {
+        return ['python3', dirname(__DIR__, 4) . '/bin/booth-print-image'];
     }
 
     /** Startup: restore the request and hold anything unfinished (FR-5.13). */
@@ -159,6 +178,7 @@ final class PrintService
             $this->step(microtime(true));
         }
         $this->stopQuery(microtime(true), 'service stop');
+        $this->image?->abandon();
         $this->note(microtime(true), 'service-stop');
         $this->flush(microtime(true));
         fclose($server);
@@ -196,6 +216,10 @@ final class PrintService
             'test-reset' => $this->opTestReset($now),
             'test-set' => $this->opTestSet($req),
             'test-restart' => $this->opTestRestart(),
+            'test-print-image' => getenv('BOOTH_PRINT_TEST_HOOKS') === '1'
+                ? ['ok' => $this->image?->ok() ?? false, 'file' => $this->image?->target, 'source' => $this->image?->source]
+                : ['ok' => false, 'error' => 'test hooks off'],
+            'test-prepare' => $this->opTestPrepare($req, $now),
             'test-log' => getenv('BOOTH_PRINT_TEST_HOOKS') === '1' ? ['ok' => true, 'log' => $this->store->tailLog(2000)] : ['ok' => false, 'error' => 'test hooks off'],
             default => ['ok' => false, 'error' => 'unknown op'],
         };
@@ -223,6 +247,7 @@ final class PrintService
         }
         $this->printFile = $file;
         $id = date('His', (int) $now) . '-' . substr(bin2hex(random_bytes(3)), 0, 6);
+        $this->newImage($id);
         $copies = max(1, min(99, (int) ($req['copies'] ?? 1)));
         $this->freezeHistory();
         $this->apply($this->tracker->start($id, (string) ($req['photo'] ?? basename($file)), $copies, $now), $now);
@@ -384,6 +409,11 @@ final class PrintService
         $this->timing = $this->baseTiming;
         $this->tracker = new Tracker($this->timing);
         $this->printFile = null;
+        $this->image?->abandon();
+        $this->image = null;
+        $this->submitWaiting = false;
+        $this->testImageDelay = 0.0;
+        $this->testImageUnreadable = false;
         $this->history = [];
         $this->heldByBooth = false;
         $this->evidence = new HeldCopyEvidence();
@@ -398,6 +428,30 @@ final class PrintService
         $this->note($now, 'test-reset');
         $this->poll($now);
         return ['ok' => true];
+    }
+
+    /**
+     * Test stack only: prepare $req['file'] as a print image would be, outside
+     * any request (T-8b-a with a camera-sized photo); blocks until done.
+     *
+     * @param array<string, mixed> $req
+     * @return array<string, mixed>
+     */
+    private function opTestPrepare(array $req, float $now): array
+    {
+        if (getenv('BOOTH_PRINT_TEST_HOOKS') !== '1' || $this->imageCommand === null) {
+            return ['ok' => false, 'error' => 'test hooks off'];
+        }
+        $file = (string) ($req['file'] ?? '');
+        if (!is_file($file)) {
+            return ['ok' => false, 'error' => 'no file'];
+        }
+        $image = new PrintImage($file, $this->store->dir . '/print-image-test.png', $this->imageCommand, $this->timing->prepare);
+        $image->start($now);
+        while (!$image->poll(microtime(true))) {
+            usleep(20_000);
+        }
+        return ['ok' => $image->ok(), 'cause' => $image->cause(), 'detail' => $image->detail()] + $image->job() + ['report' => $image->report()];
     }
 
     /** Test stack only: leave the run loop; supervisor starts booth-printd again (FR-8.5, FR-5.13 tests). */
@@ -424,6 +478,12 @@ final class PrintService
         if (isset($req['prepare_delay'])) {
             $this->testPrepareDelay = max(0.0, min(30.0, (float) $req['prepare_delay']));
         }
+        if (isset($req['image_delay'])) {
+            $this->testImageDelay = max(0.0, min(30.0, (float) $req['image_delay']));
+        }
+        if (isset($req['image_unreadable'])) {
+            $this->testImageUnreadable = (bool) $req['image_unreadable'];
+        }
         if (isset($req['time_scale'])) {
             // Tracker limits for a simulator clock other than SIM_TIME_SCALE; only between requests.
             if ($this->tracker->request?->isUnfinished()) {
@@ -443,6 +503,10 @@ final class PrintService
             $this->poll($now);
         }
         $this->apply($this->tracker->tick($now), $now);
+        if ($this->submitWaiting && $this->image !== null && $this->image->poll($now)) {
+            $this->submitWaiting = false;
+            $this->send($now);
+        }
         $this->runQuery($now);
         $this->flush($now);
     }
@@ -616,10 +680,79 @@ final class PrintService
         $this->dirty = true;
     }
 
+    /** The tracker asks for the current copy: prepare the image first (§8b), then send. */
     private function submit(float $now): void
     {
+        if ($this->imageCommand !== null) {
+            if ($this->image === null || $this->image->source !== $this->printFile) {
+                // After a restart: the preparation is made again.
+                $this->newImage((string) $this->tracker->request?->id);
+            }
+            $image = $this->image;
+            if ($image !== null && !$image->started()) {
+                $this->note($now, 'print-image-start', ['file' => $image->source]);
+                $image->start($now);
+            }
+            if ($image !== null && !$image->poll($now)) {
+                $this->submitWaiting = true;
+                return;
+            }
+        }
+        $this->send($now);
+    }
+
+    /** A new request's preparation, in data/booth-print/print-image/ (the previous request's file is removed). */
+    private function newImage(string $id): void
+    {
+        $this->image?->abandon();
+        $this->image = null;
+        $this->submitWaiting = false;
+        if ($this->imageCommand === null || $this->printFile === null) {
+            return;
+        }
+        $dir = $this->store->dir . '/print-image';
+        if (!is_dir($dir)) {
+            @mkdir($dir, 0775, true);
+        }
+        foreach (glob($dir . '/*') ?: [] as $old) {
+            @unlink($old);
+        }
+        $safe = preg_replace('/[^A-Za-z0-9-]/', '', $id) ?: 'request';
+        $this->image = new PrintImage(
+            $this->printFile,
+            $dir . '/' . $safe . '.png',
+            $this->imageCommand,
+            $this->timing->prepare,
+            $this->testImageDelay,
+            $this->testImageUnreadable ? $dir . '/missing-for-test.jpg' : null,
+        );
+    }
+
+    /** Submit the current copy: the prepared image (FR-8b.1), or upstream's path with a warning (FR-8b.4, FR-8b.5). */
+    private function send(float $now): void
+    {
         $file = (string) $this->printFile;
-        $r = $this->cups->submit($file, self::UPSTREAM_OPTIONS);
+        $options = self::UPSTREAM_OPTIONS;
+        $image = $this->image;
+        if ($image !== null) {
+            $job = $image->job();
+            $file = $job['file'];
+            $options = $job['options'];
+            $copy = $this->tracker->currentCopy();
+            if ($image->ok()) {
+                $this->note($now, 'print-image', ['copy' => $copy?->k, 'file' => $file, 'options' => $options] + $image->report());
+            } else {
+                $this->note($now, 'print-image-fallback', [
+                    'level' => 'warning',
+                    'copy' => $copy?->k,
+                    'cause' => $image->cause(),
+                    'detail' => $image->detail(),
+                    'file' => $file,
+                    'options' => $options,
+                ]);
+            }
+        }
+        $r = $this->cups->submit($file, $options);
         if ($r['ok'] && $r['job'] !== null) {
             $this->apply($this->tracker->accepted($r['job'], $now), $now);
         } else {

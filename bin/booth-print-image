@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""Prepare a copy's print image for the SELPHY CP1300 (FSD §8b, FR-8b.3).
+
+Makes CUPS place the image 1:1 instead of scaling it (FR-8b.1): the output is
+exactly the CUPS raster of the `selphy` PPD's Postcard page, 1248 x 1871 px at
+300 dpi, filled with the photo, centred, without bars (FR-8b.2). Send it with
+`lp -o ppi=300` and no fit-to-page / landscape.
+
+The algorithm is normative (FR-8b.3) and is the B-1 reference implementation
+`testing/bench/prescale-for-selphy.py`; keep the two in step (T-8b-e compares
+them):
+  (1) EXIF orientation, (2) embedded ICC profile -> sRGB, (3) landscape ->
+  portrait (90 deg), (4) centre crop to 1248 : 1871 in source pixels,
+  (5) Lanczos resample (Pillow widens the kernel by the reduction factor),
+  (6) unsharp mask 0.8 px / 60 % / 2, (7) PNG at 300 dpi.
+
+Usage: booth-print-image <in> <out.png> [--test-delay SECONDS]
+
+Exit 0 and one JSON line on stdout on success; exit 1 with
+"unreadable: <reason>" on stderr when the input cannot be read or decoded,
+exit 2 for any other failure. booth-printd stops it after T_prepare (FR-8b.4).
+"""
+import io
+import json
+import os
+import sys
+import time
+
+from PIL import Image, ImageCms, ImageFilter, ImageOps
+
+PAGE_W, PAGE_H = 1248, 1871
+SHARPEN = ImageFilter.UnsharpMask(radius=0.8, percent=60, threshold=2)
+
+
+def crop_box(width, height):
+    """Centre crop to PAGE_W : PAGE_H, in source pixels (step 4)."""
+    target = PAGE_W / PAGE_H
+    if width / height > target:
+        w = round(height * target)
+        return ((width - w) // 2, 0, (width - w) // 2 + w, height)
+    h = round(width / target)
+    return (0, (height - h) // 2, width, (height - h) // 2 + h)
+
+
+def load(src):
+    """Steps 1-3. Raises OSError / ValueError for an unreadable image."""
+    im = Image.open(src)
+    im.load()
+    in_size = im.size
+    im = ImageOps.exif_transpose(im)
+    icc = im.info.get("icc_profile")
+    if icc:
+        im = ImageCms.profileToProfile(
+            im,
+            ImageCms.ImageCmsProfile(io.BytesIO(icc)),
+            ImageCms.createProfile("sRGB"),
+            outputMode="RGB",
+        )
+    im = im.convert("RGB")
+    if im.width > im.height:
+        im = im.transpose(Image.Transpose.ROTATE_90)
+    return im, in_size, bool(icc)
+
+
+def prepare(im):
+    """Steps 4-6 on a portrait RGB image."""
+    box = crop_box(im.width, im.height)
+    im = im.resize((PAGE_W, PAGE_H), Image.Resampling.LANCZOS, box=box)
+    return im.filter(SHARPEN), box
+
+
+def main(argv):
+    args = [a for a in argv if not a.startswith("--")]
+    delay = 0.0
+    if "--test-delay" in argv:
+        delay = float(argv[argv.index("--test-delay") + 1])
+        args.remove(argv[argv.index("--test-delay") + 1])
+    if len(args) != 2:
+        print(__doc__, file=sys.stderr)
+        return 2
+    src, dst = args
+    t0 = time.monotonic()
+    if delay > 0:
+        time.sleep(delay)  # test stack only: a slow preparation (T-8b-c)
+    try:
+        im, in_size, icc = load(src)
+    except (OSError, ValueError, SyntaxError) as exc:
+        print("unreadable: %s" % exc, file=sys.stderr)
+        return 1
+    out, box = prepare(im)
+    tmp = dst + ".tmp"
+    out.save(tmp, "PNG", dpi=(300, 300))
+    os.replace(tmp, dst)
+    print(
+        json.dumps(
+            {
+                "in": list(in_size),
+                "crop": list(box),
+                "out": [PAGE_W, PAGE_H],
+                "icc": icc,
+                "ms": round((time.monotonic() - t0) * 1000),
+            }
+        )
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

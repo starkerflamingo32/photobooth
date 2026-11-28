@@ -789,6 +789,135 @@ def run_cmd(args, timeout=30, input_bytes=None):
     }
 
 
+PPD = "/etc/cups/ppd/%s.ppd" % QUEUE
+
+
+def read_cups_raster(data):
+    """Pages of a CUPS raster stream (v1 RaSt, v2 RaS2 compressed, v3 RaS3), as
+    (header dict, bytes of all lines). Only what the FR-8b.1 check needs."""
+    import struct
+
+    sync = data[:4]
+    if sync in (b"RaSt", b"RaS2", b"RaS3"):
+        end = ">"
+    elif sync in (b"tSaR", b"2SaR", b"3SaR"):
+        end = "<"
+    else:
+        raise ValueError("not a CUPS raster: %r" % sync)
+    compressed = sync in (b"RaS2", b"2SaR")
+    pos, pages = 4, []
+    while pos + 1796 <= len(data):
+        h = data[pos : pos + 1796]
+        pos += 1796
+        u = lambda off: struct.unpack(end + "I", h[off : off + 4])[0]  # noqa: E731
+        hdr = {
+            "dpi": [u(276), u(280)],
+            "width": u(372),
+            "height": u(376),
+            "bits_per_color": u(384),
+            "bits_per_pixel": u(388),
+            "bytes_per_line": u(392),
+            "color_order": u(396),
+            "color_space": u(400),
+        }
+        bpl, rows = hdr["bytes_per_line"], hdr["height"]
+        if not compressed:
+            pages.append((hdr, data[pos : pos + bpl * rows]))
+            pos += bpl * rows
+            continue
+        bpp = max(1, hdr["bits_per_pixel"] // 8)
+        white = b"\xff" if hdr["color_space"] in (0, 1, 17, 18, 19, 20) else b"\x00"
+        out = bytearray()
+        y = 0
+        while y < rows:
+            repeat = data[pos] + 1
+            pos += 1
+            line = bytearray()
+            while len(line) < bpl:
+                n = data[pos]
+                pos += 1
+                if n == 128:
+                    line += white * (bpl - len(line))
+                elif n < 128:
+                    line += data[pos : pos + bpp] * (n + 1)
+                    pos += bpp
+                else:
+                    k = (257 - n) * bpp
+                    line += data[pos : pos + k]
+                    pos += k
+            out += bytes(line[:bpl]) * repeat
+            y += repeat
+        pages.append((hdr, bytes(out[: bpl * rows])))
+    return pages
+
+
+def test_photo(width, height, seed=1):
+    """A camera-like JPEG for T-8b-a: smooth colour areas and fine detail up to every edge."""
+    import io
+    import random
+
+    from PIL import Image
+
+    rnd = random.Random(seed)
+    small = Image.frombytes("RGB", (32, 24), rnd.randbytes(32 * 24 * 3))
+    base = small.resize((width, height), Image.Resampling.BICUBIC)
+    noise = Image.frombytes("RGB", (width, height), rnd.randbytes(width * height * 3))
+    buf = io.BytesIO()
+    Image.blend(base, noise, 0.25).save(buf, "JPEG", quality=92)
+    return buf.getvalue()
+
+
+def cupsfilter_check(png, options):
+    """T-8b-a (FR-8b.1): run the deployed PPD's filter chain up to the CUPS
+    raster with the booth's job options and compare the raster with the image."""
+    import io
+
+    from PIL import Image, ImageChops
+
+    path = "/tmp/sim-cupsfilter-%d.png" % int(now() * 1000)
+    with open(path, "wb") as fh:
+        fh.write(png)
+    args = ["cupsfilter", "-p", PPD, "-m", "application/vnd.cups-raster"]
+    for o in options:
+        args += ["-o", o]
+    r = subprocess.run(args + [path], capture_output=True, timeout=120)
+    os.unlink(path)
+    result = {
+        "cmd": args,
+        "exit": r.returncode,
+        "stderr": r.stderr.decode("utf-8", "replace")[-2000:],
+    }
+    if r.returncode != 0:
+        return result
+    pages = read_cups_raster(r.stdout)
+    result["pages"] = len(pages)
+    if not pages:
+        return result
+    hdr, raw = pages[0]
+    result["raster"] = hdr
+    im = Image.open(io.BytesIO(png)).convert("RGB")
+    result["image"] = list(im.size)
+    if (
+        hdr["color_space"] in (1, 19)
+        and hdr["bits_per_color"] == 8
+        and hdr["bits_per_pixel"] == 24
+        and hdr["color_order"] == 0
+    ):
+        ras = Image.frombytes(
+            "RGB",
+            (hdr["width"], hdr["height"]),
+            raw,
+            "raw",
+            "RGB",
+            hdr["bytes_per_line"],
+        )
+        if ras.size == im.size:
+            result["max_diff"] = max(
+                hi for _, hi in ImageChops.difference(ras, im).getextrema()
+            )
+    return result
+
+
 FILES_CONF = "/etc/cups/cups-files.conf"
 DEPLOYED_FILES_CONF = None  # read at daemon start
 
@@ -856,6 +985,16 @@ class Handler(BaseHTTPRequestHandler):
                 if sleep_s:
                     time.sleep(sleep_s)
                 return self._json(200, {"lines": lines, "exit": code})
+            if url.path == "/photo":
+                data = test_photo(
+                    int(qs.get("w", ["4509"])[0]), int(qs.get("h", ["3052"])[0])
+                )
+                self.send_response(200)
+                self.send_header("Content-Type", "image/jpeg")
+                self.send_header("Content-Length", str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return None
             if url.path == "/cups/status":
                 return self._json(200, cups_status())
             if url.path == "/cups/error_log":
@@ -918,6 +1057,11 @@ class Handler(BaseHTTPRequestHandler):
                 for o in opts:
                     args += ["-o", o]
                 return self._json(200, run_cmd(args + [path]))
+            if url.path == "/cups/cupsfilter":
+                # T-8b-a: the posted print image through the selphy PPD's
+                # filters to the CUPS raster, with the given job options (?o=).
+                opts = parse_qs(url.query).get("o", [])
+                return self._json(200, cupsfilter_check(body, opts))
             if url.path == "/cups/fast-return":
                 # Test hook for NFR-13.2/13.4 and the simulator's own checks:
                 # set or remove `SetEnv FAST_RETURN <value>` in cups-files.conf

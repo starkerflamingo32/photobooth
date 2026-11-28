@@ -13,6 +13,7 @@ RUN echo "LimitRequestLine 12000" > /opt/docker/etc/httpd/conf.d/limits.conf \
         rsync \
         udisks2 \
         python3 \
+        python3-pil \
         ca-certificates \
         curl \
         gnupg \

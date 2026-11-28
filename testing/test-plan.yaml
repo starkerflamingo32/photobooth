@@ -1112,7 +1112,7 @@ tests:
   - FR-8b.1
   contract: 4509 × 3052 booth JPEG · prepare, then `cupsfilter` with the `selphy` PPD and the booth's `lp` options → raster 1248 × 1871, maximum pixel difference to the image 0
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/print-image.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1125,7 +1125,7 @@ tests:
   - FR-8b.2
   contract: 'Landscape 3:2, landscape 4:3 and portrait photos · prepare → 1248 × 1871, no uniform border row or column, aspect of the crop box within 0.1 % of 1248 : 1871 `[user]`'
   tier: unit
-  file: null
+  file: testing/unit/test_print_image.py
   scenario: null
   status: planned
   last_run:
@@ -1138,7 +1138,7 @@ tests:
   - FR-8b.4
   contract: Unreadable print image, and separately a preparation stopped after {{T_prepare}} · print → copy sent once by the upstream path, printed
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/print-image.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1151,7 +1151,7 @@ tests:
   - FR-8b.5
   contract: Same two cases → one warning each, naming the cause (unreadable / timeout)
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/print-image.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1164,7 +1164,7 @@ tests:
   - FR-8b.3
   contract: Fixed reference photo set incl. EXIF orientation 6 and an embedded Adobe RGB profile · prepare → output equals the reference implementation's output (same Pillow version), maximum difference ≤ 1 per channel `[user]`
   tier: unit
-  file: null
+  file: testing/unit/test_print_image.py
   scenario: null
   status: planned
   last_run:

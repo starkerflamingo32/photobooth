@@ -41,6 +41,15 @@ async function call(method: string, path: string, body?: unknown, raw = false): 
     return res.headers.get('content-type')?.includes('json') ? JSON.parse(text) : text;
 }
 
+export type CupsfilterResult = {
+    exit: number;
+    stderr: string;
+    pages?: number;
+    image?: [number, number];
+    raster?: { width: number; height: number; dpi: [number, number]; color_space: number; bits_per_pixel: number };
+    max_diff?: number;
+};
+
 export const sim = {
     /** Clean rig: no CUPS jobs, queue enabled and accepting, default printer. */
     reset: async () => {
@@ -59,6 +68,19 @@ export const sim = {
     cancel: (job?: number) => call('POST', '/cups/cancel', job ? { job } : {}),
     setFastReturn: (value: number | null) => call('POST', '/cups/fast-return', { value }),
     query: () => call('GET', '/query?caller=runner'),
+    /** A camera-like JPEG of the given size (T-8b-a). */
+    photo: async (w: number, h: number): Promise<Buffer> => {
+        const res = await fetch(`${SIM_URL}/photo?w=${w}&h=${h}`);
+        expect(res.status, 'simulator photo').toBe(200);
+        return Buffer.from(await res.arrayBuffer());
+    },
+    /** T-8b-a: the image through the selphy PPD's filters to the CUPS raster with these job options, compared. */
+    cupsfilter: async (png: Buffer, options: string[]): Promise<CupsfilterResult> => {
+        const q = options.map((o) => 'o=' + encodeURIComponent(o)).join('&');
+        const res = await fetch(`${SIM_URL}/cups/cupsfilter?${q}`, { method: 'POST', body: png, headers: { 'Content-Type': 'image/png' } });
+        expect(res.status, 'simulator cupsfilter').toBe(200);
+        return res.json();
+    },
     /** Poll the simulator until cond holds; fails with the last state. */
     waitFor: async (cond: (s: SimState) => boolean, what: string, timeoutMs = 60_000): Promise<SimState> => {
         const end = Date.now() + timeoutMs;

@@ -18,6 +18,7 @@ RUN echo "LimitRequestLine 12000" > /opt/docker/etc/httpd/conf.d/limits.conf \
         libimage-exiftool-perl \
         nodejs \
         python3 \
+        python3-pil \
         rsync \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*

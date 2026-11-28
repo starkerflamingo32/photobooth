@@ -14,7 +14,7 @@ use PHPUnit\Framework\TestCase;
 /**
  * booth-printd's handling of operator decisions against a fake CUPS and a
  * scripted printer status query: FSD FR-12b.17, FR-12b.22, FR-12b.24,
- * FR-12b.40, FR-12b.42 unit rows.
+ * FR-12b.40, FR-12b.42 unit rows; the print image wiring of FR-8b.1, FR-8b.4, FR-8b.5.
  */
 final class PrintServiceTest extends TestCase
 {
@@ -36,6 +36,10 @@ final class PrintServiceTest extends TestCase
                 unlink($f);
             }
         }
+        foreach (glob($this->dir . '/print-image/*') ?: [] as $f) {
+            unlink($f);
+        }
+        @rmdir($this->dir . '/print-image');
         rmdir($this->dir);
     }
 
@@ -179,6 +183,79 @@ final class PrintServiceTest extends TestCase
         $used = array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'supplies'));
         $this->assertSame('done', $used[0]['reason'] ?? null);
     }
+    /** A service whose image preparation is the shell script $script ("$1" in, "$2" out). */
+    private function imageService(string $script, float $prepare = 10.0): PrintService
+    {
+        $timing = new Timing(cupsPoll: 0.0, printerPoll: 0.0, queryHang: 5.0, prepare: $prepare);
+        return new PrintService($this->cups, new StateStore($this->dir), $timing, ['true'], ['sh', '-c', $script, 'prepare']);
+    }
+
+    /** Print one copy and step until CUPS has a job (or $limit s passed). */
+    private function printAndSend(PrintService $s, float $limit = 5.0): void
+    {
+        $r = $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true));
+        $this->assertTrue($r['ok'] ?? false);
+        $end = microtime(true) + $limit;
+        while ($this->cups->submitted === [] && microtime(true) < $end) {
+            usleep(20_000);
+            $s->step(microtime(true));
+        }
+    }
+
+    /** FR-8b.1: the prepared image is sent at ppi=300, without fit-to-page; one preparation per request. */
+    public function testPreparedImageSentAtPpi300(): void
+    {
+        $s = $this->imageService('cp "$1" "$2" && echo \'{"ms": 1}\'');
+        $this->printAndSend($s);
+        $this->assertCount(1, $this->cups->submitted);
+        [$file, $options] = $this->cups->submitted[0];
+        $this->assertSame(['-o', 'ppi=300'], $options);
+        $this->assertStringStartsWith($this->dir . '/print-image/', $file);
+        $this->assertStringEndsWith('.png', $file);
+        $this->assertFileExists($file);
+        $this->assertSame([], array_filter($this->log(), fn ($e) => ($e['level'] ?? '') === 'warning'));
+        $this->assertCount(1, array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'print-image'));
+    }
+
+    /** FR-8b.4, FR-8b.5: unreadable → upstream path once, one warning naming the cause. */
+    public function testUnreadableFallsBackToUpstream(): void
+    {
+        $s = $this->imageService('echo "unreadable: cannot identify image file" >&2; exit 1');
+        $this->printAndSend($s);
+        $this->assertSame([[$this->dir . '/photo.jpg', ['-o', 'landscape', '-o', 'fit-to-page']]], $this->cups->submitted);
+        $warn = array_values(array_filter($this->log(), fn ($e) => ($e['level'] ?? '') === 'warning'));
+        $this->assertCount(1, $warn);
+        $this->assertSame(['print-image-fallback', 'unreadable', 1], [$warn[0]['event'], $warn[0]['cause'], $warn[0]['copy']]);
+        $this->assertStringContainsString('cannot identify', $warn[0]['detail']);
+    }
+
+    /** FR-8b.4, FR-8b.5: no result after T_prepare → stopped, upstream path once, a timeout warning. */
+    public function testTimeoutFallsBackToUpstream(): void
+    {
+        $s = $this->imageService('sleep 5; cp "$1" "$2"', 0.3);
+        $t0 = microtime(true);
+        $this->printAndSend($s, 3.0);
+        $this->assertLessThan(2.0, microtime(true) - $t0, 'waited for the stopped preparation');
+        $this->assertSame([[$this->dir . '/photo.jpg', ['-o', 'landscape', '-o', 'fit-to-page']]], $this->cups->submitted);
+        $warn = array_values(array_filter($this->log(), fn ($e) => ($e['level'] ?? '') === 'warning'));
+        $this->assertCount(1, $warn);
+        $this->assertSame('timeout', $warn[0]['cause']);
+        for ($i = 0; $i < 10; $i++) {
+            $s->step(microtime(true));
+        }
+        $this->assertCount(1, $this->cups->submitted, 'sent twice');
+    }
+
+    /** While the image is prepared, no job is sent and the Busy Gate is closed. */
+    public function testNothingSentWhilePreparing(): void
+    {
+        $s = $this->imageService('sleep 0.5; cp "$1" "$2"');
+        $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true));
+        $s->step(microtime(true));
+        $this->assertSame([], $this->cups->submitted);
+        $this->assertTrue($s->busy());
+        $this->assertFalse($s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true))['ok']);
+    }
 }
 
 /** CUPS as the service sees it: one printer, jobs accepted and left pending. */
@@ -189,6 +266,8 @@ final class FakeCups implements CupsPort
     public int $enabled = 0;
     /** @var array<int, array{id: int, state: int, message: string, reasons: list<string>}> */
     public array $jobs = [];
+    /** @var list<array{0: string, 1: list<string>}> */
+    public array $submitted = [];
 
     public function stop(string $message): void
     {
@@ -216,6 +295,7 @@ final class FakeCups implements CupsPort
 
     public function submit(string $file, array $options): array
     {
+        $this->submitted[] = [$file, $options];
         $id = count($this->jobs) + 1;
         $this->jobs[$id] = ['id' => $id, 'state' => CupsClient::JOB_PENDING, 'message' => '', 'reasons' => []];
         return ['ok' => true, 'job' => $id, 'error' => ''];

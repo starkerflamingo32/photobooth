@@ -42,8 +42,17 @@ export type BoothState = {
 
 let present: boolean | null = null;
 
+/**
+ * A GET that is retried once when the connection drops: Node's fetch can reuse a
+ * keep-alive connection Apache is just closing ("other side closed"). Only for
+ * reads, which are safe to repeat.
+ */
 async function get(path: string) {
-    return fetch(BASE + path, { headers: { 'Cache-Control': 'no-cache' } });
+    try {
+        return await fetch(BASE + path, { headers: { 'Cache-Control': 'no-cache' } });
+    } catch {
+        return fetch(BASE + path, { headers: { 'Cache-Control': 'no-cache' } });
+    }
 }
 
 export const boothPrint = {
@@ -62,6 +71,32 @@ export const boothPrint = {
     prepareDelay: async (seconds: number) => {
         const r = await fetch(BASE + '/api/booth/test.php?op=prepare-delay&s=' + seconds, { method: 'POST' });
         expect(r.status, 'booth-printd prepare delay: ' + (await r.text())).toBe(200);
+    },
+    /** Test stack only: the print image preparation sleeps this long first (T-8b-c timeout). */
+    imageDelay: async (seconds: number) => {
+        const r = await fetch(BASE + '/api/booth/test.php?op=image-delay&s=' + seconds, { method: 'POST' });
+        expect(r.status, 'booth-printd image delay: ' + (await r.text())).toBe(200);
+    },
+    /** Test stack only: the print image preparation reads a file that does not exist (T-8b-c unreadable). */
+    imageUnreadable: async () => {
+        const r = await fetch(BASE + '/api/booth/test.php?op=image-unreadable', { method: 'POST' });
+        expect(r.status, 'booth-printd image unreadable: ' + (await r.text())).toBe(200);
+    },
+    /** Test stack only: the current request's prepared print image (PNG). */
+    printImage: async (): Promise<Buffer> => {
+        const r = await fetch(BASE + '/api/booth/test.php?op=print-image', { method: 'POST' });
+        expect(r.headers.get('content-type'), 'prepared print image').toBe('image/png');
+        return Buffer.from(await r.arrayBuffer());
+    },
+    /** Test stack only: booth-printd prepares the posted photo; the PNG and the job options it would use. */
+    prepare: async (jpeg: Buffer): Promise<{ png: Buffer; options: string[]; report: Record<string, unknown> }> => {
+        const r = await fetch(BASE + '/api/booth/test.php?op=prepare', { method: 'POST', body: jpeg, headers: { 'Content-Type': 'image/jpeg' } });
+        expect(r.headers.get('content-type'), 'prepared: ' + r.status).toBe('image/png');
+        return {
+            png: Buffer.from(await r.arrayBuffer()),
+            options: JSON.parse(r.headers.get('x-booth-options') ?? '[]'),
+            report: JSON.parse(r.headers.get('x-booth-report') ?? '{}'),
+        };
     },
     /** Test stack only: booth-printd's stall limits for a simulator clock scale other than SIM_TIME_SCALE. */
     timeScale: async (scale: number) => {

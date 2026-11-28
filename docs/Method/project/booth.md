@@ -35,7 +35,7 @@ owner 2026-11-28). Namespace `Photobooth\Booth\Print`, directory `src/Booth/Prin
 | `Tracker/` | §5 | The job state model of §5.2 as a pure state machine: events in, state and log entries out, time from an injected clock. No I/O. |
 | `Gate/` | §6 | Busy Gate decision and reconciliation (FR-6.4), auto-resume (FR-6.15). |
 | `Supply/` | §8 | Paper and ink counters (`Supplies`, pure): lowered on the tracker's `done` and `sheet-used` effects, kept in `data/booth-print/settings.json`. |
-| `Image/` | §8b | Print image preparation. |
+| `Image/` | §8b | Print image preparation: `PrintImage` runs `bin/booth-print-image` (Python 3 + Pillow, the B-1 algorithm of FR-8b.3) as a child process, so the daemon loop keeps polling; one preparation per request, shared by all copies and resends; stopped after `T_prepare`. The prepared PNG (`data/booth-print/print-image/<request>.png`, the previous request's removed) is sent with `-o ppi=300`; on failure or timeout upstream's print image with `-o landscape -o fit-to-page`, logged as `print-image-fallback` with `level: warning` and the cause (`unreadable` / `timeout` / `failed`). Needs `python3-pil` (Debian) in every image and on the laptop. |
 | `Service/` | — | The daemon loop (`bin/booth-printd`): socket server, timers, polling, state file. |
 | `Web/` | §7, §12b | Code the web endpoints share: socket client, state reader, session checks; `ScreenText` holds the print screen wording (Appendix B) so the laptop and the phone show the same text. |
 
@@ -67,7 +67,13 @@ while busy, and loads the start page with `location.replace` when the request is
   `api/booth/test.php` (only with `BOOTH_PRINT_TEST_HOOKS=1`) resets the service and sets test-only values: a delay
   before image preparation, and the tracker's time scale for a simulator clock other than `SIM_TIME_SCALE`; returns
   the service log (`?op=log`); and restarts the service (`?op=restart`: it leaves its loop and supervisor starts it
-  again). The reset also forgets the counts, as on a fresh install.
+  again). The reset also forgets the counts, as on a fresh install. For §8b: a delay inside the print image
+  preparation (`?op=image-delay&s=`, T_prepare timeout), a preparation that reads a missing file
+  (`?op=image-unreadable`), the current request's prepared PNG (`?op=print-image`), and `?op=prepare` (POST a JPEG,
+  get the PNG and the job options) for checking camera-sized photos; the simulator's `/photo?w=&h=` makes such a
+  photo and `/cups/cupsfilter?o=` runs the deployed PPD's filters to the CUPS raster and compares it with the image.
+- **Python unit tests** for the preparation: `testing/unit/` (`python3 -m unittest discover -s testing/unit`, needs
+  Pillow; CI `unit` job), comparing `bin/booth-print-image` with the B-1 reference `testing/bench/prescale-for-selphy.py`.
 
 ## Commands
 
