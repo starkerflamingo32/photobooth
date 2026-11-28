@@ -12,7 +12,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-b
@@ -25,7 +25,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-c
@@ -38,7 +38,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-d
@@ -51,7 +51,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-e
@@ -64,7 +64,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-f
@@ -77,7 +77,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-g
@@ -90,7 +90,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-h
@@ -103,7 +103,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-i
@@ -116,7 +116,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-j
@@ -129,7 +129,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-k
@@ -142,7 +142,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-l
@@ -155,7 +155,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-a
@@ -272,7 +272,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-j
@@ -389,7 +389,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-b
@@ -415,7 +415,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-d
@@ -428,7 +428,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-e
@@ -441,7 +441,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-f
@@ -467,7 +467,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-h
@@ -532,7 +532,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-m
@@ -545,7 +545,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-n
@@ -584,7 +584,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-b
@@ -597,7 +597,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-c
@@ -610,7 +610,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-d
@@ -623,7 +623,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-e
@@ -636,7 +636,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-f
@@ -649,7 +649,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-g
@@ -662,7 +662,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-h
@@ -675,7 +675,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-i
@@ -688,7 +688,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-j
@@ -701,7 +701,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-k
@@ -779,7 +779,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-q
@@ -818,7 +818,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-t
@@ -831,7 +831,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-u
@@ -854,12 +854,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-b
   verifies:
   - FR-8.1
@@ -867,12 +867,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-c
   verifies:
   - FR-8.2
@@ -880,12 +880,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: e2e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-d
   verifies:
   - FR-8.3
@@ -893,12 +893,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: e2e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-e
   verifies:
   - FR-8.11
@@ -906,12 +906,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: e2e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-f
   verifies:
   - FR-8.12
@@ -919,12 +919,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-g
   verifies:
   - FR-8.4
@@ -932,12 +932,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: e2e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-h
   verifies:
   - FR-8.13
@@ -945,12 +945,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: e2e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-i
   verifies:
   - FR-8.13
@@ -958,12 +958,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-j
   verifies:
   - FR-8.14
@@ -984,12 +984,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-l
   verifies:
   - FR-8.6
@@ -1010,12 +1010,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-n
   verifies:
   - FR-8.8
@@ -1023,12 +1023,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-o
   verifies:
   - FR-8.10
@@ -1036,12 +1036,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: e2e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-p
   verifies:
   - FR-8.15
@@ -1049,12 +1049,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: e2e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-q
   verifies:
   - FR-8.15
@@ -1075,12 +1075,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: e2e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-s
   verifies:
   - FR-8.17
@@ -1088,12 +1088,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-t
   verifies:
   - FR-8.9
@@ -1101,12 +1101,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-a
   verifies:
   - FR-8b.1
@@ -1195,7 +1195,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-c
@@ -1260,7 +1260,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-h
@@ -1286,7 +1286,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-j
@@ -1390,7 +1390,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-b
@@ -1403,7 +1403,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-c
@@ -1416,7 +1416,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-d
@@ -1455,7 +1455,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-g
@@ -1465,12 +1465,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: integration
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-h
   verifies:
   - FR-12b.27
@@ -1481,7 +1481,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-i
@@ -1494,7 +1494,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-j
@@ -1507,7 +1507,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-k
@@ -1520,7 +1520,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-l
@@ -1533,7 +1533,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-m
@@ -1546,7 +1546,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-n
@@ -1572,7 +1572,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-p
@@ -1585,7 +1585,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-q
@@ -1598,7 +1598,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-r
@@ -1611,7 +1611,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-s
@@ -1624,7 +1624,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-t
@@ -1637,7 +1637,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-u
@@ -1650,7 +1650,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-v
@@ -1663,7 +1663,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-w
@@ -1676,7 +1676,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-x
@@ -1702,7 +1702,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-z
@@ -1715,7 +1715,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aa
@@ -1728,7 +1728,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ab
@@ -1741,7 +1741,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ac
@@ -1754,7 +1754,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ad
@@ -1767,7 +1767,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ae
@@ -1780,7 +1780,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-af
@@ -1806,7 +1806,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ah
@@ -1845,7 +1845,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ak
@@ -1858,7 +1858,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: e2e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-al
@@ -1871,7 +1871,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-am
@@ -1894,12 +1894,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-28'
+    commit: 2627495d
+    where: e2e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ao
   verifies:
   - FR-12b.15
@@ -1910,7 +1910,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ap
@@ -1936,7 +1936,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-b
@@ -2236,7 +2236,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ar
@@ -2249,7 +2249,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-as
@@ -2262,7 +2262,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-at
@@ -2275,7 +2275,7 @@ tests:
   status: passing
   last_run:
     date: '2026-11-28'
-    commit: b5ccd3ca
+    commit: 2627495d
     where: integration
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-au
