@@ -64,7 +64,7 @@ printer:                                # physical state at the start
   paper_sheets: 18                      # optional counts; 0 → Paper Feed (02) / Ink Cassette Empty (06)
   ink_prints: 56
   wrong_media: false                    # → Incorrect media for job (0a)
-  self_print: true                      # false: printer waits for its print button after a fix
+  self_print: true                      # false: after a fix the printer shows Idle but keeps the held job until print_button
 jobs:                                   # per job the printer receives, in order (resends count)
   - fault: {code: "0c", layer: MAGENTA, after: 2}   # or error: "02" while feeding
 query:

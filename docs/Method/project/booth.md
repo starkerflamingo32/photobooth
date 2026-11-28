@@ -51,14 +51,20 @@ while busy, and loads the start page with `location.replace` when the request is
   only after the Busy Gate has decided, so two requests cannot both pass.
 - **Service → web** by polling: `api/booth/state.php` returns the state as JSON; the print screen and the printer
   status page poll it every 500 ms (`T_ui` 2 s).
+- **Printer status page** (§12b): `printer/index.php` (behind `admin/admin_boot.php`, so the admin panel's login
+  rule), `assets/js/booth-printer.js`, `assets/sass/booth-printer.scss`. Decisions go to `api/booth/decide.php`, the
+  switch to `api/booth/auto-resume.php` (POST, CSRF, `Web/OperatorEndpoint`); refused calls are logged by the
+  service. booth-printd checks "Foto fehlt" against the prompt the evidence needs (power-cycle > wait > confirm,
+  FR-12b.22, FR-12b.40), so a stale page cannot skip one. `state.php` gives the full state only with operator access.
 - **Upstream hooks** stay minimal: `api/print.php` hands the request to the service; one `<script>` line each in
-  `index.php`, `gallery/index.php` and `chroma/index.php`; `login/menu.php` gets the "Drucker" button.
+  `index.php`, `gallery/index.php` and `chroma/index.php`; the "Drucker" button in `login/menu.php`.
 - **Running it**: systemd unit on the laptop (installed by photobooth-setup); in the Docker images a supervisor
   program next to Apache/PHP.
 - **Tests**: unit tests in `tests/Unit/Booth/Print/` (PHPUnit, the Tracker and the classifiers without I/O);
   integration and e2e tests against the virtual test setup ([test infrastructure](test-infrastructure.md)).
   `api/booth/test.php` (only with `BOOTH_PRINT_TEST_HOOKS=1`) resets the service and sets test-only values: a delay
-  before image preparation, and the tracker's time scale for a simulator clock other than `SIM_TIME_SCALE`.
+  before image preparation, and the tracker's time scale for a simulator clock other than `SIM_TIME_SCALE`; and
+  returns the service log (`?op=log`).
 
 ## Commands
 

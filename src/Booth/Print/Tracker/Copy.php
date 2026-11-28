@@ -27,6 +27,8 @@ final class Copy
     /** The applied decision for the current wait: foto-da | foto-fehlt | behoben. */
     public ?string $decision = null;
     public ?string $decisionSource = null;
+    /** @var list<array<string, mixed>> every applied decision for this copy, oldest first (FR-12b.10) */
+    public array $decisions = [];
 
     public function __construct(
         public readonly int $k,
@@ -49,6 +51,7 @@ final class Copy
             'evidence' => $this->evidence,
             'decision' => $this->decision,
             'decision_source' => $this->decisionSource,
+            'decisions' => $this->decisions,
         ];
     }
 
@@ -67,6 +70,7 @@ final class Copy
         $c->evidence = $a['evidence'] ?? [];
         $c->decision = $a['decision'] ?? null;
         $c->decisionSource = $a['decision_source'] ?? null;
+        $c->decisions = $a['decisions'] ?? [];
         return $c;
     }
 }

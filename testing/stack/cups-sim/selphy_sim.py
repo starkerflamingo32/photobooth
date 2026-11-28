@@ -194,7 +194,10 @@ class Printer:
             self.error = None  # code
             self.error_state_text = None  # printer state line shown with the error
             self.held = None  # job dict the printer holds
-            self.generation = 0  # bumps on power cycle / unplug: aborts runs
+            # Bumps on power cycle / unplug / reset: aborts runs. A reset must
+            # not set it back, or a run started before it would go on.
+            self.generation = getattr(self, "generation", 0) + 1
+            self.cond.notify_all()
             self.run_thread = None
             self.last_layer_change = 0.0
             self.hang_pending_wrong_layer = False
@@ -420,7 +423,10 @@ class Printer:
             elif name == "remove_ink":
                 self.ink = "missing"
             elif name == "print_button":
-                if self.state == "error" and self.error in SELF_RESUMING and self.held:
+                if self.held and (
+                    (self.state == "error" and self.error in SELF_RESUMING)
+                    or (self.state == "idle" and not self.self_print)
+                ):
                     self._resume_held(0.0)
             elif name == "power_cycle":
                 # Clears the error and loses the held job (A4, P-1 job 123).
@@ -451,7 +457,12 @@ class Printer:
         if self.error not in SELF_RESUMING:
             return  # needs a power cycle
         if not self.self_print:
-            return  # this scenario's printer waits for its print button
+            # This scenario's printer clears the error and shows Idle, but keeps
+            # the held job until its print button is pressed.
+            self.error = None
+            self.error_state_text = None
+            self._set("idle")
+            return
         delay = self.timing["resume_after"].get(
             self.error, self.timing["resume_after"]["default"]
         )

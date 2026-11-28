@@ -51,8 +51,10 @@ export const test = base.extend<Roles & { rig: void }>({
     // Every test starts on a clean rig and leaves its evidence attached.
     rig: [
         async ({}, use, testInfo) => {
-            await sim.reset();
+            // booth-printd first: it stops a printer status query left from the
+            // last test before the simulator reset enables the queue (FR-9.11).
             await boothPrint.reset(testInfo.project.use.baseURL!);
+            await sim.reset();
             await use();
             const state = await sim.state();
             await testInfo.attach('simulator-state.json', { body: JSON.stringify(state, null, 1), contentType: 'application/json' });

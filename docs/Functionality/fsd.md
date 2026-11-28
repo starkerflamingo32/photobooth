@@ -1091,6 +1091,14 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Power cycle before "Foto fehlt" (FR-12b.22, FR-12b.23) `[user]` v0.32 | Der Drucker hat das Foto vielleicht noch und druckt es nach dem Beheben. Bitte Drucker aus- und wieder einschalten. · Drucker wurde aus- und eingeschaltet – Foto fehlt bestätigen |
 | Wait before "Foto fehlt" (FR-12b.40, FR-12b.41) `[user]` 2026-11-28, wording approved 2026-11-28 | Hat der Drucker wirklich nicht gedruckt? Nach dem Beheben druckt er das Foto oft erst nach bis zu 20 Sekunden von selbst. Bitte 20 Sekunden warten. · Abbrechen und warten · Trotzdem senden |
 | After "Foto fehlt" (FR-8.10) | Blatt verbraucht? · Ja / Nein *(Ja: Papier −1, bei begonnenem Druck auch Farbe −1)* |
+| Page and sections v0.42, approved 2026-11-28 | Drucker · Menü · Druckerabfragen · Aufträge seit dem Start |
+| No request v0.42, approved 2026-11-28 | Kein Druckauftrag |
+| Last backend message (FR-12b.27) v0.42, approved 2026-11-28 | Letzte Druckermeldung: *(text)* |
+| Evidence entries (FR-12b.28) v0.42, approved 2026-11-28 | hh:mm:ss Drucker druckt · hh:mm:ss Drucker bereit (Idle) · hh:mm:ss Druckerfehler: *(text)* · Drucker antwortet nicht hh:mm:ss–hh:mm:ss |
+| Confirmation buttons; "Behoben" confirmation v0.42, approved 2026-11-28 | Bestätigen · Abbrechen; Kopie k von N: Behoben – nochmal drucken? |
+| Decision applied from this page v0.42, approved 2026-11-28 | Entschieden: Foto ist da / Foto fehlt |
+| Request list (FR-12b.10) v0.42, approved 2026-11-28 | hh:mm:ss *(photo)*: N bestellt · P gedruckt · F fehlgeschlagen *(· läuft / · abgebrochen)*; hh:mm:ss Kopie k: Foto fehlt (Bedienung / automatisch); Noch keine |
+| Guest print screen, staff hint label (§7) v0.42, approved 2026-11-28 | Für das Personal: *(hint)* |
 
 The panel texts (old Appendix C, first table) were removed with the panel in v0.16.
 
@@ -1098,7 +1106,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.41
+fsd_version: 0.42
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1234,6 +1242,8 @@ change_history:
   - 2026-11-28 v0.41: Appendix C wait-prompt text approved [user]; FR-7.16 how the copies reach the print stack
       (decided by the implementation); FR-7.6 contract example `Unknown Error (0d)`, since `08` is a known error in
       Appendix B
+  - 2026-11-28 v0.42: Appendix C texts of the printer status page that §12b did not name, proposed (increment 3);
+      FR-12b.2 access follows upstream's admin panel rule (login required only while upstream's login is enabled)
 superseded_requirements:
   # v0.30
   - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24

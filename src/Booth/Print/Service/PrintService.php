@@ -186,8 +186,10 @@ final class PrintService
             'decide' => $this->opDecide($req, $now),
             'set-auto-resume' => $this->opAutoResume($req, $now),
             'state' => ['ok' => true, 'state' => $this->state($now)],
+            'refused' => $this->opRefused($req, $now),
             'test-reset' => $this->opTestReset($now),
             'test-set' => $this->opTestSet($req),
+            'test-log' => getenv('BOOTH_PRINT_TEST_HOOKS') === '1' ? ['ok' => true, 'log' => $this->store->tailLog(2000)] : ['ok' => false, 'error' => 'test hooks off'],
             default => ['ok' => false, 'error' => 'unknown op'],
         };
         $this->flush($now);
@@ -215,34 +217,80 @@ final class PrintService
         $this->printFile = $file;
         $id = date('His', (int) $now) . '-' . substr(bin2hex(random_bytes(3)), 0, 6);
         $copies = max(1, min(99, (int) ($req['copies'] ?? 1)));
+        $this->freezeHistory();
         $this->apply($this->tracker->start($id, (string) ($req['photo'] ?? basename($file)), $copies, $now), $now);
-        $this->history[] = ['id' => $id, 'photo' => $req['photo'] ?? null, 'copies' => $copies, 'created_at' => $now];
+        $this->history[] = ['id' => $id];
         return ['ok' => true, 'request' => $id];
     }
+
+    /**
+     * What a "Foto fehlt" from the operator must come through (FR-12b.22,
+     * FR-12b.40): a power-cycle confirmation covers every case, the wait
+     * prompt's "Trotzdem senden" covers itself and the normal confirmation.
+     */
+    private const VIA_STRENGTH = [
+        HeldCopyEvidence::PROMPT_CONFIRM => 0,
+        HeldCopyEvidence::PROMPT_WAIT => 1,
+        HeldCopyEvidence::PROMPT_POWER_CYCLE => 2,
+    ];
 
     /** @param array<string, mixed> $req */
     private function opDecide(array $req, float $now): array
     {
         $decision = (string) ($req['decision'] ?? '');
+        $via = (string) ($req['via'] ?? HeldCopyEvidence::PROMPT_CONFIRM);
+        if (!isset(self::VIA_STRENGTH[$via])) {
+            $via = HeldCopyEvidence::PROMPT_CONFIRM;
+        }
         $extra = array_filter([
             'browser' => $req['browser'] ?? null,
-            'power_cycle_confirmed' => $req['power_cycle_confirmed'] ?? null,
+            'via' => $decision === Tracker::FOTO_FEHLT ? $via : null,
+            // FR-12b.24: the operator confirmed the power cycle.
+            'power_cycle_confirmed' => $via === HeldCopyEvidence::PROMPT_POWER_CYCLE ? true : null,
+            // FR-12b.42: sent through the wait prompt ("Trotzdem senden").
+            'wait_prompt' => $via === HeldCopyEvidence::PROMPT_WAIT ? true : null,
         ], fn ($v) => $v !== null);
         $copy = $this->tracker->currentCopy();
         $k = (int) ($req['copy'] ?? 0);
-        if ($copy === null || ($k !== 0 && $copy->k !== $k) || !($copy->stage?->isWaiting() ?? false)) {
-            if ($copy !== null && $copy->decision !== null) {
+        $requestId = (string) ($req['request'] ?? '');
+        $sameRequest = $requestId === '' || $requestId === $this->tracker->request?->id;
+        if ($copy === null || !$sameRequest || ($k !== 0 && $copy->k !== $k) || !($copy->stage?->isWaiting() ?? false)) {
+            if ($copy !== null && $sameRequest && $copy->decision !== null) {
                 $this->tracker->lateDecision($decision, Tracker::SRC_OPERATOR, $now, $extra);
                 $this->flushTrackerLog();
                 return ['ok' => false, 'decided' => $copy->decision, 'decided_by' => $copy->decisionSource];
             }
-            $this->apply($this->tracker->decide($decision, Tracker::SRC_OPERATOR, $now, $extra), $now);
+            // FR-12b.17: nothing waits for this decision (another request or copy, or printing): logged only.
+            $this->note($now, 'decision-ignored', ['decision' => $decision, 'request' => $requestId, 'copy' => $k, 'reason' => 'no copy waiting'] + $extra);
             return ['ok' => false, 'error' => 'no copy waiting'];
+        }
+        if ($decision === Tracker::FOTO_FEHLT) {
+            $required = $this->evidence->fotoFehltPrompt();
+            if (self::VIA_STRENGTH[$via] < self::VIA_STRENGTH[$required]) {
+                // The evidence changed since the page asked: it shows the right prompt again.
+                $this->note($now, 'decision-needs-prompt', ['decision' => $decision, 'via' => $via, 'prompt' => $required, 'browser' => $req['browser'] ?? null]);
+                return ['ok' => false, 'prompt' => $required];
+            }
         }
         $effects = $this->tracker->decide($decision, Tracker::SRC_OPERATOR, $now, $extra);
         $applied = $copy->decision === $decision;
         $this->apply($effects, $now);
         return ['ok' => $applied];
+    }
+
+    /**
+     * FR-12b.2: a decision or switch change without operator access, logged.
+     *
+     * @param array<string, mixed> $req
+     */
+    private function opRefused(array $req, float $now): array
+    {
+        $this->note($now, 'operator-refused', [
+            'what' => (string) ($req['what'] ?? ''),
+            'reason' => (string) ($req['reason'] ?? ''),
+            'browser' => $req['browser'] ?? null,
+        ]);
+        return ['ok' => true];
     }
 
     /** @param array<string, mixed> $req */
@@ -537,6 +585,63 @@ final class PrintService
         }
     }
 
+    /** The previous request's summary stays as it was when the next one starts. */
+    private function freezeHistory(): void
+    {
+        $r = $this->tracker->request;
+        $last = array_key_last($this->history);
+        if ($r !== null && $last !== null && ($this->history[$last]['id'] ?? null) === $r->id) {
+            $this->history[$last] = self::summary($r);
+        }
+    }
+
+    /**
+     * FR-12b.10: requested, printed and failed copies and each operator decision.
+     *
+     * @return array<string, mixed>
+     */
+    public static function summary(Request $r): array
+    {
+        $printed = 0;
+        $failed = 0;
+        $decisions = [];
+        foreach ($r->copies as $c) {
+            if ($c->stage === Stage::DONE) {
+                $printed++;
+            }
+            foreach ($c->decisions as $d) {
+                if ($d['decision'] !== Tracker::FOTO_DA) {
+                    // "Foto fehlt" or "Behoben": that attempt gave no photo.
+                    $failed++;
+                }
+                $decisions[] = ['k' => $c->k] + $d;
+            }
+        }
+        $cancelled = $r->copies !== [] && $r->current()->stage === Stage::CANCELLED;
+        return [
+            'id' => $r->id,
+            'photo' => $r->photo,
+            'created_at' => $r->createdAt,
+            'finished_at' => $r->finishedAt,
+            'requested' => $r->n,
+            'printed' => $printed,
+            'failed' => $failed,
+            'cancelled' => $cancelled,
+            'finished' => !$r->isUnfinished() || $r->phase === Request::PHASE_FINISHING,
+            'decisions' => $decisions,
+        ];
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function historyState(): array
+    {
+        $r = $this->tracker->request;
+        return array_map(
+            fn (array $h) => ($r !== null && ($h['id'] ?? null) === $r->id && !isset($h['requested'])) ? self::summary($r) : $h,
+            $this->history,
+        );
+    }
+
     /** @return array<string, mixed> */
     public function state(float $now): array
     {
@@ -559,8 +664,10 @@ final class PrintService
                 'running' => $this->query !== null,
                 'last' => $this->lastQuery?->label(),
                 'outcome' => $this->evidence->outcome(),
+                // What "Foto fehlt" needs now (FR-12b.22, FR-12b.40); only while a copy waits.
+                'prompt' => ($this->tracker->currentCopy()?->stage?->isWaiting() ?? false) ? $this->evidence->fotoFehltPrompt() : null,
             ],
-            'history' => $this->history,
+            'history' => $this->historyState(),
         ];
     }
 }

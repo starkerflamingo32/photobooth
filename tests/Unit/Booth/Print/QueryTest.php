@@ -165,4 +165,39 @@ final class QueryTest extends TestCase
         $e->add(self::answer('Feeding Paper', 'Paper Feed'));
         $this->assertNull($e->autoDecision());
     }
+
+    /** FR-12b.22: no result yet, error still active, printing or no answer → power-cycle prompt. */
+    public function testPowerCyclePrompt(): void
+    {
+        $this->assertSame(HeldCopyEvidence::PROMPT_POWER_CYCLE, (new HeldCopyEvidence())->fotoFehltPrompt());
+        foreach ([self::answer('Feeding Paper', 'Paper Feed'), self::answer('Printing YELLOW'), self::hang(), self::unreachable()] as $latest) {
+            $e = new HeldCopyEvidence();
+            $e->add($latest);
+            $this->assertSame(HeldCopyEvidence::PROMPT_POWER_CYCLE, $e->fotoFehltPrompt(), $latest->label());
+        }
+    }
+
+    /** FR-12b.40: Idle without error, no printing and no power cycle since the error → wait prompt. */
+    public function testWaitPrompt(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::answer('Feeding Paper', 'Paper Feed'));
+        $e->add(self::hang());
+        $e->add(self::answer('Idle'));
+        $this->assertSame(HeldCopyEvidence::PROMPT_WAIT, $e->fotoFehltPrompt());
+    }
+
+    /** Idle after a power cycle, or after printing: the normal confirmation (FR-12b.22, FR-12b.40 second row). */
+    public function testNormalConfirmation(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::answer('Idle', 'Unknown Error'));
+        $e->add(self::unreachable());
+        $e->add(self::answer('Idle'));
+        $this->assertSame(HeldCopyEvidence::PROMPT_CONFIRM, $e->fotoFehltPrompt());
+        $p = new HeldCopyEvidence();
+        $p->add(self::answer('Printing YELLOW'));
+        $p->add(self::answer('Idle'));
+        $this->assertSame(HeldCopyEvidence::PROMPT_CONFIRM, $p->fotoFehltPrompt());
+    }
 }

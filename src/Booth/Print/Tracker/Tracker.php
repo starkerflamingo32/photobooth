@@ -214,6 +214,7 @@ final class Tracker
         }
         $copy->decision = $decision;
         $copy->decisionSource = $source;
+        $copy->decisions[] = ['t' => $t, 'decision' => $decision, 'source' => $source] + $extra;
         $copy->evidence = [];
         $copy->error = null;
         $copy->cause = null;
@@ -405,6 +406,11 @@ final class Tracker
         }
         $from = $copy->stage;
         $copy->stage = $stage;
+        if ($stage->isWaiting() && !($from?->isWaiting() ?? false)) {
+            // A new wait: the decision of an earlier one does not answer it.
+            $copy->decision = null;
+            $copy->decisionSource = null;
+        }
         $this->log($t, $source, $event, $detail + ['from' => $from?->value, 'to' => $stage->value], $copy);
     }
 

@@ -14,6 +14,7 @@ header('Content-Type: application/json');
 $ops = [
     'reset' => ['op' => 'test-reset'],
     'prepare-delay' => ['op' => 'test-set', 'prepare_delay' => (float) ($_GET['s'] ?? 0)],
+    'log' => ['op' => 'test-log'],
     'time-scale' => ['op' => 'test-set', 'time_scale' => (float) ($_GET['scale'] ?? 1)],
 ];
 $op = (string) ($_GET['op'] ?? '');

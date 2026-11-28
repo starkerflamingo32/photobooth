@@ -13,6 +13,11 @@ final class HeldCopyEvidence
     public const PRINTED = 'printed';
     public const NOTHING_PRINTED = 'nothing-printed';
 
+    /** What the phone shows when the operator chooses "Foto fehlt" (FR-12b.22, FR-12b.40). */
+    public const PROMPT_POWER_CYCLE = 'power-cycle';
+    public const PROMPT_WAIT = 'wait';
+    public const PROMPT_CONFIRM = 'confirm';
+
     /** @var list<QueryResult> */
     private array $results = [];
 
@@ -84,5 +89,25 @@ final class HeldCopyEvidence
             return $gapSincePrinting ? null : 'foto-da';
         }
         return ($unreachable && !$hang) ? 'foto-fehlt' : null;
+    }
+
+    /**
+     * The prompt before "Foto fehlt": the power-cycle prompt unless the latest
+     * answer is *idle* with no printer error (FR-12b.22); the wait prompt when
+     * it is, but *printing* was not seen and the printer was not unreachable
+     * since the error, so it may still print the held photo by itself
+     * (FR-12b.40); otherwise the normal confirmation.
+     */
+    public function fotoFehltPrompt(): string
+    {
+        if ($this->latest()?->kind !== QueryResult::IDLE) {
+            return self::PROMPT_POWER_CYCLE;
+        }
+        foreach ($this->results as $r) {
+            if ($r->kind === QueryResult::PRINTING || ($r->kind === QueryResult::NO_ANSWER && $r->why === QueryResult::WHY_UNREACHABLE)) {
+                return self::PROMPT_CONFIRM;
+            }
+        }
+        return self::PROMPT_WAIT;
     }
 }

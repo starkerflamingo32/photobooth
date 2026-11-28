@@ -1,0 +1,195 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Photobooth\Tests\Unit\Booth\Print;
+
+use Photobooth\Booth\Print\Cups\CupsClient;
+use Photobooth\Booth\Print\Cups\CupsPort;
+use Photobooth\Booth\Print\Service\PrintService;
+use Photobooth\Booth\Print\Service\StateStore;
+use Photobooth\Booth\Print\Timing;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * booth-printd's handling of operator decisions against a fake CUPS and a
+ * scripted printer status query: FSD FR-12b.17, FR-12b.22, FR-12b.24,
+ * FR-12b.40, FR-12b.42 unit rows.
+ */
+final class PrintServiceTest extends TestCase
+{
+    private string $dir;
+    private FakeCups $cups;
+
+    protected function setUp(): void
+    {
+        $this->dir = sys_get_temp_dir() . '/booth-print-test-' . bin2hex(random_bytes(4));
+        mkdir($this->dir);
+        file_put_contents($this->dir . '/photo.jpg', 'x');
+        $this->cups = new FakeCups();
+    }
+
+    protected function tearDown(): void
+    {
+        foreach (glob($this->dir . '/{,.}*', GLOB_BRACE) ?: [] as $f) {
+            if (is_file($f)) {
+                unlink($f);
+            }
+        }
+        rmdir($this->dir);
+    }
+
+    /** A service whose printer status query prints $state (and $error) like the real one. */
+    private function service(string $state, ?string $error = null): PrintService
+    {
+        $lines = 'INFO: Printer state: ' . $state . ($error !== null ? '\nINFO: Printer error: ' . $error : '');
+        $timing = new Timing(cupsPoll: 0.0, printerPoll: 0.0, queryHang: 5.0);
+        return new PrintService($this->cups, new StateStore($this->dir), $timing, ['sh', '-c', 'printf "' . $lines . '\n" >&2']);
+    }
+
+    /** Print, then the printer stops the queue with Paper Feed (02); run until a query result is in. */
+    private function inError(PrintService $s): string
+    {
+        $r = $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true));
+        $this->assertTrue($r['ok'] ?? false);
+        $this->cups->stop('Printer error: Paper Feed (02)');
+        $end = microtime(true) + 5;
+        do {
+            $s->step(microtime(true));
+            usleep(20_000);
+            $state = $s->state(microtime(true));
+        } while ($state['query']['last'] === null && microtime(true) < $end);
+        $this->assertSame('ERROR', $state['request']['copies'][0]['stage']);
+        $this->assertNotNull($state['query']['prompt']);
+        return (string) $state['request']['id'];
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function log(): array
+    {
+        $lines = file($this->dir . '/print.log', FILE_IGNORE_NEW_LINES) ?: [];
+        return array_map(fn ($l) => (array) json_decode($l, true), $lines);
+    }
+
+    /** FR-12b.40, FR-12b.42: Idle, nothing printed since the error → wait prompt; logged as sent through it. */
+    public function testWaitPromptRequiredAndLogged(): void
+    {
+        $s = $this->service('Idle');
+        $id = $this->inError($s);
+        $this->assertSame('wait', $s->state(microtime(true))['query']['prompt']);
+        $plain = $s->handle(['op' => 'decide', 'decision' => 'foto-fehlt', 'request' => $id, 'copy' => 1, 'via' => 'confirm', 'browser' => 'A'], microtime(true));
+        $this->assertFalse($plain['ok']);
+        $this->assertSame('wait', $plain['prompt']);
+        $this->assertSame('ERROR', $s->state(microtime(true))['request']['copies'][0]['stage'], 'nothing applied');
+        $r = $s->handle(['op' => 'decide', 'decision' => 'foto-fehlt', 'request' => $id, 'copy' => 1, 'via' => 'wait', 'browser' => 'A'], microtime(true));
+        $this->assertTrue($r['ok']);
+        $decision = array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'decision'));
+        $this->assertCount(1, $decision);
+        $this->assertTrue($decision[0]['wait_prompt'] ?? false);
+        $this->assertSame('A', $decision[0]['browser'] ?? null);
+        $this->assertArrayHasKey('t', $decision[0]);
+    }
+
+    /** FR-12b.22, FR-12b.24: error still active → power-cycle prompt; the confirmation is logged. */
+    public function testPowerCyclePromptRequiredAndLogged(): void
+    {
+        $s = $this->service('Feeding Paper', 'Paper Feed');
+        $id = $this->inError($s);
+        $this->assertSame('power-cycle', $s->state(microtime(true))['query']['prompt']);
+        $viaWait = $s->handle(['op' => 'decide', 'decision' => 'foto-fehlt', 'request' => $id, 'copy' => 1, 'via' => 'wait', 'browser' => 'B'], microtime(true));
+        $this->assertSame('power-cycle', $viaWait['prompt'] ?? null);
+        $r = $s->handle(['op' => 'decide', 'decision' => 'foto-fehlt', 'request' => $id, 'copy' => 1, 'via' => 'power-cycle', 'browser' => 'B'], microtime(true));
+        $this->assertTrue($r['ok']);
+        $decision = array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'decision'));
+        $this->assertTrue($decision[0]['power_cycle_confirmed'] ?? false);
+        $this->assertSame('B', $decision[0]['browser'] ?? null);
+        $this->assertSame(1, $this->cups->enabled, 'queue re-enabled to resend the held job');
+    }
+
+    /** "Foto ist da" needs no prompt; a decision for another request is ignored and logged (FR-12b.17). */
+    public function testDecisionForAnotherRequestIgnored(): void
+    {
+        $s = $this->service('Idle');
+        $id = $this->inError($s);
+        $other = $s->handle(['op' => 'decide', 'decision' => 'foto-da', 'request' => 'old-request', 'copy' => 1], microtime(true));
+        $this->assertFalse($other['ok']);
+        $this->assertSame('ERROR', $s->state(microtime(true))['request']['copies'][0]['stage']);
+        $ignored = array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'decision-ignored');
+        $this->assertNotEmpty($ignored);
+        $this->assertTrue($s->handle(['op' => 'decide', 'decision' => 'foto-da', 'request' => $id, 'copy' => 1], microtime(true))['ok']);
+        $this->assertSame('DONE', $s->state(microtime(true))['request']['copies'][0]['stage']);
+    }
+
+    /** FR-12b.10: the request list counts requested, printed and failed copies and the decisions. */
+    public function testHistorySummary(): void
+    {
+        $s = $this->service('Idle');
+        $id = $this->inError($s);
+        $s->handle(['op' => 'decide', 'decision' => 'foto-fehlt', 'request' => $id, 'copy' => 1, 'via' => 'wait'], microtime(true));
+        $h = $s->state(microtime(true))['history'];
+        $this->assertCount(1, $h);
+        $this->assertSame(['requested' => 1, 'printed' => 0, 'failed' => 1], array_intersect_key($h[0], array_flip(['requested', 'printed', 'failed'])));
+        $this->assertSame('foto-fehlt', $h[0]['decisions'][0]['decision']);
+    }
+}
+
+/** CUPS as the service sees it: one printer, jobs accepted and left pending. */
+final class FakeCups implements CupsPort
+{
+    public int $state = CupsClient::PRINTER_IDLE;
+    public string $message = '';
+    public int $enabled = 0;
+    /** @var array<int, array{id: int, state: int, message: string, reasons: list<string>}> */
+    public array $jobs = [];
+
+    public function stop(string $message): void
+    {
+        $this->state = CupsClient::PRINTER_STOPPED;
+        $this->message = $message;
+        foreach ($this->jobs as $id => $j) {
+            $this->jobs[$id]['message'] = 'ERROR: ' . $message;
+        }
+    }
+
+    public function printer(): array
+    {
+        return ['state' => $this->state, 'message' => $this->message, 'reasons' => [], 'accepting' => true];
+    }
+
+    public function job(int $id): ?array
+    {
+        return $this->jobs[$id] ?? null;
+    }
+
+    public function unfinishedJobs(): array
+    {
+        return array_values($this->jobs);
+    }
+
+    public function submit(string $file, array $options): array
+    {
+        $id = count($this->jobs) + 1;
+        $this->jobs[$id] = ['id' => $id, 'state' => CupsClient::JOB_PENDING, 'message' => '', 'reasons' => []];
+        return ['ok' => true, 'job' => $id, 'error' => ''];
+    }
+
+    public function cancel(int $job): bool
+    {
+        $this->jobs[$job]['state'] = CupsClient::JOB_CANCELED;
+        return true;
+    }
+
+    public function enable(): bool
+    {
+        $this->enabled++;
+        $this->state = CupsClient::PRINTER_IDLE;
+        $this->message = '';
+        return true;
+    }
+
+    public function disable(): bool
+    {
+        $this->state = CupsClient::PRINTER_STOPPED;
+        return true;
+    }
+}

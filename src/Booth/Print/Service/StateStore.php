@@ -71,6 +71,24 @@ final class StateStore
         file_put_contents($this->dir . '/print.log', $lines, FILE_APPEND | LOCK_EX);
     }
 
+    /**
+     * The last $n entries of print.log (test stack evidence).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public function tailLog(int $n): array
+    {
+        $lines = @file($this->dir . '/print.log', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [];
+        $out = [];
+        foreach (array_slice($lines, -$n) as $line) {
+            $e = json_decode($line, true);
+            if (is_array($e)) {
+                $out[] = $e;
+            }
+        }
+        return $out;
+    }
+
     public static function iso(float $t): string
     {
         $dt = \DateTimeImmutable::createFromFormat('U.u', sprintf('%.6F', $t));

@@ -33,6 +33,8 @@ echo $languageService->translate('menu');
 
 if (!$config['protect']['admin'] || (!$config['protect']['localhost_admin'] && (isset($_SERVER['SERVER_ADDR']) && $_SERVER['REMOTE_ADDR'] === $_SERVER['SERVER_ADDR'])) || !$config['login']['enabled'] || (isset($_SESSION['auth']) && $_SESSION['auth'] === true)) {
     echo getMenuBtn(PathUtility::getPublicPath('admin'), 'admin_panel', $config['icons']['admin']);
+    // booth: printer status page (FSD FR-12b.13), same condition as the admin panel.
+    echo getMenuBtn(PathUtility::getPublicPath('printer'), 'Drucker', 'fa fa-print');
     echo getMenuBtn(PathUtility::getPublicPath('test'), 'testMenu', $config['icons']['admin']);
 }
 
