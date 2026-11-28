@@ -229,9 +229,16 @@ test('T-6-d, T-6-e gallery print buttons disabled within T_ui while a print runs
     expect(answer.body.status).toBe('ok');
     await expect(button).toHaveClass(/booth-print-disabled/, { timeout: T_UI });
     await expect(button).toHaveAttribute('aria-disabled', 'true');
+    // The gallery page showed the print screen too, so when the request is
+    // finished it loads itself again (FR-7.15): the viewer is closed then.
+    const reloaded = stale.waitForEvent('load', { timeout: T_TAKE_HINT + T_UI + 5_000 });
     await boothPrint.waitFor(finished, 'request finished');
+    const freeAt = Date.now();
+    await reloaded;
+    await stale.locator('[data-pswp-width], .gallery__img, .gallery-list a').first().click();
+    await expect(button).toBeVisible();
     await expect(button).not.toHaveClass(/booth-print-disabled/, { timeout: T_UI });
-    // The gallery page did not print: it showed the print screen and went back to a fresh page.
+    expect(Date.now() - freeAt, 'enabled within T_ui of the booth becoming free (incl. reopening the viewer)').toBeLessThanOrEqual(T_UI + 1_000);
     expect((await sim.state()).received).toHaveLength(1);
 });
 
