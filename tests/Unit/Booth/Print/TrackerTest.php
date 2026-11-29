@@ -251,6 +251,9 @@ final class TrackerTest extends TestCase
         $t->cancelled(self::JOB, 'Printer error: Incorrect media for job (0a)', 3.0);
         $this->assertSame(Stage::ERROR, $this->stage($t));
         $this->assertTrue($this->copy($t)->mediaMismatch);
+        $this->assertNull($this->copy($t)->job);
+        $logged = array_values(array_filter($t->drainLog(), fn ($e) => $e['event'] === 'media-mismatch'));
+        $this->assertSame(self::JOB, $logged[0]['job'], 'logged with the cancelled job (FR-14.1)');
         $this->assertSame([], $t->decide(Tracker::FOTO_DA, Tracker::SRC_OPERATOR, 10.0));
         $this->assertSame([['submit', 1]], $t->decide(Tracker::BEHOBEN, Tracker::SRC_OPERATOR, 11.0));
         $t->accepted(self::JOB + 1, 12.0);

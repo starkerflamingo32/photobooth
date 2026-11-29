@@ -26,6 +26,17 @@ export async function setAutoResume(page: Page, on: boolean) {
     await expect(bp(page, 'auto-resume')).toHaveText('Automatisch fortsetzen: ' + (on ? 'an' : 'aus'));
 }
 
+/** POST a queue release the way the page does, without the confirmation UI (FR-6.18). Needs the page open. */
+export async function postRelease(page: Page) {
+    return (await page.evaluate(`(async () => {
+        const r = await fetch(boothPrinterConfig.api + '/release-queue.php', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ csrf: boothPrinterConfig.csrf, browser: 'test' }),
+        });
+        return { status: r.status, body: await r.json() };
+    })()`)) as { status: number; body: { ok: boolean; cancelled?: number[]; error?: string } };
+}
+
 /** POST a decision the way the page does, without the confirmation UI. */
 export async function postDecision(page: Page, body: Record<string, unknown>, withCsrf = true) {
     return (await page.evaluate(`(async () => {

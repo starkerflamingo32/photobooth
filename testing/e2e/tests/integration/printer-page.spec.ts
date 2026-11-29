@@ -289,6 +289,16 @@ test('T-12b-i query evidence: printing, a 17 s hang, Idle, each with its time an
     for (const t of items) expect(t).toMatch(/\d\d:\d\d:\d\d/);
 });
 
+test('T-12b-aw query evidence: the same result many times in a row → one entry with first and last time, no two neighbouring entries alike (FR-12b.28)', async ({ booth, operator }) => {
+    // After the error the empty tray answers "Paper Feed" on every query.
+    await toError(booth, operator);
+    await boothPrint.waitFor((s) => (copyOf(s)?.evidence ?? []).filter((e) => e.source === 'printer-query').length >= 6, 'six query results');
+    const list = bp(operator, 'evidence');
+    await expect(list).toContainText(/\d\d:\d\d:\d\d–\d\d:\d\d:\d\d Druckerfehler: Paper Feed/, { timeout: 5_000 });
+    const items = (await list.locator('li').allTextContents()).map((t) => t.replace(/^[\d:–]+ /, ''));
+    for (let i = 1; i < items.length; i++) expect(items[i], 'entries ' + (i - 1) + ' and ' + i + ': ' + items.join(' | ')).not.toBe(items[i - 1]);
+});
+
 test('T-12b-y switch off, copy waiting with clean printed evidence; switching on decides "Foto ist da" (FR-12b.37)', async ({ booth, operator }) => {
     await toError(booth, operator);
     await sim.action('refill_paper');

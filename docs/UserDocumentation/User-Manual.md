@@ -17,6 +17,7 @@ apply once the print stack is deployed.
 4. At an event
 5. Printer errors
 6. Recovery
+7. After the event: what was printed
 
 ## 1. What you need
 
@@ -75,3 +76,23 @@ hints are listed in FSD Appendix B.
 ## 6. Recovery
 
 *(not built yet)* Written when the print stack is deployed.
+
+## 7. After the event: what was printed
+
+*(not built yet)* The booth logs every print in `data/booth-print/print.log` in the Photobooth folder, one JSON
+object per line, and keeps it across restarts. Count from that file alone:
+
+- **requested**: the `copies` of every line with `"event":"request"`
+- **printed**: every line with `"to":"DONE"` (a copy finished: CUPS reported it complete, or staff confirmed
+  **Foto ist da**)
+- **failed**: every **Foto fehlt** decision (`"event":"decision"`, `"decision":"foto-fehlt"`: the photo did not
+  come out and was sent again) plus every copy that ended `"to":"CANCELLED"`
+
+```sh
+jq -s '{requested: (map(select(.event=="request").copies) | add),
+        printed: (map(select(.to=="DONE")) | length),
+        failed: ((map(select(.event=="decision" and .decision=="foto-fehlt")) | length)
+                 + (map(select(.to=="CANCELLED")) | length))}' data/booth-print/print.log
+```
+
+The printer page's request list shows the same counts per request until the next restart.

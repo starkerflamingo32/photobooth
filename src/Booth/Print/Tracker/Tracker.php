@@ -173,8 +173,9 @@ final class Tracker
         if ($msg !== null && $msg->isMediaMismatch()) {
             $copy->error = $msg->error;
             $copy->mediaMismatch = true;
+            // Logged with the cancelled job (FR-14.1), then dropped: the retry is a new job.
+            $this->enter($copy, Stage::ERROR, $t, self::SRC_BACKEND, 'media-mismatch', ['text' => $msg->text]);
             $copy->job = null;
-            $this->enter($copy, Stage::ERROR, $t, self::SRC_BACKEND, 'media-mismatch', ['job' => $job, 'text' => $msg->text]);
             return [];
         }
         $this->enter($copy, Stage::CANCELLED, $t, self::SRC_CUPS, 'cancelled', ['job' => $job]);
@@ -182,10 +183,11 @@ final class Tracker
     }
 
     /** E14: a printer status query result while the queue is stopped. */
-    public function query(string $result, float $t, ?string $text = null): array
+    /** @param array<string, mixed> $extra logged only (e.g. the query's start and end) */
+    public function query(string $result, float $t, ?string $text = null, array $extra = []): array
     {
         $copy = $this->currentCopy();
-        $detail = ['result' => $result] + ($text !== null ? ['text' => $text] : []);
+        $detail = ['result' => $result] + ($text !== null ? ['text' => $text] : []) + $extra;
         if ($copy !== null && $copy->stage?->isWaiting()) {
             $this->evidence($copy, $t, self::SRC_QUERY, $result . ($text !== null ? ': ' . $text : ''));
             $this->log($t, self::SRC_QUERY, 'evidence', $detail, $copy);

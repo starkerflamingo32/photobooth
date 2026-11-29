@@ -32,9 +32,9 @@ export type LogEntry = { t: number; source: string; event: string; [key: string]
 export type BoothState = {
     busy: boolean;
     auto_resume: boolean;
-    service: { started_at: number; pid: number };
+    service: { started_at: number; pid: number; fast_return: 'ok' | 'missing' | 'unreadable' | null };
     supplies: Supplies;
-    cups: { queue_stopped: boolean; printer_message: string; reachable: boolean };
+    cups: { queue_stopped: boolean; printer_message: string; reachable: boolean; release: boolean };
     request: null | { id: string; n: number; phase: string; created_at: number; finished_at: number | null; copies: BoothCopy[] };
     query: { running: boolean; last: string | null; outcome: string | null; prompt: 'power-cycle' | 'wait' | 'confirm' | null };
     history: unknown[];
@@ -98,6 +98,20 @@ export const boothPrint = {
             report: JSON.parse(r.headers.get('x-booth-report') ?? '{}'),
         };
     },
+    /** Test stack only: a CUPS job as booth-printd's CUPS interface reports it (state: IPP job-state). */
+    cupsJob: async (job: number): Promise<{ id: number; state: number; message: string; reasons: string[] } | null> => {
+        const r = await fetch(BASE + '/api/booth/test.php?op=cups-job&job=' + job, { method: 'POST' });
+        const body = await r.json();
+        expect(body.ok, 'booth-printd cups job').toBe(true);
+        return body.job;
+    },
+    /** Test stack only: every PHP session file h hours older, then one session GC run (server side of "h hours later"). */
+    ageSessions: async (hours: number): Promise<{ aged: number; collected: number | null; max_lifetime: number }> => {
+        const r = await fetch(BASE + '/api/booth/test.php?op=age-sessions&h=' + hours, { method: 'POST' });
+        const body = await r.json();
+        expect(body.ok, 'age sessions').toBe(true);
+        return body;
+    },
     /** Test stack only: booth-printd's stall limits for a simulator clock scale other than SIM_TIME_SCALE. */
     timeScale: async (scale: number) => {
         const r = await fetch(BASE + '/api/booth/test.php?op=time-scale&scale=' + scale, { method: 'POST' });
@@ -129,6 +143,16 @@ export const boothPrint = {
         const body = await (await get('/api/booth/state.php')).json();
         expect(body.ok, 'booth-printd wrote a state').toBe(true);
         return body.state;
+    },
+    /** The guest print screen is closed (state.php sends no `screen`): a new photo cannot be cut off by its return to the start screen. */
+    screenClosed: async (timeoutMs = 30_000): Promise<void> => {
+        const end = Date.now() + timeoutMs;
+        for (;;) {
+            const body = await (await get('/api/booth/state.php')).json().catch(() => null);
+            if (body?.ok && !body.screen) return;
+            if (Date.now() > end) throw new Error('the guest print screen did not close: ' + JSON.stringify(body?.screen));
+            await new Promise((r) => setTimeout(r, 250));
+        }
     },
     current: async (): Promise<BoothCopy | null> => (await boothPrint.state()).request?.copies.at(-1) ?? null,
     waitFor: async (cond: (s: BoothState) => boolean, what: string, timeoutMs = 60_000): Promise<BoothState> => {

@@ -125,6 +125,32 @@ export async function recordPrintScreen(page: Page): Promise<ScreenEntry[]> {
     return log;
 }
 
+export const LOGIN = { username: 'operator', password: 'test-only-password' };
+
+/** Upstream's login form (username/password). */
+export async function login(page: Page) {
+    await page.goto('/login/');
+    await page.locator('input[name="username"]').fill(LOGIN.username);
+    await page.locator('input[name="password"]').fill(LOGIN.password);
+    await page.locator('[type="submit"], button[name="submit"]').first().click();
+    await page.waitForLoadState('load');
+}
+
+/** Upstream's admin login on for one test, and off again afterwards (the test stack runs without it). */
+export async function withLogin<T>(admin: Page, fn: () => Promise<T>): Promise<T> {
+    await adminSet(admin, { 'login[enabled]': true, 'login[username]': LOGIN.username, 'login[password]': LOGIN.password });
+    try {
+        return await fn();
+    } finally {
+        // The admin page needs the login now, unless its session is still valid.
+        await admin.goto('/login/');
+        if (await admin.locator('input[name="username"]').count()) {
+            await login(admin);
+        }
+        await adminSet(admin, { 'login[enabled]': false });
+    }
+}
+
 /** Set print.max_multi for one test, and back to 1 afterwards (other tests expect no copies dialog). */
 export async function withMaxMulti<T>(admin: Page, n: number, fn: () => Promise<T>): Promise<T> {
     await adminSet(admin, { 'print[max_multi]': n });

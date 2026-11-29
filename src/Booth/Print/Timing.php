@@ -20,10 +20,14 @@ final class Timing
         public readonly float $queryHang = 25.0,
         public readonly float $prepare = 10.0,
         public readonly float $busyNotice = 3.0,
+        public readonly float $backendGone = 35.0,
     ) {
     }
 
-    /** Printer-side limits scaled with the simulated clock; UI times unchanged. */
+    /**
+     * Printer-side limits scaled with the simulated clock; UI times and CUPS'
+     * own kill delay (backendGone) unchanged.
+     */
     public static function scaled(float $scale): self
     {
         return new self(

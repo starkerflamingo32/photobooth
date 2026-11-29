@@ -34,6 +34,7 @@ $boothPrinter = [
     </header>
 
     <div class="bp-banner bp-banner--error" data-bp="offline" hidden>Keine Verbindung zur Booth</div>
+    <div class="bp-banner bp-banner--error" data-bp="fast-return" hidden>Druckstatus unzuverlässig – FAST_RETURN nicht gesetzt</div>
 
     <section class="bp-card" data-bp="current">
         <div class="bp-stage" data-bp="stage">…</div>
@@ -41,6 +42,16 @@ $boothPrinter = [
         <div class="bp-raw" data-bp="raw" hidden></div>
         <div class="bp-hint" data-bp="hint" hidden></div>
         <div class="bp-line" data-bp="queue" hidden>Druckwarteschlange angehalten</div>
+        <div class="bp-actions" data-bp="release" hidden>
+            <button type="button" class="bp-btn" data-bp="release-btn">Warteschlange freigeben</button>
+        </div>
+        <div class="bp-confirm" data-bp="release-confirm" hidden>
+            <p>Warteschlange freigeben? Aufträge, die noch in der Warteschlange stehen, werden gelöscht.</p>
+            <div class="bp-actions">
+                <button type="button" class="bp-btn bp-btn--ok" data-bp="release-yes">Bestätigen</button>
+                <button type="button" class="bp-btn" data-bp="release-no">Abbrechen</button>
+            </div>
+        </div>
         <div class="bp-line" data-bp="query" hidden></div>
         <div class="bp-line bp-muted" data-bp="message" hidden></div>
         <div class="bp-banner" data-bp="decided" hidden></div>

@@ -31,6 +31,10 @@ services:
       nofile: 4096
     environment:
       SIM_TIME_SCALE: ${SIM_TIME_SCALE:-0.1}
+    volumes:
+      # The deployed entrypoint copies cups-files.conf here; the simulator
+      # refreshes the copy whenever it changes the file (NFR-13.4 tests).
+      - cups-files:/run/booth-cups
     healthcheck:
       test: ["CMD", "test", "-f", "/run/sim-ready"]
       interval: 2s
@@ -86,6 +90,10 @@ services:
       BOOTH_PRINT_TIME_SCALE: ${SIM_TIME_SCALE:-0.1}
       # Lets the rig reset booth-printd between tests (api/booth/test.php).
       BOOTH_PRINT_TEST_HOOKS: "1"
+      # As in photobooth-setup's compose.yaml: the cups service's cups-files.conf.
+      BOOTH_PRINT_CUPS_FILES_CONF: /run/booth-cups/cups-files.conf
+    volumes:
+      - cups-files:/run/booth-cups:ro
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/"]
       interval: 3s
@@ -114,4 +122,9 @@ services:
       - ./e2e/lib:/work/lib:ro
       - ./e2e/playwright.config.ts:/work/playwright.config.ts:ro
       - ./scenarios:/work/scenarios:ro
+      # Appendix B / C texts for the wording walks (lib/wording.ts).
+      - ../docs/Functionality/fsd.md:/work/fsd.md:ro
       - ../test-results:/work/test-results
+
+volumes:
+  cups-files:

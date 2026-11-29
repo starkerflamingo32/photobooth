@@ -183,6 +183,123 @@ final class PrintServiceTest extends TestCase
         $used = array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'supplies'));
         $this->assertSame('done', $used[0]['reason'] ?? null);
     }
+    /** FR-6.18: queue stopped, no request, a job left in CUPS → release cancels it, re-enables, logs. */
+    public function testQueueReleaseCancelsLeftJobs(): void
+    {
+        $s = $this->service('Idle');
+        $this->cups->jobs[7] = ['id' => 7, 'state' => CupsClient::JOB_PENDING, 'message' => '', 'reasons' => []];
+        $this->cups->stop('');
+        $s->step(microtime(true));
+        $state = $s->state(microtime(true));
+        $this->assertTrue($state['cups']['queue_stopped']);
+        $this->assertTrue($state['cups']['release']);
+        $this->assertTrue($s->busy());
+        $r = $s->handle(['op' => 'release-queue', 'browser' => 'A'], microtime(true));
+        $this->assertSame(['ok' => true, 'cancelled' => [7]], $r);
+        $this->assertSame(CupsClient::JOB_CANCELED, $this->cups->jobs[7]['state']);
+        $this->assertSame(1, $this->cups->enabled);
+        $this->assertFalse($s->busy());
+        $this->assertFalse($s->state(microtime(true))['cups']['release']);
+        $entry = array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'queue-release'))[0] ?? [];
+        $this->assertSame(['operator', [7], 'A'], [$entry['source'] ?? null, $entry['cancelled'] ?? null, $entry['browser'] ?? null]);
+    }
+
+    /** Step $s for $seconds; the time of the first query result, or null. */
+    private function firstQueryWithin(PrintService $s, float $seconds): ?float
+    {
+        $end = microtime(true) + $seconds;
+        while (microtime(true) < $end) {
+            $s->step(microtime(true));
+            if ($s->state(microtime(true))['query']['last'] !== null) {
+                return microtime(true);
+            }
+            usleep(20_000);
+        }
+        return null;
+    }
+
+    private function gapService(float $backendGone): PrintService
+    {
+        $timing = new Timing(cupsPoll: 0.0, printerPoll: 0.0, queryHang: 5.0, backendGone: $backendGone);
+        return new PrintService($this->cups, new StateStore($this->dir), $timing, ['sh', '-c', 'printf "INFO: Printer state: Idle\n" >&2']);
+    }
+
+    /** FR-9.15: a restart disables the queue under a processing job: no query until T_backend_gone. */
+    public function testNoQueryUntilBackendGoneAfterRestart(): void
+    {
+        $this->cups->jobs[5] = ['id' => 5, 'state' => CupsClient::JOB_PROCESSING, 'message' => '', 'reasons' => []];
+        $this->cups->state = CupsClient::PRINTER_PROCESSING;
+        $s = $this->gapService(0.6);
+        $t0 = microtime(true);
+        $s->boot($t0);
+        $this->assertSame('AWAIT_OPERATOR', $s->state(microtime(true))['request']['copies'][0]['stage']);
+        $first = $this->firstQueryWithin($s, 2.0);
+        $this->assertNotNull($first, 'no query at all');
+        $this->assertGreaterThanOrEqual(0.6, $first - $t0);
+        $wait = array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'query-wait-backend'));
+        $this->assertCount(1, $wait);
+        $this->assertSame([5], $wait[0]['jobs']);
+    }
+
+    /** FR-9.15: a queue stopped from outside while processing (no backend error) waits too; an error stop does not. */
+    public function testNoQueryUntilBackendGoneAfterOutsideStop(): void
+    {
+        $s = $this->gapService(0.6);
+        $r = $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true));
+        $this->assertTrue($r['ok'] ?? false);
+        $end = microtime(true) + 5;
+        while ($this->cups->jobs === [] && microtime(true) < $end) {
+            $s->step(microtime(true));
+            usleep(20_000);
+        }
+        $this->cups->state = CupsClient::PRINTER_PROCESSING;
+        $this->cups->jobs[1]['state'] = CupsClient::JOB_PROCESSING;
+        $s->step(microtime(true));
+        $this->cups->stop('');
+        $this->cups->message = 'Paused';
+        $t0 = microtime(true);
+        $first = $this->firstQueryWithin($s, 2.0);
+        $this->assertNotNull($first, 'no query at all');
+        $this->assertGreaterThanOrEqual(0.6, $first - $t0);
+    }
+
+    public function testErrorStopQueriesAtOnce(): void
+    {
+        $s = $this->gapService(30.0);
+        $this->cups->state = CupsClient::PRINTER_PROCESSING;
+        $t0 = microtime(true);
+        $this->inError($s);
+        $this->assertLessThan(5.0, microtime(true) - $t0);
+        $this->assertSame([], array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'query-wait-backend'));
+    }
+
+    /** FR-6.18: a job that could not be cancelled could still print: no release (R3). */
+    public function testQueueReleaseRefusedWhenCancelFails(): void
+    {
+        $s = $this->service('Idle');
+        $this->cups->jobs[7] = ['id' => 7, 'state' => CupsClient::JOB_PENDING, 'message' => '', 'reasons' => []];
+        $this->cups->stop('');
+        $this->cups->cancelAllFails = true;
+        $s->step(microtime(true));
+        $r = $s->handle(['op' => 'release-queue', 'browser' => 'A'], microtime(true));
+        $this->assertSame(['ok' => false, 'error' => 'cancel failed'], $r);
+        $this->assertSame(0, $this->cups->enabled);
+        $this->assertTrue($s->busy());
+    }
+
+    /** FR-6.18: while a copy waits for a decision the release is refused and logged; FR-6.4 applies. */
+    public function testQueueReleaseRefusedWhileCopyWaits(): void
+    {
+        $s = $this->service('Idle');
+        $this->inError($s);
+        $this->assertFalse($s->state(microtime(true))['cups']['release']);
+        $r = $s->handle(['op' => 'release-queue', 'browser' => 'A'], microtime(true));
+        $this->assertFalse($r['ok']);
+        $this->assertSame(0, $this->cups->enabled);
+        $this->assertSame(CupsClient::JOB_PENDING, $this->cups->jobs[1]['state']);
+        $this->assertCount(1, array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'queue-release-refused'));
+    }
+
     /** A service whose image preparation is the shell script $script ("$1" in, "$2" out). */
     private function imageService(string $script, float $prepare = 10.0): PrintService
     {
@@ -290,7 +407,7 @@ final class FakeCups implements CupsPort
 
     public function unfinishedJobs(): array
     {
-        return array_values($this->jobs);
+        return array_values(array_filter($this->jobs, fn (array $j): bool => $j['state'] < CupsClient::JOB_CANCELED));
     }
 
     public function submit(string $file, array $options): array
@@ -304,6 +421,21 @@ final class FakeCups implements CupsPort
     public function cancel(int $job): bool
     {
         $this->jobs[$job]['state'] = CupsClient::JOB_CANCELED;
+        return true;
+    }
+
+    public bool $cancelAllFails = false;
+
+    public function cancelAll(): bool
+    {
+        if ($this->cancelAllFails) {
+            return false;
+        }
+        foreach ($this->jobs as $id => $j) {
+            if ($j['state'] < CupsClient::JOB_CANCELED) {
+                $this->jobs[$id]['state'] = CupsClient::JOB_CANCELED;
+            }
+        }
         return true;
     }
 

@@ -388,7 +388,8 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-6.17 | Must | A rejected request shall show the guest the busy notice "Drucker beschäftigt – bitte warten, bis der aktuelle Druck fertig ist" (Appendix B) within {{T_ui}} of the press, for {{T_busy_notice}}. `[user]` OD5 (split from FR-6.10 v0.36); duration v0.36 | approved |
 | FR-6.2 | Must | While printing is blocked by a CUPS printer error and no print request is unfinished, taking photos, showing the result and the QR code shall keep working. `[user]` (While a request is unfinished the print screen stays up, FR-7.14.) | approved |
 | FR-6.4 | Must | On an operator decision for a job in `ERROR` or `AWAIT_OPERATOR`, the booth shall first stop any printer status query, then make CUPS match the decision ("Foto ist da": cancel the job if still pending; "Foto fehlt": keep it), then re-enable the queue. `[user]` The same applies to an automatic decision (FR-6.15). | approved |
-| FR-6.11 | Must | Only the booth's reconciliation (FR-6.4) shall re-enable the CUPS queue; no other automatic `cupsenable` shall run. `[derived]` R3 | approved |
+| FR-6.11 | Must | Only the booth's reconciliation (FR-6.4) and the operator's queue release (FR-6.18) shall re-enable the CUPS queue; no other automatic `cupsenable` shall run. `[derived]` R3; release added v0.44 `[user]` | approved |
+| FR-6.18 | Must | **Queue release.** While the queue is stopped and no copy waits for a decision (no request unfinished, e.g. after a booth crash or a stop by another program), the operator shall be able to release the queue from the printer status page (FR-12b.43): the booth stops any printer status query, cancels every job still in the queue (none of them belongs to a request, so none may print later, R3), re-enables the queue and logs the release with the cancelled job IDs (FR-14.1). While a copy waits for a decision, a release shall be refused (FR-6.4 applies). `[user]` 2026-11-28 | approved |
 | FR-6.15 | Must | **Auto-resume.** While the auto-resume switch is on (FR-12b.21) and a copy is in `ERROR` after a CUPS printer error, the booth shall decide by itself from the printer status query, only on clean evidence: (a) *printing* seen, then *Idle*, with no *no answer* period in between → "Foto ist da"; (b) the printer unreachable (power cycle), then *Idle*, *printing* never seen and no *no answer* period since the error → "Foto fehlt"; (c) anything else — a hang or *no answer* in the window, an error still active, *printing* without *Idle*, an unknown state, `AWAIT_OPERATOR` (stall, status unclear, booth restart), `0x0A` (FR-5.18) — the operator decides. An automatic decision goes through FR-6.4, counts as the first decision (FR-12b.18; an operator decision made earlier wins), is logged with source *printer query* (FR-14.1), and is shown on the phone with its reason. With the switch off (manual resume) the query is evidence only and the operator always decides. `[user]` OD13 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
@@ -403,6 +404,8 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-6.2 | Printer error, no request unfinished · guest takes a photo | photo + QR shown | photo flow blocked | integration |
 | FR-6.4 | see §5.4; query running · operator decides | query stopped before `cupsenable` | query and backend on the USB device at once | integration + bench |
 | FR-6.11 | Queue stopped by simulated backend · wait 5 min | queue stays stopped until operator decision | queue re-enabled by anything else | integration |
+| FR-6.18 | Queue stopped, no request, one job left pending in CUPS · operator releases the queue | job cancelled, queue enabled, guests can print again; release logged with the job ID | the left job printed; queue stays stopped | integration |
+| FR-6.18 | `ERROR` `Paper Feed (02)`, copy waits · POST a queue release | refused, logged; queue stays stopped | queue enabled; job cancelled | integration |
 | FR-6.15 | Auto-resume on, `Paper Feed (02)` · simulated query: printing, Idle, no hang | "Foto ist da" applied automatically, job cancelled, queue re-enabled; phone shows "Automatisch entschieden: Foto ist da – Drucker hat gedruckt" | job resent; operator asked | integration |
 | FR-6.15 | Auto-resume on, `Unknown Error (0c)` · query: no answer (power cycle), then Idle, no printing | "Foto fehlt" applied automatically, copy printed once | copy lost; printed twice | integration |
 | FR-6.15 | Auto-resume on · query: printing, 17 s hang, Idle | operator asked | automatic decision | unit |
@@ -565,6 +568,7 @@ Delivers, for the `selphy` queue: whether a job was accepted, each job's state (
 | FR-9.14 | Must | A backend message not in that list shall be delivered to the tracker as *unknown*, with its text, and logged. `[user]` §2.3 (split from FR-9.10 v0.36) | approved |
 | FR-9.7 | Must | While the queue is stopped and a copy is in `ERROR` or `AWAIT_OPERATOR`, shall start the next printer status query {{T_printer_poll}} after the previous one ended (answered, failed or stopped, FR-9.13). `[user]` R14 | approved |
 | FR-9.11 | Must | No printer status query shall run while the queue is enabled, a CUPS backend is attached to the printer, or `cupsenable` runs. `[user]` R14 (split from FR-9.7 v0.36) | approved |
+| FR-9.15 | Must | When the queue stops while a job is processing and no backend error stopped it (the booth's own `cupsdisable` at a restart, FR-5.13, or one run by hand), no printer status query shall start until {{T_backend_gone}} after the stop: CUPS ends that backend with SIGTERM and kills it only after its `JobKillDelay`, and shows no sign of when it has gone. `[derived]` FR-9.11 `[user]` approved 2026-11-28,, R14; CUPS 2.4 probe 2026-11-28 (job `pending`, printer `stopped`/`paused` from the stop on, backend still running) | approved |
 | FR-9.8 | Must | From the printer status query, shall report only: *printing* (any `Feeding Paper` / `Printing …` state), *idle*, *error* (with text), *no answer*; layer names from the query shall not be used. `[derived]` R14 | approved |
 | FR-9.12 | Must | Per held copy, shall report *printed* when *printing* was seen and *idle* followed, and *nothing printed* when *idle* followed without *printing*. `[derived]` R14 (split from FR-9.8 v0.36) | approved |
 | FR-9.9 | Must | A query that hangs or fails (e.g. `libusb error -7`) shall be reported as *no answer*, never as a printer error. `[code]` R14 | approved |
@@ -582,6 +586,7 @@ Delivers, for the `selphy` queue: whether a job was accepted, each job's state (
 | FR-9.14 | Simulated backend emits `Printing BLACK` (not in the list) | delivered as *unknown* with its text, logged; stage unchanged | message dropped; mapped to a stage | unit |
 | FR-9.11 | Queue enabled, print running | no printer status query runs | query while the backend is attached | integration |
 | FR-9.11 | Queue stopped, query running · operator decides | query stopped before `cupsenable` runs; none after it | query during or after `cupsenable` | integration |
+| FR-9.15 | Simulated print running (FAST_RETURN=0) · restart booth-printd | first printer status query ≥ T_backend_gone after the restart's `cupsdisable`; none while the backend is attached | query while the killed backend is still attached | integration |
 | FR-9.7 | Queue stopped by an error | each query starts T_printer_poll ± 10 % after the previous one ended | gap outside 0.9–1.1 s; no query | integration |
 | FR-9.8 | Simulated query: `Printing MAGENTA` | *printing* reported | layer name reported or shown | unit |
 | FR-9.12 | Simulated query: Feeding, Printing, Idle | *printed* reported | *nothing printed* | unit |
@@ -612,7 +617,7 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.3 | Must | Shall show the current stage and copy k of N. `[user]` | approved |
 | FR-12b.26 | Must | During a CUPS error, shall show the full CUPS error text with the Appendix B guest text and staff hint. `[user]` (split from FR-12b.3 v0.36) | approved |
 | FR-12b.27 | Must | Shall show the last backend message. `[user]` (split from FR-12b.3 v0.36) | approved |
-| FR-12b.28 | Must | Shall show the evidence of FR-5.14 with timestamps, including the printer status query results and *no answer* periods. `[user]` (split from FR-12b.3 v0.36) | approved |
+| FR-12b.28 | Must | Shall show the evidence of FR-5.14 with timestamps, including the printer status query results and *no answer* periods; consecutive equal query results shall be shown as one entry with the time of the first and the last. `[user]` (split from FR-12b.3 v0.36; grouping v0.44) | approved |
 | FR-12b.29 | Must | Shall show whether the CUPS queue is stopped. `[user]` (split from FR-12b.3 v0.36) | approved |
 | FR-12b.4 | Must | While a copy is in `ERROR` or `AWAIT_OPERATOR`, shall offer "Foto ist da" and "Foto fehlt" (for `0x0A` only "Behoben – nochmal drucken", FR-5.18). `[user]` | approved |
 | FR-12b.25 | Must | A decision shall be sent only after a second confirmation step naming the copy ("Kopie 2 von 3: Foto ist da – bestätigen?"). `[user]` (split from FR-12b.4 v0.36) | approved |
@@ -631,6 +636,7 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.12 | Must | Shall not offer actions beyond those in this section (no cancelling jobs, no re-enabling the queue directly, FR-6.11). `[derived]` R3 | approved |
 | FR-12b.20 | Must | The printer status page shall also be usable on the booth laptop itself, reached the same way as on the phone (admin login → menu → "Drucker"), with the same content, decisions and confirmation step; no hidden gesture or separate staff screen. `[user]` OD12 | approved |
 | FR-12b.19 | Should | Shall show a warning when the startup check finds `FAST_RETURN=0` missing (NFR-13.4): "Druckstatus unzuverlässig – FAST_RETURN nicht gesetzt". `[derived]` R2 | approved |
+| FR-12b.43 | Must | While a queue release is possible (FR-6.18) the printer status page shall offer "Warteschlange freigeben" with the stopped-queue line (FR-12b.29); the release is sent only after a confirmation (as FR-12b.25). `[user]` 2026-11-28 | approved |
 | FR-12b.21 | Must | The printer status page shall have a switch "Automatisch fortsetzen" (auto-resume, FR-6.15) on / off (manual resume), on by default. `[user]` OD13 | approved |
 | FR-12b.36 | Must | The switch setting shall survive a booth restart. `[user]` OD13 (split from FR-12b.21 v0.36) | approved |
 | FR-12b.37 | Must | A change of the switch shall apply from the next decision; when it is switched on, a copy already waiting shall be evaluated again. `[user]` OD13 (split from FR-12b.21 v0.36) | approved |
@@ -654,6 +660,7 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.26 | `ERROR` `Paper Feed (02)`, paper count 5 | raw "Paper Feed (02)", "Papiereinzug gestört" and its staff hint | raw text, guest text or hint missing | integration |
 | FR-12b.27 | `LAYER_3` | "Printing CYAN" shown as last backend message | missing; an older message | integration |
 | FR-12b.28 | `ERROR` · simulated query: printing, 17 s hang, Idle | each result with its time, the *no answer* period with start and end | entry or time missing | integration |
+| FR-12b.28 | `ERROR` · the same query result many times in a row | one entry "hh:mm:ss–hh:mm:ss" with that result; no two neighbouring entries alike | one entry per query | integration |
 | FR-12b.29 | `ERROR`, queue stopped; then queue re-enabled after a decision | "Druckwarteschlange angehalten", then gone | stopped queue not shown; shown after re-enable | integration |
 | FR-12b.4 | `ERROR` `Paper Feed (02)` / `ERROR` after `0x0A` | "Foto ist da" and "Foto fehlt" / only "Behoben – nochmal drucken" | other decisions offered | integration |
 | FR-12b.4 | `LAYER_2` · open page | no decisions offered | decisions offered | integration |
@@ -668,6 +675,7 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.12 | Any state | no cancel / enable buttons | queue re-enabled from the web UI | integration |
 | FR-12b.20 | Booth browser, `ERROR`, Wi-Fi off · admin login on the laptop → menu → "Drucker" → "Foto ist da", confirm | decision applied; queue re-enabled; guest print screen continues afterwards | page needs the phone; decision refused | e2e |
 | FR-12b.21 | Fresh install · open printer status page | switch shown, on | switch missing; off | integration |
+| FR-12b.43 | Queue stopped, no request · tap "Warteschlange freigeben", then cancel; then confirm | nothing sent on the tap or the cancel; released after confirming, button gone | release on the first tap; button while a copy waits | integration |
 | FR-12b.36 | Switch auto-resume off on the phone · restart booth | still off; next error waits for the operator | reset to on; automatic decision | integration |
 | FR-12b.37 | Switch off, copy waiting in `ERROR` with clean *printed* evidence · switch on | copy decided "Foto ist da" automatically | copy left waiting | integration |
 | FR-12b.38 | Switch off on phone A, on on phone B | two log entries with time and browser | change not logged; browser missing | integration |
@@ -706,7 +714,7 @@ Configured, not owned: the `selphy` queue (photobooth-setup `native/setup-printe
 | NFR-13.1 | Must | The queue options set by Docker (`cups/entrypoint.sh`) and by the native install (`setup-printer.sh`) shall be identical. `[code]` | approved |
 | NFR-13.2 | Must | The Gutenprint backend shall run with `FAST_RETURN=0` (`SetEnv FAST_RETURN 0` in `cups-files.conf`, §4.3), so it stays attached for the whole print and reports stages and errors during it. `[derived]` R2 | approved (B-Q1: 4 clean prints, §17.3.2; R7) |
 | NFR-13.3 | Must | Printing and the print screen shall keep working when the booth router or its Wi-Fi is down; only the operator web UI on the phone is lost (fallback: FR-12b.20). `[derived]` R10 | approved |
-| NFR-13.4 | Should | At startup the booth shall check that `cups-files.conf` sets `FAST_RETURN 0` and log a warning otherwise (FR-12b.19). `[derived]` R2 | approved |
+| NFR-13.4 | Should | At startup the booth shall check that `cups-files.conf` sets `FAST_RETURN 0` and log a warning otherwise (FR-12b.19). `[derived]` R2. Read on the laptop through the fixed command line of NFR-15.4; in Docker, where CUPS runs in its own container, from the copy its entrypoint leaves on a volume shared read-only with the photobooth container (v0.44) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -743,7 +751,7 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.2 | Must | The operator web UI shall require the upstream admin login (FR-12b.2), also from the booth Wi-Fi. A localhost exception for the booth laptop itself (`protect.localhost_admin` off) is allowed, as for the admin panel. `[derived]` R11 | approved |
 | NFR-15.6 | Must | At events, `login.enabled` and admin protection (`protect.admin`) shall be on. `[derived]` R11 (split from NFR-15.2 v0.36) | approved |
 | NFR-15.3 | Must | The operator web UI shall not be reachable from the internet (no port forwarding, not exposed through the public photo/QR host). `[derived]` | approved |
-| NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup installs. `[user]` R14; queue lines 2026-11-28 | approved |
+| NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`, `cancel -a selphy`, `cat /etc/cups/cups-files.conf`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup installs. `[user]` R14; queue lines 2026-11-28; `cancel -a selphy` v0.44 `[derived]` FR-6.18 (cancelling another user's job is an admin operation); `cat /etc/cups/cups-files.conf` v0.44 `[derived]` NFR-13.4 (the file is root:lp 0640) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1013,6 +1021,7 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_cups_poll` | max delay for a CUPS error or backend message to reach the tracker | **2 s** `[user]`. B-1 and P-1: messages and errors within ~1.5 s at a ~1.3 s poll |
 | `T_printer_poll` | pause from the end of one printer status query to the start of the next, while the queue is stopped | **1 s ± 10 %** `[user]` (as in P-1; tolerance v0.35) |
 | `T_query_hang` | a printer status query running longer than this is stopped and retried | **25 s** `[user]` (B-1 hangs 18.0–18.1 s, 3×; P-1 ~17 s) |
+| `T_backend_gone` | after a stop that ends a running backend (FR-9.15), the time until no backend can be attached any more | **35 s** `[derived]` CUPS `JobKillDelay` default 30 s + 5 s; `[user]` approved 2026-11-28 |
 | `T_prepare` | max time to prepare a copy's print image (§8b) before falling back (FR-8b.4) | **10 s** `[user]` (B-1: 2.6 s on the booth laptop) |
 | `T_selfprint_wait` | how long the wait prompt suggests waiting before "Foto fehlt" (FR-12b.40) | **20 s** `[user]` 2026-11-28 (B-1: first pass 16 s after a paper fix, 8 s after an ink fix) |
 | `T_ui` | max delay from event to screen (booth screen and operator web UI), and for print buttons to change state | **2 s** `[user]` |
@@ -1081,6 +1090,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Decided in another browser (FR-12b.18) | Bereits entschieden: Foto ist da / Foto fehlt |
 | Connection lost | Keine Verbindung zur Booth |
 | Queue stopped | Druckwarteschlange angehalten |
+| Queue release (FR-12b.43) v0.44, approved 2026-11-28 | Warteschlange freigeben · Warteschlange freigeben? Aufträge, die noch in der Warteschlange stehen, werden gelöscht. · Bestätigen · Abbrechen |
 | Printer query: printed (FR-5.14) | Drucker hat gedruckt (hh:mm:ss) |
 | Printer query: idle, nothing printed | Drucker meldet keinen Druck – Foto vermutlich verloren |
 | Printer query: printing | Drucker druckt gerade … |
@@ -1094,7 +1104,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Page and sections v0.42, approved 2026-11-28 | Drucker · Menü · Druckerabfragen · Aufträge seit dem Start |
 | No request v0.42, approved 2026-11-28 | Kein Druckauftrag |
 | Last backend message (FR-12b.27) v0.42, approved 2026-11-28 | Letzte Druckermeldung: *(text)* |
-| Evidence entries (FR-12b.28) v0.42, approved 2026-11-28 | hh:mm:ss Drucker druckt · hh:mm:ss Drucker bereit (Idle) · hh:mm:ss Druckerfehler: *(text)* · Drucker antwortet nicht hh:mm:ss–hh:mm:ss |
+| Evidence entries (FR-12b.28) v0.42, approved 2026-11-28; repeats grouped v0.44, approved 2026-11-28 | hh:mm:ss Drucker druckt · hh:mm:ss Drucker bereit (Idle) · hh:mm:ss Druckerfehler: *(text)* · Drucker antwortet nicht hh:mm:ss–hh:mm:ss · hh:mm:ss–hh:mm:ss Drucker druckt · hh:mm:ss–hh:mm:ss Drucker bereit (Idle) · hh:mm:ss–hh:mm:ss Druckerfehler: *(text)* |
 | Confirmation buttons; "Behoben" confirmation v0.42, approved 2026-11-28 | Bestätigen · Abbrechen; Kopie k von N: Behoben – nochmal drucken? |
 | Decision applied from this page v0.42, approved 2026-11-28 | Entschieden: Foto ist da / Foto fehlt |
 | Request list (FR-12b.10) v0.42, approved 2026-11-28 | hh:mm:ss *(photo)*: N bestellt · P gedruckt · F fehlgeschlagen *(· läuft / · abgebrochen)*; hh:mm:ss Kopie k: Foto fehlt (Bedienung / automatisch); Noch keine |
@@ -1110,7 +1120,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.43
+fsd_version: 0.44
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1250,6 +1260,12 @@ change_history:
       FR-12b.2 access follows upstream's admin panel rule (login required only while upstream's login is enabled)
   - 2026-11-28 v0.43: Appendix C texts of the counter section, entry and "Blatt verbraucht?" detail, and the
       singular "noch 1 Druck" in the FR-8.2 ink warning; proposed (increment 4) and approved [user]
+  - 2026-11-28 v0.44: queue release when the queue is stopped and no copy waits (after a crash): FR-6.18,
+      FR-12b.43, FR-6.11 allows it [user]; Appendix C texts approved;
+      NFR-15.4 adds `cancel -a selphy` (needed by FR-6.18); FR-9.15 + T_backend_gone: no query until a
+      backend ended by a stop has gone; NFR-15.4 adds `cat /etc/cups/cups-files.conf` and NFR-13.4
+      says where the check reads the file (laptop: that line; Docker: the cups service's copy on a shared volume);
+      FR-12b.28 groups repeated query results; all v0.44 changes approved [user] 2026-11-28
 superseded_requirements:
   # v0.30
   - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24

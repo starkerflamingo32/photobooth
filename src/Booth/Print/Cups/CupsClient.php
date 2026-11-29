@@ -136,6 +136,15 @@ final class CupsClient implements CupsPort
         return Process::run(['cancel', $this->queue . '-' . $job])['exit'] === 0;
     }
 
+    /**
+     * `cancel -a <queue>` (IPP Cancel-Jobs, an admin operation): also jobs
+     * other users left, e.g. one sent with lp from a terminal (FR-6.18).
+     */
+    public function cancelAll(): bool
+    {
+        return Process::run(array_merge($this->adminPrefix, ['/usr/bin/cancel', '-a', $this->queue]))['exit'] === 0;
+    }
+
     public function enable(): bool
     {
         return Process::run(array_merge($this->adminPrefix, ['/usr/sbin/cupsenable', $this->queue]))['exit'] === 0;

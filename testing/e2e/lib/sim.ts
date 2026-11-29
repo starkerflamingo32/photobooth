@@ -13,7 +13,7 @@ export type BackendRun = {
     fast_return: boolean;
     fast_return_env: string | null;
     exit: number | string | null;
-    messages: { time: string; line: string }[];
+    messages: { t: number; time: string; line: string }[];
 };
 export type SimState = {
     state: 'idle' | 'feeding' | 'printing' | 'error';
@@ -24,7 +24,7 @@ export type SimState = {
     outputs: { cups_job: number; time: string }[];
     duplicates: number[];
     backend_runs: BackendRun[];
-    queries: { time: string; result: string; state?: string; queue_enabled: boolean }[];
+    queries: { t: number; time: string; result: string; state?: string; queue_enabled: boolean }[];
     violations: { time: string; what: string }[];
 };
 
@@ -64,8 +64,19 @@ export const sim = {
     cupsStatus: () => call('GET', '/cups/status'),
     errorLog: (): Promise<string> => call('GET', '/cups/error_log'),
     lp: () => call('POST', '/cups/lp', {}),
+    disable: () => call('POST', '/cups/disable', {}),
+    reject: () => call('POST', '/cups/reject', {}),
+    accept: () => call('POST', '/cups/accept', {}),
+    /** Submit a job with this file content (e.g. a broken image: the filters fail). */
+    lpBytes: async (data: Buffer) => {
+        const res = await fetch(`${SIM_URL}/cups/lp`, { method: 'POST', body: data, headers: { 'Content-Type': 'image/jpeg' } });
+        expect(res.status, 'simulator lp').toBe(200);
+        return res.json();
+    },
     enable: () => call('POST', '/cups/enable', {}),
     cancel: (job?: number) => call('POST', '/cups/cancel', job ? { job } : {}),
+    /** T-9-c only: the queue's printer-error-policy until the next reset (deployed: retry-job). */
+    setErrorPolicy: (policy: 'abort-job' | 'retry-job') => call('POST', '/cups/error-policy', { policy }),
     setFastReturn: (value: number | null) => call('POST', '/cups/fast-return', { value }),
     query: () => call('GET', '/query?caller=runner'),
     /** A camera-like JPEG of the given size (T-8b-a). */

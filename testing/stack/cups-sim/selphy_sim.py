@@ -30,6 +30,7 @@ Usage:
 import hashlib
 import json
 import os
+import shutil
 import socket
 import subprocess
 import sys
@@ -72,6 +73,13 @@ ERRORS = {
     "0b": "Paper jam",
     "0c": "Unknown Error",
 }
+
+
+def code_text(code):
+    """Gutenprint's text for a SELPHY error code; codes it has no name for are "Unknown Error"."""
+    return ERRORS.get(code, "Unknown Error")
+
+
 # Errors the printer recovers from by itself once the cause is fixed: it prints
 # the held photo without a button press (P-1/B-1, A4). The others need a power
 # cycle, which loses the held photo (0c seen in P-1; 0b from the owner, A4).
@@ -290,7 +298,9 @@ class Printer:
         self.error = code
         self.error_state_text = state_text
         self.layer = None
-        self.log_event("error", cups_job=job["cups_job"], code=code, text=ERRORS[code])
+        self.log_event(
+            "error", cups_job=job["cups_job"], code=code, text=code_text(code)
+        )
         if code == "0a":
             # Incorrect media: the backend cancels the job; nothing printed,
             # the printer drops it (R9, inferred from the code).
@@ -536,7 +546,7 @@ class Printer:
                         state_text = "Printing " + nxt
                         self.hang_pending_wrong_layer = False
                     error_text = (
-                        ERRORS[self.error]
+                        code_text(self.error)
                         if self.state == "error" and self.error
                         else None
                     )
@@ -580,7 +590,7 @@ class Printer:
                 "state": self.state,
                 "state_line": self.state_line(),
                 "error": self.error
-                and {"code": self.error, "text": ERRORS[self.error]},
+                and {"code": self.error, "text": code_text(self.error)},
                 "held": self.held and {"cups_job": self.held["cups_job"]},
                 "physical": {
                     "tray": self.tray,
@@ -646,7 +656,7 @@ def backend_session(conn):
         run["run"] = len(p.backend_runs)
 
     def emit(line):
-        run["messages"].append({"time": iso(now()), "line": line})
+        run["messages"].append({"t": now(), "time": iso(now()), "line": line})
         f.write(json.dumps({"line": line}) + "\n")
         f.flush()
 
@@ -690,7 +700,7 @@ def backend_session(conn):
                     return
                 if p.state == "error":
                     code = p.error
-                    emit("ERROR: Printer error: %s (%s)" % (ERRORS[code], code))
+                    emit("ERROR: Printer error: %s (%s)" % (code_text(code), code))
                     if code in MEDIA_EMPTY:
                         emit("STATE: +media-empty")
                     emit("STATE: -connecting-to-device")
@@ -723,7 +733,7 @@ def backend_session(conn):
                 finish(CUPS_BACKEND_OK)
                 return
             if state == "error" and (mine or err == "0a"):
-                emit("ERROR: Printer error: %s (%s)" % (ERRORS[err], err))
+                emit("ERROR: Printer error: %s (%s)" % (code_text(err), err))
                 if err in MEDIA_EMPTY:
                     emit("STATE: +media-empty")
                 emit("STATE: -connecting-to-device")
@@ -919,7 +929,17 @@ def cupsfilter_check(png, options):
 
 
 FILES_CONF = "/etc/cups/cups-files.conf"
+# booth-printd's copy (shared volume), as the deployed entrypoint writes it.
+FILES_CONF_COPY = "/run/booth-cups/cups-files.conf"
 DEPLOYED_FILES_CONF = None  # read at daemon start
+ERROR_POLICY_CHANGED = False  # set by /cups/error-policy, undone by /reset
+
+
+def mirror_files_conf():
+    """Refresh booth-printd's copy of cups-files.conf after a change."""
+    if os.path.isdir(os.path.dirname(FILES_CONF_COPY)):
+        shutil.copyfile(FILES_CONF, FILES_CONF_COPY)
+        os.chmod(FILES_CONF_COPY, 0o644)
 
 
 def reload_cupsd():
@@ -1032,7 +1052,23 @@ class Handler(BaseHTTPRequestHandler):
                     if fh.read() != DEPLOYED_FILES_CONF:
                         with open(FILES_CONF, "w", encoding="utf-8") as w:
                             w.write(DEPLOYED_FILES_CONF)
+                        mirror_files_conf()
                         out.append(reload_cupsd())
+                global ERROR_POLICY_CHANGED
+                if ERROR_POLICY_CHANGED:
+                    # Back to the deployed queue option (cups/entrypoint.sh).
+                    out.append(
+                        run_cmd(
+                            [
+                                "lpadmin",
+                                "-p",
+                                QUEUE,
+                                "-o",
+                                "printer-error-policy=retry-job",
+                            ]
+                        )
+                    )
+                    ERROR_POLICY_CHANGED = False
                 out += [
                     run_cmd(["cancel", "-a", "-x", QUEUE]),
                     run_cmd(["cupsenable", QUEUE]),
@@ -1078,9 +1114,28 @@ class Handler(BaseHTTPRequestHandler):
                     lines.append("SetEnv FAST_RETURN %d" % int(req["value"]))
                 with open(conf, "w", encoding="utf-8") as fh:
                     fh.write("\n".join(lines) + "\n")
+                mirror_files_conf()
                 hup = reload_cupsd()
                 return self._json(
                     200, {"ok": hup["exit"] == 0, "value": req.get("value")}
+                )
+            if url.path == "/cups/error-policy":
+                # T-9-c only: the deployed retry-job never aborts a job (a
+                # broken file stays processing-stopped), abort-job does.
+                # The next reset restores retry-job.
+                req = json.loads(body or b"{}")
+                ERROR_POLICY_CHANGED = True
+                return self._json(
+                    200,
+                    run_cmd(
+                        [
+                            "lpadmin",
+                            "-p",
+                            QUEUE,
+                            "-o",
+                            "printer-error-policy=%s" % req["policy"],
+                        ]
+                    ),
                 )
             if url.path in (
                 "/cups/enable",

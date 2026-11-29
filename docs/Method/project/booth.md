@@ -30,7 +30,7 @@ owner 2026-11-28). Namespace `Photobooth\Booth\Print`, directory `src/Booth/Prin
 
 | Path | FSD | Role |
 |---|---|---|
-| `Cups/` | §9 | CUPS status interface: job, queue and printer state through `ipptool` (IPP `Get-Jobs`, `Get-Job-Attributes`, `Get-Printer-Attributes`); job submission with `lp`; `cupsenable` / `cancel` for reconciliation only. |
+| `Cups/` | §9 | CUPS status interface: job, queue and printer state through `ipptool` (IPP `Get-Jobs`, `Get-Job-Attributes`, `Get-Printer-Attributes`); job submission with `lp`; `cupsenable` / `cancel` for reconciliation only; `cancel -a` for the operator's queue release (FR-6.18). `FastReturnCheck`: the startup check of `cups-files.conf` (NFR-13.4), from `BOOTH_PRINT_CUPS_FILES_CONF` (Docker: the cups service's copy on the shared volume) or through `sudo -n cat /etc/cups/cups-files.conf` on the laptop. |
 | `Query/` | §9 | Printer status query: runs the fixed `sudo` command line, stops it after `T_query_hang`, classifies each answer (*printing* / *idle* / *error* / *no answer*). |
 | `Tracker/` | §5 | The job state model of §5.2 as a pure state machine: events in, state and log entries out, time from an injected clock. No I/O. |
 | `Gate/` | §6 | Busy Gate decision and reconciliation (FR-6.4), auto-resume (FR-6.15). |
@@ -110,3 +110,37 @@ testing/run.sh test e2e
 - The event laptop is reached over SSH with a key from the development VM; `sudo` there needs a password, so
   root steps are run by the booth owner on the laptop.
 - No credential, Wi-Fi password or event photo is ever committed or uploaded as a test artifact.
+
+## CUPS behaviour the print stack relies on
+
+Found on CUPS 2.4 in the virtual test setup, 2026-11-28 (probes against the deployed CUPS image); the requirements
+they led to are named.
+
+- **Stopping a queue under a running print** (`cupsdisable`, IPP Pause-Printer) ends the job's backend with
+  SIGTERM and kills it only after `JobKillDelay` (default 30 s). From the stop on, IPP shows the job `pending`
+  (reason `job-printing`) and the printer `stopped`/`paused`; nothing tells when the backend has gone. Hence
+  FR-9.15 / `T_backend_gone` 35 s: no printer status query until then.
+- **Cancelling a job another user sent** (e.g. `lp` from a terminal as root) is refused for the web server user
+  ("Unauthorized"). `cancel -a selphy` sends IPP Cancel-Jobs, an admin operation: on the laptop a fixed sudo line
+  (NFR-15.4), in Docker allowed from the stack network in photobooth-setup's `cupsd.conf` (FR-6.18 queue release).
+- **A file the filters cannot read** stops the job (`processing-stopped`, reason `job-completed-with-errors`,
+  "The print file could not be opened") whatever the queue's error policy; it never reaches `aborted`.
+- **`printer-error-policy=retry-job`** (deployed) never aborts a job. `aborted` comes from a backend failure under
+  `abort-job` (in the simulator: printer unplugged mid-print); T-9-c switches the policy for that one test only.
+- **`cups-files.conf`** is root:lp 0640, so the web server user cannot read it: the FAST_RETURN startup check
+  (NFR-13.4) reads it through a fixed sudo line on the laptop, and in Docker from the copy the cups container's
+  entrypoint leaves on the shared `cups-files` volume (`BOOTH_PRINT_CUPS_FILES_CONF`).
+- **Incorrect media (0a)** arrives in two steps: the backend's `Printer error: Incorrect media for job (0a)` line
+  first gives an ordinary printer ERROR; only when CUPS reports the job cancelled does the tracker mark the copy
+  as a media mismatch (FR-5.18). Tests wait for `media_mismatch`, not for the first ERROR. The mismatch is logged
+  with the cancelled job's number before the copy drops it (FR-14.1).
+
+## Guest print screen behaviour
+
+- When the print screen closes, `booth-print.js` returns to the start screen with a page reload
+  (`?refresh=1`, FR-7.22). A booth page loaded while "Fertig" still shows learns of the screen only at its first
+  state poll (≤ 500 ms): a photo started in that gap is cut off by the reload. A guest cannot hit this while the
+  screen is open (it blocks input, FR-7.14); tests that open the booth right after a print wait for
+  `boothPrint.screenClosed()` first.
+- The staff label "Für das Personal:" is CSS generated content (`.bp-hint::before`, `.bp-notice::before`), not
+  element text: text walks (T-7-q) check it in the page's style rules.

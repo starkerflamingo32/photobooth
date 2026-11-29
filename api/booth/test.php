@@ -3,7 +3,10 @@
 // Test stack only: resets booth-printd between tests (?op=reset), restarts it
 // (?op=restart) and sets test settings (?op=prepare-delay&s=3, ?op=time-scale&scale=1, ?op=image-delay&s=12,
 // ?op=image-unreadable); ?op=print-image returns the current request's prepared print image, ?op=prepare
-// (body: a JPEG) prepares the posted photo and returns the PNG, job options in X-Booth-Options (T-8b-a).
+// (body: a JPEG) prepares the posted photo and returns the PNG, job options in X-Booth-Options (T-8b-a);
+// ?op=cups-job&job=N returns that CUPS job as booth-printd's CUPS interface reports it (T-9-c, T-9-f).
+// ?op=age-sessions&h=24 makes every PHP session file h hours older and runs the session GC once, as if
+// that much time had passed on the server (T-12b-d); the browser's cookie is aged by the test itself.
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -22,7 +25,10 @@ $ops = [
     'image-unreadable' => ['op' => 'test-set', 'image_unreadable' => true],
     'print-image' => ['op' => 'test-print-image'],
     'prepare' => ['op' => 'test-prepare'],
+    'cups-job' => ['op' => 'test-cups-job', 'job' => (int) ($_GET['job'] ?? 0)],
     'time-scale' => ['op' => 'test-set', 'time_scale' => (float) ($_GET['scale'] ?? 1)],
+    // Done here, not in booth-printd; test-set only asks whether the test hooks are on.
+    'age-sessions' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -55,6 +61,22 @@ if ($op === 'print-image' && ($r['ok'] ?? false) && is_string($r['file'] ?? null
     header('Content-Type: image/png');
     readfile($r['file']);
     exit;
+}
+if ($op === 'age-sessions' && ($r['ok'] ?? false)) {
+    // lib/boot.php sets upstream's session path and lifetime (48 h) and starts a session.
+    require_once '../../lib/boot.php';
+    $hours = max(0.0, min(240.0, (float) ($_GET['h'] ?? 0)));
+    clearstatcache();
+    $files = glob(session_save_path() . '/sess_*') ?: [];
+    $aged = 0;
+    foreach ($files as $f) {
+        $m = filemtime($f);
+        if ($m !== false && touch($f, (int) ($m - $hours * 3600))) {
+            $aged++;
+        }
+    }
+    $collected = session_gc();
+    $r = ['ok' => true, 'aged' => $aged, 'collected' => $collected === false ? null : $collected, 'max_lifetime' => (int) ini_get('session.gc_maxlifetime')];
 }
 http_response_code(($r['ok'] ?? false) ? 200 : 404);
 echo json_encode($r);

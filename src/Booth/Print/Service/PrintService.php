@@ -7,6 +7,7 @@ namespace Photobooth\Booth\Print\Service;
 use Photobooth\Booth\Print\Cups\BackendMessage;
 use Photobooth\Booth\Print\Cups\CupsClient;
 use Photobooth\Booth\Print\Cups\CupsPort;
+use Photobooth\Booth\Print\Cups\FastReturnCheck;
 use Photobooth\Booth\Print\Image\PrintImage;
 use Photobooth\Booth\Print\Query\HeldCopyEvidence;
 use Photobooth\Booth\Print\Query\QueryResult;
@@ -31,6 +32,10 @@ final class PrintService
     private bool $queueStopped = false;
     /** The booth itself stopped the queue (restart hold, FR-5.13): not a printer error. */
     private bool $heldByBooth = false;
+    /** FR-9.15: no printer status query before this time (a stopped backend may still be attached). */
+    private float $queryNotBefore = 0.0;
+    /** NFR-13.4: result of the startup check (FastReturnCheck::OK / MISSING / UNREADABLE), null when not checked. */
+    private ?string $fastReturn = null;
     private bool $accepting = true;
     private int $printerState = 0;
     private string $printerMessage = '';
@@ -53,6 +58,7 @@ final class PrintService
     private ?string $evidenceFor = null;
     private ?Process $query = null;
     private float $queryEndedAt = 0.0;
+    private float $queryStartedAt = 0.0;
     private ?QueryResult $lastQuery = null;
     /** @var list<array<string, mixed>> requests since the service started (FR-12b.10) */
     private array $history = [];
@@ -77,6 +83,7 @@ final class PrintService
         private Timing $timing,
         private readonly array $queryCommand,
         private readonly ?array $imageCommand = null,
+        private readonly ?FastReturnCheck $fastReturnCheck = null,
     ) {
         $this->baseTiming = $timing;
         $this->tracker = new Tracker($timing);
@@ -112,6 +119,7 @@ final class PrintService
             $timing,
             self::defaultQueryCommand(),
             self::defaultImageCommand(),
+            new FastReturnCheck(getenv('BOOTH_PRINT_CUPS_FILES_CONF') ?: null, self::adminPrefix()),
         );
     }
 
@@ -130,8 +138,14 @@ final class PrintService
             $this->printFile = $saved['print_file'] ?? null;
         }
         $unfinished = [];
+        $processing = [];
         try {
-            $unfinished = array_map(fn (array $j) => $j['id'], $this->cups->unfinishedJobs());
+            foreach ($this->cups->unfinishedJobs() as $j) {
+                $unfinished[] = $j['id'];
+                if ($j['state'] === CupsClient::JOB_PROCESSING) {
+                    $processing[] = $j['id'];
+                }
+            }
         } catch (\Throwable $e) {
             $this->note($now, 'cups-unreachable', ['error' => $e->getMessage()]);
         }
@@ -142,6 +156,15 @@ final class PrintService
             $ok = $this->cups->disable();
             $this->heldByBooth = $ok;
             $this->note($now, 'queue-disabled', ['reason' => 'restart', 'ok' => $ok, 'jobs' => $unfinished]);
+            if ($processing !== []) {
+                $this->backendMayRun($now, 'restart', $processing);
+            }
+        }
+        if ($this->fastReturnCheck !== null) {
+            // NFR-13.4, FR-12b.19: checked once per start.
+            $check = $this->fastReturnCheck->run();
+            $this->fastReturn = $check['result'];
+            $this->note($now, 'fast-return-check', $check + ($check['result'] !== FastReturnCheck::OK ? ['level' => 'warning'] : []));
         }
         $this->note($now, 'service-start', ['auto_resume' => $this->autoResume]);
         $this->flush($now);
@@ -209,6 +232,7 @@ final class PrintService
             'print' => $this->opPrint($req, $now),
             'decide' => $this->opDecide($req, $now),
             'set-auto-resume' => $this->opAutoResume($req, $now),
+            'release-queue' => $this->opReleaseQueue($req, $now),
             'set-supply' => $this->opSetSupply($req, $now),
             'sheet' => $this->opSheet($req, $now),
             'state' => ['ok' => true, 'state' => $this->state($now)],
@@ -220,6 +244,10 @@ final class PrintService
                 ? ['ok' => $this->image?->ok() ?? false, 'file' => $this->image?->target, 'source' => $this->image?->source]
                 : ['ok' => false, 'error' => 'test hooks off'],
             'test-prepare' => $this->opTestPrepare($req, $now),
+            // Test stack only: a CUPS job as booth-printd's CUPS interface reports it (T-9-c, T-9-f).
+            'test-cups-job' => getenv('BOOTH_PRINT_TEST_HOOKS') === '1'
+                ? ['ok' => true, 'job' => $this->cups->job((int) ($req['job'] ?? 0))]
+                : ['ok' => false, 'error' => 'test hooks off'],
             'test-log' => getenv('BOOTH_PRINT_TEST_HOOKS') === '1' ? ['ok' => true, 'log' => $this->store->tailLog(2000)] : ['ok' => false, 'error' => 'test hooks off'],
             default => ['ok' => false, 'error' => 'unknown op'],
         };
@@ -323,6 +351,54 @@ final class PrintService
             'browser' => $req['browser'] ?? null,
         ]);
         return ['ok' => true];
+    }
+
+    /** FR-6.18: the queue is stopped and no copy waits for a decision (no request unfinished). */
+    private function canReleaseQueue(): bool
+    {
+        $r = $this->tracker->request;
+        return $this->queueStopped && ($r === null || !$r->isUnfinished());
+    }
+
+    /**
+     * FR-6.18: the operator releases a queue nothing else would re-enable:
+     * stop the query, cancel every job left in it (none belongs to a request,
+     * so none may print later, R3), re-enable, log.
+     *
+     * @param array<string, mixed> $req
+     * @return array<string, mixed>
+     */
+    private function opReleaseQueue(array $req, float $now): array
+    {
+        $browser = $req['browser'] ?? null;
+        if (!$this->canReleaseQueue()) {
+            $reason = $this->queueStopped ? 'a copy waits for a decision' : 'queue not stopped';
+            $this->note($now, 'queue-release-refused', ['reason' => $reason, 'browser' => $browser]);
+            return ['ok' => false, 'error' => $reason];
+        }
+        $this->stopQuery($now, 'queue release');
+        try {
+            $before = array_map(fn (array $j): int => $j['id'], $this->cups->unfinishedJobs());
+            $ok = $before === [] || $this->cups->cancelAll();
+            $failed = array_map(fn (array $j): int => $j['id'], $this->cups->unfinishedJobs());
+        } catch (\Throwable $e) {
+            $this->note($now, 'queue-release-refused', ['reason' => 'CUPS: ' . $e->getMessage(), 'browser' => $browser]);
+            return ['ok' => false, 'error' => 'cups'];
+        }
+        $cancelled = array_values(array_diff($before, $failed));
+        if (!$ok || $failed !== []) {
+            // A job that could still print must not be released (R3).
+            $this->note($now, 'queue-release-refused', ['reason' => 'cancel failed', 'jobs' => $failed, 'cancelled' => $cancelled, 'browser' => $browser]);
+            return ['ok' => false, 'error' => 'cancel failed'];
+        }
+        $enabled = $this->cups->enable();
+        if ($enabled) {
+            $this->heldByBooth = false;
+        }
+        $this->note($now, 'queue-release', ['source' => Tracker::SRC_OPERATOR, 'cancelled' => $cancelled, 'enabled' => $enabled, 'browser' => $browser]);
+        $this->lastPoll = null;
+        $this->poll($now);
+        return ['ok' => $enabled, 'cancelled' => $cancelled];
     }
 
     /** @param array<string, mixed> $req */
@@ -529,6 +605,10 @@ final class PrintService
         // A stop counts as a printer error unless the booth stopped the queue itself.
         $errorStop = $stopped && (!$this->heldByBooth || $printerError);
         $changed = $stopped !== $this->queueStopped || $p['message'] !== $this->printerMessage;
+        if ($stopped && !$this->queueStopped && $this->printerState === CupsClient::PRINTER_PROCESSING && !$printerError) {
+            // Stopped from outside while a backend ran: CUPS ends it with SIGTERM (FR-9.15).
+            $this->backendMayRun($now, 'stopped while processing', []);
+        }
         if ($changed) {
             $this->dirty = true;
         }
@@ -579,6 +659,13 @@ final class PrintService
         }
     }
 
+    /** @param list<int> $jobs */
+    private function backendMayRun(float $now, string $why, array $jobs): void
+    {
+        $this->queryNotBefore = $now + $this->timing->backendGone;
+        $this->note($now, 'query-wait-backend', ['why' => $why, 'jobs' => $jobs, 'until' => round($this->queryNotBefore, 3)]);
+    }
+
     private static function errorText(string $printerMessage): string
     {
         $m = BackendMessage::parse($printerMessage);
@@ -598,7 +685,7 @@ final class PrintService
             $this->evidenceFor = $key;
             $this->evidence = new HeldCopyEvidence();
         }
-        $allowed = $waiting && $this->queueStopped && $this->printerState !== CupsClient::PRINTER_PROCESSING;
+        $allowed = $waiting && $this->queueStopped && $this->printerState !== CupsClient::PRINTER_PROCESSING && $now >= $this->queryNotBefore;
         if ($this->query !== null) {
             if (!$allowed) {
                 $this->stopQuery($now, 'not allowed');
@@ -618,13 +705,14 @@ final class PrintService
             $this->queryEndedAt = $now;
             $this->lastQuery = $result;
             $this->evidence->add($result);
-            $this->apply($this->tracker->query($result->kind, $now, $result->text), $now);
+            $this->apply($this->tracker->query($result->kind, $now, $result->text, ['started' => round($this->queryStartedAt, 3), 'ended' => round($now, 3)]), $now);
             $this->dirty = true;
             $this->autoDecide($now);
             return;
         }
         if ($allowed && $now - $this->queryEndedAt >= $this->timing->printerPoll) {
             $this->query = new Process($this->queryCommand);
+            $this->queryStartedAt = $now;
         }
     }
 
@@ -781,7 +869,7 @@ final class PrintService
 
     private function note(float $t, string $event, array $detail = []): void
     {
-        $this->serviceLog[] = ['t' => $t, 'source' => Tracker::SRC_BOOTH, 'event' => $event] + $detail;
+        $this->serviceLog[] = ['t' => $t, 'source' => $detail['source'] ?? Tracker::SRC_BOOTH, 'event' => $event] + $detail;
         $this->dirty = true;
     }
 
@@ -890,13 +978,14 @@ final class PrintService
         $r = $this->tracker->request;
         return [
             'updated_at' => $now,
-            'service' => ['started_at' => $this->startedAt, 'pid' => getmypid()],
+            'service' => ['started_at' => $this->startedAt, 'pid' => getmypid(), 'fast_return' => $this->fastReturn],
             'cups' => [
                 'reachable' => $this->cupsReachable,
                 'queue_stopped' => $this->queueStopped,
                 'accepting' => $this->accepting,
                 'printer_state' => $this->printerState,
                 'printer_message' => $this->printerMessage,
+                'release' => $this->canReleaseQueue(),
             ],
             'busy' => $this->busy(),
             'auto_resume' => $this->autoResume,

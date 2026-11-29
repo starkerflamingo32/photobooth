@@ -27,6 +27,9 @@ interface CupsPort
 
     public function cancel(int $job): bool;
 
+    /** Cancel every job in the queue: one fixed admin command line (FR-6.18, NFR-15.4). */
+    public function cancelAll(): bool;
+
     public function enable(): bool;
 
     public function disable(): bool;

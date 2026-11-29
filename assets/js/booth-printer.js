@@ -61,6 +61,8 @@
         sent: null,
         // The open count entry: 'paper' | 'prints' (FR-8.3, FR-8.11).
         entry: null,
+        // The queue release confirmation is open (FR-12b.43).
+        releaseConfirm: false,
         notices: []
     };
 
@@ -119,11 +121,20 @@
         return 'Kopie ' + cur.c.k + ' von ' + cur.r.n;
     }
 
-    // Query results as the evidence list shows them (FR-12b.28); no-answer runs become one period.
+    // Query results as the evidence list shows them (FR-12b.28); no-answer runs become one period,
+    // and so does a run of equal answers ("hh:mm:ss–hh:mm:ss Drucker bereit (Idle)").
     function evidenceItems(evidence) {
         const items = [];
         let gap = null;
+        let same = null;
+        const flushSame = () => {
+            if (same) {
+                items.push(hms(same.from) + (same.to > same.from ? '–' + hms(same.to) : '') + ' ' + same.text);
+                same = null;
+            }
+        };
         const flush = () => {
+            flushSame();
             if (gap) {
                 items.push(
                     'Drucker antwortet nicht ' +
@@ -138,10 +149,10 @@
             const [kind, ...rest] = e.text.split(': ');
             const detail = rest.join(': ');
             if (e.source === 'printer-query' && kind === 'no-answer') {
+                flushSame();
                 gap = gap ? { ...gap, to: e.t } : { from: e.t, to: e.t, why: detail };
                 return;
             }
-            flush();
             let text = e.text;
             if (e.source === 'printer-query') {
                 text =
@@ -149,7 +160,15 @@
                 if (detail) {
                     text += ': ' + detail;
                 }
+                if (same && same.text === text && !gap) {
+                    same.to = e.t;
+                    return;
+                }
+                flush();
+                same = { from: e.t, to: e.t, text };
+                return;
             }
+            flush();
             items.push(hms(e.t) + ' ' + text);
         });
         flush();
@@ -352,6 +371,8 @@
         if (!s) {
             return;
         }
+        // FR-12b.19: the startup check found FAST_RETURN 0 missing (NFR-13.4).
+        show('fast-return', s.service && s.service.fast_return === 'missing' ? 'Druckstatus unzuverlässig – FAST_RETURN nicht gesetzt' : '');
         const cur = current();
         const screen = page.screen;
         card.dataset.tone = screen ? screen.tone : '';
@@ -361,6 +382,14 @@
         show('raw', cur && cur.c.stage === 'ERROR' ? cur.c.error : '');
         show('hint', screen ? screen.hint : '');
         show('queue', s.cups.queue_stopped ? 'Druckwarteschlange angehalten' : '');
+        // FR-6.18, FR-12b.43: release a stopped queue no copy waits on, after a confirmation.
+        const canRelease = page.connected && Boolean(s.cups.release);
+        if (!canRelease) {
+            page.releaseConfirm = false;
+        }
+        $('release').hidden = !canRelease || page.releaseConfirm;
+        $('release-confirm').hidden = !(canRelease && page.releaseConfirm);
+        $('release-yes').disabled = page.sending;
         show('query', queryLine(s, cur));
         // FR-12b.27
         show('message', cur && cur.c.last_message ? 'Letzte Druckermeldung: ' + cur.c.last_message : '');
@@ -500,6 +529,28 @@
     document
         .querySelectorAll('[data-sheet]')
         .forEach((b) => b.addEventListener('click', () => answerSheet(b.dataset.sheet === 'yes')));
+    $('release-btn').addEventListener('click', () => {
+        page.releaseConfirm = true;
+        render();
+    });
+    $('release-no').addEventListener('click', () => {
+        page.releaseConfirm = false;
+        render();
+    });
+    $('release-yes').addEventListener('click', async () => {
+        if (page.sending) {
+            return;
+        }
+        page.sending = true;
+        render();
+        try {
+            await post('release-queue.php', {});
+        } finally {
+            page.sending = false;
+            page.releaseConfirm = false;
+            await poll();
+        }
+    });
     $('auto-resume').addEventListener('click', async () => {
         if (!page.state) {
             return;

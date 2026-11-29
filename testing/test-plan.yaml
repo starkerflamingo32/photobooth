@@ -176,7 +176,7 @@ tests:
   - FR-5.9
   contract: Queue rejecting (`cupsreject`) · guest presses Drucken → `ERROR` with CUPS reason
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -280,7 +280,7 @@ tests:
   - FR-5.12
   contract: 3 copies, `ERROR` on copy 2 · operator "Foto ist da" → copy 3 sent without staff action
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -293,7 +293,7 @@ tests:
   - FR-5.13
   contract: Job pending in simulated CUPS · restart booth → `AWAIT_OPERATOR`, queue stays disabled
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -345,7 +345,7 @@ tests:
   - FR-5.18
   contract: Simulated backend cancels with `Incorrect media for job (0a)` → `ERROR` with "Falsche Papier- oder Farbkassette"
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -358,7 +358,7 @@ tests:
   - FR-5.20
   contract: '`ERROR` after `0x0A` · operator "Behoben – nochmal drucken", confirmed → one new CUPS job, copy printed once'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -371,7 +371,7 @@ tests:
   - FR-5.21
   contract: Image preparation delayed 9 s in simulation · no backend message after `SENT` → `AWAIT_OPERATOR` (stall) T_sent_to_layer1 after CUPS accepted the job
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -397,7 +397,7 @@ tests:
   - FR-6.12
   contract: Simulated `Ink Cassette Empty` · print request → rejected
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -449,7 +449,7 @@ tests:
   - FR-6.10
   contract: Busy · press print → no new job in CUPS or in the simulated SELPHY log
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -475,7 +475,7 @@ tests:
   - FR-6.2
   contract: Printer error, no request unfinished · guest takes a photo → photo + QR shown
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -488,7 +488,7 @@ tests:
   - FR-6.4
   contract: see §5.4; query running · operator decides → query stopped before `cupsenable`
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -514,7 +514,7 @@ tests:
   - FR-6.11
   contract: Queue stopped by simulated backend · wait 5 min → queue stays stopped until operator decision
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -787,7 +787,7 @@ tests:
   - FR-7.3
   contract: Walk every print screen state (each Appendix B stage, error, information text and the busy rejection) · collect all visible text → every string is German (Appendix B); only the raw CUPS line of FR-7.6 may be English
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/wording.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1177,7 +1177,7 @@ tests:
   - FR-9.1
   contract: Simulated queue accepting / rejecting → acceptance / refusal reported
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1203,7 +1203,7 @@ tests:
   - FR-9.3
   contract: One job each completed, cancelled, aborted → three distinct states
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1229,7 +1229,7 @@ tests:
   - FR-9.5
   contract: Inject printer error → tracker sees it within T_cups_poll
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1242,7 +1242,7 @@ tests:
   - FR-9.6
   contract: Queue stopped, job pending → job reported pending
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1294,7 +1294,7 @@ tests:
   - FR-9.11
   contract: Queue stopped, query running · operator decides → query stopped before `cupsenable` runs; none after it
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1307,7 +1307,7 @@ tests:
   - FR-9.7
   contract: Queue stopped by an error → each query starts T_printer_poll ± 10 % after the previous one ended
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1424,7 +1424,7 @@ tests:
   - FR-12b.14
   contract: Logged in · simulated clock advanced 24 h, open the printer status page → page shown, still logged in
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1437,7 +1437,7 @@ tests:
   - FR-12b.33
   contract: Logged in, printer status page open for 30 min → still logged in, page still updating
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1684,7 +1684,7 @@ tests:
   - FR-12b.36
   contract: Switch auto-resume off on the phone · restart booth → still off; next error waits for the operator
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1827,7 +1827,7 @@ tests:
   - FR-12b.9
   contract: Every printer status page state (idle, printing, `ERROR` with decisions, confirmation, power-cycle prompt, "Blatt verbraucht?", counter entry) → all text German (Appendix C; raw CUPS message excepted)
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/wording.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1879,7 +1879,7 @@ tests:
   - FR-12b.10
   contract: After that scenario · restart the booth service → list empty; both requests still in the logs
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1918,7 +1918,7 @@ tests:
   - FR-12b.19
   contract: '`SetEnv FAST_RETURN 0` removed · start booth, open printer status page; then restore it, restart → warning text from Appendix C shown; after the restore no warning'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/fast-return.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1970,7 +1970,7 @@ tests:
   - NFR-13.4
   contract: '`SetEnv` line removed · start booth → warning logged and shown on the phone'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/fast-return.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -1996,7 +1996,7 @@ tests:
   - FR-14.1
   contract: 2 copies · copy 1 `Paper Feed (02)`, printer query results, "Foto fehlt" from phone A, a second decision from phone B 1 s later, copy 2 printed → one entry per stage change, backend message, error, query result and decision, each with timestamp, job ID, copy k/N and source; phone B's decision logged as ignored
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -2009,7 +2009,7 @@ tests:
   - FR-14.2
   contract: That scenario plus one clean single print, then restart the booth · count from the log files alone → 3 copies requested, 3 printed, 1 failed
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -2061,7 +2061,7 @@ tests:
   - NFR-15.2
   contract: Second host on the booth network (not localhost), no session · open the printer status page and POST a decision → login page; decision refused
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -2101,7 +2101,7 @@ tests:
   - FR-6.4
   contract: FR-5.15/FR-6.4 held photo printed by the printer after the fix
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -2127,7 +2127,7 @@ tests:
   - FR-6.4
   contract: FR-5.15/FR-6.4 held photo lost by a power cycle
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -2153,7 +2153,7 @@ tests:
   - FR-5.15
   contract: FR-5.12/FR-5.15 three copies with an error on copy 2
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -2297,6 +2297,71 @@ tests:
   contract: CUPS reason `Unknown Error (0d)` (a code not in Appendix B) → generic text + "Unknown Error (0d)"
   tier: unit
   file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-6-p
+  verifies:
+  - FR-6.18
+  contract: Queue stopped, no request, one job left pending in CUPS · operator releases the queue → job cancelled, queue enabled, guests can print again; release logged with the job ID
+  tier: integration
+  file: testing/e2e/tests/integration/queue-restart.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-6-q
+  verifies:
+  - FR-6.18
+  contract: '`ERROR` `Paper Feed (02)`, copy waits · POST a queue release → refused, logged; queue stays stopped'
+  tier: integration
+  file: testing/e2e/tests/integration/queue-restart.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-av
+  verifies:
+  - FR-12b.43
+  contract: Queue stopped, no request · tap "Warteschlange freigeben", then cancel; then confirm → nothing sent on the tap or the cancel; released after confirming, button gone
+  tier: integration
+  file: testing/e2e/tests/integration/queue-restart.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-9-q
+  verifies:
+  - FR-9.15
+  contract: Simulated print running (FAST_RETURN=0) · restart booth-printd → first printer status query ≥ T_backend_gone after the restart's `cupsdisable`; none while the backend is attached
+  tier: integration
+  file: testing/e2e/tests/integration/queue-restart.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-aw
+  verifies:
+  - FR-12b.28
+  contract: '`ERROR` · the same query result many times in a row → one entry "hh:mm:ss–hh:mm:ss" with that result; no two neighbouring entries alike'
+  tier: integration
+  file: testing/e2e/tests/integration/printer-page.spec.ts
   scenario: null
   status: planned
   last_run:
