@@ -321,7 +321,8 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: retired
+  note: placeholder for the FSD row "FR-5.15 | see §5.4"; the §5.4 contracts have their own entries (T-5-r, T-5-t, T-5-v)
   last_run:
     date: null
     commit: null
@@ -334,7 +335,8 @@ tests:
   tier: bench
   file: null
   scenario: null
-  status: planned
+  status: retired
+  note: placeholder for the FSD row "FR-5.15 | see §5.4"; the §5.4 contracts have their own entries (T-5-s, T-5-u)
   last_run:
     date: null
     commit: null
