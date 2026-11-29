@@ -11,9 +11,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-b
   verifies:
@@ -24,9 +24,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-c
   verifies:
@@ -37,9 +37,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-d
   verifies:
@@ -50,9 +50,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-e
   verifies:
@@ -63,9 +63,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-f
   verifies:
@@ -76,9 +76,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-g
   verifies:
@@ -89,9 +89,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-h
   verifies:
@@ -102,9 +102,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-i
   verifies:
@@ -115,9 +115,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-j
   verifies:
@@ -128,9 +128,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-k
   verifies:
@@ -141,9 +141,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-l
   verifies:
@@ -154,23 +154,23 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-a
   verifies:
   - FR-5.1
   contract: Simulated CUPS accepts · guest presses Drucken → `SENT` after acceptance
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/TrackerTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-5-b
   verifies:
   - FR-5.9
@@ -178,90 +178,90 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-c
   verifies:
   - FR-5.2
   contract: '`SENT` · inject Feeding Paper, YELLOW, MAGENTA, CYAN, LAMINATE → `FEEDING`, `LAYER_1`…`LAYER_4` in order'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/TrackerTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-5-d
   verifies:
   - FR-5.19
   contract: '`LAYER_3` · inject `Printing MAGENTA` (as in a query hang, R14) → stays `LAYER_3`, message logged'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/TrackerTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-5-e
   verifies:
   - FR-5.3
   contract: '`LAYER_4` · inject `Print complete` → `DONE`'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/TrackerTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-5-f
   verifies:
   - FR-5.4
   contract: '`LAYER_1` · CUPS completed (simulated fast return on) → `AWAIT_OPERATOR`, cause *status unclear*'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/TrackerTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-5-g
   verifies:
   - FR-5.6
   contract: any state but `DONE` · CUPS completed → no "Fertig" text
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-5-h
   verifies:
   - FR-5.5
   contract: '`SENT` · no layer message for > limit → `AWAIT_OPERATOR`/stall within limit +2 s'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/TrackerTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-5-i
   verifies:
   - FR-5.11
@@ -271,9 +271,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-j
   verifies:
@@ -282,12 +282,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-k
   verifies:
   - FR-5.13
@@ -295,25 +295,25 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-l
   verifies:
   - FR-5.14
   contract: '`ERROR` · simulated query reports printing → Idle → evidence "printed" recorded with the times of *printing* and *Idle*'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/TrackerTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-5-m
   verifies:
   - FR-5.15
@@ -347,12 +347,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-p
   verifies:
   - FR-5.20
@@ -360,12 +360,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-q
   verifies:
   - FR-5.21
@@ -373,12 +373,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-a
   verifies:
   - FR-6.1
@@ -388,9 +388,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-b
   verifies:
@@ -399,12 +399,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-c
   verifies:
   - FR-6.8
@@ -414,9 +414,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-d
   verifies:
@@ -427,9 +427,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-e
   verifies:
@@ -440,9 +440,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-f
   verifies:
@@ -451,12 +451,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-g
   verifies:
   - FR-6.17
@@ -466,9 +466,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-h
   verifies:
@@ -477,12 +477,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-i
   verifies:
   - FR-6.4
@@ -490,12 +490,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-j
   verifies:
   - FR-6.4
@@ -516,12 +516,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-l
   verifies:
   - FR-6.15
@@ -531,9 +531,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-m
   verifies:
@@ -544,36 +544,36 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-n
   verifies:
   - FR-6.15
   contract: 'Auto-resume on · query: printing, 17 s hang, Idle → operator asked'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/PrintServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-6-o
   verifies:
   - FR-6.15
   contract: 'Auto-resume off · query: printing, Idle → evidence shown, operator asked'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/PrintServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-7-a
   verifies:
   - FR-7.1
@@ -583,9 +583,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-b
   verifies:
@@ -596,9 +596,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-c
   verifies:
@@ -609,9 +609,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-d
   verifies:
@@ -622,9 +622,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-e
   verifies:
@@ -635,9 +635,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-f
   verifies:
@@ -648,9 +648,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-g
   verifies:
@@ -661,9 +661,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-h
   verifies:
@@ -674,9 +674,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-i
   verifies:
@@ -687,9 +687,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-j
   verifies:
@@ -700,36 +700,36 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-k
   verifies:
   - FR-7.4
   contract: '`LAYER_4` → "Schutzschicht"'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-7-l
   verifies:
   - FR-7.5
   contract: CUPS reason `Ink Cassette Empty (06)` → "Farbkassette leer"
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-7-m
   verifies:
   - FR-7.6
@@ -749,27 +749,27 @@ tests:
   - FR-7.7
   contract: Each Appendix B printer error → its own hint as in Appendix B, ending with confirming on the phone
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-7-o
   verifies:
   - FR-7.10
   contract: 3 copies, copy 2 printing → "Kopie 2 von 3"
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-7-p
   verifies:
   - FR-7.2
@@ -779,9 +779,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-q
   verifies:
@@ -790,25 +790,25 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/wording.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-r
   verifies:
   - FR-7.9
   contract: Each Appendix B row · render its state (k, N, n filled in) → text equals the Appendix B text character for character
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-7-s
   verifies:
   - FR-7.12
@@ -818,9 +818,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-t
   verifies:
@@ -831,23 +831,23 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-u
   verifies:
   - FR-7.13
   contract: Each known error in Appendix B · show it on the print screen → its own staff hint from Appendix B shown with the guest text
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-8-a
   verifies:
   - FR-8.1
@@ -857,9 +857,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-b
   verifies:
@@ -870,9 +870,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-c
   verifies:
@@ -883,9 +883,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-d
   verifies:
@@ -896,9 +896,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-e
   verifies:
@@ -909,9 +909,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-f
   verifies:
@@ -922,9 +922,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-g
   verifies:
@@ -935,9 +935,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-h
   verifies:
@@ -948,9 +948,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-i
   verifies:
@@ -961,23 +961,23 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-j
   verifies:
   - FR-8.14
   contract: Paper 1, 2 copies printed → paper 0 after copy 1, stays 0 after copy 2
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/SuppliesTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-8-k
   verifies:
   - FR-8.5
@@ -987,23 +987,23 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-l
   verifies:
   - FR-8.6
   contract: Paper 0 / paper 5 · `Paper Feed (02)` → "Papier leer" / "Papiereinzug gestört"
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-8-m
   verifies:
   - FR-8.7
@@ -1013,9 +1013,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-n
   verifies:
@@ -1026,9 +1026,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-o
   verifies:
@@ -1039,9 +1039,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-p
   verifies:
@@ -1052,23 +1052,23 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-q
   verifies:
   - FR-8.15
   contract: Paper 10, `Paper Feed (02)` in `SENT` (no layer reported) · "Foto fehlt" → Ja → paper 9, prints 10
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/TrackerTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-8-r
   verifies:
   - FR-8.16
@@ -1078,9 +1078,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-s
   verifies:
@@ -1091,9 +1091,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-t
   verifies:
@@ -1104,9 +1104,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-a
   verifies:
@@ -1115,12 +1115,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-image.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-b
   verifies:
   - FR-8b.2
@@ -1128,12 +1128,12 @@ tests:
   tier: unit
   file: testing/unit/test_print_image.py
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (Python)
+    evidence: python.xml
 - id: T-8b-c
   verifies:
   - FR-8b.4
@@ -1141,12 +1141,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-image.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-d
   verifies:
   - FR-8b.5
@@ -1154,12 +1154,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-image.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-e
   verifies:
   - FR-8b.3
@@ -1167,12 +1167,12 @@ tests:
   tier: unit
   file: testing/unit/test_print_image.py
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (Python)
+    evidence: python.xml
 - id: T-9-a
   verifies:
   - FR-9.1
@@ -1180,12 +1180,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-b
   verifies:
   - FR-9.2
@@ -1195,9 +1195,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-c
   verifies:
@@ -1206,25 +1206,25 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-d
   verifies:
   - FR-9.4
   contract: Status read fails while processing → no error reported
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/PrintServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-9-e
   verifies:
   - FR-9.5
@@ -1232,12 +1232,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-f
   verifies:
   - FR-9.6
@@ -1245,12 +1245,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-g
   verifies:
   - FR-9.10
@@ -1260,23 +1260,23 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-h
   verifies:
   - FR-9.14
   contract: Simulated backend emits `Printing BLACK` (not in the list) → delivered as *unknown* with its text, logged; stage unchanged
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/BackendMessageTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-9-i
   verifies:
   - FR-9.11
@@ -1286,9 +1286,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-j
   verifies:
@@ -1297,12 +1297,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-k
   verifies:
   - FR-9.7
@@ -1310,77 +1310,77 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-l
   verifies:
   - FR-9.8
   contract: 'Simulated query: `Printing MAGENTA` → *printing* reported'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/QueryTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-9-m
   verifies:
   - FR-9.12
   contract: 'Simulated query: Feeding, Printing, Idle → *printed* reported'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/QueryTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-9-n
   verifies:
   - FR-9.12
   contract: 'Simulated query: Idle only (power cycle) → *nothing printed*'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/QueryTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-9-o
   verifies:
   - FR-9.9
   contract: Simulated query hangs 17 s, then fails with `libusb error -7` → *no answer* for both
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/QueryTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-9-p
   verifies:
   - FR-9.13
   contract: Simulated query hangs 40 s → stopped T_query_hang after it started; next query T_printer_poll later
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/PrintServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-12b-a
   verifies:
   - FR-12b.2
@@ -1390,9 +1390,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-b
   verifies:
@@ -1403,9 +1403,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-c
   verifies:
@@ -1416,9 +1416,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-d
   verifies:
@@ -1427,12 +1427,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-e
   verifies:
   - FR-12b.33
@@ -1440,12 +1440,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-f
   verifies:
   - FR-12b.3
@@ -1455,9 +1455,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-g
   verifies:
@@ -1468,9 +1468,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-h
   verifies:
@@ -1481,9 +1481,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-i
   verifies:
@@ -1494,9 +1494,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-j
   verifies:
@@ -1507,9 +1507,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-k
   verifies:
@@ -1520,9 +1520,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-l
   verifies:
@@ -1533,9 +1533,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-m
   verifies:
@@ -1546,23 +1546,23 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-n
   verifies:
   - FR-12b.17
   contract: '`LAYER_2` · POST "Foto ist da" → ignored, logged'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/TrackerTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-12b-o
   verifies:
   - FR-12b.18
@@ -1572,9 +1572,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-p
   verifies:
@@ -1585,9 +1585,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-q
   verifies:
@@ -1598,9 +1598,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-r
   verifies:
@@ -1611,9 +1611,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-s
   verifies:
@@ -1624,9 +1624,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-t
   verifies:
@@ -1637,9 +1637,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-u
   verifies:
@@ -1650,9 +1650,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-v
   verifies:
@@ -1663,9 +1663,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-w
   verifies:
@@ -1676,9 +1676,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-x
   verifies:
@@ -1687,12 +1687,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-y
   verifies:
   - FR-12b.37
@@ -1702,9 +1702,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-z
   verifies:
@@ -1715,9 +1715,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aa
   verifies:
@@ -1728,9 +1728,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ab
   verifies:
@@ -1741,9 +1741,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ac
   verifies:
@@ -1754,9 +1754,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ad
   verifies:
@@ -1767,9 +1767,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ae
   verifies:
@@ -1780,23 +1780,23 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-af
   verifies:
   - FR-12b.24
   contract: Prompt confirmed → log entry for the decision carries the power-cycle confirmation, time and browser
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/PrintServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-12b-ag
   verifies:
   - FR-12b.1
@@ -1806,9 +1806,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ah
   verifies:
@@ -1830,12 +1830,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/wording.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aj
   verifies:
   - FR-12b.31
@@ -1845,9 +1845,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ak
   verifies:
@@ -1858,9 +1858,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-al
   verifies:
@@ -1871,9 +1871,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-am
   verifies:
@@ -1882,12 +1882,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-an
   verifies:
   - FR-12b.11
@@ -1897,9 +1897,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: e2e
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (e2e)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ao
   verifies:
@@ -1910,9 +1910,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ap
   verifies:
@@ -1921,12 +1921,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/fast-return.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-a
   verifies:
   - NFR-13.2
@@ -1936,9 +1936,9 @@ tests:
   scenario: normal
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-b
   verifies:
@@ -1973,12 +1973,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/fast-return.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-e
   verifies:
   - NFR-13.1
@@ -1999,12 +1999,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-14-b
   verifies:
   - FR-14.2
@@ -2012,12 +2012,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-15-a
   verifies:
   - NFR-15.1
@@ -2064,12 +2064,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/logging-login.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-15-e
   verifies:
   - NFR-15.3
@@ -2104,12 +2104,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-s
   verifies: *id001
   contract: FR-5.15/FR-6.4 held photo printed by the printer after the fix
@@ -2130,12 +2130,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-u
   verifies: *id002
   contract: FR-5.15/FR-6.4 held photo lost by a power cycle
@@ -2156,12 +2156,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/errors-gate.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.5-a
   verifies:
   - L-Q1
@@ -2236,9 +2236,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ar
   verifies:
@@ -2249,9 +2249,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-as
   verifies:
@@ -2262,9 +2262,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-at
   verifies:
@@ -2275,36 +2275,36 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-28'
-    commit: 2627495d
-    where: integration
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-au
   verifies:
   - FR-12b.42
   contract: '"Trotzdem senden" → log entry for the decision marks the wait prompt, with time and browser'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/PrintServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-7-v
   verifies:
   - FR-7.6
   contract: CUPS reason `Unknown Error (0d)` (a code not in Appendix B) → generic text + "Unknown Error (0d)"
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    evidence: phpunit.xml
 - id: T-6-p
   verifies:
   - FR-6.18
@@ -2312,12 +2312,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-q
   verifies:
   - FR-6.18
@@ -2325,12 +2325,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-av
   verifies:
   - FR-12b.43
@@ -2338,12 +2338,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-q
   verifies:
   - FR-9.15
@@ -2351,12 +2351,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/queue-restart.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aw
   verifies:
   - FR-12b.28
@@ -2364,9 +2364,9 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/printer-page.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-11-29'
+    commit: e7c68fb0
+    where: GitHub Actions e2e run 46262954763 (integration)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
