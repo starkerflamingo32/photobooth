@@ -4,10 +4,11 @@ How to set up and run the booth at an event. Human procedures, present-state. Th
 ([`../Functionality/fsd.md`](../Functionality/fsd.md)) says what the booth does; this manual says how you make it do
 it.
 
-**Status: the booth print stack is not deployable yet.** The print screen, operator web UI and supply counters
-described in the FSD are not built (FSD Phase 1 not started). Events run on upstream Photobooth with plain CUPS
-printing, installed through `photobooth-setup`. Chapters marked *(not built yet)* describe procedures that start to
-apply once the print stack is deployed.
+**Status: the booth print stack is built but not installed on the event laptop yet.** The print screen, operator
+web UI and supply counters described in the FSD are built and tested in simulation (FSD Phases 1 and 2); the laptop
+install and acceptance on the real booth are FSD Phase 4. Until then events run on upstream Photobooth with plain
+CUPS printing, installed through `photobooth-setup`. Chapters marked *(not installed yet)* describe procedures that
+start to apply once the print stack is installed.
 
 ## Contents
 
@@ -53,7 +54,7 @@ grep FAST_RETURN /etc/cups/cups-files.conf    # expect: SetEnv FAST_RETURN 0
 
 ## 4. At an event
 
-*(not built yet: steps 3–6 apply once the print stack is deployed)*
+*(not installed yet: steps 3–6 apply once the print stack is installed)*
 
 1. Set up the printer: paper tray and ink cassette in, printer on, USB connected.
 2. Switch on the booth router.
@@ -70,16 +71,16 @@ Without the phone or Wi-Fi, the same printer page opens on the booth laptop: adm
 
 ## 5. Printer errors
 
-*(not built yet)* For every printer error the print screen and the phone show a staff hint saying what to do. The
+*(not installed yet)* For every printer error the print screen and the phone show a staff hint saying what to do. The
 hints are listed in FSD Appendix B.
 
 ## 6. Recovery
 
-*(not built yet)* Written when the print stack is deployed.
+*(not installed yet)* Written when the print stack is deployed.
 
 ## 7. After the event: what was printed
 
-*(not built yet)* The booth logs every print in `data/booth-print/print.log` in the Photobooth folder, one JSON
+*(not installed yet)* The booth logs every print in `data/booth-print/print.log` in the Photobooth folder, one JSON
 object per line, and keeps it across restarts. Count from that file alone:
 
 - **requested**: the `copies` of every line with `"event":"request"`

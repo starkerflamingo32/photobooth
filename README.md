@@ -1,153 +1,104 @@
-# Photobooth v4
+# Photobooth — booth fork
 
-![](resources/img/logo/banner.png)
+Fork of [PhotoboothProject/photobooth](https://github.com/PhotoboothProject/photobooth) for one specific photo
+booth: a Canon EOS 80D and a Canon SELPHY CP1300 on an event laptop, run by staff with a phone. The fork adds a
+**print stack** so that every requested photo is printed exactly once, only one print runs at a time, and the screen
+tells guests and staff what the printer is really doing. Everything else (taking photos, filters, collages, gallery,
+QR codes, admin panel) is upstream Photobooth, unchanged.
 
-A Photobooth web interface for Linux and Windows (often also called a "photo box" in some languages/regions).
+The work lives on the **`booth`** branch. Upstream `dev` (49b09a94) is merged in; the fork's changes are additions
+under the paths below.
 
-Photobooth was initially developped by Andre Rinas to use on a Raspberry Pi, you can find his source [here](https://github.com/andreknieriem/photobooth).
-In 2019 Andreas Blaesius picked up the work and continued to work on the source.
-With the help of the community Photobooth grew to a powerfull Photobooth software with a lot of features and possibilities.
+## Why
 
-_(The full changelog can be found on [https://photoboothproject.github.io](https://photoboothproject.github.io).)_
+With upstream Photobooth and plain CUPS, a print counts as done as soon as CUPS has the job. The SELPHY's
+Gutenprint backend leaves early, so paper and ink errors never reach the booth: guests see "success" while the
+queue is stopped, and re-enabling the queue can print a photo twice. The full problem statement is in the FSD
+(§1.1).
 
-[![Chat on Telegram](https://img.shields.io/badge/Chat%20on-Telegram-blue.svg)](https://t.me/PhotoboothGroup)
+## What the fork adds
 
-[![Translate on Crowdin](https://img.shields.io/badge/Traslate%20on-Crowdin-green.svg)](https://crowdin.com/project/photobooth)
+- **Print service `booth-printd`** (`bin/booth-printd`, `src/Booth/Print/`): a long-running PHP process next to the
+  web server. It sends each copy to CUPS, follows it through the printer's stages (feeding, yellow, magenta, cyan,
+  laminate), gates new print requests while one runs, and after a printer error reconciles the held CUPS job with
+  the staff's decision, so no photo is lost or duplicated, also across restarts.
+- **Guest print screen** (`assets/js/booth-print.js`): the real stage and copy count, and every printer error with
+  its own German text and a hint for staff.
+- **Printer status page for staff** (`/printer/`, `assets/js/booth-printer.js`, admin login): the current copy,
+  the printer's own status answers as evidence, the decisions "Foto ist da" / "Foto fehlt" / "Behoben – nochmal
+  drucken", automatic resume on clean evidence, queue release, paper and ink counters, and the list of requests.
+- **Print image** (`bin/booth-print-image`): every photo is prepared at the SELPHY's native 1248 × 1871 px at
+  300 dpi before it is sent.
+- **Log** of every print event with time, job, copy and source, for counting after an event.
 
-_Latest development version:_
-[![Lint](https://github.com/PhotoboothProject/photobooth/actions/workflows/linters.yaml/badge.svg)](https://github.com/PhotoboothProject/photobooth/actions/workflows/lint.yaml)
-[![gulp-sass](https://github.com/PhotoboothProject/photobooth/actions/workflows/gulp_sass.yml/badge.svg)](https://github.com/PhotoboothProject/photobooth/actions/workflows/gulp_sass.yml)
-[![Build](https://github.com/PhotoboothProject/photobooth/actions/workflows/build.yml/badge.svg)](https://github.com/PhotoboothProject/photobooth/actions/workflows/build.yml)
+German is the only language of the booth's own texts.
 
-## :camera: Screenshots
+## Status
 
-![](https://raw.githubusercontent.com/PhotoboothProject/PhotoboothProject.github.io/master/resources/img/start.png)
+| Phase | | |
+|---|---|---|
+| 1 | Virtual test setup: simulated SELPHY, browser roles, CI | done |
+| 2 | Print stack, guest print screen, staff page, counters, print image | done (tested in simulation) |
+| 3 | Bench session on the real printer | done |
+| 4 | Install on the event laptop, acceptance on the real booth | next |
+| 5 | First event with the print stack | — |
 
-## :gear: Supported Platforms and Cameras
+Until Phase 4, events run on upstream Photobooth with plain CUPS printing.
 
-| Hardware-Platform  | Software-Platform                  | Supported Cameras                                                                                                                                                                     |
-|--------------------|------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Raspberry Pi 3 / 4 / 5 | Raspberry Pi OS 64bit Bookworm / Trixie    | [Camera Modules](https://www.raspberrypi.com/documentation/accessories/camera.html), [gphoto2 DSLR](http://www.gphoto.org/proj/libgphoto2/support.php), webcam _*1_ |
-| Generic PC         | Debian/Ubuntu                      | [gphoto2 DSLR](http://www.gphoto.org/proj/libgphoto2/support.php), webcam _*1_                                                                                      |
-| Generic PC         | Windows                            | [digiCamControl](http://digicamcontrol.com/), webcam _*1_                                                                                                           |
+## Documentation
 
-_*1 Capture from webcam is possible using third party software e.g. [fswebcam](https://www.sanslogic.co.uk/fswebcam/) on Linux, else it only works on access via [http://localhost](http://localhost)_
+The fork's documentation has three planes; [`docs/00-Overview.md`](docs/00-Overview.md) explains them.
 
-## :gear: Prerequisites
+| Question | Document |
+|---|---|
+| What must be true? | [`docs/Functionality/fsd.md`](docs/Functionality/fsd.md): requirements, state model, verification contracts, German texts (Appendices B, C) |
+| How is it built and tested? | [`docs/Method/`](docs/Method/): workflow, standards, [booth code](docs/Method/project/booth.md), [test infrastructure](docs/Method/project/test-infrastructure.md) |
+| How do I run it at an event? | [`docs/UserDocumentation/User-Manual.md`](docs/UserDocumentation/User-Manual.md) |
 
-| Software  | Required version | Note                                                                                                                                                                |
-| --------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Node.js   | >=v20.15.0       | Currently only v20 is tested. Our installer will check your Node.js version and suggest an update/downgrade if needed. Versions below v20 aren't supported anymore. |
-| npm       | >=v10.7.0        |                                                                                                                                                                     |
-| php       | >=v8.4           |                                                                                                                                                                     |
-| Webserver |                  | Apache or Nginx is needed. By default Apache webserver is installed by our installer.                                                                                 |
+The rest of `docs/` is upstream's own documentation, left as upstream ships it.
 
-## :heart_eyes: Features
+## Tests
 
--   Works on Windows and Linux.
--   Images are processed with GD.
--   Gallery based on [PhotoSwipe v5](https://github.com/PhotoboothProject/PhotoSwipe)
--   Standalone Gallery based on PhotoSwipe v5 ([localhost/gallery](http://localhost/gallery)).
--   Standalone Slideshow based on PhotoSwipe v5 ([localhost/slideshow](http://localhost/slideshow)).
--   Access login via [localhost/login](http://localhost/login).
--   Offline manual with settings explained at [localhost/manual](http://localhost/manual).
--   Offline FAQ at [localhost/manual/faq](http://localhost/manual/faq).
-- Disk usage page, access via admin panel or directly at [localhost/admin/diskusage](http://localhost/admin/diskusage) (
-  or [localhost/photobooth/admin/diskusage](http://localhost/photobooth/admin/diskusage)).
-- Settings can be changed via Admin Panel at ([localhost/admin](http://localhost/admin)) (or [localhost/photobooth/admin](http://localhost/photobooth/admin)):
-    -   Multi-language support:
-        -   [Translate on Crowdin](https://crowdin.com/project/photobooth)
-    -   Login to protect Admin Panel, Start page and/or Manual & FAQ can be enabled.
-    -   Hardware Button functionality, supports two separate modes of operation (select via admin panel):
-        -   **Button Mode**: Distinct hardware buttons can be connected to distinct GPIOs. Each button will trigger a separate functionality (i.e. take photo).
-        -   **Rotary Mode**: A rotary encoder connected to GPIOs will drive the input on the screen. This enables to use the rotary to scroll through the Photobooth UI buttons, and click to select actions.
-    -   Gallery: allow to adjust the look and feel (settings explained inside the manual).
-    -   Choose between date-formatted or random image names.
-    -   Choose an image filter after taking a picture.
-    -   QR-Code to allow downloading pictures from your Photobooth.
-    -   Pictures can be directly downloaded from the gallery.
-    -   Print feature:
-        -   Optional: Print a frame on your picture
-        -   Optional: Print text on your picture.
-        -   Optional: Print QR-Code on the right side of your picture.
-        -   Optional: Auto print function
-        -   Optional: allow to delay auto print
-        -   Optional: allow to adjust time "Started printing! Please wait..." is visible
-        -   Optional: allow to trigger print via defined key
-        -   Optional: options to show the print button independent (e.g. can be only visible on gallery)
-    -   Pictures can be sent via e-mail.
-    -   Different Live Preview options
-    -   Event specific (e.g. wedding, birthday) config to show a symbol (e.g. heart)
-        between some text on the start page.
-    -   Chroma keying
-    -   Photo collage function: take pictures in a row with or without
-        interruption and let it generate a collage out of it. Choose between different collage layouts!
-    -   Save pictures with a Polaroid effect.
-    -   Adjust take picture and print commands.
-    -   Adjust the style of Photobooth via admin panel.
--   ... _And many more options to adjust and style Photobooth for your personal needs_
+- **Unit:** PHPUnit for `src/Booth/` (`tests/Unit/Booth/`), Python for the print image (`testing/unit/`).
+- **Integration and end-to-end:** a Docker test stack with real CUPS, a simulated SELPHY backend and Playwright
+  browser roles for the booth screen and staff phones: `testing/run.sh test integration`, `testing/run.sh test e2e`.
+- **Test plan:** [`testing/test-plan.yaml`](testing/test-plan.yaml), one entry per FSD contract, with status from
+  real runs (`testing/tools/test_plan.py`).
+- **CI:** `.github/workflows/ci.yml` (lint, static analysis, unit tests) and `e2e.yml` (integration and e2e suites)
+  on every push to `booth`.
 
-## :wrench: Installation & Troubleshooting
+The test stack builds on the booth's deployment repository, `photobooth-setup` (private), at the commit pinned in
+`testing/setup-ref`; CI reads it with the `PHOTOBOOTH_SETUP_TOKEN` secret.
 
-Please follow the installation instructions
-[here](https://photoboothproject.github.io/) to setup
-Photobooth.
+## Deployment
 
-If you're having trouble or questions please take a look at our
-[FAQ](https://photoboothproject.github.io/faq/)
-before opening a new issue.
+Not through upstream's installer. `photobooth-setup` installs this fork: as a Docker stack for development (the
+print service runs next to the web server in the Photobooth container) and natively on the event laptop (CUPS and
+Gutenprint today; the print service's systemd unit and sudo lines come with Phase 4).
 
-For local testing and development, the docker setup can be used with `docker compose up --build`.
+## Upstream Photobooth
 
-### Local dev with DDEV (alternative to docker compose)
+Photobooth is a web interface for photo booths on Linux and Windows, started by Andre Rinas and continued by
+Andreas Blaesius and the community. Its features, supported cameras, installation and FAQ are documented at
+[photoboothproject.github.io](https://photoboothproject.github.io) and in the
+[upstream README](https://github.com/PhotoboothProject/photobooth#readme). Questions about upstream features
+belong there, not in this fork.
 
-Use DDEV if you want an all-in-one local stack without touching your host PHP/Node toolchain (Docker Desktop/WSL2/macOS/Linux supported).
-
-1. Install [DDEV](https://ddev.readthedocs.io/en/stable/) and Docker, then `ddev start` in the repo.
-2. First run will install npm deps and run `npm run build` automatically; rerun manually with `ddev build` if needed.
-3. Access the app at http://photobooth.ddev.site:9080 (HTTPS https://photobooth.ddev.site:9443).
-4. Commands inside the web container: `ddev composer <cmd>` for PHP tools, `ddev npm <cmd>` for JS, `ddev qa` (composer cgl+lint+phpstan+phpunit), `ddev pre-commit` (eslint + full build + QA).
-5. Helpers: GET request helper auto-starts on port 9100 (`ddev getserver` to restart); asset watcher auto-starts (`ddev npm run watch:gulp` / `watch:lint` to run manually).
-
-Notes:
-
-- Matches the docker compose image (PHP 8.4, Apache, Node 20).
-- If DDEV isn’t installed, continue using `docker compose up --build` as documented above.
-- Quick validation: after `ddev start`, open the site URL, take a test photo, check gallery/slideshow, and run `ddev qa`; if assets look stale, run `ddev build`.
-
-### :mag: Changelog
-
-Please take a look at the changelog available on [https://photoboothproject.github.io](https://photoboothproject.github.io).
-
-### :warning: Security advice
+### Security
 
 Photobooth is not hardened against any kind of _targeted_ attacks.
 It uses user defined commands for tasks like taking photos and is allowed to replace its own files for easy updating.
 Because of this it's not advised to operate Photobooth in an untrusted network and
 **you should absolutely not make Photobooth accessible through the internet without heavy modifications!**
 
-### :copyright: License
+### License
 
 Photobooth source is licensed under the MIT license.
 
 Once build, Photobooth incorporates several parts and optimizations that are covered by a different license which could apply to Photobooth as well.
 All dependencies include their respective LICENSE files.
 
-### :tada: Donation
-
-If you like our work and consider a donation, we have to tell you that we don't accept any money. We're happy about every contribution to this project and strive to make it better every day. Just get in touch with us on [Telegram](https://t.me/PhotoboothGroup) to say thank you or help us find ways to improve.
-
-If you still want to donate money to make us happy: consider a donation to the [seal station Norddeich](https://seehundstation-norddeich.de) ([donate via Paypal](https://paypal.me/seehundstation)) or to the [DKMS](https://www.dkms.de/) ([donate via Paypal](https://www.paypal.com/DE/fundraiser/charity/3847251)) to provide blood cancer patients with a second chance at life.
-
-Thanks for reading!
-
-### :mortar_board: Tutorial
-
-[Raspberry Pi Weddingphotobooth (german)](https://www.andrerinas.de/tutorials/raspberry-pi-einen-dslr-weddingphotobooth-erstellen.html)
-[Raspberry Pi Fotobox für Hochzeiten und Geburtstage (German)](https://www.dennis-henss.de/2020/01/25/raspberry-pi-fotobox-fuer-hochzeiten-und-geburtstage)
-[Raspberry Pi Photobooth in a classic vintage plate camera](https://florianmuller.com/raspberry-pi-photobooth-in-a-classic-vintage-plate-camera)
-
-### :clap: Contributors and thanks to
+### Upstream contributors
 
 -   [dimsemenov](https://github.com/dimsemenov/photoswipe)
 -   [t0k4rt](https://github.com/t0k4rt/phpqrcode)
