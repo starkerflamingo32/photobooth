@@ -33,7 +33,7 @@ function role(name: keyof Roles) {
             ...opts,
             baseURL: testInfo.project.use.baseURL,
             locale: 'de-DE',
-            recordVideo: { dir: testInfo.outputPath('video-' + name), size: opts.viewport },
+            ...(process.env.BOOTH_VIDEO === 'off' ? {} : { recordVideo: { dir: testInfo.outputPath('video-' + name), size: opts.viewport } }),
         });
         // The trace comes from the config (use.trace) and covers every role's
         // context; videos are recorded here, one per role.

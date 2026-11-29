@@ -134,13 +134,20 @@ they led to are named.
   first gives an ordinary printer ERROR; only when CUPS reports the job cancelled does the tracker mark the copy
   as a media mismatch (FR-5.18). Tests wait for `media_mismatch`, not for the first ERROR. The mismatch is logged
   with the cancelled job's number before the copy drops it (FR-14.1).
+- **The printer error and the stopped queue arrive separately**: the backend's `Printer error` line puts the copy in
+  ERROR before the next CUPS poll sees the queue stopped. Tests that need the stopped queue wait for both (T-9-f).
+- **Debian's cups 2.4.2-3+deb12u10** (2026-11-29) segfaults evaluating `Require user @OWNER @SYSTEM` for an
+  unauthenticated network client (Send-Document, Cancel-Job). The print stack is pinned to the laptop's u9 anyway
+  (NFR-13.5); photobooth-setup's Docker `cupsd.conf` omits those lines (nobody is authenticated there, so they only
+  compared a claimed user name). u10 also reports job owners as `unknown`; booth-printd does not use the owner.
 
 ## Guest print screen behaviour
 
 - When the print screen closes, `booth-print.js` returns to the start screen with a page reload
   (`?refresh=1`, FR-7.22). A booth page loaded while "Fertig" still shows learns of the screen only at its first
   state poll (≤ 500 ms): a photo started in that gap is cut off by the reload. A guest cannot hit this while the
-  screen is open (it blocks input, FR-7.14); tests that open the booth right after a print wait for
-  `boothPrint.screenClosed()` first.
+  screen is open (it blocks input, FR-7.14); `openBooth()` (lib/booth.ts) therefore waits until booth-printd
+  reports no open print screen before it opens the booth, so every test helper that prints is covered
+  (seen as T-14-a and T-12b-f failing with the result screen never coming, or "No resource with given identifier").
 - The staff label "Für das Personal:" is CSS generated content (`.bp-hint::before`, `.bp-notice::before`), not
   element text: text walks (T-7-q) check it in the page's style rules.

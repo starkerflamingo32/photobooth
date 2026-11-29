@@ -4,7 +4,26 @@ import { expect, type Page } from '@playwright/test';
 export const stage = (page: Page, name: 'start' | 'loader' | 'result') =>
     page.locator(`.stage[data-stage="${name}"]`);
 
+/**
+ * Wait until no guest print screen is open (booth-printd's state.php sends no
+ * `screen`). The open screen returns to the start screen by reloading the page
+ * when its countdown ends; a page opened or a photo started before that is cut
+ * off (seen as the result screen never coming, or "No resource with given
+ * identifier"). Without booth-printd (upstream characterisation) it returns at once.
+ */
+export async function printScreenClosed(timeoutMs = 30_000) {
+    const url = (process.env.BOOTH_URL ?? 'http://host.docker.internal:18080') + '/api/booth/state.php';
+    const end = Date.now() + timeoutMs;
+    for (;;) {
+        const body = await fetch(url).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+        if (!body?.ok || !body.screen) return;
+        if (Date.now() > end) throw new Error('the guest print screen did not close: ' + JSON.stringify(body.screen));
+        await new Promise((r) => setTimeout(r, 250));
+    }
+}
+
 export async function openBooth(page: Page, path = '/') {
+    await printScreenClosed();
     await page.goto(path);
     await expect(stage(page, 'start')).toHaveClass(/stage--active/);
 }

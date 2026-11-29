@@ -33,7 +33,35 @@ start to apply once the print stack is installed.
 Installation is done with the private `photobooth-setup` repository:
 
 - Development and testing in a VM: its `README.md` (Docker test stack).
-- The event laptop: its `native-setup-plan.md` and `native/setup-printer.sh`.
+- The event laptop: its `native-setup-plan.md` for Photobooth itself, then the print stack as below.
+
+### The print stack on the event laptop
+
+On the laptop, in `photobooth-setup/native/`, with the printer connected and switched on:
+
+1. `sudo ./setup-printer.sh`: CUPS, Gutenprint, the `selphy` queue, `FAST_RETURN 0`.
+2. Install the sudoers drop-in **by hand**. It gives the print service its five fixed root commands and nothing
+   else:
+
+   ```sh
+   sudo visudo -cf booth-print.sudoers        # expect: parsed OK
+   sudo install -m 0440 -o root -g root booth-print.sudoers /etc/sudoers.d/booth-print
+   ```
+
+3. `sudo ./install-booth.sh`: switches Photobooth to the booth fork, rebuilds it (several minutes), and starts the
+   print service `booth-printd`. It saves `config/` to `/var/backups/` first and stops if the Photobooth folder
+   has local changes.
+4. Turn on the admin login in the admin panel, with a password, if it is not on yet.
+5. `sudo ./install-booth.sh --check`: every line must say `ok`. A `MISSING` line names what to fix.
+6. Open `http://<laptop address>/printer/` on the phone, log in, print a test photo and watch it on the phone.
+
+When something is wrong with the print service:
+
+```sh
+systemctl status booth-printd                 # running?
+journalctl -u booth-printd -n 50              # its messages
+sudo systemctl restart booth-printd           # a copy in progress waits for the staff's decision afterwards
+```
 
 Printer check after any installation or CUPS update: `FAST_RETURN 0` must be set in `/etc/cups/cups-files.conf`.
 A `SetEnv` line in `cupsd.conf` is ignored by CUPS 2.4.

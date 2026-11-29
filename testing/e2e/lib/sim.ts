@@ -62,6 +62,8 @@ export const sim = {
     action: (action: string, args: Record<string, unknown> = {}) => call('POST', '/action', { action, ...args }),
     state: (): Promise<SimState> => call('GET', '/state'),
     cupsStatus: () => call('GET', '/cups/status'),
+    /** NFR-13.5: `install-print-stack.sh --verify` and the held packages in the cups container. */
+    printStack: () => call('GET', '/cups/print-stack'),
     errorLog: (): Promise<string> => call('GET', '/cups/error_log'),
     lp: () => call('POST', '/cups/lp', {}),
     disable: () => call('POST', '/cups/disable', {}),

@@ -257,8 +257,9 @@ test('T-9-f queue stopped, job pending → job reported pending (FR-9.6)', async
     await sim.scenario('empty-tray');
     await operatorDecides(operator);
     await print(booth);
-    const err = await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR');
-    expect(err.cups.queue_stopped).toBe(true);
+    // The backend's error message reaches the tracker (ERROR) before the next CUPS
+    // poll sees the queue stopped; the precondition is the stopped queue.
+    const err = await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR' && s.cups.queue_stopped, 'ERROR, queue stopped', 10_000);
     expect((await boothPrint.cupsJob(copyOf(err)!.job!))?.state).toBe(JOB.pending);
 });
 

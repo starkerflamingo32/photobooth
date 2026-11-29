@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-11-28 |
+| Last updated | 2026-11-29 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -714,6 +714,7 @@ Configured, not owned: the `selphy` queue (photobooth-setup `native/setup-printe
 | NFR-13.1 | Must | The queue options set by Docker (`cups/entrypoint.sh`) and by the native install (`setup-printer.sh`) shall be identical. `[code]` | approved |
 | NFR-13.2 | Must | The Gutenprint backend shall run with `FAST_RETURN=0` (`SetEnv FAST_RETURN 0` in `cups-files.conf`, §4.3), so it stays attached for the whole print and reports stages and errors during it. `[derived]` R2 | approved (B-Q1: 4 clean prints, §17.3.2; R7) |
 | NFR-13.3 | Must | Printing and the print screen shall keep working when the booth router or its Wi-Fi is down; only the operator web UI on the phone is lost (fallback: FR-12b.20). `[derived]` R10 | approved |
+| NFR-13.5 | Must | The print stack shall run on exactly these Debian 12 packages, in the Docker stack and on the event laptop alike, held against upgrades and installable again at any time from a fixed snapshot.debian.org timestamp: CUPS `2.4.2-3+deb12u9` (all binaries of the `cups` source, incl. the CUPS client in the Photobooth container), cups-filters `1.28.17-3+deb12u2`, Gutenprint `5.3.4.20220624T01008808d602-1`. A different version is an FSD change and needs the full test suite. `[user]` 2026-11-29: exactly the CUPS, cups-filters and Gutenprint the event laptop printed about 120 photos with; `deb12u10` (2026-11-29, security fixes) is not taken: it never printed on the real printer, and it segfaults on `Require user @OWNER` for unauthenticated network clients, which the Docker `cupsd.conf` therefore omits (Method → booth, CUPS behaviour). Its holes stay open; NFR-15.7 keeps CUPS off the network | approved |
 | NFR-13.4 | Should | At startup the booth shall check that `cups-files.conf` sets `FAST_RETURN 0` and log a warning otherwise (FR-12b.19). `[derived]` R2. Read on the laptop through the fixed command line of NFR-15.4; in Docker, where CUPS runs in its own container, from the copy its entrypoint leaves on a volume shared read-only with the photobooth container (v0.44) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
@@ -722,6 +723,8 @@ Configured, not owned: the `selphy` queue (photobooth-setup `native/setup-printe
 | NFR-13.2 | Real SELPHY · one print | backend attached until `Print complete`; CUPS *completed* 1–3 s after the eject (Appendix A `T_cups_completed`) | job *completed* before `Printing LAMINATE` | bench |
 | NFR-13.3 | Print running · switch the router off | print completes, print screen shows every stage | print or tracker stops | bench |
 | NFR-13.4 | `SetEnv` line removed · start booth | warning logged and shown on the phone | silent start | integration |
+| NFR-13.5 | Test stack built from scratch · read the package versions in the cups container (`install-print-stack.sh --verify`) and the CUPS client version in the Photobooth container | exactly the NFR-13.5 versions in both; every pinned package on hold | another version of any of them; a version taken from whatever Debian serves at build time | integration |
+| NFR-13.5 | Event laptop after a photobooth-setup run · `install-booth.sh --check`; `apt-mark showhold` | the version check `ok`; the packages on hold | an `apt upgrade` able to replace them | bench |
 | NFR-13.1 | CI, photobooth-setup via the read-only token (R13) · set up the queue with `cups/entrypoint.sh` in its container and with `native/setup-printer.sh` on the runner; dump `lpoptions -p selphy -l` and the queue's `lpstat -l -p selphy` options from each | identical option sets and values | an option set by one script only, or with a different value | integration |
 
 ---
@@ -751,7 +754,8 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.2 | Must | The operator web UI shall require the upstream admin login (FR-12b.2), also from the booth Wi-Fi. A localhost exception for the booth laptop itself (`protect.localhost_admin` off) is allowed, as for the admin panel. `[derived]` R11 | approved |
 | NFR-15.6 | Must | At events, `login.enabled` and admin protection (`protect.admin`) shall be on. `[derived]` R11 (split from NFR-15.2 v0.36) | approved |
 | NFR-15.3 | Must | The operator web UI shall not be reachable from the internet (no port forwarding, not exposed through the public photo/QR host). `[derived]` | approved |
-| NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`, `cancel -a selphy`, `cat /etc/cups/cups-files.conf`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup installs. `[user]` R14; queue lines 2026-11-28; `cancel -a selphy` v0.44 `[derived]` FR-6.18 (cancelling another user's job is an admin operation); `cat /etc/cups/cups-files.conf` v0.44 `[derived]` NFR-13.4 (the file is root:lp 0640) | approved |
+| NFR-15.7 | Must | On the laptop, CUPS shall be reachable only from the laptop itself: no CUPS web interface or administration from the network, no remote access, no printer sharing. Staff manage the queue on the printer page (§12b). `[user]` 2026-11-29 (the fixed print stack of NFR-13.5 gets no later security updates; with CUPS closed, only a program on the laptop could reach its known holes) | approved |
+| NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`, `cancel -a selphy`, `cat /etc/cups/cups-files.conf`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup provides and the owner installs by hand (no script writes sudoers). `[user]` R14; queue lines 2026-11-28; `cancel -a selphy` v0.44 `[derived]` FR-6.18 (cancelling another user's job is an admin operation); `cat /etc/cups/cups-files.conf` v0.44 `[derived]` NFR-13.4 (the file is root:lp 0640); installed by hand `[user]` 2026-11-29 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -760,6 +764,7 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.6 | Booth configured for an event · read the config | `login.enabled` and `protect.admin` both on | either off | integration |
 | NFR-15.2 | Second host on the booth network (not localhost), no session · open the printer status page and POST a decision | login page; decision refused | status shown; decision applied | integration |
 | NFR-15.3 | Real booth at the event site · from a device off the booth network (mobile data), request the printer status page and decision endpoint via the public photo/QR host and the router's WAN address | no response or 404; no printer data | page or decision endpoint reachable | bench |
+| NFR-15.7 | Laptop after `setup-printer.sh` · `cupsctl`; from the operator phone on the booth Wi-Fi open `http://<laptop>:631/` | `_remote_admin=0`, `_remote_any=0`, `_share_printers=0` (also checked by `install-booth.sh --check`); 631 refused or forbidden from the phone | any of them 1; CUPS pages load on the phone | bench |
 | NFR-15.4 | Booth after a photobooth-setup run · `sudo -l -U <web server user>`; list `/etc/sudoers.d/` | only the fixed printer-query command line(s), `NOPASSWD`, all from the one drop-in file | any other root command; wildcards or arguments; a rule outside the drop-in | integration |
 
 ---
@@ -1120,7 +1125,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.44
+fsd_version: 0.45
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1129,7 +1134,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-11-28
+last_updated: 2026-11-29
 change_history:
   - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
   - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
@@ -1266,6 +1271,11 @@ change_history:
       backend ended by a stop has gone; NFR-15.4 adds `cat /etc/cups/cups-files.conf` and NFR-13.4
       says where the check reads the file (laptop: that line; Docker: the cups service's copy on a shared volume);
       FR-12b.28 groups repeated query results; all v0.44 changes approved [user] 2026-11-28
+  - 2026-11-29 v0.45: NFR-13.5 fixed print stack versions: the event laptop's CUPS 2.4.2-3+deb12u9,
+      cups-filters and Gutenprint (u10 first chosen, then replaced the same day) [user], from a fixed
+      snapshot.debian.org timestamp, held; NFR-15.4 sudoers drop-in installed by
+      hand by the owner [user]; NFR-15.7 CUPS on the laptop reachable from the laptop only (web interface
+      closed; staff use the printer page) [user]
 superseded_requirements:
   # v0.30
   - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24

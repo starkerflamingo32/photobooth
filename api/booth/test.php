@@ -7,6 +7,7 @@
 // ?op=cups-job&job=N returns that CUPS job as booth-printd's CUPS interface reports it (T-9-c, T-9-f).
 // ?op=age-sessions&h=24 makes every PHP session file h hours older and runs the session GC once, as if
 // that much time had passed on the server (T-12b-d); the browser's cookie is aged by the test itself.
+// ?op=packages returns the installed versions and hold state of the CUPS client packages (NFR-13.5).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -29,6 +30,7 @@ $ops = [
     'time-scale' => ['op' => 'test-set', 'time_scale' => (float) ($_GET['scale'] ?? 1)],
     // Done here, not in booth-printd; test-set only asks whether the test hooks are on.
     'age-sessions' => ['op' => 'test-set'],
+    'packages' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -77,6 +79,15 @@ if ($op === 'age-sessions' && ($r['ok'] ?? false)) {
     }
     $collected = session_gc();
     $r = ['ok' => true, 'aged' => $aged, 'collected' => $collected === false ? null : $collected, 'max_lifetime' => (int) ini_get('session.gc_maxlifetime')];
+}
+if ($op === 'packages' && ($r['ok'] ?? false)) {
+    $names = ['cups-client', 'cups-common', 'libcups2'];
+    $versions = [];
+    foreach ($names as $name) {
+        $versions[$name] = trim((string) shell_exec('dpkg-query -W -f \'${Version}\' ' . escapeshellarg($name) . ' 2>/dev/null'));
+    }
+    $held = preg_split('/\s+/', trim((string) shell_exec('apt-mark showhold 2>/dev/null'))) ?: [];
+    $r = ['ok' => true, 'versions' => $versions, 'held' => array_values(array_intersect($names, $held))];
 }
 http_response_code(($r['ok'] ?? false) ? 200 : 404);
 echo json_encode($r);

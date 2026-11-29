@@ -1022,6 +1022,11 @@ class Handler(BaseHTTPRequestHandler):
                     "/var/log/cups/error_log", encoding="utf-8", errors="replace"
                 ) as fh:
                     return self._text(200, fh.read())
+            if url.path == "/cups/print-stack":
+                # NFR-13.5: the fixed versions, checked by the deployed script.
+                verify = run_cmd(["/usr/local/sbin/install-print-stack.sh", "--verify"])
+                held = run_cmd(["apt-mark", "showhold"])["stdout"].split()
+                return self._json(200, {"verify": verify, "held": held})
             if url.path == "/cups/files-conf":
                 with open("/etc/cups/cups-files.conf", encoding="utf-8") as fh:
                     return self._text(200, fh.read())

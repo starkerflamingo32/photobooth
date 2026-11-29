@@ -1,7 +1,7 @@
 import { defineConfig } from '@playwright/test';
 
 // Suites of the virtual test setup (FSD §17.0/§17.1). Each project is one tier
-// or suite; select with --project. Evidence per test: video, screenshots,
+// or suite; select with --project. Evidence per test: video (BOOTH_VIDEO, off in local runs), screenshots,
 // trace, plus the simulator state and CUPS error_log attached by lib/fixtures.
 export default defineConfig({
     testDir: './tests',
@@ -17,7 +17,7 @@ export default defineConfig({
     ],
     use: {
         baseURL: process.env.BOOTH_URL ?? 'http://host.docker.internal:18080',
-        video: 'on',
+        video: process.env.BOOTH_VIDEO === 'off' ? 'off' : 'on',
         screenshot: 'on',
         trace: 'on',
         locale: 'de-DE',

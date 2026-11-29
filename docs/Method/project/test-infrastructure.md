@@ -17,6 +17,7 @@ The same test stack (one compose file in `testing/`) runs in two places. `[user]
 
 - Local and CI use the same compose file and scenario files; nothing is set up differently for CI except where photobooth-setup comes from (sibling clone locally, pinned checkout in CI).
 - Local runs must fit the VM's memory: integration runs need the stack only; e2e runs with several browsers need more. If an e2e run fails locally for lack of memory, it is run in CI instead, never skipped.
+- The development VM (VirtualBox) can freeze as a whole for 20 s to minutes (kernel `soft lockup`, seen ~35 times on 2026-11-29); afterwards its clock jumps and every pending timeout fires at once (simulator layers all at the same instant, booth stall, slow countdowns). Before debugging a local timeout, check `journalctl -k` for a `soft lockup` in the test's window; a failure inside one is re-run, not fixed.
 - Local evidence stays on the VM under `test-results/` (ignored by git); CI evidence is uploaded as workflow artifacts.
 
 ## Test plan
@@ -102,7 +103,7 @@ Real browsers do what people do at an event, against the virtual stack. `[user]`
 
 - Several browsers run at the same time in one test, so cross-page effects (busy gate, stale pages, two operator phones) are tested as they happen.
 - Each test checks what is on screen (texts from Appendix B/C, enabled/disabled buttons) and what reached the simulated SELPHY (number of jobs, duplicates).
-- Each run keeps, per browser: video, screenshots at every step, a Playwright trace; plus the CUPS `error_log`, the simulated SELPHY job log, the printer query log, the tracker log and the booth's `data/` print files (`printed.csv`, `print.count`, `print.lock`).
+- Each run keeps, per browser: video (CI runs only; local runs set `BOOTH_VIDEO=off` by default because recording every browser starves the booth's timers on the dev VM, `BOOTH_VIDEO=on testing/run.sh …` turns it on), screenshots at every step, a Playwright trace; plus the CUPS `error_log`, the simulated SELPHY job log, the printer query log, the tracker log and the booth's `data/` print files (`printed.csv`, `print.count`, `print.lock`).
 - Roles are fixtures in `testing/e2e/lib/fixtures.ts`: `booth` (1920×1200, touch), `admin` (1440×900), `operator`/`operator2` (360×800, touch), `stale` (booth viewport).
 - Test data is synthetic only (fake-DSLR images, test passwords); no event photos or real credentials, since artifacts of the public fork can be downloaded by others. `[derived]`
 

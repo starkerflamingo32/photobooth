@@ -23,6 +23,20 @@ RUN echo "LimitRequestLine 12000" > /opt/docker/etc/httpd/conf.d/limits.conf \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
+# The CUPS client (lp) at the print stack's fixed version (fork FSD NFR-13.5),
+# held. Keep CUPS_VERSION and CUPS_SNAPSHOT equal to photobooth-setup's
+# cups/install-print-stack.sh (a test compares them).
+ARG CUPS_VERSION=2.4.2-3+deb12u9
+ARG CUPS_SNAPSHOT=20261129T132423Z
+RUN echo "deb [check-valid-until=no] http://snapshot.debian.org/archive/debian/${CUPS_SNAPSHOT} bookworm main" \
+        > /etc/apt/sources.list.d/print-stack-snapshot.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends --allow-downgrades \
+        cups-client=${CUPS_VERSION} cups-common=${CUPS_VERSION} libcups2=${CUPS_VERSION} \
+    && apt-mark hold cups-client cups-common libcups2 \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY --from=setup gphoto2 /usr/local/bin/gphoto2
 COPY --from=setup client.conf /etc/cups/client.conf
 COPY --from=setup apply-config.php /opt/photobooth/apply-config.php
