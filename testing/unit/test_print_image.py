@@ -201,6 +201,7 @@ class PrintImageTest(unittest.TestCase):
                         len(colours), 1, "uniform %s edge (a bar)" % edge
                     )
 
+    # T-8b-b (FR-8b.2)
     def test_crop_box_aspect_for_many_sizes(self):
         target = PAGE[0] / PAGE[1]
         for w, h in (
@@ -228,6 +229,7 @@ class PrintImageTest(unittest.TestCase):
                 self.assertEqual(im.size, ref.size)
                 self.assertLessEqual(max_diff(im.convert("RGB"), ref.convert("RGB")), 1)
 
+    # T-8b-e (FR-8b.3)
     def test_exif_orientation_is_applied(self):
         im, _, _ = self.prepare("exif-6")
         upright = Path(self.tmp.name) / "exif-6-upright.jpg"
@@ -252,6 +254,7 @@ class PrintImageTest(unittest.TestCase):
             mean(im, ignored_out), 10.0, "output equals the unrotated image"
         )
 
+    # T-8b-e (FR-8b.3)
     def test_icc_profile_is_converted_to_srgb(self):
         im, report, _ = self.prepare("adobe-rgb")
         self.assertTrue(report["icc"])

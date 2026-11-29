@@ -58,7 +58,7 @@ final class TrackerTest extends TestCase
         return $t->currentCopy()?->stage;
     }
 
-    /** FR-5.1: SENT only after CUPS accepted the job. */
+    /** T-5-a, FR-5.1: SENT only after CUPS accepted the job. */
     public function testSentOnlyAfterAcceptance(): void
     {
         $t = $this->tracker();
@@ -77,7 +77,7 @@ final class TrackerTest extends TestCase
         $this->assertSame('Destination "selphy" is not accepting jobs.', $this->copy($t)->error);
     }
 
-    /** FR-5.2: Feeding Paper, YELLOW … LAMINATE set FEEDING, LAYER_1 … LAYER_4 in order. */
+    /** T-5-c, FR-5.2: Feeding Paper, YELLOW … LAMINATE set FEEDING, LAYER_1 … LAYER_4 in order. */
     public function testStagesInOrder(): void
     {
         $t = $this->tracker();
@@ -91,7 +91,7 @@ final class TrackerTest extends TestCase
         $this->assertSame([Stage::FEEDING, Stage::LAYER_1, Stage::LAYER_2, Stage::LAYER_3, Stage::LAYER_4], $seen);
     }
 
-    /** FR-5.19: a message naming the same or an earlier stage is logged, the stage stays. */
+    /** T-5-d, FR-5.19: a message naming the same or an earlier stage is logged, the stage stays. */
     public function testEarlierStageIsLoggedNotApplied(): void
     {
         $t = $this->tracker();
@@ -105,7 +105,7 @@ final class TrackerTest extends TestCase
         $this->assertSame('Printer state: Printing MAGENTA', $log[0]['text']);
     }
 
-    /** FR-5.3: Print complete after LAYER_4 sets DONE. */
+    /** T-5-e, FR-5.3: Print complete after LAYER_4 sets DONE. */
     public function testCompleteAfterLayer4IsDone(): void
     {
         $t = $this->tracker();
@@ -129,7 +129,7 @@ final class TrackerTest extends TestCase
         $this->assertSame(Stage::DONE, $this->stage($t));
     }
 
-    /** FR-5.4 / FR-5.6: completed before LAYER_4 goes to AWAIT_OPERATOR, status unclear, never DONE. */
+    /** T-5-f, FR-5.4 / FR-5.6: completed before LAYER_4 goes to AWAIT_OPERATOR, status unclear, never DONE. */
     public function testCompletedBeforeLayer4IsUnclear(): void
     {
         $t = $this->tracker();
@@ -141,7 +141,7 @@ final class TrackerTest extends TestCase
         $this->assertTrue($this->req($t)->isUnfinished());
     }
 
-    /** FR-5.5: a stage longer than its limit sets AWAIT_OPERATOR / stall, not before. */
+    /** T-5-h, FR-5.5: a stage longer than its limit sets AWAIT_OPERATOR / stall, not before. */
     public function testStallAfterLimitsOnly(): void
     {
         $t = $this->tracker();
@@ -165,7 +165,7 @@ final class TrackerTest extends TestCase
         $this->assertSame(Stage::AWAIT_OPERATOR, $this->stage($t));
     }
 
-    /** FR-9.14 / R17: an unknown message is logged with its text, stage unchanged. */
+    /** T-9-h, FR-9.14 / R17: an unknown message is logged with its text, stage unchanged. */
     public function testUnknownMessageDoesNotMove(): void
     {
         $t = $this->tracker();
@@ -179,7 +179,7 @@ final class TrackerTest extends TestCase
         $this->assertSame('Printer state: Printing BLACK', $log[0]['text']);
     }
 
-    /** FR-5.14: query results and messages in ERROR are evidence with timestamps. */
+    /** T-5-l, FR-5.14: query results and messages in ERROR are evidence with timestamps. */
     public function testEvidenceInError(): void
     {
         $t = $this->tracker();
@@ -192,7 +192,7 @@ final class TrackerTest extends TestCase
         $this->assertSame([[30.0, 'printing'], [90.0, 'idle']], array_map(fn ($e) => [$e['t'], $e['text']], $ev));
     }
 
-    /** FR-12b.17: a decision outside ERROR / AWAIT_OPERATOR is ignored and logged. */
+    /** T-12b-n, FR-12b.17: a decision outside ERROR / AWAIT_OPERATOR is ignored and logged. */
     public function testDecisionOnlyWhileWaiting(): void
     {
         $t = $this->tracker();
@@ -350,7 +350,7 @@ final class TrackerTest extends TestCase
         $this->assertNull($t->answerSheet('r1', 1, true, $time + 8), 'answered once only');
     }
 
-    /** FR-8.15 unit row: `Paper Feed (02)` in SENT, no layer reported → "Ja" lowers paper only. */
+    /** T-8-q, FR-8.15 unit row: `Paper Feed (02)` in SENT, no layer reported → "Ja" lowers paper only. */
     public function testSheetQuestionWithoutLayer(): void
     {
         $t = $this->tracker();

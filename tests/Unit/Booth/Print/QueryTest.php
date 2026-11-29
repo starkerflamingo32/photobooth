@@ -41,7 +41,7 @@ final class QueryTest extends TestCase
         return QueryResult::classify(['STATE: +connecting-to-device', 'ERROR: Printer open failure (No matching printers found!)'], 1);
     }
 
-    /** FR-9.8: a printing state is *printing*; the layer name is not reported. */
+    /** T-9-l, FR-9.8: a printing state is *printing*; the layer name is not reported. */
     public function testPrintingWithoutLayerName(): void
     {
         $r = self::answer('Printing MAGENTA');
@@ -58,7 +58,7 @@ final class QueryTest extends TestCase
         $this->assertSame('Paper Feed', $e->text);
     }
 
-    /** FR-9.9: a hang with libusb error -7 is *no answer*, never a printer error. */
+    /** T-9-o, FR-9.9: a hang with libusb error -7 is *no answer*, never a printer error. */
     public function testHangIsNoAnswer(): void
     {
         $r = self::hang();
@@ -76,7 +76,7 @@ final class QueryTest extends TestCase
         $this->assertSame(QueryResult::WHY_UNREACHABLE, $r->why);
     }
 
-    /** FR-9.12: Feeding, Printing, Idle → *printed*. */
+    /** T-9-m, FR-9.12: Feeding, Printing, Idle → *printed*. */
     public function testPrinted(): void
     {
         $e = new HeldCopyEvidence();
@@ -86,7 +86,7 @@ final class QueryTest extends TestCase
         $this->assertSame(HeldCopyEvidence::PRINTED, $e->outcome());
     }
 
-    /** FR-9.12: Idle only (power cycle) → *nothing printed*. */
+    /** T-9-n, FR-9.12: Idle only (power cycle) → *nothing printed*. */
     public function testNothingPrinted(): void
     {
         $e = new HeldCopyEvidence();
@@ -123,7 +123,7 @@ final class QueryTest extends TestCase
         $this->assertSame('foto-da', $e->autoDecision());
     }
 
-    /** FR-6.15 unit row: printing, 17 s hang, Idle → operator asked. */
+    /** T-6-n, FR-6.15 unit row: printing, 17 s hang, Idle → operator asked. */
     public function testHangBetweenPrintingAndIdleAsksOperator(): void
     {
         $e = new HeldCopyEvidence();

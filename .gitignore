@@ -58,3 +58,6 @@ scripts/rembg_venv/
 /site
 /.envrc
 test-results/
+
+# Python bytecode (booth tools, simulator, tests)
+__pycache__/

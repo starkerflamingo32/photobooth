@@ -66,7 +66,7 @@ final class ScreenTextTest extends TestCase
         return $out;
     }
 
-    /** FR-7.9: each stage text equals Appendix B character for character. */
+    /** T-7-r, FR-7.9: each stage text equals Appendix B character for character. */
     public function testStageTextsMatchAppendixB(): void
     {
         $b = self::appendixStages();
@@ -75,7 +75,20 @@ final class ScreenTextTest extends TestCase
         }
     }
 
-    /** FR-7.4: the 4th layer is Schutzschicht, never black. */
+    /** T-5-g (FR-5.6): "Fertig" only for a copy in DONE, whatever the other state (incl. CUPS completed before LAYER_4). */
+    public function testFertigOnlyForDone(): void
+    {
+        foreach (['SENT', 'FEEDING', 'LAYER_1', 'LAYER_2', 'LAYER_3', 'LAYER_4', 'ERROR', 'AWAIT_OPERATOR', 'CANCELLED'] as $stage) {
+            foreach ([null, 'unclear', 'stall', 'restart'] as $cause) {
+                $s = ScreenText::forState(self::state(['stage' => $stage, 'cause' => $cause, 'error' => $stage === 'ERROR' ? 'Paper Feed (02)' : null]));
+                $this->assertStringNotContainsString('Fertig', json_encode($s, JSON_UNESCAPED_UNICODE) ?: '', $stage . ' / ' . ($cause ?? '-'));
+            }
+        }
+        $done = ScreenText::forState(self::state(['stage' => 'DONE']));
+        $this->assertStringContainsString('Fertig', (string) ($done['text'] ?? ''));
+    }
+
+    /** T-7-k, FR-7.4: the 4th layer is Schutzschicht, never black. */
     public function testLayer4IsSchutzschicht(): void
     {
         $text = (string) (ScreenText::forState(self::state(['stage' => 'LAYER_4']))['text'] ?? '');
@@ -83,7 +96,7 @@ final class ScreenTextTest extends TestCase
         $this->assertDoesNotMatchRegularExpression('/Schwarz|\bK\b|Laminate/i', $text);
     }
 
-    /** FR-7.5, FR-7.7, FR-7.9, FR-7.13: every known error with its own guest text and hint, as in Appendix B. */
+    /** T-7-l, T-7-n, T-7-r, T-7-u, FR-7.5, FR-7.7, FR-7.9, FR-7.13: every known error with its own guest text and hint, as in Appendix B. */
     public function testKnownErrorsMatchAppendixB(): void
     {
         $rows = self::appendixErrors();
@@ -103,12 +116,13 @@ final class ScreenTextTest extends TestCase
         $this->assertSame($hints, array_unique($hints), 'each error has its own hint');
     }
 
+    /** T-7-l. */
     public function testInkCassetteEmpty(): void
     {
         $this->assertSame('Farbkassette leer', ScreenText::error('Ink Cassette Empty (06)')['text']);
     }
 
-    /** FR-7.7: no "Drucktaste" as the first step for paper / ink errors. */
+    /** T-7-n, FR-7.7: no "Drucktaste" as the first step for paper / ink errors. */
     public function testPrintButtonNeverFirstStep(): void
     {
         foreach (['02', '03', '07', '09', '06'] as $code) {
@@ -118,7 +132,7 @@ final class ScreenTextTest extends TestCase
         }
     }
 
-    /** FR-7.6: unknown error → generic text large, the CUPS message small. */
+    /** T-7-v, FR-7.6: unknown error → generic text large, the CUPS message small. */
     public function testUnknownError(): void
     {
         $e = ScreenText::error('Unknown Error (0d)');
@@ -135,7 +149,7 @@ final class ScreenTextTest extends TestCase
         $this->assertSame('Falsche Farbkassette', ScreenText::error('Unknown Error (08)')['text']);
     }
 
-    /** FR-8.6: Paper Feed (02) by paper count. */
+    /** T-8-l, FR-8.6: Paper Feed (02) by paper count. */
     public function testPaperFeedByCount(): void
     {
         $this->assertSame('Papier leer', ScreenText::error('Paper Feed (02)', 0)['text']);
@@ -143,7 +157,7 @@ final class ScreenTextTest extends TestCase
         $this->assertSame('Papier leer oder Papiereinzug gestört', ScreenText::error('Paper Feed (02)')['text']);
     }
 
-    /** FR-7.10: "Kopie k von N" with N > 1 only. */
+    /** T-7-o, FR-7.10: "Kopie k von N" with N > 1 only. */
     public function testCopyCount(): void
     {
         $this->assertSame('Kopie 2 von 3', ScreenText::forState(self::state(['stage' => 'LAYER_2'], 3, 'printing', 2))['copies'] ?? null);

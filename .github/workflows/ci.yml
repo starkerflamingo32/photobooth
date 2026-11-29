@@ -31,7 +31,8 @@ jobs:
       - run: composer cgl:ci
       - run: composer lint
       - run: composer phpstan -- --error-format=github
-      - run: composer phpunit
+      # JUnit reports: test_plan.py record-junit maps them to test plan IDs.
+      - run: mkdir -p test-results/unit && composer phpunit -- --log-junit test-results/unit/phpunit.xml
       - run: npm run eslint
       - name: Test plan coverage
         run: |
@@ -42,4 +43,10 @@ jobs:
       - name: Print image preparation (FSD §8b, T-8b-b, T-8b-e)
         run: |
           pip install pillow==12.0.0
-          python -m unittest discover -s testing/unit -v
+          python testing/tools/unittest_junit.py testing/unit test-results/unit/python.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: unit-results
+          path: test-results/unit/
+          retention-days: 30

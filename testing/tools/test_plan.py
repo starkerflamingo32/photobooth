@@ -9,6 +9,14 @@
   test_plan.py record <results.json> <where>
                           set status/last_run of written tests from a Playwright
                           JSON report (only tests that ran)
+  test_plan.py record-junit <report.xml> <where>
+                          the same from a JUnit XML report (PHPUnit
+                          --log-junit, testing/tools/unittest_junit.py): a
+                          test's IDs lead the docblock or # comment right above
+                          it; also sets `file` where it is still empty
+
+A test plan entry whose FSD contract row was replaced is `retired`: kept (IDs
+are never reused) but left out of coverage.
 
 Sources: the contract tables of docs/Functionality/fsd.md (rows of tables
 headed "| ID | Precondition · stimulus | …"), the §5.4 exactly-once contracts
@@ -16,6 +24,7 @@ headed "| ID | Precondition · stimulus | …"), the §5.4 exactly-once contract
 """
 
 import datetime
+import xml.etree.ElementTree as ET
 import json
 import os
 import re
@@ -29,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 FSD = ROOT / "docs" / "Functionality" / "fsd.md"
 PLAN = ROOT / "testing" / "test-plan.yaml"
 
-STATUSES = {"planned", "written", "passing", "failing", "not-done"}
+STATUSES = {"planned", "written", "passing", "failing", "not-done", "retired"}
 
 
 def chapter_of(req):
@@ -220,6 +229,8 @@ def coverage(strict=False):
     for t in plan["tests"]:
         if t["status"] not in STATUSES:
             sys.exit("%s: unknown status %r" % (t["id"], t["status"]))
+        if t["status"] == "retired":
+            continue
         for r in t["verifies"]:
             by_req.setdefault(r, []).append(t)
     rows = {"no test": [], "failing": [], "not yet run": [], "passing": []}
@@ -279,6 +290,73 @@ def record(results_path, where):
 
     for s in report.get("suites", []):
         walk(s)
+    write_outcome(
+        outcome, where, "test-results/ (Playwright report, videos, traces, stack logs)"
+    )
+
+
+LEADING_IDS = re.compile(r"(T-[\w.]+-[a-z]+(?:,\s*T-[\w.]+-[a-z]+)*)\b")
+
+
+def ids_above(path, name):
+    """Leading test IDs of the docblock / # comment right above test `name`."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    pat = re.compile(r"^\s*(?:public\s+)?(?:function|def)\s+%s\s*\(" % re.escape(name))
+    for i, line in enumerate(lines):
+        if not pat.match(line):
+            continue
+        j = i - 1
+        # PHP attributes and Python decorators sit between comment and test.
+        while j >= 0 and re.match(r"^\s*(#\[|@)", lines[j]):
+            j -= 1
+        block = []
+        if j >= 0 and lines[j].strip().endswith("*/"):
+            while j >= 0:
+                block.insert(0, lines[j])
+                if "/**" in lines[j]:
+                    break
+                j -= 1
+        else:
+            while (
+                j >= 0
+                and lines[j].strip().startswith("#")
+                and not lines[j].strip().startswith("#[")
+            ):
+                block.insert(0, lines[j])
+                j -= 1
+        text = " ".join(re.sub(r"^\s*(/\*\*|\*/|\*|#)\s?", "", b) for b in block)
+        text = text.replace("*/", "").strip()
+        m = LEADING_IDS.match(text)
+        return [i.strip() for i in m.group(1).split(",")] if m else []
+    return []
+
+
+def source_path(file_attr):
+    """Repo path of a JUnit `file` attribute (absolute inside a container or CI)."""
+    for marker in ("tests/", "testing/"):
+        k = file_attr.find("/" + marker)
+        if k >= 0 and (ROOT / file_attr[k + 1 :]).is_file():
+            return file_attr[k + 1 :]
+    return file_attr if (ROOT / file_attr).is_file() else None
+
+
+def record_junit(report_path, where):
+    """Update status/last_run (and an empty `file`) from a JUnit XML report."""
+    outcome, files = {}, {}
+    for case in ET.parse(report_path).getroot().iter("testcase"):
+        rel = source_path(case.get("file", ""))
+        if rel is None:
+            continue
+        ok = not any(
+            case.find(tag) is not None for tag in ("failure", "error", "skipped")
+        )
+        for i in ids_above(ROOT / rel, case.get("name", "")):
+            outcome[i] = outcome.get(i, True) and ok
+            files.setdefault(i, rel)
+    write_outcome(outcome, where, Path(report_path).name, files)
+
+
+def write_outcome(outcome, where, evidence, files=None):
     # RECORD_COMMIT names the tested commit where git is not available.
     commit = os.environ.get("RECORD_COMMIT")
     if not commit:
@@ -304,8 +382,10 @@ def record(results_path, where):
                 "date": today,
                 "commit": commit,
                 "where": where,
-                "evidence": "test-results/ (Playwright report, videos, traces, stack logs)",
+                "evidence": evidence,
             }
+            if files and not t.get("file") and t["id"] in files:
+                t["file"] = files[t["id"]]
     save_plan(plan)
     print("recorded %d test results" % len(outcome))
 
@@ -318,5 +398,7 @@ if __name__ == "__main__":
         sys.exit(coverage("--strict" in sys.argv))
     elif cmd == "record" and len(sys.argv) == 4:
         record(sys.argv[2], sys.argv[3])
+    elif cmd == "record-junit" and len(sys.argv) == 4:
+        record_junit(sys.argv[2], sys.argv[3])
     else:
         sys.exit(__doc__)

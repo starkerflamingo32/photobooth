@@ -41,7 +41,7 @@ final class BackendMessageTest extends TestCase
         $this->assertSame(BackendMessage::KIND_INFO, BackendMessage::parse('Waiting for printer acknowledgement')->kind);
     }
 
-    /** FR-9.14: a message not in the list is unknown, never a stage. */
+    /** T-9-h, FR-9.14: a message not in the list is unknown, never a stage. */
     public function testUnknown(): void
     {
         $m = BackendMessage::parse('INFO: Printer state: Printing BLACK');

@@ -10,7 +10,7 @@ use PHPUnit\Framework\TestCase;
 /** Supply counters (FSD §8): FR-8.1, FR-8.7, FR-8.14, FR-8.15 unit rows. */
 final class SuppliesTest extends TestCase
 {
-    /** FR-8.14: paper 1, 2 copies printed → 0 after copy 1, stays 0 after copy 2. */
+    /** T-8-j, FR-8.14: paper 1, 2 copies printed → 0 after copy 1, stays 0 after copy 2. */
     public function testCountsStopAtZero(): void
     {
         $s = new Supplies(1, 1);

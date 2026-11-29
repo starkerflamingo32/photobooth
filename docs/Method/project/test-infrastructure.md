@@ -31,12 +31,14 @@ tests:
     tier: unit                       # unit | integration | e2e | bench (FSD §17.0)
     file: testing/unit/tracker_stage_test.php
     scenario: null                   # scenario file for integration/e2e
-    status: planned                  # planned | written | passing | failing | not-done
+    status: planned                  # planned | written | passing | failing | not-done | retired
     last_run: {date: null, commit: null, where: null, evidence: null}
 ```
 
 - One entry per contract row in the FSD; a contract row with no entry is a gap. `testing/tools/test_plan.py sync` adds an entry for every new contract row (§5.4 contracts once per tier, §17.5 scenarios as `T-17.5-*`) and never renames existing ones.
 - `status` and `last_run` are updated from real runs only; a test is never marked `passing` without a run that produced evidence.
+- An entry whose FSD contract row was replaced is `retired` (with a `note:`): its ID stays taken, coverage ignores it.
+- How a test names its entries: a Playwright test's title starts with the IDs (`T-6-d, T-6-e …`); a PHPUnit or Python unit test has them leading the docblock or `#` comment right above it (`/** T-5-a, FR-5.1: … */`, `# T-8b-b (FR-8b.2)`). An ID mentioned later in a comment is a reference, not coverage.
 - Coverage (requirements with no test, with failing tests, with tests not yet run) is generated from this file, never written by hand.
 
 ## Virtual test setup
@@ -85,7 +87,7 @@ BOOTH_REF=49b09a94 testing/run.sh test characterisation   # Photobooth built fro
 testing/run.sh up | collect | down
 ```
 
-The runner writes the Playwright report, per-role videos, traces and screenshots, and per test the simulator state and CUPS `error_log`, to `test-results/`; `collect` adds the stack logs and the booth's `data/` print files. `testing/tools/test_plan.py record test-results/results.json <where>` sets `status`/`last_run`; `test_plan.py coverage` prints the coverage. The setup's own checks (positive controls of the simulator, browser roles) are `T-17.1-*` and run in every integration and e2e run.
+The runner writes the Playwright report, per-role videos, traces and screenshots, and per test the simulator state and CUPS `error_log`, to `test-results/`; `collect` adds the stack logs and the booth's `data/` print files. `testing/tools/test_plan.py record test-results/results.json <where>` sets `status`/`last_run`; for the unit tier `test_plan.py record-junit <report.xml> <where>` does the same from the JUnit reports CI uploads as `unit-results` (PHPUnit `--log-junit`, `testing/tools/unittest_junit.py` for Python) and fills an empty `file`; `test_plan.py coverage` prints the coverage. The setup's own checks (positive controls of the simulator, browser roles) are `T-17.1-*` and run in every integration and e2e run.
 
 ### Browser test setup (e2e)
 

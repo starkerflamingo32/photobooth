@@ -68,6 +68,29 @@ final class PrintServiceTest extends TestCase
         return (string) $state['request']['id'];
     }
 
+    /** A service whose query runs $script (sh), with the given poll and hang limits. */
+    private function serviceWithQuery(string $script, float $printerPoll = 0.0, float $queryHang = 5.0): PrintService
+    {
+        $timing = new Timing(cupsPoll: 0.0, printerPoll: $printerPoll, queryHang: $queryHang);
+        return new PrintService($this->cups, new StateStore($this->dir), $timing, ['sh', '-c', $script]);
+    }
+
+    /** Step the service until $done or $seconds pass. */
+    private function runUntil(PrintService $s, callable $done, float $seconds): void
+    {
+        $end = microtime(true) + $seconds;
+        while (!$done() && microtime(true) < $end) {
+            $s->step(microtime(true));
+            usleep(20_000);
+        }
+    }
+
+    /** @return list<array<string, mixed>> query results logged as evidence */
+    private function queryEvidence(): array
+    {
+        return array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'evidence' && array_key_exists('started', $e)));
+    }
+
     /** @return list<array<string, mixed>> */
     private function log(): array
     {
@@ -75,7 +98,7 @@ final class PrintServiceTest extends TestCase
         return array_map(fn ($l) => (array) json_decode($l, true), $lines);
     }
 
-    /** FR-12b.40, FR-12b.42: Idle, nothing printed since the error → wait prompt; logged as sent through it. */
+    /** T-12b-au, FR-12b.40, FR-12b.42: Idle, nothing printed since the error → wait prompt; logged as sent through it. */
     public function testWaitPromptRequiredAndLogged(): void
     {
         $s = $this->service('Idle');
@@ -94,7 +117,7 @@ final class PrintServiceTest extends TestCase
         $this->assertArrayHasKey('t', $decision[0]);
     }
 
-    /** FR-12b.22, FR-12b.24: error still active → power-cycle prompt; the confirmation is logged. */
+    /** T-12b-af, FR-12b.22, FR-12b.24: error still active → power-cycle prompt; the confirmation is logged. */
     public function testPowerCyclePromptRequiredAndLogged(): void
     {
         $s = $this->service('Feeding Paper', 'Paper Feed');
@@ -373,6 +396,63 @@ final class PrintServiceTest extends TestCase
         $this->assertTrue($s->busy());
         $this->assertFalse($s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true))['ok']);
     }
+
+    /** T-6-n, T-6-o (FR-6.15): printing, then Idle; auto-resume off → evidence shown, operator asked; on → decided by itself. */
+    public function testAutoResumeOffAsksOperator(): void
+    {
+        // First query answers printing, every later one Idle.
+        $script = 'if [ -e ' . $this->dir . '/q ]; then printf "INFO: Printer state: Idle\n" >&2; '
+            . 'else touch ' . $this->dir . '/q; printf "INFO: Printer state: Printing YELLOW\n" >&2; fi';
+        $s = $this->serviceWithQuery($script);
+        $this->assertTrue($s->handle(['op' => 'set-auto-resume', 'on' => false], microtime(true))['ok'] ?? false);
+        $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true));
+        $this->cups->stop('Printer error: Paper Feed (02)');
+        $this->runUntil($s, fn () => count($this->queryEvidence()) >= 3, 5);
+        $state = $s->state(microtime(true));
+        $this->assertSame('ERROR', $state['request']['copies'][0]['stage'], 'auto-resume off: the operator decides');
+        $this->assertSame(['printing', 'idle'], array_values(array_unique(array_column($this->queryEvidence(), 'result'))), 'evidence recorded');
+        $this->assertNotNull($state['query']['outcome'], 'evidence shown');
+
+        $this->assertTrue($s->handle(['op' => 'set-auto-resume', 'on' => true], microtime(true))['ok'] ?? false);
+        $this->runUntil($s, fn () => $s->state(microtime(true))['request']['copies'][0]['stage'] === 'DONE', 5);
+        $this->assertSame('DONE', $s->state(microtime(true))['request']['copies'][0]['stage'], 'auto-resume on: "Foto ist da" by itself');
+    }
+
+    /** T-9-d (FR-9.4): the CUPS status read fails while the job is processing → no error, the stage stays, logged once. */
+    public function testFailedStatusReadIsNoError(): void
+    {
+        $s = $this->service('Idle');
+        $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true));
+        $this->cups->state = CupsClient::PRINTER_PROCESSING;
+        $this->cups->jobs[1]['state'] = CupsClient::JOB_PROCESSING;
+        $s->step(microtime(true));
+        $this->assertSame('SENT', $s->state(microtime(true))['request']['copies'][0]['stage']);
+        $this->cups->readFails = true;
+        for ($i = 0; $i < 5; $i++) {
+            $s->step(microtime(true));
+        }
+        $state = $s->state(microtime(true));
+        $this->assertSame('SENT', $state['request']['copies'][0]['stage'], 'no ERROR from a failed read');
+        $this->assertNull($state['request']['copies'][0]['error']);
+        $this->assertCount(1, array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'cups-read-failed'));
+    }
+
+    /** T-9-p (FR-9.13): a hanging query is stopped T_query_hang after it started; the next starts T_printer_poll after that. */
+    public function testHangingQueryStoppedAndNextOneLater(): void
+    {
+        $s = $this->serviceWithQuery('sleep 30', printerPoll: 0.6, queryHang: 0.3);
+        $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true));
+        $this->cups->stop('Printer error: Paper Feed (02)');
+        $this->runUntil($s, fn () => count($this->queryEvidence()) >= 2, 5);
+        [$first, $second] = $this->queryEvidence();
+        $this->assertSame('no-answer', $first['result']);
+        $ran = $first['ended'] - $first['started'];
+        $this->assertGreaterThanOrEqual(0.3, $ran, 'not stopped before T_query_hang');
+        $this->assertLessThan(0.3 + 0.2, $ran, 'stopped soon after T_query_hang');
+        $gap = $second['started'] - $first['ended'];
+        $this->assertGreaterThanOrEqual(0.6 - 0.001, $gap, 'next query T_printer_poll later');
+        $this->assertLessThan(0.6 + 0.2, $gap);
+    }
 }
 
 /** CUPS as the service sees it: one printer, jobs accepted and left pending. */
@@ -395,13 +475,21 @@ final class FakeCups implements CupsPort
         }
     }
 
+    public bool $readFails = false;
+
     public function printer(): array
     {
+        if ($this->readFails) {
+            throw new \RuntimeException('cups unreachable');
+        }
         return ['state' => $this->state, 'message' => $this->message, 'reasons' => [], 'accepting' => true];
     }
 
     public function job(int $id): ?array
     {
+        if ($this->readFails) {
+            throw new \RuntimeException('cups unreachable');
+        }
         return $this->jobs[$id] ?? null;
     }
 
