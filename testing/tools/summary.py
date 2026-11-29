@@ -13,11 +13,19 @@ from pathlib import Path
 
 
 def main():
-    results = Path(sys.argv[1]) / "results.json"
-    if not results.exists():
-        print("No Playwright report (%s): the suite did not run." % results)
+    base = Path(sys.argv[1])
+    # One report per suite (run.sh copies results.json to results-<suite>.json).
+    reports = sorted(base.glob("results-*.json")) or [base / "results.json"]
+    if not reports[0].exists():
+        print("No Playwright report (%s): the suite did not run." % reports[0])
         return 1
-    report = json.loads(results.read_text(encoding="utf-8"))
+    for results in reports:
+        print("### %s\n" % results.stem)
+        summarise(json.loads(results.read_text(encoding="utf-8")))
+    return 0
+
+
+def summarise(report):
     passed, failed, answers = [], [], []
 
     def walk(suite, prefix=""):
@@ -49,7 +57,7 @@ def main():
         print("\n| Test | Answer |\n|---|---|")
         for title, text in answers:
             print("| %s | %s |" % (title, text.replace("|", "\\|")))
-    return 0
+    print()
 
 
 if __name__ == "__main__":

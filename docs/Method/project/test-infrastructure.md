@@ -87,7 +87,7 @@ BOOTH_REF=49b09a94 testing/run.sh test characterisation   # Photobooth built fro
 testing/run.sh up | collect | down
 ```
 
-The runner writes the Playwright report, per-role videos, traces and screenshots, and per test the simulator state and CUPS `error_log`, to `test-results/`; `collect` adds the stack logs and the booth's `data/` print files. `testing/tools/test_plan.py record test-results/results.json <where>` sets `status`/`last_run`; for the unit tier `test_plan.py record-junit <report.xml> <where>` does the same from the JUnit reports CI uploads as `unit-results` (PHPUnit `--log-junit`, `testing/tools/unittest_junit.py` for Python) and fills an empty `file`; `test_plan.py coverage` prints the coverage. The setup's own checks (positive controls of the simulator, browser roles) are `T-17.1-*` and run in every integration and e2e run.
+The runner writes the Playwright report, per-role videos, traces and screenshots, and per test the simulator state and CUPS `error_log`, to `test-results/` (artifacts under `artifacts/<suite>/`, so one suite's run keeps the other's; the JSON report as `results.json` and, copied by `run.sh`, `results-<suite>.json`); `collect` adds the stack logs and the booth's `data/` print files. `testing/tools/test_plan.py record test-results/results-<suite>.json <where>` sets `status`/`last_run`; for the unit tier `test_plan.py record-junit <report.xml> <where>` does the same from the JUnit reports CI uploads as `unit-results` (PHPUnit `--log-junit`, `testing/tools/unittest_junit.py` for Python) and fills an empty `file`; `test_plan.py coverage` prints the coverage. The setup's own checks (positive controls of the simulator, browser roles) are `T-17.1-*` and run in every integration and e2e run.
 
 ### Browser test setup (e2e)
 

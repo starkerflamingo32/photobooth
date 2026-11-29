@@ -15,8 +15,12 @@ const finished = (s: BoothState) => s.request?.phase === 'finished' || s.request
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 async function guestPrint(booth: Page, copies = 1) {
-    // A booth page loaded while "Fertig" still shows would reload itself mid-countdown when the screen closes.
+    // When the print screen closes, the open booth page reloads itself to the start screen (FR-7.22).
+    // A navigation of ours during that reload is aborted; a page loaded while "Fertig" still shows
+    // reloads mid-countdown. So: screen closed in booth-printd, and the open page done with its reload.
     await boothPrint.screenClosed();
+    await expect(booth.locator('#booth-print-screen')).toBeHidden({ timeout: 10_000 });
+    await booth.waitForLoadState('load');
     await openBooth(booth);
     await takePhoto(booth);
     if (copies === 1) {

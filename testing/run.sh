@@ -69,6 +69,10 @@ case ${1:-} in
         mkdir -p "$root/test-results"
         status=0
         compose --profile test run --rm runner --project "$project" "$@" || status=$?
+        # results.json is the last run's; keep one per suite for test_plan.py record.
+        if [ -f "$root/test-results/results.json" ]; then
+            cp "$root/test-results/results.json" "$root/test-results/results-$project.json"
+        fi
         collect
         exit $status
         ;;

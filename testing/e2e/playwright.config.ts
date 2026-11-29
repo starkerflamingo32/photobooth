@@ -22,9 +22,11 @@ export default defineConfig({
         trace: 'on',
         locale: 'de-DE',
     },
+    // One artifacts folder per suite: a run cleans only its own, so the traces of an
+    // integration run survive the e2e run after it (CI runs both in one job).
     projects: [
-        { name: 'integration', testDir: './tests/integration' },
-        { name: 'e2e', testDir: './tests/e2e' },
-        { name: 'characterisation', testDir: './tests/characterisation' },
+        { name: 'integration', testDir: './tests/integration', outputDir: './test-results/artifacts/integration' },
+        { name: 'e2e', testDir: './tests/e2e', outputDir: './test-results/artifacts/e2e' },
+        { name: 'characterisation', testDir: './tests/characterisation', outputDir: './test-results/artifacts/characterisation' },
     ],
 });
