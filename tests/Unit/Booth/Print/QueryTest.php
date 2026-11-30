@@ -50,6 +50,36 @@ final class QueryTest extends TestCase
         $this->assertSame(QueryResult::PRINTING, self::answer('Feeding Paper')->kind);
     }
 
+    /**
+     * T-9-r, FR-9.8: the event laptop's query (acceptance A-1, 2026-11-29) answers
+     * with a valid state, `Media type: None` and exit 1; the state still counts.
+     */
+    public function testStateCountsWhateverTheExitCode(): void
+    {
+        $laptop = static fn (string $state, ?string $error = null): QueryResult => QueryResult::classify(array_merge(
+            ['STATE: +connecting-to-device', 'STATE: +org.gutenprint.searching-for-device', 'DEBUG: Probing VID: 04A9 PID: 32db',
+                'STATE: -org.gutenprint.searching-for-device', 'STATE: -offline-report', 'STATE: -connecting-to-device',
+                'DEBUG: Initializing \'Canon SELPHY CP (new)\' backend (version 0.22)', 'PPD: StpUsbBackend="canonselphyneo"',
+                'INFO: Printer state: ' . $state, 'INFO: Media type: None'],
+            $error !== null ? ['INFO: Printer error: ' . $error] : [],
+            ['STATE: -connecting-to-device']
+        ), 1);
+        $this->assertSame(QueryResult::IDLE, $laptop('Idle')->kind);
+        $this->assertSame(QueryResult::PRINTING, $laptop('Printing CYAN')->kind);
+        $this->assertSame(QueryResult::PRINTING, $laptop('Feeding Paper')->kind);
+        $e = $laptop('Feeding Paper', 'Paper Feed');
+        $this->assertSame(QueryResult::ERROR, $e->kind);
+        $this->assertSame('Paper Feed', $e->text);
+        // Printing, then Idle, all with exit 1: auto-resume decides (FR-6.15 (a)).
+        $ev = new HeldCopyEvidence();
+        foreach ([$laptop('Feeding Paper', 'Paper Feed'), $laptop('Printing YELLOW'), $laptop('Idle')] as $r) {
+            $ev->add($r);
+        }
+        $this->assertSame('foto-da', $ev->autoDecision());
+        // Without a state line it stays *no answer*.
+        $this->assertSame(QueryResult::NO_ANSWER, QueryResult::classify(['STATE: +connecting-to-device', 'STATE: -connecting-to-device'], 1)->kind);
+    }
+
     public function testIdleAndError(): void
     {
         $this->assertSame(QueryResult::IDLE, self::answer('Idle')->kind);

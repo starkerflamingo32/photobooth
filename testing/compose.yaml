@@ -64,6 +64,7 @@ services:
       dockerfile: ${TESTING_DIR:-.}/stack/photobooth/Dockerfile
       additional_contexts:
         setup: ${SETUP_DIR:-../../photobooth-setup}/photobooth
+        setup-native: ${SETUP_DIR:-../../photobooth-setup}/native
         sim: ./stack/cups-sim
     depends_on:
       cups:

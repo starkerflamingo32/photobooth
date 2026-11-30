@@ -1,0 +1,4 @@
+id: empty-tray-laptop-query
+description: "Empty paper tray as in empty-tray, with the printer status query answering as on the event laptop (acceptance A-1, 2026-11-29, F-A1-2) - a valid printer state, `Media type: None`, exit 1."
+printer: {tray: empty}
+query: {answer_exit: 1, media: "None"}

@@ -18,6 +18,10 @@ $operator = OperatorAccess::allowed(ConfigurationService::getInstance()->getConf
 // Polled often: do not hold the session lock (print.php may hold it while it prepares an image).
 session_write_close();
 $state = ServiceClient::create()->readState();
+// FR-7.24: changes when the admin panel saves the settings; booth pages reload on the idle start screen.
+$configFile = __DIR__ . '/../../config/my.config.inc.php';
+clearstatcache(true, $configFile);
+$configVersion = is_file($configFile) ? filemtime($configFile) . '-' . filesize($configFile) : null;
 $out = [
     'ok' => $state !== null,
     'now' => microtime(true),
@@ -26,6 +30,7 @@ $out = [
     // Counter warnings for the printer status page, also while idle (FR-8.2, FR-8.4, FR-8.9).
     'supply_notices' => ScreenText::supplyNotices(is_array($state['supplies'] ?? null) ? $state['supplies'] : null),
     'operator' => $operator,
+    'config' => $configVersion,
 ];
 if ($operator) {
     $out['state'] = $state;

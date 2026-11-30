@@ -11,9 +11,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-b
   verifies:
@@ -24,9 +24,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-c
   verifies:
@@ -37,9 +37,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-d
   verifies:
@@ -50,9 +50,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-e
   verifies:
@@ -63,9 +63,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-f
   verifies:
@@ -76,9 +76,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-g
   verifies:
@@ -89,9 +89,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-h
   verifies:
@@ -102,9 +102,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-i
   verifies:
@@ -115,9 +115,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-j
   verifies:
@@ -128,9 +128,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-k
   verifies:
@@ -141,9 +141,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-l
   verifies:
@@ -154,9 +154,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-a
   verifies:
@@ -167,9 +167,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-5-b
   verifies:
@@ -180,9 +180,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-c
   verifies:
@@ -193,9 +193,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-5-d
   verifies:
@@ -206,9 +206,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-5-e
   verifies:
@@ -219,9 +219,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-5-f
   verifies:
@@ -232,9 +232,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-5-g
   verifies:
@@ -245,9 +245,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-5-h
   verifies:
@@ -258,9 +258,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-5-i
   verifies:
@@ -271,9 +271,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-j
   verifies:
@@ -284,9 +284,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-k
   verifies:
@@ -297,9 +297,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-l
   verifies:
@@ -310,9 +310,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-5-m
   verifies:
@@ -351,9 +351,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-p
   verifies:
@@ -364,9 +364,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-q
   verifies:
@@ -377,9 +377,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-a
   verifies:
@@ -390,9 +390,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-b
   verifies:
@@ -403,9 +403,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-c
   verifies:
@@ -416,9 +416,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-d
   verifies:
@@ -429,9 +429,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-e
   verifies:
@@ -442,9 +442,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-f
   verifies:
@@ -455,9 +455,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-g
   verifies:
@@ -468,9 +468,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-h
   verifies:
@@ -481,9 +481,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-i
   verifies:
@@ -494,9 +494,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-j
   verifies:
@@ -520,9 +520,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-l
   verifies:
@@ -533,9 +533,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-m
   verifies:
@@ -546,9 +546,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-n
   verifies:
@@ -559,9 +559,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-6-o
   verifies:
@@ -572,9 +572,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-7-a
   verifies:
@@ -585,9 +585,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-b
   verifies:
@@ -598,9 +598,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-c
   verifies:
@@ -611,9 +611,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-d
   verifies:
@@ -624,9 +624,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-e
   verifies:
@@ -637,9 +637,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-f
   verifies:
@@ -650,9 +650,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-g
   verifies:
@@ -663,9 +663,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-h
   verifies:
@@ -676,9 +676,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-i
   verifies:
@@ -689,9 +689,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-j
   verifies:
@@ -702,9 +702,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-k
   verifies:
@@ -715,9 +715,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-7-l
   verifies:
@@ -728,9 +728,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-7-m
   verifies:
@@ -755,9 +755,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-7-o
   verifies:
@@ -768,9 +768,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-7-p
   verifies:
@@ -781,9 +781,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-q
   verifies:
@@ -794,9 +794,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round (T-7-q rerun alone; two earlier runs hit VM freezes)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-r
   verifies:
@@ -807,9 +807,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-7-s
   verifies:
@@ -820,9 +820,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-t
   verifies:
@@ -833,9 +833,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-u
   verifies:
@@ -846,9 +846,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-8-a
   verifies:
@@ -859,9 +859,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-b
   verifies:
@@ -872,9 +872,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-c
   verifies:
@@ -885,9 +885,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-d
   verifies:
@@ -898,9 +898,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-e
   verifies:
@@ -911,9 +911,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-f
   verifies:
@@ -924,9 +924,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-g
   verifies:
@@ -937,9 +937,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-h
   verifies:
@@ -950,9 +950,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-i
   verifies:
@@ -963,9 +963,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-j
   verifies:
@@ -976,9 +976,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-8-k
   verifies:
@@ -989,9 +989,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-l
   verifies:
@@ -1002,9 +1002,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-8-m
   verifies:
@@ -1015,9 +1015,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-n
   verifies:
@@ -1028,9 +1028,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-o
   verifies:
@@ -1041,9 +1041,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-p
   verifies:
@@ -1054,9 +1054,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-q
   verifies:
@@ -1067,9 +1067,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-8-r
   verifies:
@@ -1080,9 +1080,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-s
   verifies:
@@ -1093,9 +1093,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-t
   verifies:
@@ -1106,9 +1106,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-a
   verifies:
@@ -1119,9 +1119,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-b
   verifies:
@@ -1145,9 +1145,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-d
   verifies:
@@ -1158,9 +1158,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-e
   verifies:
@@ -1184,9 +1184,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-b
   verifies:
@@ -1197,9 +1197,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-c
   verifies:
@@ -1210,9 +1210,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-d
   verifies:
@@ -1223,9 +1223,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-9-e
   verifies:
@@ -1236,9 +1236,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-f
   verifies:
@@ -1249,9 +1249,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-g
   verifies:
@@ -1262,9 +1262,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-h
   verifies:
@@ -1275,9 +1275,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-9-i
   verifies:
@@ -1288,9 +1288,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-j
   verifies:
@@ -1301,9 +1301,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-k
   verifies:
@@ -1314,9 +1314,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-l
   verifies:
@@ -1327,9 +1327,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-9-m
   verifies:
@@ -1340,9 +1340,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-9-n
   verifies:
@@ -1353,9 +1353,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-9-o
   verifies:
@@ -1366,9 +1366,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-9-p
   verifies:
@@ -1379,9 +1379,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-12b-a
   verifies:
@@ -1392,9 +1392,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-b
   verifies:
@@ -1405,9 +1405,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-c
   verifies:
@@ -1418,9 +1418,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-d
   verifies:
@@ -1431,9 +1431,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-e
   verifies:
@@ -1444,9 +1444,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-f
   verifies:
@@ -1457,9 +1457,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-g
   verifies:
@@ -1470,9 +1470,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-h
   verifies:
@@ -1483,9 +1483,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-i
   verifies:
@@ -1496,9 +1496,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-j
   verifies:
@@ -1509,9 +1509,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-k
   verifies:
@@ -1522,9 +1522,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-l
   verifies:
@@ -1535,9 +1535,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-m
   verifies:
@@ -1548,9 +1548,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-n
   verifies:
@@ -1561,9 +1561,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-12b-o
   verifies:
@@ -1574,9 +1574,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-p
   verifies:
@@ -1587,9 +1587,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-q
   verifies:
@@ -1600,9 +1600,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-r
   verifies:
@@ -1613,9 +1613,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-s
   verifies:
@@ -1626,9 +1626,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-t
   verifies:
@@ -1639,9 +1639,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-u
   verifies:
@@ -1652,9 +1652,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-v
   verifies:
@@ -1665,9 +1665,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-w
   verifies:
@@ -1678,9 +1678,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-x
   verifies:
@@ -1691,9 +1691,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-y
   verifies:
@@ -1704,9 +1704,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-z
   verifies:
@@ -1717,9 +1717,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aa
   verifies:
@@ -1730,9 +1730,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ab
   verifies:
@@ -1743,9 +1743,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ac
   verifies:
@@ -1756,9 +1756,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ad
   verifies:
@@ -1769,9 +1769,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ae
   verifies:
@@ -1782,9 +1782,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-af
   verifies:
@@ -1795,9 +1795,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-12b-ag
   verifies:
@@ -1808,9 +1808,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ah
   verifies:
@@ -1834,9 +1834,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aj
   verifies:
@@ -1847,9 +1847,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ak
   verifies:
@@ -1860,9 +1860,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-al
   verifies:
@@ -1873,9 +1873,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-am
   verifies:
@@ -1886,9 +1886,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-an
   verifies:
@@ -1899,9 +1899,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ao
   verifies:
@@ -1912,9 +1912,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ap
   verifies:
@@ -1925,9 +1925,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-a
   verifies:
@@ -1938,9 +1938,9 @@ tests:
   scenario: normal
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-b
   verifies:
@@ -1977,9 +1977,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-e
   verifies:
@@ -2003,9 +2003,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-14-b
   verifies:
@@ -2016,9 +2016,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-15-a
   verifies:
@@ -2068,9 +2068,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-15-e
   verifies:
@@ -2108,9 +2108,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-s
   verifies: *id001
@@ -2134,9 +2134,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-u
   verifies: *id002
@@ -2160,9 +2160,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.5-a
   verifies:
@@ -2238,9 +2238,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ar
   verifies:
@@ -2251,9 +2251,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-as
   verifies:
@@ -2264,9 +2264,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-at
   verifies:
@@ -2277,9 +2277,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-au
   verifies:
@@ -2290,9 +2290,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-7-v
   verifies:
@@ -2303,9 +2303,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: e7c68fb0
-    where: GitHub Actions ci run 46262954666 (PHPUnit)
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
     evidence: phpunit.xml
 - id: T-6-p
   verifies:
@@ -2316,9 +2316,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-q
   verifies:
@@ -2329,9 +2329,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-av
   verifies:
@@ -2342,9 +2342,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-q
   verifies:
@@ -2355,9 +2355,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aw
   verifies:
@@ -2368,9 +2368,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-f
   verifies:
@@ -2381,9 +2381,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-11-29'
-    commit: 3a299994+
-    where: local VM, u9 stack
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-g
   verifies:
@@ -2398,3 +2398,107 @@ tests:
     commit: null
     where: null
     evidence: null
+- id: T-6-r
+  verifies:
+  - FR-6.15
+  contract: 'Auto-resume on, `Paper Feed (02)` and `No Ink (07)` · simulated query answering as on the event laptop (`Media type: None`, exit 1): printing, Idle → "Foto ist da" applied automatically, one photo; each query logged with its lines and exit code'
+  tier: integration
+  file: testing/e2e/tests/integration/booth-print.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+- id: T-7-w
+  verifies:
+  - FR-7.23
+  contract: '`picture.time_to_live` 12 s · photo, print, `ERROR` holds the screen open past the timeout → no page load; print screen stays; the reload is held'
+  tier: integration
+  file: testing/e2e/tests/integration/print-screen.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+- id: T-9-r
+  verifies:
+  - FR-9.8
+  contract: 'The event laptop''s query lines: `Printer state: Idle` / `Printing CYAN` / `Feeding Paper` + `Printer error: Paper Feed`, each with `Media type: None`, exit 1; and a query with no state line, exit 1 → *idle* / *printing* / *error* `Paper Feed`; *no answer* for the last; printing then Idle → "Foto ist da" (FR-6.15 (a))'
+  tier: unit
+  file: tests/Unit/Booth/Print/QueryTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
+    evidence: phpunit.xml
+- id: T-15-g
+  verifies:
+  - NFR-15.7
+  contract: Laptop after `setup-printer.sh` · `cupsctl`; from the operator phone on the booth Wi-Fi open `http://<laptop>:631/` → `_remote_admin=0`, `_remote_any=0`, `_share_printers=0` (also checked by `install-booth.sh --check`); 631 refused or forbidden from the phone
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-h
+  verifies:
+  - NFR-15.8
+  contract: Test stack with photobooth-setup's web server rules · request config, source, `.git`, hidden files, `data/booth-print/state.json`, folder URLs; then the start page and files pages load → 403 or 404 for every private path (incl. `vendor/autoload.php`); 200 for the start page, `node_modules`, `vendor/Seriously`, the state API
+  tier: integration
+  file: testing/e2e/tests/integration/deployment.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+- id: T-15-i
+  verifies:
+  - NFR-15.8
+  contract: Laptop after `install-booth.sh` · `install-booth.sh --check`; from the phone on the booth Wi-Fi request `/config/`, a config backup name, `/.git/HEAD`, `/data/` → check `ok`; 403/404 from the phone; no `*.bak*` in `config/`; backups only in `/var/backups/photobooth-config` (0700)
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8-u
+  verifies:
+  - FR-8.6
+  contract: Paper 0 / 5 / unknown at the error · `Paper Feed (02)`, then the operator enters another count → the text of the count at the error stays
+  tier: unit
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, PHPUnit (v0.46 fix round)
+    evidence: phpunit.xml
+- id: T-7-x
+  verifies:
+  - FR-7.24
+  contract: Booth on the start screen · save `print.max_multi` 3 in the admin panel / booth on the result view · save a setting → start screen reloaded within T_ui + one poll, the copies choice offered / no reload while on the result view, reload after it returned to the start screen
+  tier: integration
+  file: testing/e2e/tests/integration/print-screen.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-11-30'
+    commit: 70637313+
+    where: local VM, v0.46 fix round + gallery thumbs
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)

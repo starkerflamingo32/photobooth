@@ -6,7 +6,7 @@ import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint, type BoothState } from '../../lib/booth-print';
 import {
-    openBooth, printFromResult, printScreen, recordPrintScreen, resultPhoto, stage, takePhoto, withMaxMulti,
+    adminSet, openBooth, printFromResult, printScreen, recordPrintScreen, resultPhoto, stage, takePhoto, withMaxMulti,
     type ScreenEntry,
 } from '../../lib/booth';
 
@@ -126,6 +126,67 @@ test('T-7-c no way out of the print screen during ERROR: taps, swipes, keys and 
         await expect(stage(booth, name)).not.toHaveClass(/stage--active/);
     }
     expect((await sim.state()).received).toHaveLength(1);
+});
+
+// Acceptance A-1 (2026-11-29, F-A1-1): with picture.time_to_live 60 s on the
+// laptop, upstream reloaded the page in the last layer of a ~67 s print.
+test('T-7-w upstream\'s result timeout (picture.time_to_live) does not reload the page under the open print screen (FR-7.23, FR-7.14)', async ({ booth, admin }) => {
+    test.setTimeout(120_000);
+    const TTL_S = 12;
+    await adminSet(admin, { 'picture[time_to_live]': TTL_S });
+    try {
+        await sim.scenario('empty-tray');
+        await photoOnResult(booth);
+        const resultAt = Date.now();
+        await printFromResult(booth);
+        await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR');
+        await expect(printScreen(booth)).toBeVisible();
+        // A reload would drop this marker and navigate the page.
+        await booth.evaluate('window.__noReload = true');
+        let navigations = 0;
+        const count = (f: { parentFrame(): unknown }) => { if (!f.parentFrame()) navigations++; };
+        booth.on('framenavigated', count);
+        await booth.waitForTimeout(Math.max(0, resultAt + (TTL_S + 5) * 1000 - Date.now()));
+        booth.off('framenavigated', count);
+        expect(navigations, 'no page load while the print screen is open').toBe(0);
+        expect(await booth.evaluate('window.__noReload === true')).toBe(true);
+        await expect(printScreen(booth)).toBeVisible();
+        expect(await booth.evaluate('boothPrint.reloadHeld')).toBe(true);
+    } finally {
+        await adminSet(admin, { 'picture[time_to_live]': 90 });
+    }
+});
+
+// Acceptance A-1 (2026-11-29, F-A1-5): upstream reads the settings once per page
+// load; a booth page kept offering no copies after max_multi was raised.
+test('T-7-x settings saved in the admin panel reach the open booth page by a reload on the idle start screen, not during the result view (FR-7.24)', async ({ booth, admin }) => {
+    test.setTimeout(120_000);
+    let navigations = 0;
+    const count = (f: { parentFrame(): unknown }) => { if (!f.parentFrame()) navigations++; };
+    try {
+        // Result view: no reload while it shows.
+        await photoOnResult(booth);
+        booth.on('framenavigated', count);
+        await adminSet(admin, { 'print[max_multi]': 2 });
+        await booth.waitForTimeout(T_UI + 1_500);
+        expect(navigations, 'no reload during the result view').toBe(0);
+        expect(await booth.evaluate('boothPrint.configChanged')).toBe(true);
+        booth.off('framenavigated', count);
+        // Start screen: the page reloads by itself and has the new setting.
+        await openBooth(booth);
+        expect(await booth.evaluate('boothPrint.configChanged')).toBe(false);
+        navigations = 0;
+        booth.on('framenavigated', count);
+        await adminSet(admin, { 'print[max_multi]': 3 });
+        const saved = Date.now();
+        await expect.poll(() => navigations, { timeout: T_UI + 2_000 }).toBeGreaterThan(0);
+        expect(Date.now() - saved, 'reloaded within T_ui + one poll').toBeLessThanOrEqual(T_UI + 1_000);
+        await expect(stage(booth, 'start')).toHaveClass(/stage--active/);
+        expect(await booth.evaluate('typeof config !== "undefined" ? config.print.max_multi : null')).toBe(3);
+    } finally {
+        booth.off('framenavigated', count);
+        await adminSet(admin, { 'print[max_multi]': 1 });
+    }
 });
 
 test('T-7-d the start screen within T_ui of the "Fertig" screen closing (FR-7.15)', async ({ booth }) => {

@@ -1,0 +1,4 @@
+id: no-ink-laptop-query
+description: "Ink cassette missing as in no-ink, with the printer status query answering as on the event laptop (acceptance A-1, 2026-11-29, F-A1-2) - a valid printer state, `Media type: None`, exit 1."
+printer: {ink: missing}
+query: {answer_exit: 1, media: "None"}

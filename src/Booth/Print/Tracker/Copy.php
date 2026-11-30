@@ -17,6 +17,13 @@ final class Copy
     public ?string $cause = null;
     /** CUPS / backend error text while in ERROR, e.g. "Paper Feed (02)". */
     public ?string $error = null;
+    /**
+     * Counts when the copy entered ERROR, e.g. ['paper' => 0]: the `Paper Feed (02)`
+     * text keeps the cause of that moment after a refill (FR-8.6, acceptance F-A1-4).
+     *
+     * @var array{paper: ?int}|null
+     */
+    public ?array $atError = null;
     /** ERROR after a backend cancel with 0x0A: only E15 is offered (FR-5.18). */
     public bool $mediaMismatch = false;
     /** `Printing YELLOW` was reported for this copy (A7, FR-8.15). */
@@ -53,6 +60,7 @@ final class Copy
             'stage_since' => $this->stageSince,
             'cause' => $this->cause,
             'error' => $this->error,
+            'at_error' => $this->atError,
             'media_mismatch' => $this->mediaMismatch,
             'layer1_seen' => $this->layer1Seen,
             'last_message' => $this->lastMessage,
@@ -73,6 +81,8 @@ final class Copy
         $c->stageSince = (float) ($a['stage_since'] ?? 0.0);
         $c->cause = $a['cause'] ?? null;
         $c->error = $a['error'] ?? null;
+        $at = $a['at_error'] ?? null;
+        $c->atError = is_array($at) ? ['paper' => isset($at['paper']) ? (int) $at['paper'] : null] : null;
         $c->mediaMismatch = (bool) ($a['media_mismatch'] ?? false);
         $c->layer1Seen = (bool) ($a['layer1_seen'] ?? false);
         $c->lastMessage = $a['last_message'] ?? null;

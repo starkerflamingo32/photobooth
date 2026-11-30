@@ -1,0 +1,243 @@
+# Phase 4 acceptance on the event laptop — test log
+
+Results of the acceptance runs on the real booth (FSD §3 Phase 4, §17.4).
+Times are local (CET). Raw evidence stays on the dev VM under
+`test-results/acceptance-<date>/` (ignored by git): the booth's `print.log`,
+`state.json` and `settings.json` copied from the laptop's
+`data/booth-print/`.
+
+## Run A-1 — 2026-11-29
+
+**Install.** Laptop at photobooth-setup `32944c4`: `setup-printer.sh`, then
+`install-booth.sh` (fork `70637313`, FSD v0.45), sudoers drop-in installed by
+hand. `booth-printd` started 20:29:28, startup check `FAST_RETURN` ok,
+auto-resume on. Print stack CUPS 2.4.2-3+deb12u9, Gutenprint 5.3.4.
+Laptop config: `picture.time_to_live` = 60 s.
+
+### Print 1 — normal print (request `193126-00ee0c`, CUPS job 130)
+
+| Time | Event | s after CUPS accepted |
+|---|---|---|
+| 20:31:26.4 | print request, image prepared in 2.6 s | — |
+| 20:31:29.3 | CUPS accepted | 0 |
+| 20:31:31.2 | Feeding Paper | 1.9 |
+| 20:31:46.5 | Printing YELLOW | 17.2 |
+| 20:31:58.7 | Printing MAGENTA | 29.4 |
+| 20:32:09.9 | Printing CYAN | 40.6 |
+| 20:32:21.2 | Printing LAMINATE | 51.9 |
+| 20:32:33.5 | job completed → DONE, request finished | 64.2 |
+
+- **Pass:** every stage shown on the booth screen in order; print is fine and
+  crisp (owner).
+- **Fail — F-A1-1, print screen flickers to the start screen.** During the last
+  stage ("Schutzschicht") the booth showed the start screen for a split second,
+  then the print screen again with the same stage. The log shows no stage
+  change or state gap at that moment.
+  **Cause:** upstream's result-page auto-reload (`picture.time_to_live`, 60 s on
+  the laptop) is not stopped while the print screen is open. It fires 60 s
+  after the photo is shown (`core.js` `resetTimeOut` → `reloadPage()`), which
+  for a ~67 s print lands in the last layer. After the reload the start page
+  polls the booth state and opens the print screen again. In the tests
+  `time_to_live` was the default 90 s and the simulated prints are short, so
+  the reload never fell into a print.
+  **Fix to make:** while the print screen is open, upstream's auto-reload must
+  not run (defer it until the screen closes; the close already goes to the
+  start screen, FR-7.15). Add an integration test with `time_to_live` shorter
+  than the print. FSD: §7 print screen must stay open, uninterrupted, until the
+  request is finished — check whether an existing FR covers it, else add one.
+
+### Print 2 — empty paper tray (request `193735-680626`, CUPS job 131)
+
+| Time | Event |
+|---|---|
+| 20:37:35.8 | print request |
+| 20:37:38.8 | CUPS accepted |
+| 20:37:40.8 | Feeding Paper |
+| 20:37:53.1 | CUPS printer error `Paper Feed (02)` → ERROR, queue stopped |
+| 20:37:54–20:38:54 | printer query every ~1.1 s: *error* `Paper Feed` (54×) |
+| 20:38:55 | query: *no answer* `STATE: -connecting-to-device` — from here on |
+| 20:39:01 | operator sets *paper left* = 2 on the phone |
+| 20:39:24, 20:39:46 | query: *no answer* `libusb error -7` (21 s apart, like the layer-change hangs of R14) |
+| 20:39:47–20:43:41 | query: *no answer* `STATE: -connecting-to-device` (≈210×) |
+| 20:43:44 | operator "Foto ist da" → job 131 cancelled, queue enabled, DONE; paper 2 → 1 |
+
+- **Pass:** the error was recognised and shown correctly (owner); the queue
+  stopped, the job stayed pending, the query ran only while the queue was
+  stopped (FR-9.11); the operator decision was applied and the queue
+  re-enabled.
+- **Pass (to confirm by owner):** the printer printed the held photo by itself
+  after the full cassette was put back (A4), and exactly one photo came out.
+- **Fail — F-A1-2, the resumed print is not recognised automatically.** With
+  auto-resume on, FR-6.15 (a) expects "Foto ist da" by itself once the query
+  sees *printing*, then *Idle*. The query never saw either: from about one
+  minute after the error until the operator's decision (≈4 min 50 s), every
+  query ended after ~0.1 s with only `STATE: -connecting-to-device` (classified
+  *no answer*), also long after the photo must have been out. So the booth
+  correctly fell back to FR-6.15 (c), "the operator decides". In P-1 and B-1
+  the same query showed *printing → Idle* for the held photo (§17.3.2), so this
+  is new on the installed laptop.
+  Owner: exactly one photo came out; times of tray out / in not noted.
+  **Cause (found 2026-11-29 21:00).** One manual query on the idle printer
+  afterwards answered correctly but ended with **exit 1**:
+
+  ```
+  INFO: Printer state: Idle
+  INFO: Media type: None
+  STATE: -connecting-to-device
+  exit 1
+  ```
+
+  The booth (`QueryResult::classify`) uses a `Printer state:` line only when
+  the exit code is 0; otherwise the result is *no answer* with the last line
+  as text — exactly the `STATE: -connecting-to-device` logged ≈260 times. So
+  the printer most likely answered *printing* and then *Idle* all along, and
+  the booth threw it away. In the B-1 query log (laptop
+  `~/b1-p3-empty-tray-20261127-190127/printer-status.log`) the media type was
+  always `P`; exit codes were not recorded there, so "an answer exits 0" was
+  never checked on the real printer. The simulator (`selphy_sim.py`) always
+  exits 0 with an answer and reports `Media type: None` only with the ink
+  cassette missing. Not yet known: why the printer reports media `None` now
+  (ink cassette and paper were in), and whether the exit code is 1 only with
+  media `None`.
+  Kernel log 20:36–20:45: no entries (no USB re-connect). CUPS `error_log`:
+  20:37:52 `[Job 131] Printer error: Paper Feed (02)`, 20:37:53 `Backend
+  returned status 4 (stop printer)` — as in B-1.
+  **Fix to make (FSD change from this finding, FR-9.8/FR-9.9):** classify by
+  the `Printer state:` / `Printer error:` lines whatever the exit code; *no
+  answer* only when no state line came (hang, `libusb` failure, printer not
+  found). Log every query's full output and exit code (FR-14.1). Simulator:
+  answer with `Media type: None` and exit 1 as the real printer does; an
+  integration test for FR-6.15 (a) with that answer.
+  **Next on the laptop:** after the fix, repeat the empty-tray case
+  (§17.4 item 3/8) and check that auto-resume decides "Foto ist da" by itself.
+### Print 3 — ink cassette missing (request `195109-a164e3`, CUPS job 132)
+
+Auto-resume switched off and on again by the owner at 20:43:58/59 (on for this print).
+
+| Time | Event |
+|---|---|
+| 20:51:09.4 | print request; image prepared in 2.7 s |
+| 20:51:12.3 | CUPS accepted |
+| 20:51:14.5 | Feeding Paper |
+| 20:51:16.6 | CUPS printer error `No Ink (07)` → ERROR, queue stopped |
+| 20:51:17–20:51:43 | query: *error* `No Ink` (24×) |
+| 20:51:44 | query: *no answer* `STATE: -connecting-to-device` from here on (cassette back in, printer printing) |
+| 20:52:17 | query: *no answer* `libusb error -7` (layer-change hang, R14) |
+| 20:52:48 | operator "Foto ist da" → job 132 cancelled, queue enabled, DONE, start screen |
+
+- **Pass:** error recognised and shown; the printer printed the held photo by
+  itself once the cassette was back (A4); after "Foto ist da" the booth went
+  to the start screen (FR-7.15); exactly one photo (owner).
+- **Pass:** cancel + `cupsenable` after a decision work on the real queue:
+  after print 2 the queue was enabled at 20:43:44 and print 3 was accepted
+  and sent normally; after print 3 the queue is enabled and empty again.
+- **Fail — same as F-A1-2:** no automatic decision; the query pattern is the
+  same (error lines, then only `STATE: -connecting-to-device`), so the same
+  cause (exit code ≠ 0 discards the state line).
+
+- **Note:** *paper left* is now 0 after print 3 (was 1) (set to 2 at 20:39 and lowered by the DONE).
+  If the cassette is full, set 18 on the phone before the next prints.
+
+### Prints 4 and 5 — gallery page open while a print runs (§17.4 item 4; requests `200647-c134f1`, `200834-693a56`, jobs 133, 134)
+
+Owner: paper left set to 5 (20:02:56); `picture.time_to_live` set to 90 (the admin panel's maximum) until
+the FR-7.23 fix is installed. Context `[user]`: guests never open the gallery; only the operator does, e.g.
+to reprint a photo.
+
+| Time | Event |
+|---|---|
+| 20:06:47.4 | print 4 from the booth (new photo); image prepared in 3.0 s |
+| ~20:06:48 | operator presses print on an older photo in the gallery on the phone (during the image preparation, owner) — the phone shows "Druckauftrag gesendet" |
+| 20:06:50.4–20:07:47.7 | print 4: every stage, DONE; the phone stays on "Druckauftrag gesendet" the whole time, while the booth shows its own stages |
+| 20:07:47.7 | print 4 finished, booth start screen |
+| 20:08:34.6 | print 5 request (the gallery photo) reaches booth-printd — 47 s after print 4 finished; booth and phone show the print screen; prints normally to DONE 20:09:34.8 |
+
+- **Pass:** both prints clean; one photo each; paper 5 → 3.
+- **Fail — F-A1-3, a gallery print pressed during a running print is not refused but carried out
+  later.** FR-6.8 expects the busy notice and no print. booth-printd logged no busy answer for the
+  press: the phone's request reached the print service only at 20:08:34, about 1.5 min after the press,
+  and was then accepted because the booth was free. Meanwhile the phone's print screen did not follow
+  the booth's stages (its state polls did not update it).
+- **Cause (laptop Apache access log, analysed 2026-11-30; Apache logs local time, CET = UTC+1):** the
+  request was held back **in the browser**, not on the server. The gallery device (192.168.178.25,
+  user agent Chrome on "Windows NT 10.0", i.e. a PC or a phone in desktop mode) opened `/gallery/` at
+  20:05:56 UTC; with upstream's default `gallery.use_thumb = false` the gallery loads every photo at full
+  size: 425 requests, 2.53 GB, 20:05:56–20:09:38. From 20:06:44 to 20:08:33 the log has **no** other
+  request from that device — no `state.php` poll, no `print.php`: the browser's few connections per
+  server were all busy with images. At 20:08:33 the queued calls arrived at once (`print.php`, ~15
+  `gallery.php?status`, `state.php`), and booth-printd, then idle, accepted the print — correct server
+  behaviour for a request that arrives while the booth is free. The PHP session lock is ruled out.
+  **Remedy (owner 2026-11-30):** `gallery.use_thumb = true` (upstream option; thumbnails already exist,
+  1260 px), set by the setup; no new requirement for late requests.
+
+### Print 6 and request 7 — three copies (§17.4 item 2; requests `201743-59a2f4`, `202043-eb6550`, jobs 135–138)
+
+- 20:17:43 print 6, single copy, clean (paper 3 → 2).
+- **Fail — F-A1-5, admin changes reach an open booth page only after a reload.** The owner set
+  `print.max_multi` to 3 in the admin panel; the booth page kept offering no copies choice until it was
+  reloaded. Upstream behaviour (the page gets the configuration once, at load). At the 2026-11-19 event the
+  opposite happened: copies turned off in the admin panel, the booth still offered them, and printing
+  failed. With the fork, `api/print.php` clamps the copies to the current `max_multi` (FR-7.16), so a stale
+  page now prints fewer copies than chosen instead of failing — still not what the guest chose.
+- 20:20:43 request 7, 3 copies: copy 1 clean (20:21:42 DONE), "Kopie 1 von 3 fertig" then copy 2 started
+  by itself 3 s later (20:21:45), copy 2 clean (20:22:42 DONE), copy 3 started 3 s later (FR-7.19 **pass**).
+- Copy 3: the tray was empty — 20:22:59 `Paper Feed (02)` → ERROR with *paper left* 0, so "Papier leer"
+  (FR-8.6 **pass**). 20:23:43 the operator refilled and entered 2 on the phone; the printer printed the held
+  photo by itself; the query saw only *no answer* again (F-A1-2, fixed); 20:24:33 operator "Foto ist da"
+  → DONE, start screen. Three photos, no duplicate.
+- **Fail — F-A1-4, the error text changes after the refill.** After the operator entered the new count
+  (2), the booth screen switched from "Papier leer" to "Papiereinzug gestört" while the printer was printing
+  the held photo. Cause: `ScreenText::forState` chooses the `Paper Feed (02)` text from the *current* paper
+  count, not the count when the error happened. Fix to make: keep the count at the error with the copy and
+  use that (FR-8.6 to say so); unit test.
+
+### Other checks
+
+- §17.4 item 10: the printer page opened on the phone from the address on the booth label shows the login
+  page — **pass** (owner).
+- Camera live view works as before the install — **pass** (owner).
+
+## Run A-2 — 2026-11-30 (fork 70637313, FSD v0.45, plus `gallery.use_thumb = true` set by the owner)
+
+Laptop not yet on the v0.46 fix round; only items the fix round does not touch.
+
+### Print 8 — gallery open while a print runs, again (§17.4 item 4, F-A1-3 retest; request `173150-ff7183`, job 139)
+
+- Gallery reloaded with previews: loads quickly (owner).
+- 17:31:50 UTC print from the booth; the gallery showed the print status as soon as the booth print started, so
+  no print could be started from it (FR-6.9); booth-printd logged one request only, every stage, DONE
+  17:32:58. **Pass** — F-A1-3 closed by the gallery previews.
+- Paper count now 0 (refill warning on the phone expected).
+
+### Owner notes for later (not part of this fix round)
+
+- The printer page (phone) should look clean and fit the Photobooth pages; it must not look AI-generated.
+  The owner will specify this later; it is a new feature request, so not before the current version is
+  deployed and accepted.
+
+### Fixes from A-1 (FSD v0.46, owner approved 2026-11-29)
+
+- F-A1-1 → FR-7.23: `booth-print.js` holds upstream page reloads while the print screen is open. Test T-7-w.
+- F-A1-2 → FR-9.8, FR-14.1: state lines count whatever the exit code; each query logged with its lines and exit
+  code; simulator scenarios `empty-tray-laptop-query`, `no-ink-laptop-query`. Tests T-9-r (unit), T-6-r.
+- Security finding (laptop web server served config backups, `.git`, source, `data/` listing) → NFR-15.8:
+  photobooth-setup `native/booth-apache.conf` installed by `install-booth.sh`, config backups to
+  `/var/backups/photobooth-config/` (root only), old `config/*.bak*` moved there, `--check` line. `vendor/` is
+  blocked too (PHP libraries; upstream's own `.htaccess` denies it), except `vendor/Seriously` for the chroma page. Tests T-15-h
+  (integration), T-15-i (bench). Owner to change the FTP and admin passwords.
+- F-A1-4 → FR-8.6: the copy keeps the counts of the moment it entered ERROR (`at_error`); the `Paper Feed
+  (02)` text uses them. Test T-8-u (unit).
+- F-A1-5 → FR-7.24 (owner approved 2026-11-29): `state.php` reports a settings version (mtime + size of
+  `config/my.config.inc.php`); `booth-print.js` reloads the page once it is on the idle start screen (no
+  photo, result view, dialog or print screen). Test T-7-x.
+- F-A1-3 (gallery press carried out later): cause found 2026-11-30 — browser connections saturated by the
+  full-size gallery images (see print 4/5 above). Owner 2026-11-30: option 1, gallery previews
+  (`gallery.use_thumb = true`); turned on on the laptop by the owner, set by photobooth-setup
+  `setup-printer.sh` / `apply-config.php`, checked by `install-booth.sh --check`. No new requirement for
+  late print requests.
+- Test helper: `openBooth()` retries a navigation interrupted by the page's own return to the start screen
+  (T-5-r failed on it once in the v0.46 run).
+- To repeat on the laptop after installing the fix: print 2 and print 3 (auto-resume decides by itself), print 1
+  with `time_to_live` 60 s (no flicker), `install-booth.sh --check` (web server and gallery preview lines `ok`),
+  print 4/5 again: a gallery print pressed during a booth print gets the busy notice.
+

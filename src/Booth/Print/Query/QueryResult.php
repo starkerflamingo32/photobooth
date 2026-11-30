@@ -29,6 +29,7 @@ final class QueryResult
 
     /**
      * @param list<string> $lines stderr lines of `gutenprint53+usb -s`
+     * @param int $exit its exit code; logged, not used to classify (FR-9.8)
      * @param bool $stopped the query was stopped after T_query_hang (FR-9.13)
      */
     public static function classify(array $lines, int $exit, bool $stopped = false): self
@@ -52,7 +53,10 @@ final class QueryResult
         if ($error !== null) {
             return new self(self::ERROR, $error);
         }
-        if ($exit === 0 && $state !== null) {
+        // The state line counts whatever the exit code: the real backend
+        // answers `Printer state: Idle` and `Media type: None`, then exits 1
+        // (laptop, 2026-11-29, acceptance F-A1-2).
+        if ($state !== null) {
             if ($state === 'Idle') {
                 return new self(self::IDLE);
             }

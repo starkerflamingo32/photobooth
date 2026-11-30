@@ -24,7 +24,7 @@ export type SimState = {
     outputs: { cups_job: number; time: string }[];
     duplicates: number[];
     backend_runs: BackendRun[];
-    queries: { t: number; time: string; result: string; state?: string; queue_enabled: boolean }[];
+    queries: { t: number; time: string; result: string; state?: string; exit?: number; queue_enabled: boolean }[];
     violations: { time: string; what: string }[];
 };
 

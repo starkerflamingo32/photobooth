@@ -145,6 +145,35 @@ test('T-6-l auto-resume: held photo printed after the refill, "Foto ist da" appl
     await boothPrint.waitFor(finished, 'next request finished');
 });
 
+// Acceptance A-1 (2026-11-29, F-A1-2): the laptop's query answered with a valid
+// printer state, `Media type: None` and exit 1; the booth must still use it.
+for (const [scenario, fix, error] of [
+    ['empty-tray-laptop-query', 'refill_paper', 'Paper Feed (02)'],
+    ['no-ink-laptop-query', 'insert_ink', 'No Ink (07)']
+] as const) {
+    test(`T-6-r auto-resume with the laptop's query answers (exit 1, Media type None), ${scenario}: "Foto ist da" applied, one photo (FR-6.15, FR-9.8)`, async ({ booth }) => {
+        await sim.scenario(scenario);
+        const name = await photo(booth);
+        expect((await apiPrint(booth, name)).status).toBe('ok');
+        await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR');
+        expect(copyOf(await boothPrint.state())?.error).toBe(error);
+        await boothPrint.waitFor((s) => (copyOf(s)?.evidence ?? []).some((e) => e.source === 'printer-query'), 'query evidence');
+        await sim.action(fix);
+        const s = await boothPrint.waitFor(finished, 'request finished by auto-resume', 90_000);
+        const copy = copyOf(s)!;
+        expect(copy.stage).toBe('DONE');
+        expect(copy.decision).toBe('foto-da');
+        expect(copy.decision_source).toBe('printer-query');
+        const x = await sim.waitFor((x) => x.state === 'idle', 'printer idle');
+        expect(x.outputs).toHaveLength(1);
+        expect(x.queries.some((q: { exit?: number }) => q.exit === 1), 'the simulator answered with exit 1').toBe(true);
+        // FR-14.1: every query's own lines and exit code are logged.
+        const logged = (await boothPrint.log()).filter((e) => e.source === 'printer-query' && (e.event === 'evidence' || e.event === 'query'));
+        expect(logged.length).toBeGreaterThan(0);
+        expect(logged.every((e) => e.exit === 1 && Array.isArray(e.output) && e.output.some((l: string) => l.startsWith('INFO: Printer state:')))).toBe(true);
+    });
+}
+
 test('T-6-m auto-resume: ink sheet error, power cycle, "Foto fehlt" applied, copy printed once (FR-6.15)', async ({ booth }) => {
     test.setTimeout(120_000);
     await sim.scenario('ink-sheet-0c');

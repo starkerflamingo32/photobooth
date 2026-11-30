@@ -197,6 +197,10 @@ class Printer:
                 q.get("wrong_layer_after_hang", False)
             )
             self.query_exit_on_hang = int(q.get("exit_on_hang", CUPS_BACKEND_FAILED))
+            # The event laptop's query (2026-11-29, acceptance F-A1-2) answered
+            # `Media type: None` and exited 1 with a valid printer state.
+            self.query_answer_exit = int(q.get("answer_exit", CUPS_BACKEND_OK))
+            self.query_media = q.get("media")  # None = from the ink state
             self.state = "idle"  # idle | feeding | printing | error
             self.layer = None
             self.error = None  # code
@@ -551,6 +555,8 @@ class Printer:
                         else None
                     )
                     media = "None" if self.ink in ("missing",) else "P"
+                if self.query_media is not None:
+                    media = str(self.query_media)
                 lines = (
                     list(QUERY_PREAMBLE)
                     + list(QUERY_PPD)
@@ -562,8 +568,10 @@ class Printer:
                 if error_text:
                     lines.append("INFO: Printer error: " + error_text)
                 lines.append("STATE: -connecting-to-device")
-                code = CUPS_BACKEND_OK
-                entry.update(result="answer", state=state_text, error=error_text)
+                code = self.query_answer_exit
+                entry.update(
+                    result="answer", state=state_text, error=error_text, exit=code
+                )
             entry["queue_enabled"] = queue_enabled
             self.queries.append(entry)
             return lines, code, (self.sim(hang) if hang else 0.0)

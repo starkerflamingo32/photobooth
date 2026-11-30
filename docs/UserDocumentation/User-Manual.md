@@ -49,8 +49,10 @@ On the laptop, in `photobooth-setup/native/`, with the printer connected and swi
    ```
 
 3. `sudo ./install-booth.sh`: switches Photobooth to the booth fork, rebuilds it (several minutes), and starts the
-   print service `booth-printd`. It saves `config/` to `/var/backups/` first and stops if the Photobooth folder
-   has local changes.
+   print service `booth-printd`. It saves `config/` to `/var/backups/photobooth-config/` (readable by root only)
+   first, moves old config copies (`*.bak*`) out of the web folder to there, and stops if the Photobooth folder
+   has local changes. It also sets up the web server so that the configuration, its copies, the source code and
+   folder listings are never handed out to the network.
 4. Turn on the admin login in the admin panel, with a password, if it is not on yet.
 5. `sudo ./install-booth.sh --check`: every line must say `ok`. A `MISSING` line names what to fix.
 6. Open `http://<laptop address>/printer/` on the phone, log in, print a test photo and watch it on the phone.

@@ -45,6 +45,12 @@ COPY --from=setup apply-config.sh /opt/docker/provision/entrypoint.d/50-photoboo
 # (BACKEND=canonselphyneo gutenprint53+usb -s); here the same command line
 # reaches the simulated SELPHY in the cups container.
 COPY --from=sim selphy_sim.py /usr/lib/cups/backend/gutenprint53+usb
+# The laptop's web server rules (FSD NFR-15.8): what Apache must not hand out.
+# The laptop's Debian Apache ignores .htaccess; this image honours it, so the
+# rules are added here to run every test behind exactly the deployed ones.
+COPY --from=setup-native booth-apache.conf /tmp/booth-apache.conf
+RUN sed 's#@DIR@#/app#g' /tmp/booth-apache.conf > /opt/docker/etc/httpd/conf.d/20-booth-photobooth.conf \
+    && rm /tmp/booth-apache.conf
 RUN chmod 755 /usr/local/bin/gphoto2 /opt/docker/provision/entrypoint.d/50-photobooth-config.sh \
         /usr/lib/cups/backend/gutenprint53+usb \
     && echo 'SIM_QUERY_URL=http://cups:8631' >> /etc/environment

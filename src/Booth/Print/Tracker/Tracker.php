@@ -140,8 +140,12 @@ final class Tracker
         return $this->complete($copy, $t, self::SRC_CUPS, 'job completed');
     }
 
-    /** E5: CUPS printer error / queue stopped while the current copy is active. */
-    public function printerError(string $text, float $t): array
+    /**
+     * E5: CUPS printer error / queue stopped while the current copy is active.
+     *
+     * @param array{paper: ?int}|null $counts the supply counts at this moment (FR-8.6)
+     */
+    public function printerError(string $text, float $t, ?array $counts = null): array
     {
         $copy = $this->currentCopy();
         if ($copy === null || $copy->stage === null || $copy->stage->isFinal()) {
@@ -154,6 +158,7 @@ final class Tracker
         }
         $copy->error = $text;
         $copy->cause = null;
+        $copy->atError = $counts;
         $this->enter($copy, Stage::ERROR, $t, self::SRC_CUPS, 'printer-error', ['text' => $text]);
         return [];
     }

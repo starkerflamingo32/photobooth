@@ -140,6 +140,13 @@ they led to are named.
   unauthenticated network client (Send-Document, Cancel-Job). The print stack is pinned to the laptop's u9 anyway
   (NFR-13.5); photobooth-setup's Docker `cupsd.conf` omits those lines (nobody is authenticated there, so they only
   compared a claimed user name). u10 also reports job owners as `unknown`; booth-printd does not use the owner.
+- **The real printer status query exits 1 with a valid answer** (event laptop, 2026-11-29, acceptance A-1 F-A1-2):
+  `Printer state: Idle`, `Media type: None`, exit 1. Until v0.46 `QueryResult::classify` used a state only with
+  exit 0, so every answer became *no answer* (`STATE: -connecting-to-device`, the last line) and auto-resume never
+  fired, on the paper and the ink error alike. The bench logs of P-1/B-1 kept the lines but not the exit code, so
+  this was never checked; the simulator always exited 0. Now the state lines count whatever the exit code
+  (FR-9.8), every query is logged with its lines and exit code (FR-14.1), and the scenarios
+  `*-laptop-query` answer like the laptop. Why the printer reports media `None` (B-1: `P`) is open.
 
 ## Guest print screen behaviour
 
@@ -149,5 +156,18 @@ they led to are named.
   screen is open (it blocks input, FR-7.14); `openBooth()` (lib/booth.ts) therefore waits until booth-printd
   reports no open print screen before it opens the booth, so every test helper that prints is covered
   (seen as T-14-a and T-12b-f failing with the result screen never coming, or "No resource with given identifier").
+- Upstream reloads the page by itself `picture.time_to_live` seconds after a result is shown (`core.js`
+  `resetTimeOut` → `photoboothTools.reloadPage()`); on the laptop 60 s, shorter than a print (~67 s), so the start
+  screen flashed up in the last layer and the print screen came back after the reload (acceptance A-1, F-A1-1).
+  `booth-print.js` replaces `photoboothTools.reloadPage` and holds any reload while the screen is open or a request
+  is on its way (FR-7.23); closing after a finished request goes to the start screen anyway, a refused request
+  runs the held reload. Tests use the default 90 s and short simulated prints, so only T-7-w (12 s) covers it.
+- Upstream reads the settings once per page load (the admin panel's save does not reach open pages). Since
+  v0.46 `state.php` sends a settings version and `booth-print.js` reloads the booth page on the idle start
+  screen when it changes (FR-7.24; acceptance A-1, F-A1-5). Only `index.php` has a start stage, so the gallery
+  and chroma pages never reload by themselves.
+- The `Paper Feed (02)` text ("Papier leer" / "Papiereinzug gestört", FR-8.6) comes from the paper count kept
+  with the copy when it entered ERROR (`at_error`), not the current count: the operator enters the refill
+  during the error (F-A1-4).
 - The staff label "Für das Personal:" is CSS generated content (`.bp-hint::before`, `.bp-notice::before`), not
   element text: text walks (T-7-q) check it in the page's style rules.

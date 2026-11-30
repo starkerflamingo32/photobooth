@@ -199,6 +199,30 @@ final class ScreenTextTest extends TestCase
         $this->assertSame('Papier leer oder Papiereinzug gestört', ScreenText::forState($s + ['supplies' => ['paper' => null, 'prints' => null]])['text'] ?? null);
     }
 
+    /**
+     * T-8-u, FR-8.6 (acceptance A-1, F-A1-4): the text follows the count when the error
+     * happened; a refill entered on the phone during ERROR does not turn "Papier leer"
+     * into "Papiereinzug gestört".
+     */
+    public function testPaperFeedTextKeepsTheCountOfTheError(): void
+    {
+        $empty = self::state(['stage' => 'ERROR', 'error' => 'Paper Feed (02)', 'at_error' => ['paper' => 0]]);
+        $this->assertSame('Papier leer', ScreenText::forState($empty + ['supplies' => ['paper' => 2, 'prints' => 5]])['text'] ?? null);
+        $left = self::state(['stage' => 'ERROR', 'error' => 'Paper Feed (02)', 'at_error' => ['paper' => 5]]);
+        $this->assertSame('Papiereinzug gestört', ScreenText::forState($left + ['supplies' => ['paper' => 0, 'prints' => 5]])['text'] ?? null);
+        $unknown = self::state(['stage' => 'ERROR', 'error' => 'Paper Feed (02)', 'at_error' => ['paper' => null]]);
+        $this->assertSame('Papier leer oder Papiereinzug gestört', ScreenText::forState($unknown + ['supplies' => ['paper' => 18, 'prints' => 5]])['text'] ?? null);
+    }
+
+    /** T-8-u: the tracker keeps the counts it is given with the copy entering ERROR. */
+    public function testTrackerKeepsTheCountOfTheError(): void
+    {
+        $c = new \Photobooth\Booth\Print\Tracker\Copy(1);
+        $c->atError = ['paper' => 0];
+        $this->assertSame(['paper' => 0], \Photobooth\Booth\Print\Tracker\Copy::fromArray($c->toArray())->atError);
+        $this->assertNull(\Photobooth\Booth\Print\Tracker\Copy::fromArray((new \Photobooth\Booth\Print\Tracker\Copy(1))->toArray())->atError);
+    }
+
     /** FR-8.2, FR-8.4, FR-8.7: counter notices match Appendix B "Information", none for unknown or plenty. */
     public function testSupplyNotices(): void
     {

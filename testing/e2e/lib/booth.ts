@@ -24,7 +24,18 @@ export async function printScreenClosed(timeoutMs = 30_000) {
 
 export async function openBooth(page: Page, path = '/') {
     await printScreenClosed();
-    await page.goto(path);
+    // The page itself may still be closing its print screen: booth-print.js then
+    // goes to `?refresh=1` (FR-7.15) and interrupts this navigation (T-5-r,
+    // 2026-11-29). The start screen is where both go, so try once more.
+    for (let attempt = 0; ; attempt++) {
+        try {
+            await page.goto(path);
+            break;
+        } catch (e) {
+            if (attempt >= 2 || !/interrupted by another navigation/i.test(String(e))) throw e;
+            await page.waitForLoadState();
+        }
+    }
     await expect(stage(page, 'start')).toHaveClass(/stage--active/);
 }
 

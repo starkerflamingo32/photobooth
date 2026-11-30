@@ -31,11 +31,16 @@ const boothPrint = (function () {
         screen: null,
         // A print request from this page is on its way to the server (image preparation).
         pending: false,
+        // An upstream page reload came while the print screen was open (FR-7.23).
+        reloadHeld: false,
         // The screen was open on this page: when it closes, go to the start screen (FR-7.15, FR-7.22).
         shown: false,
         element: null,
         // Time of the last poll answer; exposed for tests.
-        polledAt: 0
+        polledAt: 0,
+        // FR-7.24: the settings version this page was loaded with, and whether it changed since.
+        configSeen: null,
+        configChanged: false
     };
 
     const style = `
@@ -135,6 +140,13 @@ const boothPrint = (function () {
         }
         api.busy = Boolean(answer.busy);
         api.screen = answer.screen;
+        if (typeof answer.config === 'string') {
+            if (api.configSeen === null) {
+                api.configSeen = answer.config;
+            } else if (answer.config !== api.configSeen) {
+                api.configChanged = true;
+            }
+        }
         if (answer.screen) {
             api.pending = false;
             render(answer.screen);
@@ -143,6 +155,28 @@ const boothPrint = (function () {
             return;
         }
         markButtons();
+        reloadForNewSettings();
+    }
+
+    // FR-7.24: settings saved in the admin panel reach an open booth page by a
+    // reload, only on the idle start screen: never during a photo, the result
+    // view, a dialog or a print (upstream reads the settings once, at load).
+    function reloadForNewSettings() {
+        if (!api.configChanged || api.pending || api.shown || api.isOpen()) {
+            return;
+        }
+        if (!document.querySelector('.stage[data-stage="start"].stage--active')) {
+            return;
+        }
+        if (typeof photoBooth !== 'undefined' && photoBooth.takingPic) {
+            return;
+        }
+        if (document.querySelector('dialog[open]')) {
+            return;
+        }
+        api.configChanged = false;
+        photoboothTools.console.log('booth print: settings changed, reloading the start screen');
+        photoboothTools.reloadPage();
     }
 
     let polling = false;
@@ -230,6 +264,11 @@ const boothPrint = (function () {
             if (api.element) {
                 api.element.hidden = true;
             }
+            // A page reload held back while the screen was open happens now (FR-7.23).
+            if (api.reloadHeld) {
+                api.reloadHeld = false;
+                photoboothTools.reloadPage();
+            }
         }
     }
 
@@ -237,6 +276,18 @@ const boothPrint = (function () {
 
     api.start = function () {
         photoboothTools.printImage = api.printImage;
+        // FR-7.23: upstream's automatic return to the start screen (result view
+        // timeout, picture.time_to_live) must not reload the page under the open
+        // print screen; the close goes to the start screen anyway (FR-7.15).
+        const reloadPage = photoboothTools.reloadPage;
+        photoboothTools.reloadPage = (...args) => {
+            if (api.isOpen() || api.pending) {
+                api.reloadHeld = true;
+                photoboothTools.console.log('booth print: page reload held while the print screen is open');
+                return undefined;
+            }
+            return reloadPage.apply(photoboothTools, args);
+        };
         // FR-7.14: no photo starts while the print screen is open, also not
         // from upstream's own triggers (remote buzzer, keys handled in core.js).
         // core.js calls api.thrill on the same object, so this covers them.

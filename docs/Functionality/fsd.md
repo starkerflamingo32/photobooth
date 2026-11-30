@@ -408,6 +408,7 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-6.18 | `ERROR` `Paper Feed (02)`, copy waits · POST a queue release | refused, logged; queue stays stopped | queue enabled; job cancelled | integration |
 | FR-6.15 | Auto-resume on, `Paper Feed (02)` · simulated query: printing, Idle, no hang | "Foto ist da" applied automatically, job cancelled, queue re-enabled; phone shows "Automatisch entschieden: Foto ist da – Drucker hat gedruckt" | job resent; operator asked | integration |
 | FR-6.15 | Auto-resume on, `Unknown Error (0c)` · query: no answer (power cycle), then Idle, no printing | "Foto fehlt" applied automatically, copy printed once | copy lost; printed twice | integration |
+| FR-6.15 | Auto-resume on, `Paper Feed (02)` and `No Ink (07)` · simulated query answering as on the event laptop (`Media type: None`, exit 1): printing, Idle | "Foto ist da" applied automatically, one photo; each query logged with its lines and exit code | operator asked; job resent | integration |
 | FR-6.15 | Auto-resume on · query: printing, 17 s hang, Idle | operator asked | automatic decision | unit |
 | FR-6.15 | Auto-resume off · query: printing, Idle | evidence shown, operator asked | automatic decision | unit |
 
@@ -421,6 +422,8 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.14 | Must | While a print request is unfinished, the print screen shall offer no way to leave it, including during `ERROR` and `AWAIT_OPERATOR`; no photo can be started until it closes. `[user]` (Staff opening the admin login on the laptop, FR-12b.20, is not a guest way out.) | approved |
 | FR-7.15 | Must | When the print screen closes after the last copy is `DONE`, the booth shall show the guest start screen within {{T_ui}}. `[user]` | approved |
 | FR-7.22 | Must | After the print screen closes, the result view of that photo, with its print button, shall not be shown again. `[user]` (split from FR-7.15 v0.36) | approved |
+| FR-7.24 | Must | Settings saved in the admin panel shall reach an open booth page by itself: the page reloads within {{T_ui}} once it is on the idle start screen, never during a photo, the result view, a dialog or the print screen. `[user]` 2026-11-29 (acceptance A-1, F-A1-5: `print.max_multi` raised to 3, the booth offered no copies until reloaded; at the 2026-11-19 event the opposite — copies turned off, still offered, printing failed) | approved |
+| FR-7.23 | Must | While the print screen is open, upstream's automatic return to the start screen (result view timeout `picture.time_to_live`) and other upstream page reloads shall not reload the page; a reload held back this way happens only if the screen closes without a finished request (refused request). `[derived]` FR-7.14 v0.46 (acceptance A-1, F-A1-1: with `time_to_live` 60 s the start screen flashed up during the last layer of a ~67 s print) | approved |
 | FR-7.18 | Must | After the last copy of a request is `DONE` (single or multi-copy), the print screen shall show "Fertig – bitte Foto entnehmen" for {{T_take_hint}} and then close. `[user]` | approved |
 | FR-7.19 | Must | Between copies of a multi-copy request, the print screen shall show "Kopie k von N fertig – bitte Foto entnehmen" for {{T_take_hint}} and then send copy k+1, whether or not the photo has been taken. `[user]` A8 | approved |
 | FR-7.16 | Must | With `print.max_multi` > 1, the guest shall choose the number of copies in upstream's existing copies dialog (minus/plus, 1…`print.max_multi`, "Drucken" / "Abbrechen"; `assets/js/tools.js` `askCopies`). The chosen number goes with the print request to `api/print.php` (limited to 1…`print.max_multi` there) and booth-printd sends the copies one after another (FR-5.11). `print.max_multi` stays an admin-panel setting, unchanged. `[user]` | approved |
@@ -444,6 +447,8 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.14 | `ERROR` on copy 1 · tap everywhere on the screen, swipe, press keys | print screen stays; no photo starts | screen closes; start screen or photo countdown reachable | integration |
 | FR-7.15 | Full print · "Fertig" screen closes | start screen shown within T_ui | another screen shown first; start screen later than T_ui | integration |
 | FR-7.22 | Full print · "Fertig" screen closes, then browser back and a reload | start screen | result view of that photo shown; its print button pressable | integration |
+| FR-7.24 | Booth on the start screen · save `print.max_multi` 3 in the admin panel / booth on the result view · save a setting | start screen reloaded within T_ui + one poll, the copies choice offered / no reload while on the result view, reload after it returned to the start screen | no reload; reload during the result view | integration |
+| FR-7.23 | `picture.time_to_live` 12 s · photo, print, `ERROR` holds the screen open past the timeout | no page load; print screen stays; the reload is held | page reloads; start screen shown under or instead of the print screen | integration |
 | FR-7.18 | Single print | "Fertig – bitte Foto entnehmen" for T_take_hint, then start screen | screen stays; closes early | e2e |
 | FR-7.19 | 2 copies · copy 1 `DONE`, photo not taken | "Kopie 1 von 2 fertig – bitte Foto entnehmen" for T_take_hint, then copy 2 sent | screen closes after copy 1; copy 2 waits for the photo to be taken | e2e |
 | FR-7.16 | `print.max_multi` = 3 · press Drucken, choose 2, confirm | 2 copies printed in sequence | more than 3 selectable; dialog skipped | integration |
@@ -482,7 +487,7 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 | FR-8.13 | Must | A count of 0 shall not block printing: if the tray or cassette is really empty, the printer's own error stops the print (Appendix B). `[user]` (split from FR-8.4 v0.36) | approved |
 | FR-8.14 | Must | Counts shall not go below 0. `[user]` (split from FR-8.4 v0.36) | approved |
 | FR-8.5 | Must | The counts shall survive a booth restart and a page reload unchanged. `[derived]` | approved |
-| FR-8.6 | Must | On `Paper Feed (02)`, the booth shall show "Papier leer" when *paper left* is 0 and "Papiereinzug gestört" when it is greater than 0 (Appendix B); with an unknown count, the combined text. `[derived]` R1 | approved |
+| FR-8.6 | Must | On `Paper Feed (02)`, the booth shall show "Papier leer" when *paper left* is 0 and "Papiereinzug gestört" when it is greater than 0 (Appendix B); with an unknown count, the combined text. The count is the one when the error happened; a count entered during the error (refill) does not change the text. `[derived]` R1; count at the error `[derived]` v0.46 (acceptance A-1, F-A1-4: after the refill was entered, "Papier leer" turned into "Papiereinzug gestört" while the printer printed the held photo) | approved |
 | FR-8.7 | Must | While a count is unknown (never set since installation), it shall be shown as "unbekannt", with no warning and no block. `[derived]` | approved |
 | FR-8.8 | Must | Upstream's print limit shall be off (`print.limit` = 0) on the booth; photobooth-setup shall set it so. `[user]` | approved |
 | FR-8.9 | Should | The operator web UI shall show both counts at all times, also while idle. `[user]` (approved in review v0.23) | approved |
@@ -505,6 +510,7 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 | FR-8.14 | Paper 1, 2 copies printed | paper 0 after copy 1, stays 0 after copy 2 | count negative | unit |
 | FR-8.5 | Paper 7 · restart booth | paper 7 | reset to 0 or unknown | integration |
 | FR-8.6 | Paper 0 / paper 5 · `Paper Feed (02)` | "Papier leer" / "Papiereinzug gestört" | combined text with a known count | unit |
+| FR-8.6 | Paper 0 / 5 / unknown at the error · `Paper Feed (02)`, then the operator enters another count | the text of the count at the error stays | text follows the new count | unit |
 | FR-8.7 | Fresh install · print | prints; counts "unbekannt" | blocked | integration |
 | FR-8.8 | Booth after photobooth-setup run | `print.limit` = 0 | any other value | integration |
 | FR-8.10 | `ERROR` · operator "Foto fehlt", confirmed; then the request finishes unanswered | "Blatt verbraucht?" with Ja / Nein shown; gone when the request finishes | no question; question stays after the request | e2e |
@@ -569,7 +575,7 @@ Delivers, for the `selphy` queue: whether a job was accepted, each job's state (
 | FR-9.7 | Must | While the queue is stopped and a copy is in `ERROR` or `AWAIT_OPERATOR`, shall start the next printer status query {{T_printer_poll}} after the previous one ended (answered, failed or stopped, FR-9.13). `[user]` R14 | approved |
 | FR-9.11 | Must | No printer status query shall run while the queue is enabled, a CUPS backend is attached to the printer, or `cupsenable` runs. `[user]` R14 (split from FR-9.7 v0.36) | approved |
 | FR-9.15 | Must | When the queue stops while a job is processing and no backend error stopped it (the booth's own `cupsdisable` at a restart, FR-5.13, or one run by hand), no printer status query shall start until {{T_backend_gone}} after the stop: CUPS ends that backend with SIGTERM and kills it only after its `JobKillDelay`, and shows no sign of when it has gone. `[derived]` FR-9.11 `[user]` approved 2026-11-28,, R14; CUPS 2.4 probe 2026-11-28 (job `pending`, printer `stopped`/`paused` from the stop on, backend still running) | approved |
-| FR-9.8 | Must | From the printer status query, shall report only: *printing* (any `Feeding Paper` / `Printing …` state), *idle*, *error* (with text), *no answer*; layer names from the query shall not be used. `[derived]` R14 | approved |
+| FR-9.8 | Must | From the printer status query, shall report only: *printing* (any `Feeding Paper` / `Printing …` state), *idle*, *error* (with text), *no answer*; layer names from the query shall not be used. A reported printer state or error counts whatever the query's exit code; *no answer* only when it reported neither. `[derived]` R14; exit code `[code]` v0.46: on the event laptop the query answered `Printer state: Idle`, `Media type: None` and exited 1 (acceptance A-1, F-A1-2) | approved |
 | FR-9.12 | Must | Per held copy, shall report *printed* when *printing* was seen and *idle* followed, and *nothing printed* when *idle* followed without *printing*. `[derived]` R14 (split from FR-9.8 v0.36) | approved |
 | FR-9.9 | Must | A query that hangs or fails (e.g. `libusb error -7`) shall be reported as *no answer*, never as a printer error. `[code]` R14 | approved |
 | FR-9.13 | Must | A query running longer than {{T_query_hang}} shall be stopped, and the next one started per FR-9.7. `[code]` R14 (split from FR-9.9 v0.36) | approved |
@@ -589,6 +595,7 @@ Delivers, for the `selphy` queue: whether a job was accepted, each job's state (
 | FR-9.15 | Simulated print running (FAST_RETURN=0) · restart booth-printd | first printer status query ≥ T_backend_gone after the restart's `cupsdisable`; none while the backend is attached | query while the killed backend is still attached | integration |
 | FR-9.7 | Queue stopped by an error | each query starts T_printer_poll ± 10 % after the previous one ended | gap outside 0.9–1.1 s; no query | integration |
 | FR-9.8 | Simulated query: `Printing MAGENTA` | *printing* reported | layer name reported or shown | unit |
+| FR-9.8 | The event laptop's query lines: `Printer state: Idle` / `Printing CYAN` / `Feeding Paper` + `Printer error: Paper Feed`, each with `Media type: None`, exit 1; and a query with no state line, exit 1 | *idle* / *printing* / *error* `Paper Feed`; *no answer* for the last; printing then Idle → "Foto ist da" (FR-6.15 (a)) | *no answer* for a reported state | unit |
 | FR-9.12 | Simulated query: Feeding, Printing, Idle | *printed* reported | *nothing printed* | unit |
 | FR-9.12 | Simulated query: Idle only (power cycle) | *nothing printed* | *printed* | unit |
 | FR-9.9 | Simulated query hangs 17 s, then fails with `libusb error -7` | *no answer* for both | printer error shown | unit |
@@ -735,7 +742,7 @@ Configured, not owned: the `selphy` queue (photobooth-setup `native/setup-printe
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
-| FR-14.1 | Must | Every stage change, backend message, error, printer status query result and operator decision shall be logged with timestamp, job ID, copy k of N and source (CUPS/backend/printer query/operator/timeout); ignored decisions (FR-12b.17, FR-12b.34) included. `[derived]` FR-14.2, FR-5.14 | approved |
+| FR-14.1 | Must | Every stage change, backend message, error, printer status query result and operator decision shall be logged with timestamp, job ID, copy k of N and source (CUPS/backend/printer query/operator/timeout); ignored decisions (FR-12b.17, FR-12b.34) included. A printer status query result is logged with the query's own output lines and its exit code. `[derived]` FR-14.2, FR-5.14; query lines and exit code `[derived]` v0.46 (acceptance A-1: only the last line was logged, which hid F-A1-2) | approved |
 | FR-14.2 | Should | Logs shall let staff reconstruct after an event how many copies were requested, printed, and failed. `[derived]` event findings | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
@@ -755,6 +762,7 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.6 | Must | At events, `login.enabled` and admin protection (`protect.admin`) shall be on. `[derived]` R11 (split from NFR-15.2 v0.36) | approved |
 | NFR-15.3 | Must | The operator web UI shall not be reachable from the internet (no port forwarding, not exposed through the public photo/QR host). `[derived]` | approved |
 | NFR-15.7 | Must | On the laptop, CUPS shall be reachable only from the laptop itself: no CUPS web interface or administration from the network, no remote access, no printer sharing. Staff manage the queue on the printer page (§12b). `[user]` 2026-11-29 (the fixed print stack of NFR-13.5 gets no later security updates; with CUPS closed, only a program on the laptop could reach its known holes) | approved |
+| NFR-15.8 | Must | On the laptop, the web server shall not hand out the Photobooth configuration or copies of it, the source, library and template folders upstream marks private (`bin`, `config`, `lib`, `src`, `tools`, `template`, `resources/template`, `vendor` except `vendor/Seriously`, which the chroma page loads), the git checkout, hidden files, backup copies (`*.bak*`, `*.orig`, `*~`), the booth's state folder (`data/booth-print`) or any folder listing. Configuration backups are kept outside the web folder, readable by root only. Pages keep loading their own files (`assets`, `resources`, `node_modules`, `vendor/Seriously`, `private`, photos, thumbnails, QR codes). The rules hold whether or not the web server reads `.htaccess` files. `[derived]` v0.46 (acceptance A-1: Debian's Apache ignores upstream's `.htaccess` files; config backups with the FTP password and the admin login hash were readable from the booth Wi-Fi) | approved |
 | NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`, `cancel -a selphy`, `cat /etc/cups/cups-files.conf`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup provides and the owner installs by hand (no script writes sudoers). `[user]` R14; queue lines 2026-11-28; `cancel -a selphy` v0.44 `[derived]` FR-6.18 (cancelling another user's job is an admin operation); `cat /etc/cups/cups-files.conf` v0.44 `[derived]` NFR-13.4 (the file is root:lp 0640); installed by hand `[user]` 2026-11-29 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
@@ -765,6 +773,8 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.2 | Second host on the booth network (not localhost), no session · open the printer status page and POST a decision | login page; decision refused | status shown; decision applied | integration |
 | NFR-15.3 | Real booth at the event site · from a device off the booth network (mobile data), request the printer status page and decision endpoint via the public photo/QR host and the router's WAN address | no response or 404; no printer data | page or decision endpoint reachable | bench |
 | NFR-15.7 | Laptop after `setup-printer.sh` · `cupsctl`; from the operator phone on the booth Wi-Fi open `http://<laptop>:631/` | `_remote_admin=0`, `_remote_any=0`, `_share_printers=0` (also checked by `install-booth.sh --check`); 631 refused or forbidden from the phone | any of them 1; CUPS pages load on the phone | bench |
+| NFR-15.8 | Test stack with photobooth-setup's web server rules · request config, source, `.git`, hidden files, `data/booth-print/state.json`, folder URLs; then the start page and files pages load | 403 or 404 for every private path (incl. `vendor/autoload.php`); 200 for the start page, `node_modules`, `vendor/Seriously`, the state API | a private path served; a page file blocked | integration |
+| NFR-15.8 | Laptop after `install-booth.sh` · `install-booth.sh --check`; from the phone on the booth Wi-Fi request `/config/`, a config backup name, `/.git/HEAD`, `/data/` | check `ok`; 403/404 from the phone; no `*.bak*` in `config/`; backups only in `/var/backups/photobooth-config` (0700) | any of them served; a backup in the web folder | bench |
 | NFR-15.4 | Booth after a photobooth-setup run · `sudo -l -U <web server user>`; list `/etc/sudoers.d/` | only the fixed printer-query command line(s), `NOPASSWD`, all from the one drop-in file | any other root command; wildcards or arguments; a rule outside the drop-in | integration |
 
 ---
@@ -1125,7 +1135,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.45
+fsd_version: 0.46
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1276,6 +1286,13 @@ change_history:
       snapshot.debian.org timestamp, held; NFR-15.4 sudoers drop-in installed by
       hand by the owner [user]; NFR-15.7 CUPS on the laptop reachable from the laptop only (web interface
       closed; staff use the printer page) [user]
+  - 2026-11-29 v0.46: from Phase 4 acceptance run A-1 on the event laptop: FR-9.8 a reported printer
+      state counts whatever the query's exit code (laptop: Idle, `Media type: None`, exit 1, so
+      auto-resume never fired); FR-14.1 logs each query's lines and exit code; FR-7.23 no upstream
+      page reload under the open print screen (`time_to_live` 60 s flashed the start screen);
+      NFR-15.8 the laptop's web server hands out no config, backups, source, git or listings
+      [derived]; FR-8.6 the `Paper Feed (02)` text keeps the count of the error; FR-7.24 a booth page
+      reloads on the idle start screen after settings are saved [user]; owner approved the fixes 2026-11-29
 superseded_requirements:
   # v0.30
   - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24

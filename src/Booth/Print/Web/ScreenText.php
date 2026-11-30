@@ -159,7 +159,10 @@ final class ScreenText
             return $out;
         }
         if ($stage === Stage::ERROR->value) {
-            $e = self::error((string) ($copy['error'] ?? ''), $paperLeft);
+            // FR-8.6: the count when the error happened, not after a refill (F-A1-4).
+            $atError = is_array($copy['at_error'] ?? null) ? $copy['at_error'] : null;
+            $paperThen = $atError !== null ? (is_int($atError['paper'] ?? null) ? $atError['paper'] : null) : $paperLeft;
+            $e = self::error((string) ($copy['error'] ?? ''), $paperThen);
             return array_merge($out, ['tone' => 'error'] + $e);
         }
         if ($stage === Stage::AWAIT_OPERATOR->value) {

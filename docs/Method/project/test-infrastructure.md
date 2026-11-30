@@ -75,6 +75,8 @@ query:
   hang_s: 17
   wrong_layer_after_hang: true
   answers: [idle, "printing:MAGENTA", {hang: 17}, "error:Paper Feed"]  # scripted, consumed first
+  answer_exit: 1                        # exit code with a printer state (default 0; the laptop's query exits 1)
+  media: "None"                         # Media type line (default P, None with the ink cassette missing)
 timing: {layers: [10, 21, 33, 44]}      # overrides of the B-1 timeline (simulated s)
 events: [{at: 30, action: fix}]         # timed physical actions (simulated s after loading)
 ```

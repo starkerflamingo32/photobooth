@@ -621,7 +621,7 @@ final class PrintService
         $job = $copy?->job;
         if ($copy === null || $job === null || $copy->stage === null || $copy->stage->isFinal()) {
             if ($errorStop && $changed) {
-                $this->apply($this->tracker->printerError(self::errorText($p['message']), $now), $now);
+                $this->apply($this->tracker->printerError(self::errorText($p['message']), $now, ['paper' => $this->supplies->paper]), $now);
             }
             return;
         }
@@ -655,7 +655,7 @@ final class PrintService
         // A stale error message stays on the job after a re-enable; only a new one counts.
         if ($copy->stage !== Stage::ERROR && ($errorStop || ($newMessage && $jobError->kind === BackendMessage::KIND_ERROR))) {
             $text = $jobError->kind === BackendMessage::KIND_ERROR ? (string) $jobError->error : self::errorText($p['message']);
-            $this->apply($this->tracker->printerError($text, $now), $now);
+            $this->apply($this->tracker->printerError($text, $now, ['paper' => $this->supplies->paper]), $now);
         }
     }
 
@@ -700,12 +700,15 @@ final class PrintService
                 $stopped = true;
             }
             $lines = preg_split('/\r?\n/', trim($this->query->stderr() . "\n" . $this->query->stdout())) ?: [];
-            $result = QueryResult::classify($lines, (int) $this->query->exit(), $stopped);
+            $exit = (int) $this->query->exit();
+            $result = QueryResult::classify($lines, $exit, $stopped);
             $this->query = null;
             $this->queryEndedAt = $now;
             $this->lastQuery = $result;
             $this->evidence->add($result);
-            $this->apply($this->tracker->query($result->kind, $now, $result->text, ['started' => round($this->queryStartedAt, 3), 'ended' => round($now, 3)]), $now);
+            // FR-14.1: the query's own lines (without the DEBUG/PPD preamble) and exit code.
+            $output = array_values(array_filter($lines, fn (string $l): bool => trim($l) !== '' && !preg_match('/^(DEBUG|PPD):/', trim($l))));
+            $this->apply($this->tracker->query($result->kind, $now, $result->text, ['started' => round($this->queryStartedAt, 3), 'ended' => round($now, 3), 'exit' => $stopped ? null : $exit, 'output' => $output]), $now);
             $this->dirty = true;
             $this->autoDecide($now);
             return;
