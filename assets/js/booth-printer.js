@@ -372,7 +372,12 @@
             return;
         }
         // FR-12b.19: the startup check found FAST_RETURN 0 missing (NFR-13.4).
-        show('fast-return', s.service && s.service.fast_return === 'missing' ? 'Druckstatus unzuverlässig – FAST_RETURN nicht gesetzt' : '');
+        show(
+            'fast-return',
+            s.service && s.service.fast_return === 'missing'
+                ? 'Druckstatus unzuverlässig – FAST_RETURN nicht gesetzt'
+                : ''
+        );
         const cur = current();
         const screen = page.screen;
         card.dataset.tone = screen ? screen.tone : '';
