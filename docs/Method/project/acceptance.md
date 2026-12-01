@@ -389,3 +389,12 @@ touch states sampled once a second). Times UTC.
   fast return active — → `complete-early`, `AWAIT_OPERATOR` ("status unclear"), no "Fertig" (FR-5.4). After the
   photo was out the owner confirmed "Foto ist da" from the PC 17:18:54.2 → DONE, "bitte Foto entnehmen", one
   photo. **Pass.** (Before the print the owner set paper 2 and switched auto-resume back on.)
+
+### §17.4 items 1 and 11 — consecutive single prints, backend attached until the end
+
+- Item 1 **accepted by the owner** (2026-12-01): the prints of A-1 to A-3 all showed every stage in step with the
+  printer. Not done as 10 prints in one go. Evidence from booth-printd's log on the laptop (29.11.–01.12., 21
+  jobs): 11 clean single prints with every stage FEEDING → LAYER_1…4 → DONE, DONE always after LAYER_4; no DONE
+  before LAYER_4 anywhere; the only early completion is job 150 (item 9, FAST_RETURN removed on purpose).
+- Item 11 (NFR-13.2): same evidence — with `FAST_RETURN 0` CUPS never reported a job complete before the last
+  layer. **Pass.**
