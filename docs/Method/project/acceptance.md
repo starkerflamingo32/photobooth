@@ -378,3 +378,14 @@ touch states sampled once a second). Times UTC.
   `decision` line and no refused one. **Pass** (FR-12b.18: only the first decision applied, no duplicate).
   The server-side "first wins" refusal of a second decision that does arrive is covered by T-12b-o
   (integration, passing); on the real booth the page made it unreachable.
+
+### §17.4 item 9 — FAST_RETURN line removed (print 17, request `171752-a73899`, job 150; times UTC)
+
+- Owner commented out `SetEnv FAST_RETURN 0` in `/etc/cups/cups-files.conf` (copy in
+  `/root/cups-files.conf.before-item9`) and restarted CUPS and booth-printd: startup check 17:16:16.5
+  `fast-return-check: missing` (warning); the printer page showed "Druckstatus unzuverlässig – FAST_RETURN nicht
+  gesetzt" (NFR-13.4, FR-12b.19). **Pass.**
+- Print: FEEDING 17:17:57.8; CUPS reported `job completed` at 17:18:06.0 while the printer was still feeding —
+  fast return active — → `complete-early`, `AWAIT_OPERATOR` ("status unclear"), no "Fertig" (FR-5.4). After the
+  photo was out the owner confirmed "Foto ist da" from the PC 17:18:54.2 → DONE, "bitte Foto entnehmen", one
+  photo. **Pass.** (Before the print the owner set paper 2 and switched auto-resume back on.)
