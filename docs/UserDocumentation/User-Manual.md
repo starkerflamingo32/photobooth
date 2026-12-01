@@ -91,8 +91,6 @@ grep FAST_RETURN /etc/cups/cups-files.conf    # expect: SetEnv FAST_RETURN 0
 
 ## 4. At an event
 
-*(not installed yet: steps 3–6 apply once the print stack is installed)*
-
 1. Set up the printer: paper tray and ink cassette in, printer on, USB connected.
 2. Switch on the booth router.
 3. On the phone, join the booth Wi-Fi, open the address on the label, log in with the admin login and open
@@ -108,8 +106,13 @@ Without the phone or Wi-Fi, the same printer page opens on the booth laptop: adm
 
 ## 5. Printer errors
 
-*(not installed yet)* For every printer error the print screen and the phone show a staff hint saying what to do. The
-hints are listed in FSD Appendix B.
+For every printer error the print screen and the phone show a staff hint saying what to do. The hints are listed in
+FSD Appendix B.
+
+**Drucker nicht verbunden** (USB cable pulled or the printer switched off while it prints): plug the cable back in or
+switch the printer on, then look at the printer. The SELPHY often finishes the photo without the cable. The booth
+never decides this error by itself, even with **Automatisch fortsetzen** on, and holds the queue until you do:
+**Foto ist da** if a complete photo came out, **Foto fehlt** if not (the booth then prints it again).
 
 ## 6. Recovery
 

@@ -248,6 +248,46 @@ final class PrintServiceTest extends TestCase
     }
 
     /** FR-9.15: a restart disables the queue under a processing job: no query until T_backend_gone. */
+    /**
+     * T-9-s, T-6-u, FR-9.16, FR-6.15 (c): the job's backend message reports the USB
+     * device gone while CUPS leaves the queue running → ERROR "not connected", the
+     * booth stops the queue itself, and with auto-resume on the evidence "unreachable,
+     * then Idle" (rule (b) for a power cycle) does not decide: the SELPHY may have
+     * finished the photo without the cable.
+     */
+    public function testNotConnectedHoldsQueueAndNeverDecides(): void
+    {
+        $count = $this->dir . '/query-count';
+        $s = $this->serviceWithQuery('n=$(cat ' . $count . ' 2>/dev/null || echo 0); echo $((n+1)) > ' . $count . '; '
+            . 'if [ "$n" -lt 2 ]; then echo "No matching printers found" >&2; else printf "INFO: Printer state: Idle\n" >&2; fi');
+        $r = $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], microtime(true));
+        $this->assertTrue($r['ok'] ?? false);
+        $this->runUntil($s, fn () => $this->cups->jobs !== [], 3.0);
+        $job = array_key_first($this->cups->jobs);
+        $this->cups->state = CupsClient::PRINTER_PROCESSING;
+        $this->cups->jobs[$job]['state'] = CupsClient::JOB_PROCESSING;
+        $this->cups->jobs[$job]['message'] = 'INFO: Printer state: Printing MAGENTA';
+        $this->runUntil($s, fn () => ($s->state(microtime(true))['request']['copies'][0]['stage'] ?? '') === 'LAYER_2', 3.0);
+        // Cable pulled: the backend fails; CUPS (retry-job) leaves the queue enabled.
+        $this->cups->state = CupsClient::PRINTER_IDLE;
+        $this->cups->jobs[$job]['state'] = CupsClient::JOB_PENDING;
+        $this->cups->jobs[$job]['message'] = 'Failure to receive data from printer (libusb error -4: (12/12 from 0x82))';
+        $this->runUntil($s, fn () => count($this->queryEvidence()) >= 4, 5.0);
+
+        $copy = $s->state(microtime(true))['request']['copies'][0];
+        $this->assertSame('ERROR', $copy['stage']);
+        $this->assertStringContainsString('libusb error -4', (string) $copy['error']);
+        $this->assertSame(CupsClient::PRINTER_STOPPED, $this->cups->state, 'queue stopped by the booth');
+        $held = array_values(array_filter($this->log(), fn ($e) => ($e['event'] ?? '') === 'queue-disabled'));
+        $this->assertSame('not-connected', $held[0]['reason'] ?? null);
+        $results = array_column($this->queryEvidence(), 'result');
+        $this->assertContains('no-answer', $results);
+        $this->assertContains('idle', $results);
+        $this->assertNull($copy['decision'], 'no automatic decision');
+        $this->assertSame(0, $this->cups->enabled, 'queue not released before the decision');
+        $this->assertCount(1, $this->cups->submitted);
+    }
+
     public function testNoQueryUntilBackendGoneAfterRestart(): void
     {
         $this->cups->jobs[5] = ['id' => 5, 'state' => CupsClient::JOB_PROCESSING, 'message' => '', 'reasons' => []];

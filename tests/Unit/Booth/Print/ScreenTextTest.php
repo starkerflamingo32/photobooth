@@ -116,6 +116,19 @@ final class ScreenTextTest extends TestCase
         $this->assertSame($hints, array_unique($hints), 'each error has its own hint');
     }
 
+    /** T-9-s, FR-9.16: libusb error -4 → "Drucker nicht verbunden" with the Appendix B hint. */
+    public function testNotConnectedMatchesAppendixB(): void
+    {
+        $fsd = (string) file_get_contents(self::FSD);
+        $this->assertSame(1, preg_match('/^\| printer not connected: [^|]*libusb error -4[^|]*\| ([^|]+) \| ([^|]+) \|$/m', $fsd, $m), 'Appendix B row');
+        $e = ScreenText::error('Failure to receive data from printer (libusb error -4: (12/12 from 0x82))', 3);
+        $this->assertSame(trim($m[1]), $e['text']);
+        $this->assertSame(trim($m[2]), $e['hint']);
+        $this->assertSame('Drucker nicht verbunden', $e['text']);
+        $this->assertNull($e['raw']);
+        $this->assertSame(ScreenText::UNKNOWN_ERROR, ScreenText::error('Failure to receive data from printer (libusb error -7: (0/12 from 0x82))')['text']);
+    }
+
     /** T-7-l. */
     public function testInkCassetteEmpty(): void
     {

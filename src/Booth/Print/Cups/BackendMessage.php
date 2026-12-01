@@ -59,6 +59,10 @@ final class BackendMessage
         if (preg_match('/^Print complete\b/', $text)) {
             return new self($text, self::KIND_COMPLETE);
         }
+        if (self::isNotConnected($text)) {
+            // The whole line is the error text, so the log keeps what CUPS said (FR-14.1).
+            return new self($text, self::KIND_ERROR, null, $text);
+        }
         if (preg_match('/^Printer error:\s*(.+)$/', $text, $m)) {
             return new self($text, self::KIND_ERROR, null, trim($m[1]));
         }
@@ -66,6 +70,18 @@ final class BackendMessage
             return new self($text, self::KIND_INFO);
         }
         return new self($text, self::KIND_UNKNOWN);
+    }
+
+    /**
+     * FR-9.16: an error text (Copy::$error) saying the USB device is gone while
+     * the backend talks to it (cable pulled, printer switched off):
+     * `Failure to receive data from printer (libusb error -4: …)`,
+     * LIBUSB_ERROR_NO_DEVICE (acceptance A-3 print 18). Not the query's hang,
+     * libusb error -7 (FR-9.9).
+     */
+    public static function isNotConnected(?string $error): bool
+    {
+        return $error !== null && (bool) preg_match('/libusb error -4\b/', $error);
     }
 
     /** Backend cancel because job and loaded media do not match (R9, FR-5.18). */

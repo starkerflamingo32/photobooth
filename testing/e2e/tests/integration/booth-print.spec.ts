@@ -6,6 +6,7 @@ import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint, type BoothState } from '../../lib/booth-print';
 import { openBooth, printFromResult, resultPhoto, takePhoto, withMaxMulti } from '../../lib/booth';
+import { bp, openPrinterPage, postDecision } from '../../lib/printer-page';
 
 /** A print request the way the result screen sends it (same session, CSRF token), from any open page. */
 async function apiPrint(page: Page, filename: string, copies = 1) {
@@ -201,6 +202,41 @@ test('T-6-t auto-resume with the laptop\'s query hanging at layer changes while 
     const firstPrinting = log.findIndex((e) => e.result === 'printing');
     expect(firstPrinting, 'printing seen').toBeGreaterThanOrEqual(0);
     expect(log.slice(firstPrinting).some((e) => e.result === 'no-answer'), 'a hang between printing and idle').toBe(true);
+});
+
+test('T-9-t, T-6-u cable pulled while printing: ERROR "Drucker nicht verbunden", queue held, no automatic decision, one photo after "Foto ist da" (FR-9.16, FR-6.15 v0.48)', async ({ booth, operator }) => {
+    test.setTimeout(240_000);
+    // Real time: the cable is pulled at a known layer, and CUPS's retry interval is real seconds.
+    await sim.scenarioText('id: unplug-mid-print\nclock: {scale: 1}\n');
+    await boothPrint.timeScale(1);
+    await openPrinterPage(operator);
+    const name = await photo(booth);
+    expect((await apiPrint(booth, name)).status).toBe('ok');
+    // Any colour layer: the photo is half printed (the laptop's cable was pulled at magenta).
+    await boothPrint.waitFor((s) => ['LAYER_1', 'LAYER_2', 'LAYER_3'].includes(copyOf(s)?.stage ?? ''), 'printing a colour layer', 60_000);
+    await sim.action('unplug');
+    const err = await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR after the cable is pulled', 30_000);
+    expect(copyOf(err)?.error).toContain('libusb error -4');
+    // Booth and phone show the Appendix B text, not the stall text.
+    await expect(booth.locator('#booth-print-screen')).toContainText('Drucker nicht verbunden', { timeout: 10_000 });
+    await expect(bp(operator, 'stage')).toContainText('Drucker nicht verbunden', { timeout: 10_000 });
+    const held = (await boothPrint.log()).filter((e) => e.event === 'queue-disabled' && e.reason === 'not-connected');
+    expect(held, 'the booth stopped the queue itself').toHaveLength(1);
+    // The SELPHY finishes the photo without the cable (A-3 print 18); then the cable goes back in.
+    await sim.waitFor((x) => x.state === 'idle' && x.outputs.length === 1, 'photo finished without the cable', 120_000);
+    await sim.action('plug');
+    // Longer than CUPS's JobRetryInterval (30 s): with the queue running, retry-job would resend the job now.
+    await new Promise((r) => setTimeout(r, 40_000));
+    const waiting = await boothPrint.state();
+    expect(copyOf(waiting)?.stage, 'still waiting for the operator').toBe('ERROR');
+    expect(copyOf(waiting)?.decision ?? null, 'no automatic decision (auto-resume on)').toBeNull();
+    const before = await sim.state();
+    expect(before.received, 'job not resent while waiting').toHaveLength(1);
+    expect((await postDecision(operator, { decision: 'foto-da', request: err.request!.id, copy: 1 })).body.ok).toBe(true);
+    await boothPrint.waitFor(finished, 'request finished', 30_000);
+    const x = await sim.waitFor((x) => x.state === 'idle', 'printer idle');
+    expect(x.outputs).toHaveLength(1);
+    expect(x.received).toHaveLength(1);
 });
 
 test('T-6-m auto-resume: ink sheet error, power cycle, "Foto fehlt" applied, copy printed once (FR-6.15)', async ({ booth }) => {

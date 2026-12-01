@@ -41,6 +41,28 @@ final class BackendMessageTest extends TestCase
         $this->assertSame(BackendMessage::KIND_INFO, BackendMessage::parse('Waiting for printer acknowledgement')->kind);
     }
 
+    /**
+     * T-9-s, FR-9.16: the USB device gone mid-print (libusb error -4, acceptance A-3
+     * print 18) is a printer error, kept with the whole line; the query's hang
+     * (libusb error -7, FR-9.9) is not.
+     */
+    public function testNotConnected(): void
+    {
+        $line = 'Failure to receive data from printer (libusb error -4: (12/12 from 0x82))';
+        foreach ([$line, 'ERROR: ' . $line] as $raw) {
+            $m = BackendMessage::parse($raw);
+            $this->assertSame(BackendMessage::KIND_ERROR, $m->kind, $raw);
+            $this->assertSame($line, $m->error);
+            $this->assertTrue(BackendMessage::isNotConnected($m->error));
+            $this->assertFalse($m->isMediaMismatch());
+        }
+        $hang = BackendMessage::parse('ERROR: Failure to receive data from printer (libusb error -7: (0/12 from 0x82))');
+        $this->assertNotSame(BackendMessage::KIND_ERROR, $hang->kind);
+        $this->assertFalse(BackendMessage::isNotConnected($hang->text));
+        $this->assertFalse(BackendMessage::isNotConnected('Paper Feed (02)'));
+        $this->assertFalse(BackendMessage::isNotConnected(null));
+    }
+
     /** T-9-h, FR-9.14: a message not in the list is unknown, never a stage. */
     public function testUnknown(): void
     {

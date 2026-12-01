@@ -452,8 +452,10 @@ class Printer:
                 self.error_state_text = None
                 self._set("idle")
             elif name == "unplug":
+                # Only the USB link goes: a print in progress finishes, as the real
+                # SELPHY did with the cable pulled at magenta (acceptance A-3 print 18).
+                # The backend sees the device gone (libusb error -4).
                 self.connected = False
-                self.generation += 1
                 self.cond.notify_all()
             elif name == "plug":
                 self.connected = True

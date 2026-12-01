@@ -656,6 +656,18 @@ final class PrintService
         if ($copy->stage !== Stage::ERROR && ($errorStop || ($newMessage && $jobError->kind === BackendMessage::KIND_ERROR))) {
             $text = $jobError->kind === BackendMessage::KIND_ERROR ? (string) $jobError->error : self::errorText($p['message']);
             $this->apply($this->tracker->printerError($text, $now, ['paper' => $this->supplies->paper]), $now);
+            if (!$stopped && BackendMessage::isNotConnected($text)) {
+                // FR-9.16: CUPS does not stop the queue for a lost USB device, and its
+                // retry-job policy would resend the job once the cable is back — while
+                // the SELPHY may have finished the photo by itself. Nothing may reach
+                // the printer before the operator decides (as after a restart).
+                $ok = $this->cups->disable();
+                $this->heldByBooth = $ok;
+                if ($ok) {
+                    $this->queueStopped = true;
+                }
+                $this->note($now, 'queue-disabled', ['reason' => 'not-connected', 'ok' => $ok, 'jobs' => [$job]]);
+            }
         }
     }
 
@@ -734,6 +746,11 @@ final class PrintService
     {
         $copy = $this->tracker->currentCopy();
         if (!$this->autoResume || $copy === null || $copy->stage !== Stage::ERROR || $copy->mediaMismatch || $copy->job === null) {
+            return;
+        }
+        // FR-6.15 (c), FR-9.16: not connected — the SELPHY can finish the photo
+        // without the cable, so "unreachable, then Idle" does not mean it is lost.
+        if (BackendMessage::isNotConnected($copy->error)) {
             return;
         }
         $decision = $this->evidence->autoDecision();

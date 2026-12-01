@@ -428,3 +428,38 @@ touch states sampled once a second). Times UTC.
   leer" at count 0 — prints 10–12, A-1 request 7). Final check, print 19 (request `174241-8f1994`, job 152, 17:42
   UTC): counter 1, tray really empty → `Paper Feed (02)` → **"Papiereinzug gestört"**, as expected for a wrong count
   (FR-8.6). Owner ended it with "Foto ist da" (counter 0 afterwards). Not run as one scripted 3-sheet sequence.
+
+### §17.4 item 3a — paper cassette removed before the print (print 20, request `174506-c1fc9f`, job 153; times UTC)
+
+- 17:45:10.0, 0.6 s after the job was sent: the printer reported `Paper Feed (02)`, not `No Paper (03)` → with the
+  count at 2 (entered 0.1 s before) the booth showed **"Papiereinzug gestört"** instead of "Papierkassette fehlt".
+  The text comes from the printer's code, not the booth; owner: acceptable → Appendix B note (v0.48).
+- Cassette back in: the held photo printed (one query hang), idle 17:46:52.9 → automatic "Foto ist da", one photo
+  (owner). **Pass** with the note above.
+
+### §17.4 item 3b — paper and ink cassette both removed (print 21, request `174853-f288cf`, job 154; times UTC)
+
+- 17:49:00.3 `No Paper and Ink (09)` → ERROR, **"Papier- oder Farbkassette fehlt"** on booth and phone (owner).
+  After the ink cassette went back in the query reported `No Paper` (the first real `03` seen); the booth kept the
+  09 text, as the copy keeps the error it entered with. Both back in: the held photo printed (two query hangs),
+  idle → automatic "Foto ist da" 17:50:50.2, one photo. **Pass.**
+- Note (owner): the printer's own display only said "make sure that the paper cassette contains paper and is
+  inserted correctly" — the booth's text is more precise; no FSD change.
+- Item 3 summary: 02 (empty tray, count 0 and > 0), 03 (as 02, see 3a), 07, 09 provoked on the real printer and
+  passed. Not provoked: 06 (no empty cassette), 05/08/0a (no other sizes), 0b paper jam and 0c torn ink sheet
+  (would risk the printer) — covered by the simulator tests (T-5-o/p, T-6-m, T-7-q walk).
+- Item 3 **done** (owner 2026-12-01: no empty cassette or other sizes available).
+
+### Bench rows checked on the laptop (2026-12-01)
+
+- T-15-g (NFR-15.7): from the dev VM on the home LAN, `http://<laptop>:631/` — no connection. **Pass.**
+- T-15-i (NFR-15.8): from the same LAN, `/config/`, `/config/my.config.inc.php`, `/.git/HEAD`, `/src/`, `/data/`,
+  `/data/booth-print/state.json`, `/vendor/` → 403; `/printer/` → 302 (login); `/` → 200. **Pass.**
+- T-15-f (NFR-15.4): `sudo -l -U www-data` (owner) — the five print-stack lines from `booth-print`, fixed, no
+  wildcards; plus upstream's `shutdown -h/-r now` and `systemctl start|stop go2rtc.service` (live preview in use,
+  go2rtc active). Owner: keep them → NFR-15.4 amended (v0.48). **Pass** against v0.48.
+- T-6-j (operator decides while a query runs): not hit on the real printer (no decision fell into a running
+  query in 14 decisions); covered by integration T-6-i. Owner accepted it as covered (2026-12-01).
+- T-13-e (CI queue set up by photobooth-setup's script): later, non-blocking (owner).
+- Recorded as passing from this run: T-13-b (item 11), T-13-c (item 6a), T-5-s (prints 12, 13, 20, 21),
+  T-13-g and T-15-c (`install-booth.sh --check`).

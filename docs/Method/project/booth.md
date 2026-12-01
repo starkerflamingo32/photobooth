@@ -155,6 +155,14 @@ they led to are named.
   fire on the real printer (F-A2-1); v0.47 lets hangs pass and only *unreachable* after *printing* stops it. Confirmed on the laptop in acceptance A-3 (2026-12-01): empty tray and ink out both ended in an automatic "Foto ist da" with two resp. one hang. The
   simulator's `empty-tray-laptop-hangs` scenario (real time, `hang_on_layer_change`) reproduces it; the test stack
   stops a query earlier than the laptop (`T_query_hang`), so there the booth logs the stop, not the libusb line.
+- **A USB cable pulled mid-print** (event laptop, 2026-12-01, acceptance A-3 print 18): CUPS shows the job message
+  `Failure to receive data from printer (libusb error -4: (12/12 from 0x82))` (`LIBUSB_ERROR_NO_DEVICE`; the
+  query's hang is -7, a timeout) and does NOT stop the queue (retry-job); the SELPHY finished the photo by itself
+  without the cable. Up to v0.47 the booth logged it as *unknown* and stalled 13 s later (F-A3-1). v0.48 (FR-9.16):
+  `-4` is the printer error *not connected* ("Drucker nicht verbunden"), the booth stops the queue itself so
+  CUPS's retry cannot resend the job after the cable is back, and auto-resume never decides it (FR-6.15 (c)) —
+  rule (b) "unreachable, then Idle, no printing → Foto fehlt" would print the photo twice. The simulator's
+  `unplug` emits the same line.
 - **Laptop logs use two clocks**: booth-printd's `print.log` is UTC, Apache's `access.log` local time (CET =
   UTC+1). Compare them with the offset (F-A1-3 looked like "no request" until the hour was shifted).
 - **Upstream's gallery loads full-size photos** with `gallery.use_thumb = false` (upstream default): ~11 MB each,

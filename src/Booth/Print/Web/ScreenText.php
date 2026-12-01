@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Photobooth\Booth\Print\Web;
 
+use Photobooth\Booth\Print\Cups\BackendMessage;
 use Photobooth\Booth\Print\Supply\Supplies;
 use Photobooth\Booth\Print\Tracker\Request;
 use Photobooth\Booth\Print\Tracker\Stage;
@@ -52,6 +53,9 @@ final class ScreenText
         '05' => ['Falsche Papierkassette', 'Papierkassette für Postkarten einsetzen.' . self::BUTTON_FALLBACK],
     ];
 
+    /** FR-9.16: cable pulled or printer off mid-print (libusb error -4). */
+    private const NOT_CONNECTED = ['Drucker nicht verbunden', 'USB-Kabel und Strom prüfen. Dann am Handy bestätigen, ob das Foto da ist.'];
+
     /** @var array<string, array{0: string, 1: string}> paper left 0 / > 0 / unknown (FR-8.6) */
     private const PAPER_FEED = [
         'empty' => ['Papier leer', 'Papier auffüllen und Anzahl am Handy eingeben' . self::SELF_PRINT],
@@ -91,6 +95,9 @@ final class ScreenText
      */
     public static function error(string $message, ?int $paperLeft = null): array
     {
+        if (BackendMessage::isNotConnected($message)) {
+            return ['text' => self::NOT_CONNECTED[0], 'hint' => self::NOT_CONNECTED[1], 'raw' => null];
+        }
         if (preg_match('/\((0[0-9a-f])\)\s*$/i', trim($message), $m)) {
             $code = strtolower($m[1]);
             if ($code === '02') {
