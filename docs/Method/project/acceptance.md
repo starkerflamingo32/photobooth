@@ -345,8 +345,9 @@ touch states sampled once a second). Times UTC.
 
 ### §17.4 item 12 (partly) and a local security finding
 
-- Event router TP-Link Archer MR200: Wi-Fi set to "WPA/WPA2 Personal" (mixed) — **fails** NFR-15.1 as set
-  (WPA1 clients allowed). Owner to set Version WPA2-PSK, Encryption AES; then re-check.
+- Event router TP-Link Archer MR200: security "WPA/WPA2 Personal" (TP-Link's name for the category) with
+  Version WPA2-PSK and Encryption AES (owner) — WPA2-only, meets NFR-15.1 by the router setting. The scan
+  half (WPA-FLAGS none, RSN ccmp/psk) is still to do when the MR200 is in range of the laptop.
 - NFR-15.5, config side: no Wi-Fi password anywhere in the Photobooth config; only the network name
   (`webserver.ssid`, shown under the QR code by upstream). Labels and a decoded result-screen QR still to
   check by the owner.
