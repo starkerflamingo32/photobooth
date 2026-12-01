@@ -405,3 +405,19 @@ touch states sampled once a second). Times UTC.
   by itself ~3 s after "Kopie k von 3 fertig – bitte Foto entnehmen" (FR-7.19); copy 3 hit the empty tray
   ("Papier leer", FR-8.6), refill, held photo printed, operator "Foto ist da"; three photos, no duplicate. The
   text fault seen there (F-A1-4) was fixed in v0.46 and confirmed in A-2 print 11.
+
+### §17.4 item 5 — USB cable pulled mid-print (print 18, request `172643-6e505c`, job 151; times UTC)
+
+| Time | Event |
+|---|---|
+| 17:26:48 | FEEDING, then YELLOW, MAGENTA |
+| 17:27:15.8 | cable pulled: CUPS job message `Failure to receive data from printer (libusb error -4: (12/12 from 0x82))` — logged only as *message-unknown*; no printer error |
+| 17:27:28.7 | stall detection: `LAYER_2 → AWAIT_OPERATOR`; booth showed the stall text (owner), not "Drucker nicht verbunden" |
+| 17:27:49.4 | owner "Foto ist da" from the PC → DONE; the SELPHY had finished the photo without the cable; one photo |
+
+- Outcome **pass** (no automatic decision, the operator decided, exactly one photo); text **fail — F-A3-1**: the
+  "printer not connected" trigger in Appendix B was only *assumed*; the real sign is libusb error -4
+  (`LIBUSB_ERROR_NO_DEVICE`, unlike the query hangs' -7 = timeout). Fix approved by the owner 2026-12-01: a CUPS
+  message with `libusb error -4` puts the copy into ERROR "Drucker nicht verbunden" (hint "USB-Kabel und Strom
+  prüfen."), and auto-resume never decides for it — the SELPHY can finish the photo without the cable, so FR-6.15
+  (b) "unreachable, no printing seen → Foto fehlt" would print it twice. Repeat item 5 after the fix.
