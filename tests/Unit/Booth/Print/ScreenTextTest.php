@@ -120,7 +120,10 @@ final class ScreenTextTest extends TestCase
     public function testNotConnectedMatchesAppendixB(): void
     {
         $fsd = (string) file_get_contents(self::FSD);
-        $this->assertSame(1, preg_match('/^\| printer not connected: [^|]*libusb error -4[^|]*\| ([^|]+) \| ([^|]+) \|$/m', $fsd, $m), 'Appendix B row');
+        preg_match('/^\| printer not connected: [^|]*libusb error -4[^|]*\| ([^|]+) \| ([^|]+) \|$/m', $fsd, $m);
+        if (!isset($m[1], $m[2])) {
+            $this->fail('Appendix B row for libusb error -4 not found');
+        }
         $e = ScreenText::error('Failure to receive data from printer (libusb error -4: (12/12 from 0x82))', 3);
         $this->assertSame(trim($m[1]), $e['text']);
         $this->assertSame(trim($m[2]), $e['hint']);

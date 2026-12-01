@@ -264,6 +264,7 @@ final class PrintServiceTest extends TestCase
         $this->assertTrue($r['ok'] ?? false);
         $this->runUntil($s, fn () => $this->cups->jobs !== [], 3.0);
         $job = array_key_first($this->cups->jobs);
+        $this->assertIsInt($job);
         $this->cups->state = CupsClient::PRINTER_PROCESSING;
         $this->cups->jobs[$job]['state'] = CupsClient::JOB_PROCESSING;
         $this->cups->jobs[$job]['message'] = 'INFO: Printer state: Printing MAGENTA';
