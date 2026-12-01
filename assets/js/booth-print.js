@@ -246,8 +246,8 @@ const boothPrint = (function () {
                 stage: null,
                 text: 'Druckauftrag gesendet',
                 copies: copies > 1 ? 'Kopie 1 von ' + copies : null,
-                raw: null,
-                hint: null
+                // FR-7.28: the loading circle from the press on.
+                indicator: 'spinner'
             });
         }
         const q = new URLSearchParams({ filename: imageSrc, copies: String(copies), [csrf.key]: csrf.token });
