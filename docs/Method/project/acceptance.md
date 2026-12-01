@@ -354,3 +354,16 @@ touch states sampled once a second). Times UTC.
 - Finding: `config/` and `my.config.inc.php` were mode 755 — readable locally by every account, including
   the auto-login kiosk account (FTP/mail passwords, login hash; the web server already refused them, 403).
   Owner set 750 / 640 by hand; photobooth-setup `install-booth.sh` now sets and checks it.
+
+### §17.4 item 6 — network down (owner switched the Wi-Fi off; times UTC)
+
+- **6a, print 14 (request `170047-9aed96`, job 147), Wi-Fi off during the print (NFR-13.3):** SENT 17:00:50.9 →
+  FEEDING 17:00:52.7 → YELLOW 17:01:00.9 → MAGENTA 17:01:13.1 → CYAN 17:01:25.3 → LAMINATE 17:01:35.6 → DONE
+  (`job completed`) 17:01:47.8; every stage on the booth, photo out (owner). **Pass.**
+- **6b, print 15 (request `170239-0126a7`, job 148), Wi-Fi still off (FR-12b.20):** `Paper Feed (02)` 17:02:56;
+  on the laptop's own printer page (admin login → menu → "Drucker", browser `::1`, the kiosk) the owner
+  switched auto-resume off (17:04:28), refilled, the held photo printed (one hang), idle 17:05:31; "Foto ist
+  da" + confirm on the laptop 17:05:44.9 → DONE, queue re-enabled; one photo. Laptop page buttons work
+  (owner). **Pass.**
+- After the test auto-resume is still **off** and the paper counter at 0 — owner to switch auto-resume on and
+  set the real count.
