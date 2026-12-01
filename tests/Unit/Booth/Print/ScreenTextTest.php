@@ -252,7 +252,7 @@ final class ScreenTextTest extends TestCase
         $this->assertSame(['Papier fast leer – noch 1 Blatt'], ScreenText::forState(self::state(['stage' => 'LAYER_2']) + ['supplies' => ['paper' => 1, 'prints' => null]])['notice'] ?? null);
     }
 
-    /** T-7-w: FR-7.26–FR-7.29 the booth's text and indicator per state; staff data kept for the printer page. */
+    /** T-7-ac: FR-7.26–FR-7.29 the booth's text and indicator per state; staff data kept for the printer page. */
     public function testGuestTextAndIndicator(): void
     {
         $s = static fn (array $state): array => ScreenText::forState($state) ?? [];

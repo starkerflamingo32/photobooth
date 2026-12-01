@@ -788,16 +788,11 @@ tests:
 - id: T-7-q
   verifies:
   - FR-7.3
-  contract: Walk every print screen state (each Appendix B stage, error, information text and the busy rejection) · collect all visible text → every string is German (Appendix B); only the raw CUPS line of FR-7.6 may be English
+  contract: Walk every print screen state (each Appendix B stage, error, information text and the busy rejection) · collect all visible text → every string is German (Appendix B)
   tier: e2e
   file: testing/e2e/tests/e2e/wording.spec.ts
   scenario: null
-  status: passing
-  last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, v0.48 T-7-q (rerun after a VM freeze)
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+  status: planned
 - id: T-7-r
   verifies:
   - FR-7.9
@@ -827,29 +822,19 @@ tests:
 - id: T-7-t
   verifies:
   - FR-7.12
-  contract: '`ERROR` `No Paper (03)` · reload the page → guest text and staff hint shown again; still no way out (FR-7.14)'
+  contract: '`ERROR` `No Paper (03)` · reload the page → guest text shown again; still no way out (FR-7.14)'
   tier: e2e
   file: null
   scenario: null
-  status: passing
-  last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+  status: planned
 - id: T-7-u
   verifies:
   - FR-7.13
-  contract: Each known error in Appendix B · show it on the print screen → its own staff hint from Appendix B shown with the guest text
+  contract: Each known error in Appendix B · build its screen data → its own staff hint from Appendix B in the data for the printer status page
   tier: unit
   file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: passing
-  last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+  status: planned
 - id: T-8-a
   verifies:
   - FR-8.1
@@ -879,16 +864,11 @@ tests:
 - id: T-8-c
   verifies:
   - FR-8.2
-  contract: LOW_THRESHOLD 3, paper 4 · one print → warning on phone and print screen
+  contract: LOW_THRESHOLD 3, paper 4 · one print → warning on phone; none on the print screen
   tier: e2e
   file: null
   scenario: null
-  status: passing
-  last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+  status: planned
 - id: T-8-d
   verifies:
   - FR-8.3
@@ -931,16 +911,11 @@ tests:
 - id: T-8-g
   verifies:
   - FR-8.4
-  contract: Paper 1 · one print reaches `DONE` → refill warning on the phone, staff notice on the print screen
+  contract: Paper 1 · one print reaches `DONE` → refill warning on the phone; none on the print screen
   tier: e2e
   file: null
   scenario: null
-  status: passing
-  last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+  status: planned
 - id: T-8-h
   verifies:
   - FR-8.13
@@ -2297,16 +2272,11 @@ tests:
 - id: T-7-v
   verifies:
   - FR-7.6
-  contract: CUPS reason `Unknown Error (0d)` (a code not in Appendix B) → generic text + "Unknown Error (0d)"
+  contract: CUPS reason `Unknown Error (0d)` (a code not in Appendix B) → generic text on the screen; "Unknown Error (0d)" in the data for the printer status page only
   tier: unit
   file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: passing
-  last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+  status: planned
 - id: T-6-p
   verifies:
   - FR-6.18
@@ -2567,3 +2537,94 @@ tests:
     commit: eb314134+v0.48
     where: local VM, v0.48 unplug subset (T-9-t/T-6-u, T-9-c, T-6-m, T-12b-ac)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
+- id: T-7-y
+  verifies:
+  - FR-7.25
+  contract: Print screen in `LAYER_2`, then `ERROR` `Paper Feed (02)`, then "Fertig" → the screen's background colour is the same in all three
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-7-z
+  verifies:
+  - FR-7.26
+  contract: '`ERROR` `Paper Feed (02)` with paper count 2 (low notice) · `ERROR` `Unknown Error (0d)` · read all text on the booth → only "Papiereinzug gestört" / "Druckerproblem – bitte Personal rufen"; hint, raw line and notice on the printer status page'
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-7-aa
+  verifies:
+  - FR-7.27
+  contract: Auto-resume off · `ERROR` `Paper Feed (02)` · simulated printer prints the held copy (query *printing*, one hang), then *Idle* → booth "Foto wird gedruckt" within T_printer_poll + T_ui of *printing*, kept through the hang; error text back after *Idle*; phone shows the error and the decision throughout
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-7-ab
+  verifies:
+  - FR-7.27
+  contract: 'Query results for the held copy: none, hang, *printing*, hang, *Idle*, *printing*, *unreachable*, *printing*, error → printing now only after *printing* and after the hang that follows it'
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-7-ac
+  verifies:
+  - FR-7.28
+  contract: Screen data for `SENT`, before `SENT`, `FEEDING`, `LAYER_1`, `LAYER_4`, `ERROR` (query printing / not), `AWAIT_OPERATOR`, "Fertig", "Kopie 1 von 2 fertig", `CANCELLED` → circle for the printing stages and "Foto wird gedruckt"; check mark only for "Fertig"; none otherwise; printer-page text and hint unchanged
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-7-ad
+  verifies:
+  - FR-7.28
+  contract: Print in `LAYER_2` · then `ERROR` · then `AWAIT_OPERATOR` · then "Fertig" → loading circle visible in `LAYER_2` only
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-7-ae
+  verifies:
+  - FR-7.29
+  contract: 2 copies · "Kopie 1 von 2 fertig", then "Fertig" → no check mark after copy 1; check mark with a draw animation after the last copy, no loading circle
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null

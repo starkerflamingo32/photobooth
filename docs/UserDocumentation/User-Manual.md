@@ -106,8 +106,13 @@ Without the phone or Wi-Fi, the same printer page opens on the booth laptop: adm
 
 ## 5. Printer errors
 
-For every printer error the print screen and the phone show a staff hint saying what to do. The hints are listed in
-FSD Appendix B.
+For every printer error the phone (and the printer page on the laptop) shows a staff hint saying what to do, with
+the printer's own message. The hints are listed in FSD Appendix B. The booth screen shows the guest only the short
+error heading, no hints and no paper/ink warnings (FSD v0.49, on branch `booth-screen` until merged).
+
+When the printer starts printing the held photo again after the fix, the booth screen shows **Foto wird gedruckt**
+while the phone still shows the error and its buttons. Wait until the photo is out, then confirm on the phone (with
+**Automatisch fortsetzen** on, the booth usually confirms by itself).
 
 **Drucker nicht verbunden** (USB cable pulled or the printer switched off while it prints): plug the cable back in or
 switch the printer on, then look at the printer. The SELPHY often finishes the photo without the cable. The booth

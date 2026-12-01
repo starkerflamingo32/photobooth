@@ -247,7 +247,7 @@ final class QueryTest extends TestCase
         $this->assertSame(HeldCopyEvidence::PROMPT_CONFIRM, $p->fotoFehltPrompt());
     }
 
-    /** T-7-v: FR-7.27 printing now; a hang while printing keeps it, idle/error/unreachable end it. */
+    /** T-7-ab: FR-7.27 printing now; a hang while printing keeps it, idle/error/unreachable end it. */
     public function testPrintingNow(): void
     {
         $e = new HeldCopyEvidence();

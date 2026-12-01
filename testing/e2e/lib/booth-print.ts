@@ -36,7 +36,7 @@ export type BoothState = {
     supplies: Supplies;
     cups: { queue_stopped: boolean; printer_message: string; reachable: boolean; release: boolean };
     request: null | { id: string; n: number; phase: string; created_at: number; finished_at: number | null; copies: BoothCopy[] };
-    query: { running: boolean; last: string | null; outcome: string | null; prompt: 'power-cycle' | 'wait' | 'confirm' | null };
+    query: { running: boolean; last: string | null; outcome: string | null; printing: boolean; prompt: 'power-cycle' | 'wait' | 'confirm' | null };
     history: unknown[];
 };
 

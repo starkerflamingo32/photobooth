@@ -105,7 +105,7 @@ test('T-7-c no way out of the print screen during ERROR: taps, swipes, keys and 
     await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR');
     const screen = printScreen(booth);
     await expect(screen).toBeVisible();
-    await expect(screen.locator('[data-bp="hint"]')).toBeVisible();
+    await expect(screen.locator('[data-bp="text"]')).toHaveText('Papier leer oder Papiereinzug gestört', { timeout: T_UI });
     const vp = booth.viewportSize()!;
     for (const [x, y] of [[10, 10], [vp.width / 2, vp.height / 2], [vp.width - 10, vp.height - 10], [vp.width - 10, 10], [10, vp.height - 10]]) {
         await booth.mouse.click(x, y);

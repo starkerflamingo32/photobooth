@@ -41,16 +41,16 @@ async function fotoFehltOnPhone(booth: Page, operator: Page, scenario: string) {
     return boothPrint.waitFor((s) => copyOf(s)?.decision === 'foto-fehlt', '"Foto fehlt" applied');
 }
 
-test('T-8-c LOW_THRESHOLD 3, paper 4 · one print → warning on the phone and on the print screen (FR-8.2)', async ({ booth, operator }) => {
+test('T-8-c LOW_THRESHOLD 3, paper 4 · one print → warning on the phone, none on the print screen (FR-8.2, FR-7.26)', async ({ booth, operator }) => {
     await sim.scenario('normal');
     await setSupplies(operator, 4, 40);
     await expect(bp(operator, 'supply-warnings')).toBeHidden();
     await print(booth);
     await boothPrint.waitFor((s) => s.supplies.paper === 3, 'paper 3');
-    await expect(printScreen(booth).locator('[data-bp="notice"]')).toHaveText('Papier fast leer – noch 3 Blatt', { timeout: T_UI });
-    // Not a guest-style error: the screen still shows "Fertig".
-    await expect(printScreen(booth).locator('[data-bp="text"]')).toHaveText('Fertig – bitte Foto entnehmen');
     await expect(bp(operator, 'supply-warnings')).toHaveText('Papier fast leer – noch 3 Blatt', { timeout: T_UI });
+    // Not a guest-style error: the screen still shows "Fertig", and no counter notice (FR-7.26).
+    await expect(printScreen(booth).locator('[data-bp="text"]')).toHaveText('Fertig – bitte Foto entnehmen');
+    await expect(printScreen(booth)).not.toContainText('Papier fast leer');
 });
 
 test('T-8-d phone: "Papier nachgefüllt", accept the default; then enter 12 during a print → paper 18, then 12 (FR-8.3)', async ({ booth, operator }) => {
@@ -85,15 +85,15 @@ test('T-8-e phone: "Farbkassette gewechselt", accept the default; then enter 30 
     expect((await boothPrint.state()).supplies.prints).toBe(30);
 });
 
-test('T-8-g paper 1 · one print reaches DONE → refill warning on the phone, staff notice on the print screen (FR-8.4)', async ({ booth, operator }) => {
+test('T-8-g paper 1 · one print reaches DONE → refill warning on the phone, none on the print screen (FR-8.4, FR-7.26)', async ({ booth, operator }) => {
     await sim.scenario('normal');
     await setSupplies(operator, 1, 40);
     await expect(bp(operator, 'supply-warnings')).toHaveText('Papier fast leer – noch 1 Blatt');
     await print(booth);
     await boothPrint.waitFor((s) => s.supplies.paper === 0, 'paper 0');
-    await expect(printScreen(booth).locator('[data-bp="notice"]')).toHaveText('Papier laut Zähler leer – bitte nachfüllen', { timeout: T_UI });
-    await expect(printScreen(booth).locator('[data-bp="text"]')).toHaveText('Fertig – bitte Foto entnehmen');
     await expect(bp(operator, 'supply-warnings')).toHaveText('Papier laut Zähler leer – bitte nachfüllen', { timeout: T_UI });
+    await expect(printScreen(booth).locator('[data-bp="text"]')).toHaveText('Fertig – bitte Foto entnehmen');
+    await expect(printScreen(booth)).not.toContainText('Zähler leer');
 });
 
 test('T-8-h paper 0 · guest presses Drucken → print sent and printed (FR-8.13)', async ({ booth, operator }) => {

@@ -61,7 +61,7 @@ function expectAppendixOnly(texts: string[], must: string[]) {
     for (const m of must) expect(texts.some((t) => t.includes(m)), 'walk showed "' + m + '"').toBe(true);
 }
 
-test('T-7-q walk the guest print screen: every stage, error, information text and the busy rejection → every text from Appendix B (German); only the raw CUPS line may be English (FR-7.3)', async ({ booth, operator, stale, admin }, testInfo) => {
+test('T-7-q walk the guest print screen: every stage, error, information text and the busy rejection → every text from Appendix B (German) (FR-7.3)', async ({ booth, operator, stale, admin }, testInfo) => {
     test.setTimeout(900_000);
     const shown = await collectTexts(booth, '#booth-print-screen');
     await openPrinterPage(operator);
@@ -92,7 +92,7 @@ test('T-7-q walk the guest print screen: every stage, error, information text an
     await errorStep(booth, operator, 'id: walk-0b\njobs:\n  - fault: {code: "0b", layer: CYAN, after: 3}\n');
     await errorStep(booth, operator, 'id: walk-0a\nprinter: {wrong_media: true}\n', 'behoben');
 
-    // Information texts: stall, completed before LAYER_4, counter low and zero.
+    // Information texts: stall, completed before LAYER_4 (counter notices are on the printer page only, FR-7.26).
     await sim.scenarioText('id: walk-stall\ntiming: {layers: [10, 60, 70, 80]}\n');
     await guestPrint(booth);
     await boothPrint.waitFor((s) => copyOf(s)?.stage === 'AWAIT_OPERATOR', 'stall');
@@ -105,15 +105,6 @@ test('T-7-q walk the guest print screen: every stage, error, information text an
     await sleep(1_500);
     await decide(operator);
     expect((await sim.setFastReturn(0)).ok).toBe(true);
-    await setSupplies(operator, 4, 4);
-    await guestPrint(booth);
-    await boothPrint.waitFor(finished, 'print to a low count');
-    await sleep(1_000);
-    await setSupplies(operator, 1, 1);
-    await guestPrint(booth);
-    await boothPrint.waitFor(finished, 'print to an empty count');
-    await sleep(1_000);
-    await setSupplies(operator, 18, 56);
 
     // AWAIT_OPERATOR after a restart; CANCELLED; printer unplugged.
     await sim.scenarioText('id: walk-real\n' + REAL_TIME);
@@ -152,17 +143,6 @@ test('T-7-q walk the guest print screen: every stage, error, information text an
     await expect(stale.locator('.overlay')).toHaveText('Drucker beschäftigt – bitte warten, bis der aktuelle Druck fertig ist');
     await decide(operator);
 
-    // The staff label is CSS generated content (::before), not in the text the walk collects.
-    const label = (await booth.evaluate(`(() => {
-        for (const sheet of document.styleSheets) {
-            for (const rule of sheet.cssRules) {
-                if (rule.selectorText && rule.selectorText.includes('.bp-hint::before')) return rule.style.content;
-            }
-        }
-        return null;
-    })()`)) as string | null;
-    expect(label, 'staff hint label (Appendix B)').toBe('"Für das Personal: "');
-
     const texts = [...(await shown()), ...(await busy())];
     await testInfo.attach('print-screen-texts.json', { body: JSON.stringify(texts.sort(), null, 1), contentType: 'application/json' });
     expectAppendixOnly(texts, [
@@ -171,8 +151,8 @@ test('T-7-q walk the guest print screen: every stage, error, information text an
         'Papier leer oder Papiereinzug gestört', 'Papiereinzug gestört', 'Papier leer', 'Papierkassette fehlt', 'Farbkassette fehlt',
         'Papier- oder Farbkassette fehlt', 'Farbkassette leer', 'Falsche Farbkassette', 'Falsche Papierkassette', 'Druckerproblem – bitte Personal rufen',
         'Problem mit der Farbkassette', 'Papierstau', 'Falsche Papier- oder Farbkassette',
-        'Drucker reagiert nicht – bitte Personal rufen', 'Druckstatus unklar – bitte Personal rufen', 'Papier fast leer – noch 3 Blatt',
-        'Papier laut Zähler leer – bitte nachfüllen', 'Druck wird geprüft – bitte Personal rufen', 'Druck abgebrochen',
+        'Drucker reagiert nicht – bitte Personal rufen', 'Druckstatus unklar – bitte Personal rufen',
+        'Druck wird geprüft – bitte Personal rufen', 'Druck abgebrochen',
         'Drucker beschäftigt – bitte warten, bis der aktuelle Druck fertig ist',
     ]);
 });

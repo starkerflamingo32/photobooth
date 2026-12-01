@@ -133,7 +133,7 @@ test('T-7-s 2 copies, copy 1 in LAYER_3: after a reload and after a browser rest
     });
 });
 
-test('T-7-t ERROR No Paper (03): after a reload guest text and staff hint are back, still no way out (FR-7.12, FR-7.14)', async ({ booth }) => {
+test('T-7-t ERROR No Paper (03): after a reload the guest text is back, still no way out (FR-7.12, FR-7.14)', async ({ booth }) => {
     await sim.scenario('tray-missing');
     await openBooth(booth);
     await takePhoto(booth);
@@ -142,7 +142,8 @@ test('T-7-t ERROR No Paper (03): after a reload guest text and staff hint are ba
     await booth.reload({ waitUntil: 'domcontentloaded' });
     const screen = printScreen(booth);
     await expect(screen.locator('[data-bp="text"]')).toHaveText('Papierkassette fehlt', { timeout: T_UI });
-    await expect(screen.locator('[data-bp="hint"]')).toContainText('Papierkassette einsetzen');
+    // FR-7.26: the staff hint is on the printer page only.
+    await expect(screen).not.toContainText('Papierkassette einsetzen');
     await booth.mouse.click(960, 600);
     await booth.keyboard.press('Escape');
     await booth.waitForTimeout(1_000);
