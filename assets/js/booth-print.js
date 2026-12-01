@@ -43,10 +43,12 @@ const boothPrint = (function () {
         configChanged: false
     };
 
+    // FR-7.25: background as upstream's full-screen overlay (assets/sass/components/_overlay.scss
+    // --overlay-background: rgba(0, 0, 0, 0.8), no blur), the same in every state.
     const style = `
 #booth-print-screen { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 3vh; padding: 6vh 6vw; text-align: center;
-  background: rgba(0, 0, 0, .92); color: #fff; font-family: inherit; cursor: default; user-select: none; }
+  background: rgba(0, 0, 0, 0.8); color: #fff; font-family: inherit; cursor: default; user-select: none; }
 #booth-print-screen .bp-text { font-size: 6vh; font-weight: 700; line-height: 1.2; }
 #booth-print-screen .bp-copies { font-size: 4vh; }
 #booth-print-screen .bp-indicator { width: 9vh; height: 9vh; color: currentColor; }
