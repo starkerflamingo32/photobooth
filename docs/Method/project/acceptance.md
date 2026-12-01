@@ -398,3 +398,10 @@ touch states sampled once a second). Times UTC.
   before LAYER_4 anywhere; the only early completion is job 150 (item 9, FAST_RETURN removed on purpose).
 - Item 11 (NFR-13.2): same evidence — with `FAST_RETURN 0` CUPS never reported a job complete before the last
   layer. **Pass.**
+
+### §17.4 item 2 — one request with 3 copies
+
+- **Pass, accepted by the owner (2026-12-01)** on A-1 request 7 (2026-11-29, jobs 136–138): each next copy started
+  by itself ~3 s after "Kopie k von 3 fertig – bitte Foto entnehmen" (FR-7.19); copy 3 hit the empty tray
+  ("Papier leer", FR-8.6), refill, held photo printed, operator "Foto ist da"; three photos, no duplicate. The
+  text fault seen there (F-A1-4) was fixed in v0.46 and confirmed in A-2 print 11.
