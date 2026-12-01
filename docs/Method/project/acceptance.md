@@ -342,3 +342,14 @@ touch states sampled once a second). Times UTC.
 - **Pass** — one photo (owner), no operator decision. F-A2-1 closed for the ink error.
 - Note: the paper counter is now 0 (set to 2 before print 12, two prints since); set the real count on the
   phone before the next prints.
+
+### §17.4 item 12 (partly) and a local security finding
+
+- Event router TP-Link Archer MR200: Wi-Fi set to "WPA/WPA2 Personal" (mixed) — **fails** NFR-15.1 as set
+  (WPA1 clients allowed). Owner to set Version WPA2-PSK, Encryption AES; then re-check.
+- NFR-15.5, config side: no Wi-Fi password anywhere in the Photobooth config; only the network name
+  (`webserver.ssid`, shown under the QR code by upstream). Labels and a decoded result-screen QR still to
+  check by the owner.
+- Finding: `config/` and `my.config.inc.php` were mode 755 — readable locally by every account, including
+  the auto-login kiosk account (FTP/mail passwords, login hash; the web server already refused them, 403).
+  Owner set 750 / 640 by hand; photobooth-setup `install-booth.sh` now sets and checks it.
