@@ -436,12 +436,17 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.3 | Must | All texts shall be German. `[user]` | approved |
 | FR-7.4 | Must | Layer stages shall be named yellow, magenta, cyan and **Schutzschicht** (clear coat; backend `LAMINATE`); the 4th stage shall never be called black/"Schwarz"/"K". `[user]` | approved |
 | FR-7.5 | Must | For a known CUPS error (Appendix B) the screen shall show its German cause. `[user]` | approved |
-| FR-7.13 | Must | For a known CUPS error the screen shall show the staff hint from Appendix B. `[user]` | approved |
-| FR-7.6 | Must | For an unrecognised CUPS error the screen shall show "Druckerproblem – bitte Personal rufen" large, and the exact CUPS message small underneath. `[user]` | approved |
+| FR-7.13 | Must | For a known CUPS error the staff hint from Appendix B shall be shown on the printer status page (FR-12b.26), not on the print screen (FR-7.26). `[user]`; print screen part removed `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
+| FR-7.6 | Must | For an unrecognised CUPS error the screen shall show "Druckerproblem – bitte Personal rufen"; the exact CUPS message is shown on the printer status page (FR-12b.26), not on the print screen. `[user]`; raw line moved `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
 | FR-7.7 | Must | Each printer error in Appendix B shall have its own staff hint, telling the operator how to fix that error and to confirm on the phone whether the photo came out; for errors after which the printer prints the held photo by itself (A4), the hint says so and names the print button only as a fallback. `[user]` A4 (v0.19, replaces the single "press the print button" rule) | approved |
 | FR-7.10 | Must | With N > 1 copies the screen shall show "Kopie k von N". `[derived]` FR-5.11 | approved |
 | FR-7.12 | Should | After a page reload or browser restart during a print, the booth shall show the print screen again with the request's current stage, rebuilt from the tracker's state. `[user]` OD4 | approved |
 | FR-7.9 | Should | The print screen texts shall match Appendix B word for word. `[user]` (approved in review v0.23) | approved |
+| FR-7.25 | Must | The print screen shall keep the same see-through dark background in every state; errors and "Fertig" get no colour of their own (no red, no green). `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
+| FR-7.26 | Must | The print screen is for the guest: it shall show only the stage or error text of Appendix B (and "Kopie k von N", FR-7.10) and the indicator of FR-7.28/FR-7.29 — no staff hint, no raw CUPS message and no counter notice ("Für das Personal: …"). Those are on the printer status page (FR-12b.26, FR-12b.11). `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
+| FR-7.27 | Must | While a copy is in `ERROR` and the printer status query (FR-9.7) reports *printing*, the print screen shall show "Foto wird gedruckt" instead of the error text, within {{T_ui}} of that query result. A query hang after *printing* (`libusb error -7`, R14) keeps it; *Idle*, a printer error, *unreachable* or not connected bring the error text back. Only the print screen changes: the tracker stays in `ERROR` and the phone and printer status page keep the error and the decision until it is decided (FR-6.15 or the operator). Not in `AWAIT_OPERATOR` (no query runs while the backend may hold the printer or the queue runs; left out `[user]` 2026-12-01). `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
+| FR-7.28 | Must | A loading circle shall turn below the text while the copy is printing: `SENT`, `FEEDING`, `LAYER_1`…`LAYER_4` and "Foto wird gedruckt" (FR-7.27). None in `ERROR`, `AWAIT_OPERATOR`, `CANCELLED`, the "fertig" texts and the busy rejection. `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
+| FR-7.29 | Must | With "Fertig – bitte Foto entnehmen" (last copy, FR-7.18) a check mark shall be drawn by an animation (about 0.6 s) in the text colour, in the place of the loading circle, and stay until the screen closes. Not with "Kopie k von N fertig" (FR-7.19). `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -459,15 +464,20 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.17 | Photo printed before, booth idle · print it from the gallery | printed once more | print refused because printed before | integration |
 | FR-7.4 | `LAYER_4` | "Schutzschicht" | "Schwarz", "K", "Laminate" | unit |
 | FR-7.5 | CUPS reason `Ink Cassette Empty (06)` | "Farbkassette leer" | raw message only | unit |
-| FR-7.6 | CUPS reason `Unknown Error (0d)` (a code not in Appendix B) | generic text + "Unknown Error (0d)" | blank or only "Fehler" | unit |
+| FR-7.6 | CUPS reason `Unknown Error (0d)` (a code not in Appendix B) | generic text on the screen; "Unknown Error (0d)" in the data for the printer status page only | blank or only "Fehler"; raw line on the booth | unit |
 | FR-7.7 | Each Appendix B printer error | its own hint as in Appendix B, ending with confirming on the phone | the same generic hint for every error; "Drucktaste" as the first step for paper/ink errors | unit |
 | FR-7.10 | 3 copies, copy 2 printing | "Kopie 2 von 3" | missing or wrong count | unit |
 | FR-7.2 | Print screen open, `LAYER_1` · simulated backend emits `Printing MAGENTA` | "Magenta wird gedruckt (2/4)" within T_ui of the message reaching the tracker, without a reload | previous stage still shown after T_ui; a stage skipped | integration |
-| FR-7.3 | Walk every print screen state (each Appendix B stage, error, information text and the busy rejection) · collect all visible text | every string is German (Appendix B); only the raw CUPS line of FR-7.6 may be English | English or untranslated upstream text anywhere else | e2e |
+| FR-7.3 | Walk every print screen state (each Appendix B stage, error, information text and the busy rejection) · collect all visible text | every string is German (Appendix B) | English or untranslated upstream text anywhere else | e2e |
 | FR-7.9 | Each Appendix B row · render its state (k, N, n filled in) | text equals the Appendix B text character for character | changed, shortened or merged wording | unit |
 | FR-7.12 | 2 copies, copy 1 in `LAYER_3` · reload the page; separately, close and restart the browser | print screen back within T_ui of the page loading, showing "Cyan wird gedruckt (3/4)" and "Kopie 1 von 2" | start screen or result view shown; stage reset to `SENT`; copy sent again | e2e |
-| FR-7.12 | `ERROR` `No Paper (03)` · reload the page | guest text and staff hint shown again; still no way out (FR-7.14) | error lost; start screen reachable | e2e |
-| FR-7.13 | Each known error in Appendix B · show it on the print screen | its own staff hint from Appendix B shown with the guest text | guest text without hint; another error's hint | unit |
+| FR-7.12 | `ERROR` `No Paper (03)` · reload the page | guest text shown again; still no way out (FR-7.14) | error lost; start screen reachable | e2e |
+| FR-7.13 | Each known error in Appendix B · build its screen data | its own staff hint from Appendix B in the data for the printer status page | no hint; another error's hint | unit |
+| FR-7.25 | Print screen in `LAYER_2`, then `ERROR` `Paper Feed (02)`, then "Fertig" | the screen's background colour is the same in all three | red or green background | integration |
+| FR-7.26 | `ERROR` `Paper Feed (02)` with paper count 2 (low notice) · `ERROR` `Unknown Error (0d)` · read all text on the booth | only "Papiereinzug gestört" / "Druckerproblem – bitte Personal rufen"; hint, raw line and notice on the printer status page | "Für das Personal", the hint, "Unknown Error (0d)" or a counter notice on the booth | integration |
+| FR-7.27 | Auto-resume off · `ERROR` `Paper Feed (02)` · simulated printer prints the held copy (query *printing*, one hang), then *Idle* | booth "Foto wird gedruckt" within T_printer_poll + T_ui of *printing*, kept through the hang; error text back after *Idle*; phone shows the error and the decision throughout | error text while *printing*; "Fertig" without a decision; phone shows printing | integration |
+| FR-7.28 | Print in `LAYER_2` · then `ERROR` · then `AWAIT_OPERATOR` · then "Fertig" | loading circle visible in `LAYER_2` only | circle during an error, `AWAIT_OPERATOR` or "Fertig" | integration |
+| FR-7.29 | 2 copies · "Kopie 1 von 2 fertig", then "Fertig" | no check mark after copy 1; check mark with a draw animation after the last copy, no loading circle | check mark between copies; static check mark; circle and check mark together | integration |
 
 ## 8. Supply Counters (Phase 2)
 
@@ -482,11 +492,11 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
 | FR-8.1 | Must | The booth shall keep two counts, *paper left* and *prints left on the ink cassette*, and lower both by one when a copy reaches `DONE` (`Print complete` or "Foto ist da"). Apart from FR-8.10 and operator corrections (FR-8.3), no other event shall lower them. `[user]` | approved |
-| FR-8.2 | Must | When either count reaches {{LOW_THRESHOLD}}, the operator web UI and the print screen (as a staff notice) shall show a warning ("Papier fast leer – noch n Blatt" / "Farbkassette fast leer – noch n Drucke"). `[user]` | approved |
+| FR-8.2 | Must | When either count reaches {{LOW_THRESHOLD}}, the operator web UI shall show a warning (not the print screen, FR-7.26) ("Papier fast leer – noch n Blatt" / "Farbkassette fast leer – noch n Drucke"). `[user]` | approved |
 | FR-8.3 | Must | On the operator web UI the operator shall be able to set *paper left* at any time by entering the number of sheets now in the tray, with 18 (one full paper tray) offered as the default. `[user]` OD3 (defaults from photobooth-setup `paper-ink-counter.md`) | approved |
 | FR-8.11 | Must | On the operator web UI the operator shall be able to set *prints left* at any time by entering a number, with 56 (one full ink cassette) offered as the default. `[user]` OD3 (split from FR-8.3 v0.36) | approved |
 | FR-8.12 | Must | Every change of a count by the operator shall be logged (FR-14.1). `[user]` (split from FR-8.3 v0.36) | approved |
-| FR-8.4 | Must | When *paper left* or *prints left* reaches 0, the operator web UI shall show a refill warning and the print screen a staff notice ("Papier laut Zähler leer" / "Farbkassette laut Zähler leer"). `[user]` | approved |
+| FR-8.4 | Must | When *paper left* or *prints left* reaches 0, the operator web UI shall show a refill warning ("Papier laut Zähler leer" / "Farbkassette laut Zähler leer"), not the print screen (FR-7.26). `[user]` | approved |
 | FR-8.13 | Must | A count of 0 shall not block printing: if the tray or cassette is really empty, the printer's own error stops the print (Appendix B). `[user]` (split from FR-8.4 v0.36) | approved |
 | FR-8.14 | Must | Counts shall not go below 0. `[user]` (split from FR-8.4 v0.36) | approved |
 | FR-8.5 | Must | The counts shall survive a booth restart and a page reload unchanged. `[derived]` | approved |
@@ -503,11 +513,11 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 |---|---|---|---|---|
 | FR-8.1 | Paper 10 · one print reaches `DONE` | paper 9, prints 9 | count lowered at `SENT` or on CUPS completed before `LAYER_4` | integration |
 | FR-8.1 | Paper 10 · print stops with `Paper Feed (02)`, operator "Foto fehlt", resent, `DONE` | paper 9 | paper 8 | integration |
-| FR-8.2 | LOW_THRESHOLD 3, paper 4 · one print | warning on phone and print screen | no warning; guest-style error | e2e |
+| FR-8.2 | LOW_THRESHOLD 3, paper 4 · one print | warning on phone; none on the print screen | no warning; guest-style error; notice on the booth | e2e |
 | FR-8.3 | Phone · "Papier nachgefüllt", accept the default; then enter 12 during a print | paper 18, then 12 | count unchanged; entry refused during a print | e2e |
 | FR-8.11 | Phone · "Farbkassette gewechselt", accept the default; then enter 30 | prints 56, then 30 | count unchanged | e2e |
 | FR-8.12 | Phone · set paper 18, then prints 30 | two log entries with time, new value and source operator | change not logged | integration |
-| FR-8.4 | Paper 1 · one print reaches `DONE` | refill warning on the phone, staff notice on the print screen | no warning; guest-style error | e2e |
+| FR-8.4 | Paper 1 · one print reaches `DONE` | refill warning on the phone; none on the print screen | no warning; guest-style error; notice on the booth | e2e |
 | FR-8.13 | Paper 0 · guest presses Drucken | print sent and printed | print refused | e2e |
 | FR-8.13 | Paper 1, 2 copies requested, 3 sheets really in the tray | both copies printed | copy 2 held back | integration |
 | FR-8.14 | Paper 1, 2 copies printed | paper 0 after copy 1, stays 0 after copy 2 | count negative | unit |
@@ -1077,6 +1087,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | `CANCELLED` | Druck abgebrochen |
 | copies (N > 1) | Kopie k von N |
 | busy rejection (FR-6.10) | Drucker beschäftigt – bitte warten, bis der aktuelle Druck fertig ist |
+| `ERROR` while the printer status query reports *printing* (FR-7.27) `[user]` v0.49 | Foto wird gedruckt |
 
 **Printer errors (from CUPS)** — one staff hint per error (FR-7.7) `[user]` v0.19. Basis: P-1 (A4) — after paper and ink errors the printer prints the held photo by itself once the cause is fixed; after an ink-sheet error it needs a power cycle and the photo is lost. Hints marked *to be checked* are for errors not yet seen on the real printer and are corrected when first seen (B-1 or an event).
 
@@ -1103,8 +1114,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 |---|---|---|
 | Tracker | stall (FR-5.5) | Drucker reagiert nicht – bitte Personal rufen |
 | Tracker | completed before `LAYER_4` (FR-5.4) | Druckstatus unklar – bitte Personal rufen |
-| Counter | low (FR-8.2) | Papier fast leer – noch n Blatt / Farbkassette fast leer – noch n Drucke *(staff notice)* |
-| Counter | zero (FR-8.4) | Papier laut Zähler leer / Farbkassette laut Zähler leer – bitte nachfüllen *(staff notice; printing continues)* |
+| Counter | low (FR-8.2) | Papier fast leer – noch n Blatt / Farbkassette fast leer – noch n Drucke *(printer status page only, FR-7.26)* |
+| Counter | zero (FR-8.4) | Papier laut Zähler leer / Farbkassette laut Zähler leer – bitte nachfüllen *(printer status page only, FR-7.26; printing continues)* |
 
 ## Appendix C — Operator texts (German; wording approved `[user]` v0.24)
 
@@ -1135,7 +1146,6 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Confirmation buttons; "Behoben" confirmation v0.42, approved 2026-11-28 | Bestätigen · Abbrechen; Kopie k von N: Behoben – nochmal drucken? |
 | Decision applied from this page v0.42, approved 2026-11-28 | Entschieden: Foto ist da / Foto fehlt |
 | Request list (FR-12b.10) v0.42, approved 2026-11-28 | hh:mm:ss *(photo)*: N bestellt · P gedruckt · F fehlgeschlagen *(· läuft / · abgebrochen)*; hh:mm:ss Kopie k: Foto fehlt (Bedienung / automatisch); Noch keine |
-| Guest print screen, staff hint label (§7) v0.42, approved 2026-11-28 | Für das Personal: *(hint)* |
 | Counter section (FR-8.9, FR-12b.11) v0.43, approved 2026-11-28 | Papier und Farbe · Papier: n Blatt / unbekannt · Farbkassette: n Drucke *(1 Druck)* / unbekannt |
 | Counter entry (FR-8.3, FR-8.11) v0.43, approved 2026-11-28 | Papier nachgefüllt · Farbkassette gewechselt · Blatt im Papierfach · Drucke auf der Farbkassette · Speichern · Abbrechen |
 | "Blatt verbraucht?" detail line (FR-8.10) v0.43, approved 2026-11-28 | Kopie k von N, Foto fehlt um hh:mm:ss |
@@ -1320,7 +1330,18 @@ change_history:
       NFR-15.4: upstream Photobooth's fixed sudo lines (shutdown/restart, go2rtc start/stop) are allowed
       besides the print-stack drop-in — kept [user] 2026-12-01 (A-3, T-15-f)
       §17.4: items 10, 12, 13 (event router + photo hosting) stay planned but are non-blocking [user]
+  - 2026-12-01 v0.49: print screen for the guest only [user] 2026-12-01: FR-7.25 one background for
+      every state (no red error, no green "Fertig"); FR-7.26 no staff hint, raw CUPS line or counter
+      notice on the booth (FR-7.6, FR-7.13, FR-8.2, FR-8.4 changed to the printer status page; Appendix C
+      "Für das Personal" label removed); FR-7.27 "Foto wird gedruckt" while a copy is in ERROR and the
+      printer query reports printing (tracker and phone unchanged; not in AWAIT_OPERATOR); FR-7.28 loading
+      circle while printing; FR-7.29 animated check mark with the final "Fertig"
 superseded_requirements:
+  # v0.49
+  - FR-7.6 v0.48 (raw CUPS message small on the print screen) — printer status page only
+  - FR-7.13 v0.48 (staff hint on the print screen) — printer status page only
+  - FR-8.2, FR-8.4 v0.48 (counter staff notice on the print screen) — printer status page only
+  - Appendix C "Für das Personal: (hint)" label — no staff text on the print screen
   # v0.30
   - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24
   - FR-8b.1 v0.28 (incl. lossless, ppi=300 and option list) — result only; means in §8b.1
