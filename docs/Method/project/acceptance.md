@@ -295,3 +295,50 @@ Laptop not yet on the v0.46 fix round; only items the fix round does not touch.
   with `time_to_live` 60 s (no flicker), `install-booth.sh --check` (web server and gallery preview lines `ok`),
   print 4/5 again: a gallery print pressed during a booth print gets the busy notice.
 
+
+## Run A-3 — 2026-12-01 (fork a4f01a21, FSD v0.47; photobooth-setup 3ec426a + kiosk 9e392c2)
+
+Raw logs: `test-results/acceptance-20261201/` (booth-printd `print.log` lines of prints 12–13; the kiosk's
+touch states sampled once a second). Times UTC.
+
+### Install of v0.47 and the kiosk (owner, ~15:30–16:40 local)
+
+- `install-booth.sh` (FORCE=1 — the only local changes were the build's Prettier rewrap of
+  `booth-printer.js`, identical to 16f005bf, and the RemoteStorageService patch): checkout a4f01a21, all
+  checks `ok`; afterwards the only local change is the RemoteStorageService patch, so the next install needs
+  no FORCE. booth-printd started with FAST_RETURN check `ok`, auto-resume on; config, `.git`, `data/` → 403.
+- photobooth-setup kiosk (`install-kiosk-system.sh`, `booth-touch.sudoers` by hand, `install-kiosk.sh`): all
+  7 checks `ok`. Reboot: auto-login as `photobooth_user`, kiosk starts by itself, touch dead until the booth
+  page shows. First version kept touch on in GNOME's overview and with a second Chromium window (it only
+  checked that some kiosk window showed the booth) → fixed the same day (front window + overview closed);
+  retest: overview, Ctrl+T new tab, another Chromium window, Alt+F4 → locked within 1 s; booth page in front →
+  unlocked; side volume-up → unlocked exactly 180 s, then locked. **Pass.** A normal Chromium in the kiosk
+  account asks for the login keyring (auto-login does not unlock it); owner: leave it (the kiosk itself uses
+  no keyring).
+
+### Print 12 — empty tray, A-2 print 10 repeated (request `160948-9fee58`, job 145)
+
+| Time | Event |
+|---|---|
+| 16:10:06.2 | `Paper Feed (02)` → ERROR (paper count 0) |
+| 16:10:07–16:11:59 | query: *error* `Paper Feed` (101×) |
+| 16:11:59.3 | operator sets *paper left* = 2 on the phone |
+| 16:12:01.5 | query: *printing* (tray refilled, the held photo prints) |
+| 16:12:12–29, 16:12:36–53 | query: *no answer* — `libusb error -7`, ~17 s each (hangs), *printing* in between |
+| 16:12:56.9 | query: *idle* → automatic decision "Foto ist da" (*Drucker hat gedruckt*) → DONE, queue re-enabled; paper 1 |
+
+- **Pass** — one photo (owner), no operator decision. F-A2-1 closed for the empty tray (FR-6.15 (a), v0.47).
+
+### Print 13 — ink cassette out, A-1 print 3 repeated (request `161413-baef69`, job 146)
+
+| Time | Event |
+|---|---|
+| 16:14:20.7 | `No Ink (07)` → ERROR |
+| 16:14:21–16:14:45 | query: *error* `No Ink` (22×) |
+| 16:14:46.6 | query: *printing* (cassette back in, the held photo prints) |
+| 16:15:13–30 | query: *no answer* — `libusb error -7`, ~17 s (hang) |
+| 16:15:42.0 | query: *idle* → automatic decision "Foto ist da" → DONE; paper 0 |
+
+- **Pass** — one photo (owner), no operator decision. F-A2-1 closed for the ink error.
+- Note: the paper counter is now 0 (set to 2 before print 12, two prints since); set the real count on the
+  phone before the next prints.

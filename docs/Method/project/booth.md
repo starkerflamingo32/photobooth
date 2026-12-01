@@ -152,7 +152,7 @@ they led to are named.
   `Unable to attach to printer!`, exit 1, ~17 s, twice per print at layer changes — between *printing* answers,
   as R14 measured at P-1. No `No matching printers found`, so `QueryResult` classifies it as a hang, not as
   *unreachable*. FR-6.15 (a) up to v0.46 demanded no *no answer* between *printing* and *Idle*, so it could never
-  fire on the real printer (F-A2-1); v0.47 lets hangs pass and only *unreachable* after *printing* stops it. The
+  fire on the real printer (F-A2-1); v0.47 lets hangs pass and only *unreachable* after *printing* stops it. Confirmed on the laptop in acceptance A-3 (2026-12-01): empty tray and ink out both ended in an automatic "Foto ist da" with two resp. one hang. The
   simulator's `empty-tray-laptop-hangs` scenario (real time, `hang_on_layer_change`) reproduces it; the test stack
   stops a query earlier than the laptop (`T_query_hang`), so there the booth logs the stop, not the libusb line.
 - **Laptop logs use two clocks**: booth-printd's `print.log` is UTC, Apache's `access.log` local time (CET =
