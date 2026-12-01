@@ -367,3 +367,14 @@ touch states sampled once a second). Times UTC.
   (owner). **Pass.**
 - After the test auto-resume is still **off** and the paper counter at 0 — owner to switch auto-resume on and
   set the real count.
+
+### §17.4 item 7 — two devices decide the same error (print 16, request `171133-7bd85e`, job 149; times UTC)
+
+- Auto-resume off. `Paper Feed (02)` 17:11:50; refilled, held photo printed (two hangs), idle 17:13:45. Both an
+  iPhone and a Windows PC (Chrome, 192.168.178.25) had the printer page open and "Foto ist da" at its
+  confirmation step; the PC confirmed first at 17:13:54.5 → one decision, DONE, one photo.
+- The moment the first confirmation went through, the confirmation step on the other device went away by
+  itself (the page follows the state), so the second device could not send a decision — the log has a single
+  `decision` line and no refused one. **Pass** (FR-12b.18: only the first decision applied, no duplicate).
+  The server-side "first wins" refusal of a second decision that does arrive is covered by T-12b-o
+  (integration, passing); on the real booth the page made it unreachable.
