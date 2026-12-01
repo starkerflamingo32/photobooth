@@ -32,6 +32,24 @@ final class HeldCopyEvidence
     }
 
     /**
+     * FR-7.27: the printer is printing the held copy now: the latest answer
+     * that is not a query hang is *printing*. A hang while it prints
+     * (libusb error -7 at layer changes, R14) keeps it; *idle*, an error or
+     * *unreachable* end it.
+     */
+    public function printingNow(): bool
+    {
+        for ($i = count($this->results) - 1; $i >= 0; $i--) {
+            $r = $this->results[$i];
+            if ($r->kind === QueryResult::NO_ANSWER && $r->why === QueryResult::WHY_HANG) {
+                continue;
+            }
+            return $r->kind === QueryResult::PRINTING;
+        }
+        return false;
+    }
+
+    /**
      * FR-9.12: *printed* when an *idle* follows *printing*; *nothing printed*
      * when the latest answer is *idle* and *printing* was never seen; else
      * null. The printer can report *idle* for a moment after a fix before it

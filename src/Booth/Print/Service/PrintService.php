@@ -1016,6 +1016,8 @@ final class PrintService
                 'running' => $this->query !== null,
                 'last' => $this->lastQuery?->label(),
                 'outcome' => $this->evidence->outcome(),
+                // FR-7.27: the held copy is printing now (the booth shows "Foto wird gedruckt").
+                'printing' => ($this->tracker->currentCopy()?->stage === Stage::ERROR) && $this->evidence->printingNow(),
                 // What "Foto fehlt" needs now (FR-12b.22, FR-12b.40); only while a copy waits.
                 'prompt' => ($this->tracker->currentCopy()?->stage?->isWaiting() ?? false) ? $this->evidence->fotoFehltPrompt() : null,
             ],

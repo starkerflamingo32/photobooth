@@ -47,15 +47,15 @@ const boothPrint = (function () {
 #booth-print-screen { position: fixed; inset: 0; z-index: 2147483647; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 3vh; padding: 6vh 6vw; text-align: center;
   background: rgba(0, 0, 0, .92); color: #fff; font-family: inherit; cursor: default; user-select: none; }
-#booth-print-screen[data-tone="error"] { background: rgba(110, 0, 0, .95); }
-#booth-print-screen[data-tone="done"] { background: rgba(0, 70, 20, .95); }
 #booth-print-screen .bp-text { font-size: 6vh; font-weight: 700; line-height: 1.2; }
 #booth-print-screen .bp-copies { font-size: 4vh; }
-#booth-print-screen .bp-raw { font-size: 2.2vh; opacity: .8; font-family: monospace; }
-#booth-print-screen .bp-hint { font-size: 2.6vh; max-width: 70ch; padding: 1.5vh 2vw; border: 1px solid rgba(255,255,255,.5);
-  border-radius: 1vh; background: rgba(255,255,255,.08); }
-#booth-print-screen .bp-hint::before, #booth-print-screen .bp-notice::before { content: "Für das Personal: "; font-weight: 700; }
-#booth-print-screen .bp-notice { font-size: 2.4vh; opacity: .9; }
+#booth-print-screen .bp-indicator { width: 9vh; height: 9vh; color: currentColor; }
+#booth-print-screen .bp-indicator svg { width: 100%; height: 100%; display: block; }
+#booth-print-screen .bp-spinner { animation: bp-turn 1s linear infinite; }
+#booth-print-screen .bp-check path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bp-draw .6s ease-out forwards; }
+@keyframes bp-turn { to { transform: rotate(360deg); } }
+@keyframes bp-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { #booth-print-screen .bp-spinner { animation-duration: 3s; } }
 #booth-print-screen [hidden] { display: none; }
 .booth-print-disabled { opacity: .4 !important; filter: grayscale(1); }
 `;
@@ -75,9 +75,7 @@ const boothPrint = (function () {
         el.innerHTML =
             '<div class="bp-text" data-bp="text"></div>' +
             '<div class="bp-copies" data-bp="copies"></div>' +
-            '<div class="bp-raw" data-bp="raw"></div>' +
-            '<div class="bp-hint" data-bp="hint"></div>' +
-            '<div class="bp-notice" data-bp="notice"></div>';
+            '<div class="bp-indicator" data-bp="indicator" hidden></div>';
         document.body.appendChild(el);
         api.element = el;
         return el;
@@ -89,16 +87,37 @@ const boothPrint = (function () {
         node.hidden = !value;
     }
 
+    // FR-7.28 loading circle, FR-7.29 check mark drawn once (pathLength 1 = the dash length).
+    const INDICATOR = {
+        spinner:
+            '<svg class="bp-spinner" viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="20" fill="none" ' +
+            'stroke="currentColor" stroke-opacity=".25" stroke-width="4"/><path d="M25 5a20 20 0 0 1 20 20" fill="none" ' +
+            'stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>',
+        check:
+            '<svg class="bp-check" viewBox="0 0 50 50" aria-hidden="true"><path d="M12 26l9 9 17-19" pathLength="1" ' +
+            'fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    };
+
+    function setIndicator(el, kind) {
+        const node = el.querySelector('[data-bp="indicator"]');
+        const want = INDICATOR[kind] ? kind : '';
+        // Only rebuilt on a change, so the circle keeps turning and the check is drawn once.
+        if (node.dataset.kind !== want) {
+            node.dataset.kind = want;
+            node.innerHTML = want ? INDICATOR[want] : '';
+        }
+        node.hidden = !want;
+    }
+
+    // FR-7.25, FR-7.26: one background; the guest sees only the text, the copy count and the indicator.
+    // Hint, raw CUPS line and counter notices are on the printer status page.
     function render(screen) {
         const el = ensureElement();
         el.dataset.tone = screen.tone;
         el.dataset.stage = screen.stage || '';
-        setField(el, 'text', screen.text);
+        setField(el, 'text', screen.guest || screen.text);
         setField(el, 'copies', screen.copies);
-        setField(el, 'raw', screen.raw);
-        setField(el, 'hint', screen.hint);
-        // FR-8.2, FR-8.4: counter staff notice; printing goes on (FR-8.13).
-        setField(el, 'notice', (screen.notice || []).join(' · '));
+        setIndicator(el, screen.indicator);
         if (el.hidden) {
             el.hidden = false;
             // Close upstream's overlays and dialogs underneath (copies dialog, print overlay).

@@ -246,4 +246,25 @@ final class QueryTest extends TestCase
         $p->add(self::answer('Idle'));
         $this->assertSame(HeldCopyEvidence::PROMPT_CONFIRM, $p->fotoFehltPrompt());
     }
+
+    /** T-7-v: FR-7.27 printing now; a hang while printing keeps it, idle/error/unreachable end it. */
+    public function testPrintingNow(): void
+    {
+        $e = new HeldCopyEvidence();
+        $this->assertFalse($e->printingNow());
+        $e->add(self::hang());
+        $this->assertFalse($e->printingNow());
+        $e->add(self::answer('Printing YELLOW'));
+        $this->assertTrue($e->printingNow());
+        $e->add(self::hang());
+        $this->assertTrue($e->printingNow());
+        $e->add(self::answer('Idle'));
+        $this->assertFalse($e->printingNow());
+        $e->add(self::answer('Printing CYAN'));
+        $e->add(self::unreachable());
+        $this->assertFalse($e->printingNow());
+        $e->add(self::answer('Printing CYAN'));
+        $e->add(self::answer('Idle', 'No Paper (03)'));
+        $this->assertFalse($e->printingNow());
+    }
 }

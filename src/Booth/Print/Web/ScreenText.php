@@ -31,6 +31,11 @@ final class ScreenText
     public const UNKNOWN_ERROR = 'Druckerproblem – bitte Personal rufen';
     public const STALL = 'Drucker reagiert nicht – bitte Personal rufen';
     public const STATUS_UNCLEAR = 'Druckstatus unklar – bitte Personal rufen';
+    /** FR-7.27: ERROR while the printer status query reports printing (booth only). */
+    public const PRINTING_AGAIN = 'Foto wird gedruckt';
+    /** FR-7.28 / FR-7.29: what turns or is drawn below the booth's text. */
+    public const SPINNER = 'spinner';
+    public const CHECK = 'check';
 
     private const SELF_PRINT = ' – der Drucker druckt das Foto danach selbst. Druckt er nicht innerhalb einer Minute von selbst: Drucktaste am Drucker drücken. Dann am Handy bestätigen, ob das Foto da ist.';
     private const BUTTON_FALLBACK = ' Druckt der Drucker danach nicht innerhalb einer Minute von selbst: Drucktaste am Drucker drücken. Dann am Handy bestätigen, ob das Foto da ist.';
@@ -116,11 +121,44 @@ final class ScreenText
      * What the print screen shows for booth-printd's state, or null when it is closed.
      * `open` stays true until the request is finished: through ERROR and
      * AWAIT_OPERATOR (FR-7.14) and the take hint (FR-7.18).
+     * `text`, `hint`, `raw` and `notice` are for the printer status page; the
+     * booth shows only `guest`, `copies` and `indicator` (FR-7.26).
      *
+     * @param array<string, mixed>|null $state
+     * @return array{request: string, open: bool, stage: ?string, tone: string, text: string, guest: string, indicator: ?string, copies: ?string, hint: ?string, raw: ?string, notice: list<string>}|null
+     */
+    public static function forState(?array $state): ?array
+    {
+        $out = self::build($state);
+        if ($out === null) {
+            return null;
+        }
+        $guest = $out['text'];
+        $indicator = null;
+        $stage = $out['stage'];
+        if ($out['tone'] === 'done') {
+            // FR-7.29: only after the last copy, not between copies (FR-7.19).
+            $indicator = $out['text'] === self::DONE_LAST ? self::CHECK : null;
+        } elseif ($stage === Stage::ERROR->value) {
+            $query = is_array($state['query'] ?? null) ? $state['query'] : [];
+            if (($query['printing'] ?? false) === true) {
+                $guest = self::PRINTING_AGAIN;
+                $indicator = self::SPINNER;
+            }
+        } elseif ($stage !== Stage::AWAIT_OPERATOR->value && $stage !== Stage::CANCELLED->value) {
+            // FR-7.28: SENT (also before it, FR-7.21), FEEDING, LAYER_1…4.
+            $indicator = self::SPINNER;
+        }
+        $out['guest'] = $guest;
+        $out['indicator'] = $indicator;
+        return $out;
+    }
+
+    /**
      * @param array<string, mixed>|null $state
      * @return array{request: string, open: bool, stage: ?string, tone: string, text: string, copies: ?string, hint: ?string, raw: ?string, notice: list<string>}|null
      */
-    public static function forState(?array $state): ?array
+    private static function build(?array $state): ?array
     {
         $r = $state['request'] ?? null;
         $supplies = is_array($state['supplies'] ?? null) ? $state['supplies'] : null;

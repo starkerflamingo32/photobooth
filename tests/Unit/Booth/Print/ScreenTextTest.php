@@ -251,4 +251,28 @@ final class ScreenTextTest extends TestCase
         $this->assertSame([], ScreenText::supplyNotices(['paper' => null, 'prints' => 40]));
         $this->assertSame(['Papier fast leer – noch 1 Blatt'], ScreenText::forState(self::state(['stage' => 'LAYER_2']) + ['supplies' => ['paper' => 1, 'prints' => null]])['notice'] ?? null);
     }
+
+    /** T-7-w: FR-7.26–FR-7.29 the booth's text and indicator per state; staff data kept for the printer page. */
+    public function testGuestTextAndIndicator(): void
+    {
+        $s = static fn (array $state): array => ScreenText::forState($state) ?? [];
+        $ind = static fn (array $state): ?string => (ScreenText::forState($state) ?? ['indicator' => 'closed'])['indicator'];
+        foreach (['SENT', 'FEEDING', 'LAYER_1', 'LAYER_4'] as $stage) {
+            $this->assertSame(ScreenText::SPINNER, $s(self::state(['stage' => $stage]))['indicator'] ?? null, $stage);
+        }
+        $this->assertSame(ScreenText::SPINNER, $s(self::state([]))['indicator'] ?? null, 'before SENT');
+        $err = self::state(['stage' => 'ERROR', 'error' => 'Paper Feed (02)']) + ['supplies' => ['paper' => 2, 'prints' => null]];
+        $e = $s($err);
+        $this->assertNull($ind($err));
+        $this->assertSame($e['text'] ?? null, $e['guest'] ?? null);
+        $this->assertNotNull($e['hint'] ?? null, 'hint kept for the printer page');
+        $p = $s($err + ['query' => ['printing' => true]]);
+        $this->assertSame(ScreenText::PRINTING_AGAIN, $p['guest'] ?? null);
+        $this->assertSame(ScreenText::SPINNER, $p['indicator'] ?? null);
+        $this->assertSame(['Papiereinzug gestört', 'Papiereinzug gestört'], [$e['guest'], $p['text']], 'printer page keeps the error');
+        $this->assertNull($ind(self::state(['stage' => 'AWAIT_OPERATOR', 'cause' => 'stall']) + ['query' => ['printing' => true]]));
+        $this->assertSame(ScreenText::CHECK, $s(self::state(['stage' => 'DONE'], 1, 'finishing'))['indicator'] ?? null);
+        $this->assertNull($ind(self::state(['stage' => 'DONE'], 2, 'between')));
+        $this->assertNull($ind(self::state(['stage' => 'CANCELLED'], 1, 'finishing')));
+    }
 }
