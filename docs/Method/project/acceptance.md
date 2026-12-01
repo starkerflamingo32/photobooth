@@ -421,3 +421,10 @@ touch states sampled once a second). Times UTC.
   message with `libusb error -4` puts the copy into ERROR "Drucker nicht verbunden" (hint "USB-Kabel und Strom
   prüfen."), and auto-resume never decides for it — the SELPHY can finish the photo without the cable, so FR-6.15
   (b) "unreachable, no printing seen → Foto fehlt" would print it twice. Repeat item 5 after the fix.
+
+### §17.4 item 8 — paper counter
+
+- **Accepted by the owner (2026-12-01)**: counter used throughout A-1 to A-3 (entries, low/zero warnings, "Papier
+  leer" at count 0 — prints 10–12, A-1 request 7). Final check, print 19 (request `174241-8f1994`, job 152, 17:42
+  UTC): counter 1, tray really empty → `Paper Feed (02)` → **"Papiereinzug gestört"**, as expected for a wrong count
+  (FR-8.6). Owner ended it with "Foto ist da" (counter 0 afterwards). Not run as one scripted 3-sheet sequence.
