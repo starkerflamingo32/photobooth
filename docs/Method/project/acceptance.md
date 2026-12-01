@@ -209,6 +209,60 @@ Laptop not yet on the v0.46 fix round; only items the fix round does not touch.
   17:32:58. **Pass** — F-A1-3 closed by the gallery previews.
 - Paper count now 0 (refill warning on the phone expected).
 
+### Install of the v0.46 fix round (2026-11-30 ~19:05 local)
+
+- photobooth-setup 93827f4, `sudo FORCE=1 ./native/install-booth.sh` (the first run refused: the build's
+  `prettier --write` had rewrapped one line of `booth-printer.js` at the A-1 install; formatted in the fork,
+  16f005bf). Checkout on fork 0ed447d7; booth-printd, Apache, CUPS, go2rtc active; FAST_RETURN check ok.
+- Web server (NFR-15.8), checked over ssh: `/.git/HEAD`, `/src/…`, `/config/my.config.inc.php`, `/data/`,
+  `/data/booth-print/state.json`, `/bin/booth-printd` → 403; booth, gallery, photos, thumbnails, assets,
+  backgrounds, `vendor/Seriously` → 200; `/printer/` → login. **Pass.**
+- `picture.time_to_live` 60 (owner).
+
+### Print 9 — normal print, A-1 print 1 repeated (request `180814-64d62b`, job 141; times UTC)
+
+- 18:08:14 request; every stage; DONE 18:09:14. No flicker back to the start screen (owner). **Pass** —
+  F-A1-1 closed (FR-7.23).
+
+### Print 10 — empty tray, A-1 print 2 repeated (request `181000-44f3d9`, job 142; times UTC)
+
+| Time | Event |
+|---|---|
+| 18:10:17.6 | `Paper Feed (02)` → ERROR (paper count 0) |
+| 18:10:18.7 | query: *error* `Paper Feed` (exit 1 — now read, FR-9.8) |
+| 18:10:50.4 | query: *printing* (tray refilled, printer prints the held photo) |
+| 18:11:07.5 | operator enters paper 1 on the phone |
+| 18:11:15 / 18:11:41 / 18:12:01 | query: *no answer* — `libusb error -7` after ~17 s each, alternating with *printing* at 18:11:16, 18:11:42 |
+| 18:12:03.1 | query: *idle* |
+| 18:12:33.2 | operator "Foto ist da" → DONE; one photo |
+
+- **Pass:** the query is read correctly now (F-A1-2's exit-code part fixed): error → printing → idle; the
+  phone showed the printer state correctly (owner).
+- **Fail — F-A2-1, auto-resume still does not decide.** FR-6.15 (a) needs *printing* then *Idle* "with no
+  *no answer* period in between". On the real SELPHY the query hangs ~17 s (`libusb error -7`) at layer
+  changes while it prints — known since P-1 (R14: twice per print) — so the evidence always has a gap and (a)
+  can never fire. All three gaps here were hangs (*why: hang*), none *unreachable* (the printer was never
+  off). **Fix (owner approved 2026-11-30, FSD v0.47):** FR-6.15 (a) allows query hangs while the printer
+  prints; only the printer being *unreachable* after *printing* sends the decision to the operator. Tests
+  T-6-n (reworded), T-6-s, T-6-t (simulated laptop query hanging at layer changes).
+- F-A1-4 (text after the refill): not observed in this print — see print 11.
+
+### Settings change on the open booth page (A-1 F-A1-5 repeated, ~18:15–18:22 UTC)
+
+- With the booth idle on the start screen, the owner changed the copies setting in the admin panel: the
+  booth page reloaded by itself and the copies choice changed accordingly (FR-7.24). **Pass** — F-A1-5
+  closed.
+
+### Print 11 — empty tray again, still on 0ed447d7 (request `182304-913e53`, job 143; times UTC)
+
+- 18:23:21 `Paper Feed (02)` → ERROR, "Papier leer"; query *error* `Paper Feed` until 18:24:28; *printing*
+  from 18:24:29 (tray refilled); 18:24:44 operator enters paper 2 — **the booth kept "Papier leer"**
+  (owner). **Pass** — F-A1-4 closed (FR-8.6 count at the error).
+- Query while the held photo printed: *printing*, hang (`libusb error -7`, 18:24:55), *printing*, hang
+  (18:25:19), *printing*, *idle* from 18:25:25; operator "Foto ist da" 18:25:31; one photo. Auto-resume
+  did not decide — expected on 0ed447d7 (F-A2-1); the same evidence gives "Foto ist da" under v0.47
+  (two hangs, never unreachable). Matches R14 (two hangs per print).
+
 ### Owner notes for later (not part of this fix round)
 
 - The printer page (phone) should look clean and fit the Photobooth pages; it must not look AI-generated.

@@ -57,8 +57,10 @@ final class HeldCopyEvidence
     /**
      * FR-6.15: the decision the booth may take by itself, or null when the
      * operator decides. Only with *idle* as the latest answer:
-     * (a) *printing* seen, then *idle*, with no *no answer* from the first
-     *     *printing* on → "Foto ist da";
+     * (a) *printing* seen, then *idle*, and the printer never *unreachable*
+     *     from the first *printing* on → "Foto ist da"; a query hang while
+     *     it prints (libusb error -7 at layer changes, R14) does not count
+     *     against it (v0.47, acceptance A-2, F-A2-1);
      * (b) *printing* never seen, the printer unreachable (power cycle) at some
      *     point and no hang since the error → "Foto fehlt";
      * anything else → null.
@@ -69,16 +71,16 @@ final class HeldCopyEvidence
             return null;
         }
         $printingSeen = false;
-        $gapSincePrinting = false;
+        $unreachableSincePrinting = false;
         $unreachable = false;
         $hang = false;
         foreach ($this->results as $r) {
             if ($r->kind === QueryResult::PRINTING) {
                 $printingSeen = true;
             } elseif ($r->kind === QueryResult::NO_ANSWER) {
-                // A gap once printing was seen stays a gap (FR-6.15 unit row: printing, hang, Idle).
-                $gapSincePrinting = $gapSincePrinting || $printingSeen;
                 if ($r->why === QueryResult::WHY_UNREACHABLE) {
+                    // Switched off or unplugged after printing: the photo may be lost.
+                    $unreachableSincePrinting = $unreachableSincePrinting || $printingSeen;
                     $unreachable = true;
                 } else {
                     $hang = true;
@@ -86,7 +88,7 @@ final class HeldCopyEvidence
             }
         }
         if ($printingSeen) {
-            return $gapSincePrinting ? null : 'foto-da';
+            return $unreachableSincePrinting ? null : 'foto-da';
         }
         return ($unreachable && !$hang) ? 'foto-fehlt' : null;
     }

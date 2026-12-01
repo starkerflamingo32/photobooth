@@ -174,6 +174,35 @@ for (const [scenario, fix, error] of [
     });
 }
 
+// Acceptance A-2 (2026-11-30, F-A2-1): the real SELPHY's query hangs ~17 s at
+// layer changes while it prints the held photo; such hangs must not block (a).
+test('T-6-t auto-resume with the laptop\'s query hanging at layer changes while the held photo prints: "Foto ist da" applied, one photo (FR-6.15 v0.47, FR-9.9)', async ({ booth }) => {
+    test.setTimeout(300_000);
+    await sim.scenario('empty-tray-laptop-hangs');
+    const name = await photo(booth);
+    expect((await apiPrint(booth, name)).status).toBe('ok');
+    await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR', 60_000);
+    expect(copyOf(await boothPrint.state())?.error).toBe('Paper Feed (02)');
+    await boothPrint.waitFor((s) => (copyOf(s)?.evidence ?? []).some((e) => e.source === 'printer-query'), 'query evidence');
+    await sim.action('refill_paper');
+    const s = await boothPrint.waitFor(finished, 'request finished by auto-resume', 240_000);
+    const copy = copyOf(s)!;
+    expect(copy.stage).toBe('DONE');
+    expect(copy.decision).toBe('foto-da');
+    expect(copy.decision_source).toBe('printer-query');
+    const x = await sim.waitFor((x) => x.state === 'idle', 'printer idle');
+    expect(x.outputs).toHaveLength(1);
+    expect(x.received).toHaveLength(1);
+    // The point of the test: at least one query hung while the held photo printed.
+    expect(x.queries.some((q: { result?: string }) => q.result === 'hang'), 'the simulator hung a query').toBe(true);
+    // The test stack stops a query earlier than the laptop (T_query_hang), so the
+    // booth logs the stop, not the libusb line: any *no answer* while it printed.
+    const log = (await boothPrint.log()).filter((e) => e.source === 'printer-query' && e.request === s.request!.id);
+    const firstPrinting = log.findIndex((e) => e.result === 'printing');
+    expect(firstPrinting, 'printing seen').toBeGreaterThanOrEqual(0);
+    expect(log.slice(firstPrinting).some((e) => e.result === 'no-answer'), 'a hang between printing and idle').toBe(true);
+});
+
 test('T-6-m auto-resume: ink sheet error, power cycle, "Foto fehlt" applied, copy printed once (FR-6.15)', async ({ booth }) => {
     test.setTimeout(120_000);
     await sim.scenario('ink-sheet-0c');

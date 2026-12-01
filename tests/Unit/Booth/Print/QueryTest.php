@@ -153,13 +153,29 @@ final class QueryTest extends TestCase
         $this->assertSame('foto-da', $e->autoDecision());
     }
 
-    /** T-6-n, FR-6.15 unit row: printing, 17 s hang, Idle → operator asked. */
-    public function testHangBetweenPrintingAndIdleAsksOperator(): void
+    /**
+     * T-6-n, FR-6.15 unit row (v0.47): printing, 17 s hang, printing, Idle →
+     * "Foto ist da". The real SELPHY's query hangs at layer changes while it
+     * prints (acceptance A-2, F-A2-1: printing, hang, printing, hang, Idle).
+     */
+    public function testHangBetweenPrintingAndIdleStillDecidesFotoDa(): void
     {
         $e = new HeldCopyEvidence();
         $e->add(self::answer('Printing YELLOW'));
         $e->add(self::hang());
         $e->add(self::answer('Printing MAGENTA'));
+        $e->add(self::hang());
+        $e->add(self::answer('Idle'));
+        $this->assertSame(HeldCopyEvidence::PRINTED, $e->outcome());
+        $this->assertSame('foto-da', $e->autoDecision());
+    }
+
+    /** T-6-s, FR-6.15 unit row (v0.47): printing, printer unreachable, Idle → operator asked. */
+    public function testUnreachableBetweenPrintingAndIdleAsksOperator(): void
+    {
+        $e = new HeldCopyEvidence();
+        $e->add(self::answer('Printing YELLOW'));
+        $e->add(self::unreachable());
         $e->add(self::answer('Idle'));
         $this->assertNull($e->autoDecision());
         $this->assertSame(HeldCopyEvidence::PRINTED, $e->outcome(), 'still evidence for the operator');

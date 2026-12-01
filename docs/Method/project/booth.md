@@ -147,6 +147,27 @@ they led to are named.
   this was never checked; the simulator always exited 0. Now the state lines count whatever the exit code
   (FR-9.8), every query is logged with its lines and exit code (FR-14.1), and the scenarios
   `*-laptop-query` answer like the laptop. Why the printer reports media `None` (B-1: `P`) is open.
+- **The real printer status query hangs while the printer prints the held photo** (event laptop, 2026-11-30,
+  acceptance A-2 prints 10 and 11): `Failure to receive data from printer (libusb error -7 …)`,
+  `Unable to attach to printer!`, exit 1, ~17 s, twice per print at layer changes — between *printing* answers,
+  as R14 measured at P-1. No `No matching printers found`, so `QueryResult` classifies it as a hang, not as
+  *unreachable*. FR-6.15 (a) up to v0.46 demanded no *no answer* between *printing* and *Idle*, so it could never
+  fire on the real printer (F-A2-1); v0.47 lets hangs pass and only *unreachable* after *printing* stops it. The
+  simulator's `empty-tray-laptop-hangs` scenario (real time, `hang_on_layer_change`) reproduces it; the test stack
+  stops a query earlier than the laptop (`T_query_hang`), so there the booth logs the stop, not the libusb line.
+- **Laptop logs use two clocks**: booth-printd's `print.log` is UTC, Apache's `access.log` local time (CET =
+  UTC+1). Compare them with the offset (F-A1-3 looked like "no request" until the hour was shifted).
+- **Upstream's gallery loads full-size photos** with `gallery.use_thumb = false` (upstream default): ~11 MB each,
+  2.5 GB for 425 photos. The browser's few connections per server were all busy, so a gallery print press and the
+  state polls waited 1.5 min in the browser, and the print ran after the busy print had ended (F-A1-3). Setup turns
+  on previews (photobooth-setup `setup-printer.sh` / `apply-config.php`, checked by `install-booth.sh --check`).
+- **GNOME grabs the camera for the logged-in desktop user**: its `gvfs-gphoto2-volume-monitor` mounts the EOS and
+  holds its USB interface, so Photobooth's gphoto2 (as www-data) fails with `Could not claim the USB device` — no
+  photo, no live view. The Photobooth installer masked it only for the account that ran it; photobooth-setup's
+  `install-kiosk.sh` masks it for the kiosk user (2026-11-30, first login of `photobooth_user`).
+- **Photobooth's `npm run build` runs `prettier --write` on `assets/js`**: a booth JS file not in Prettier format
+  shows up as a local change in the laptop's checkout after the install, and the next `install-booth.sh` stops
+  (FORCE=1 needed). Keep booth JS Prettier-formatted (`booth-printer.js` fixed in 16f005bf).
 
 ## Guest print screen behaviour
 

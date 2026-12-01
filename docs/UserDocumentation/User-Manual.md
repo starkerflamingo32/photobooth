@@ -53,9 +53,16 @@ On the laptop, in `photobooth-setup/native/`, with the printer connected and swi
    first, moves old config copies (`*.bak*`) out of the web folder to there, and stops if the Photobooth folder
    has local changes. It also sets up the web server so that the configuration, its copies, the source code and
    folder listings are never handed out to the network.
+   If it stops with "local changes" and the listed files are only ones the previous install's build rewrote
+   (formatting), run `sudo FORCE=1 ./install-booth.sh`: it resets only files the fork tracks; settings, photos
+   and your own files in the Photobooth folder stay.
 4. Turn on the admin login in the admin panel, with a password, if it is not on yet.
 5. `sudo ./install-booth.sh --check`: every line must say `ok`. A `MISSING` line names what to fix.
-6. Open `http://<laptop address>/printer/` on the phone, log in, print a test photo and watch it on the phone.
+6. Kiosk: log in on the laptop as the kiosk account (`photobooth_user`, no admin rights) and run
+   `native/kiosk/install-kiosk.sh` from a copy of the `kiosk` folder (not with sudo). It installs the kiosk
+   (Ctrl+Alt+P) and keeps the desktop from taking the camera; without that, photos and the live view fail with
+   "Could not claim the USB device" in Photobooth's log.
+7. Open `http://<laptop address>/printer/` on the phone, log in, print a test photo and watch it on the phone.
 
 When something is wrong with the print service:
 

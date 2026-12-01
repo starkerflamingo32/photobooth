@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-11-29 |
+| Last updated | 2026-11-30 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -390,7 +390,7 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-6.4 | Must | On an operator decision for a job in `ERROR` or `AWAIT_OPERATOR`, the booth shall first stop any printer status query, then make CUPS match the decision ("Foto ist da": cancel the job if still pending; "Foto fehlt": keep it), then re-enable the queue. `[user]` The same applies to an automatic decision (FR-6.15). | approved |
 | FR-6.11 | Must | Only the booth's reconciliation (FR-6.4) and the operator's queue release (FR-6.18) shall re-enable the CUPS queue; no other automatic `cupsenable` shall run. `[derived]` R3; release added v0.44 `[user]` | approved |
 | FR-6.18 | Must | **Queue release.** While the queue is stopped and no copy waits for a decision (no request unfinished, e.g. after a booth crash or a stop by another program), the operator shall be able to release the queue from the printer status page (FR-12b.43): the booth stops any printer status query, cancels every job still in the queue (none of them belongs to a request, so none may print later, R3), re-enables the queue and logs the release with the cancelled job IDs (FR-14.1). While a copy waits for a decision, a release shall be refused (FR-6.4 applies). `[user]` 2026-11-28 | approved |
-| FR-6.15 | Must | **Auto-resume.** While the auto-resume switch is on (FR-12b.21) and a copy is in `ERROR` after a CUPS printer error, the booth shall decide by itself from the printer status query, only on clean evidence: (a) *printing* seen, then *Idle*, with no *no answer* period in between → "Foto ist da"; (b) the printer unreachable (power cycle), then *Idle*, *printing* never seen and no *no answer* period since the error → "Foto fehlt"; (c) anything else — a hang or *no answer* in the window, an error still active, *printing* without *Idle*, an unknown state, `AWAIT_OPERATOR` (stall, status unclear, booth restart), `0x0A` (FR-5.18) — the operator decides. An automatic decision goes through FR-6.4, counts as the first decision (FR-12b.18; an operator decision made earlier wins), is logged with source *printer query* (FR-14.1), and is shown on the phone with its reason. With the switch off (manual resume) the query is evidence only and the operator always decides. `[user]` OD13 | approved |
+| FR-6.15 | Must | **Auto-resume.** While the auto-resume switch is on (FR-12b.21) and a copy is in `ERROR` after a CUPS printer error, the booth shall decide by itself from the printer status query, only on clean evidence: (a) *printing* seen, then *Idle*, and the printer never *unreachable* in between → "Foto ist da"; a query hang while the printer prints (`libusb error -7`, R14) does not count against it; (b) the printer unreachable (power cycle), then *Idle*, *printing* never seen and no *no answer* period since the error → "Foto fehlt"; (c) anything else — the printer unreachable after *printing*, a hang or *no answer* in (b)'s window, an error still active, *printing* without *Idle*, an unknown state, `AWAIT_OPERATOR` (stall, status unclear, booth restart), `0x0A` (FR-5.18) — the operator decides. An automatic decision goes through FR-6.4, counts as the first decision (FR-12b.18; an operator decision made earlier wins), is logged with source *printer query* (FR-14.1), and is shown on the phone with its reason. With the switch off (manual resume) the query is evidence only and the operator always decides. `[user]` OD13; hangs allowed in (a) `[user]` v0.47 (acceptance A-2, F-A2-1: the real SELPHY's query hangs at layer changes while it prints, so (a) never fired) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -409,7 +409,9 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-6.15 | Auto-resume on, `Paper Feed (02)` · simulated query: printing, Idle, no hang | "Foto ist da" applied automatically, job cancelled, queue re-enabled; phone shows "Automatisch entschieden: Foto ist da – Drucker hat gedruckt" | job resent; operator asked | integration |
 | FR-6.15 | Auto-resume on, `Unknown Error (0c)` · query: no answer (power cycle), then Idle, no printing | "Foto fehlt" applied automatically, copy printed once | copy lost; printed twice | integration |
 | FR-6.15 | Auto-resume on, `Paper Feed (02)` and `No Ink (07)` · simulated query answering as on the event laptop (`Media type: None`, exit 1): printing, Idle | "Foto ist da" applied automatically, one photo; each query logged with its lines and exit code | operator asked; job resent | integration |
-| FR-6.15 | Auto-resume on · query: printing, 17 s hang, Idle | operator asked | automatic decision | unit |
+| FR-6.15 | Auto-resume on · query: printing, 17 s hang, printing, Idle | "Foto ist da" applied automatically | operator asked | unit |
+| FR-6.15 | Auto-resume on · query: printing, printer unreachable, Idle | operator asked | automatic decision | unit |
+| FR-6.15 | Auto-resume on, `Paper Feed (02)` · simulated query as on the event laptop (exit 1, `Media type: None`) hanging 17 s at layer changes while the held photo prints | "Foto ist da" applied automatically after at least one hang, one photo | operator asked; job resent | integration |
 | FR-6.15 | Auto-resume off · query: printing, Idle | evidence shown, operator asked | automatic decision | unit |
 
 ## 7. Print Screen
@@ -1135,7 +1137,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.46
+fsd_version: 0.47
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1293,6 +1295,10 @@ change_history:
       NFR-15.8 the laptop's web server hands out no config, backups, source, git or listings
       [derived]; FR-8.6 the `Paper Feed (02)` text keeps the count of the error; FR-7.24 a booth page
       reloads on the idle start screen after settings are saved [user]; owner approved the fixes 2026-11-29
+  - 2026-11-30 v0.47: FR-6.15 (a) a query hang while the printer prints no longer blocks the automatic
+      "Foto ist da"; only the printer being unreachable after *printing* does (acceptance run A-2,
+      F-A2-1: the real SELPHY's query hangs ~17 s at layer changes, R14, so (a) never fired) [user]
+      approved 2026-11-30
 superseded_requirements:
   # v0.30
   - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24

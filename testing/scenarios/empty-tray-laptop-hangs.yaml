@@ -1,0 +1,9 @@
+id: empty-tray-laptop-hangs
+description: "Empty paper tray, printer status query as on the event laptop (exit 1, `Media type: None`) that hangs ~17 s with libusb error -7 at layer changes while the printer prints the held photo (acceptance A-2, 2026-11-30, F-A2-1; R14). Real time, so the hangs fall on the layer changes as on the SELPHY."
+clock: {scale: 1}
+printer: {tray: empty}
+query:
+  answer_exit: 1
+  media: "None"
+  hang_on_layer_change: true
+  hang_s: 17

@@ -116,8 +116,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-j
   verifies:
@@ -168,9 +168,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-5-b
   verifies:
   - FR-5.9
@@ -181,8 +181,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-c
   verifies:
@@ -194,9 +194,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-5-d
   verifies:
   - FR-5.19
@@ -207,9 +207,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-5-e
   verifies:
   - FR-5.3
@@ -220,9 +220,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-5-f
   verifies:
   - FR-5.4
@@ -233,9 +233,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-5-g
   verifies:
   - FR-5.6
@@ -246,9 +246,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-5-h
   verifies:
   - FR-5.5
@@ -259,9 +259,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-5-i
   verifies:
   - FR-5.11
@@ -298,8 +298,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-l
   verifies:
@@ -311,9 +311,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-5-m
   verifies:
   - FR-5.15
@@ -391,8 +391,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-b
   verifies:
@@ -404,8 +404,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-c
   verifies:
@@ -417,8 +417,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-d
   verifies:
@@ -430,8 +430,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-e
   verifies:
@@ -443,8 +443,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-f
   verifies:
@@ -456,8 +456,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-g
   verifies:
@@ -482,8 +482,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-i
   verifies:
@@ -495,8 +495,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-j
   verifies:
@@ -521,8 +521,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-l
   verifies:
@@ -534,8 +534,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-m
   verifies:
@@ -547,22 +547,22 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-n
   verifies:
   - FR-6.15
-  contract: 'Auto-resume on · query: printing, 17 s hang, Idle → operator asked'
+  contract: 'Auto-resume on · query: printing, 17 s hang, printing, Idle → "Foto ist da" applied automatically'
   tier: unit
-  file: tests/Unit/Booth/Print/PrintServiceTest.php
+  file: tests/Unit/Booth/Print/QueryTest.php
   scenario: null
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-6-o
   verifies:
   - FR-6.15
@@ -573,9 +573,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-7-a
   verifies:
   - FR-7.1
@@ -716,9 +716,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-7-l
   verifies:
   - FR-7.5
@@ -729,9 +729,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-7-m
   verifies:
   - FR-7.6
@@ -756,9 +756,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-7-o
   verifies:
   - FR-7.10
@@ -769,9 +769,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-7-p
   verifies:
   - FR-7.2
@@ -808,9 +808,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-7-s
   verifies:
   - FR-7.12
@@ -847,9 +847,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-8-a
   verifies:
   - FR-8.1
@@ -977,9 +977,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-8-k
   verifies:
   - FR-8.5
@@ -1003,9 +1003,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-8-m
   verifies:
   - FR-8.7
@@ -1068,9 +1068,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-8-r
   verifies:
   - FR-8.16
@@ -1185,8 +1185,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-b
   verifies:
@@ -1198,8 +1198,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-c
   verifies:
@@ -1211,8 +1211,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-d
   verifies:
@@ -1224,9 +1224,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-9-e
   verifies:
   - FR-9.5
@@ -1237,8 +1237,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-f
   verifies:
@@ -1250,8 +1250,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-g
   verifies:
@@ -1263,8 +1263,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-h
   verifies:
@@ -1276,9 +1276,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-9-i
   verifies:
   - FR-9.11
@@ -1289,8 +1289,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-j
   verifies:
@@ -1302,8 +1302,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-k
   verifies:
@@ -1315,8 +1315,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-l
   verifies:
@@ -1328,9 +1328,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-9-m
   verifies:
   - FR-9.12
@@ -1341,9 +1341,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-9-n
   verifies:
   - FR-9.12
@@ -1354,9 +1354,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-9-o
   verifies:
   - FR-9.9
@@ -1367,9 +1367,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-9-p
   verifies:
   - FR-9.13
@@ -1380,9 +1380,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-12b-a
   verifies:
   - FR-12b.2
@@ -1562,9 +1562,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-12b-o
   verifies:
   - FR-12b.18
@@ -1796,9 +1796,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-12b-ag
   verifies:
   - FR-12b.1
@@ -2291,9 +2291,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-7-v
   verifies:
   - FR-7.6
@@ -2304,9 +2304,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-6-p
   verifies:
   - FR-6.18
@@ -2317,8 +2317,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-q
   verifies:
@@ -2330,8 +2330,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-av
   verifies:
@@ -2343,8 +2343,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-q
   verifies:
@@ -2356,8 +2356,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aw
   verifies:
@@ -2408,8 +2408,8 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, v0.46 fix round + gallery thumbs
+    commit: 16f005bf+
+    where: local VM, v0.47 auto-resume subset (T-6-t failed on its own log check, fixed, not re-run)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-w
   verifies:
@@ -2434,9 +2434,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-15-g
   verifies:
   - NFR-15.7
@@ -2486,9 +2486,9 @@ tests:
   status: passing
   last_run:
     date: '2026-11-30'
-    commit: 70637313+
-    where: local VM, PHPUnit (v0.46 fix round)
-    evidence: phpunit.xml
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
 - id: T-7-x
   verifies:
   - FR-7.24
@@ -2501,4 +2501,30 @@ tests:
     date: '2026-11-30'
     commit: 70637313+
     where: local VM, v0.46 fix round + gallery thumbs
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+- id: T-6-s
+  verifies:
+  - FR-6.15
+  contract: 'Auto-resume on · query: printing, printer unreachable, Idle → operator asked'
+  tier: unit
+  file: tests/Unit/Booth/Print/QueryTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-11-30'
+    commit: 16f005bf+
+    where: local VM, PHPUnit (v0.47)
+    evidence: phpunit-v047.xml
+- id: T-6-t
+  verifies:
+  - FR-6.15
+  contract: 'Auto-resume on, `Paper Feed (02)` · simulated query as on the event laptop (exit 1, `Media type: None`) hanging 17 s at layer changes while the held photo prints → "Foto ist da" applied automatically after at least one hang, one photo'
+  tier: integration
+  file: testing/e2e/tests/integration/booth-print.spec.ts
+  scenario: empty-tray-laptop-hangs
+  status: passing
+  last_run:
+    date: '2026-12-01'
+    commit: 16f005bf+v0.47
+    where: local VM, v0.47 T-6-t re-run after its check fix
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
