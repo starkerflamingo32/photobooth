@@ -507,7 +507,8 @@ Torn ink sheet not provoked (R15); the same path provoked with an empty tray plu
   laptop's Wi-Fi to the FRITZ!Box was poor (33 % packet loss, 230–350 ms to github.com). **Finding F-A4-1:**
   install-booth.sh stops booth-printd and resets the checkout *before* the fetch, so a failed download leaves the
   booth unable to print (and the RemoteStorageService patch reverted) until a rerun succeeds. Proposal: fetch
-  first, then stop and check out. Not changed yet (owner decision).
+  first, then stop and check out. Owner 2026-12-02: yes → photobooth-setup 3f645c5 (fetch first, 3 tries; a failed
+  fetch changes nothing). Submodule update and `npm install` after the checkout still need the network.
 - Rerun (owner): passed. After the owner's reboot: `/var/www/html` at 94e86117 + the patch, booth-printd active,
   FAST_RETURN ok, queue running.
 

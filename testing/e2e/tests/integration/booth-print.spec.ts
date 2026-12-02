@@ -180,6 +180,9 @@ for (const [scenario, fix, error] of [
 test('T-6-t auto-resume with the laptop\'s query hanging at layer changes while the held photo prints: "Foto ist da" applied, one photo (FR-6.15 v0.47, FR-9.9)', async ({ booth }) => {
     test.setTimeout(300_000);
     await sim.scenario('empty-tray-laptop-hangs');
+    // The scenario runs in real time: the booth's stall limits too, else SENT/FEEDING stalls after
+    // 4 s while the printer still retries the feed (CI aa52e2ee: "Drucker reagiert nicht" before the 02).
+    await boothPrint.timeScale(1);
     const name = await photo(booth);
     expect((await apiPrint(booth, name)).status).toBe('ok');
     await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR', 60_000);

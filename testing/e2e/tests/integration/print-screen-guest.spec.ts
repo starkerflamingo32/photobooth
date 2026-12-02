@@ -120,13 +120,16 @@ test('T-7-aa ERROR, then the printer prints the held copy: booth "Foto wird gedr
     await openPrinterPage(operator);
     await setAutoResume(operator, false);
     await sim.scenario('empty-tray-laptop-hangs');
+    // The scenario runs in real time: the booth's stall limits too, else SENT/FEEDING stalls after
+    // 4 s while the printer still retries the feed (CI aa52e2ee: "Drucker reagiert nicht" before the 02).
+    await boothPrint.timeScale(1);
     const log = await recordPrintScreen(booth);
     await guestPrint(booth);
     const err = await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR', 60_000);
     const text = printScreen(booth).locator('[data-bp="text"]');
-    await expect(text).not.toHaveText('Druckauftrag gesendet', { timeout: T_UI });
+    // Wait for the error text itself: the booth polls, so it may still show SENT or FEEDING.
+    await expect(text).toHaveText(/Papier leer|Papiereinzug gestört/, { timeout: T_UI });
     const errorText = (await text.textContent()) ?? '';
-    expect(errorText).toContain('Papier');
     await expect(bp(operator, 'stage')).toContainText(errorText, { timeout: T_UI });
 
     await sim.action('refill_paper');
