@@ -60,7 +60,7 @@ The FSD (§17.1, Phase 1) requires it before booth logic is built.
 ```yaml
 id: ink-sheet-0c
 description: what it reproduces and its source (P-1/B-1 job, R-number)
-clock: {scale: 0.1}                     # optional, overrides SIM_TIME_SCALE
+clock: {scale: 0.1}                     # optional, overrides SIM_TIME_SCALE — the simulator only (see below)
 printer:                                # physical state at the start
   tray: ok                              # ok | empty | missing
   ink: ok                               # ok | missing | empty | wrong
@@ -80,6 +80,13 @@ query:
 timing: {layers: [10, 21, 33, 44]}      # overrides of the B-1 timeline (simulated s)
 events: [{at: 30, action: fix}]         # timed physical actions (simulated s after loading)
 ```
+
+A scenario's `clock` changes only the simulator. booth-printd keeps its stall limits at `SIM_TIME_SCALE` until the
+test calls `boothPrint.timeScale(<same scale>)` (the per-test reset restores it). A real-time scenario without it
+stalls the copy after a few seconds (`AWAIT_OPERATOR`, "Drucker reagiert nicht") while the simulated printer is
+still feeding; tests that only look at the end state can pass anyway, by timing (CI aa52e2ee: T-7-aa, T-6-t). And a
+test that reads the guest text right after a state change must wait for the expected text, not just for "not the
+previous one": the booth polls, so the screen may still show an earlier stage.
 
 ### Running
 
