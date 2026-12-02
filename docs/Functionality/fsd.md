@@ -969,8 +969,8 @@ Logs on the laptop: `~/b1-*-20261127-*` (printer serial redacted in the copied `
 12. Booth Wi-Fi scanned: WPA2 or WPA3 (NFR-15.1); every guest page and QR code checked: no Wi-Fi password (NFR-15.5).
 13. With the booth router connected to the internet as at an event: the printer status page and the decision endpoint are not reachable from mobile data, through the public photo/QR host or the router's WAN address (NFR-15.3).
 
-Items 10, 12 and 13 (with their bench rows T-12b-ah, T-15-a, T-15-b, T-15-e) need the event router (TP-Link Archer
-MR200) and the photo hosting: they stay planned and are run when both are set up, but they do not block this
+Items 10, 12 and 13 (with their bench rows T-12b-ah, T-15-a, T-15-b, T-15-e) need the event router (the LTE
+router) and the photo hosting: they stay planned and are run when both are set up, but they do not block this
 acceptance or the FSD's completion `[user]` v0.48 (2026-12-01).
 Likewise T-13-e (NFR-13.1, CI sets up the queue with photobooth-setup's own script) stays planned, to be built
 later, non-blocking `[user]` v0.48. T-6-j (bench) is accepted as covered by the integration test T-6-i `[user]`.

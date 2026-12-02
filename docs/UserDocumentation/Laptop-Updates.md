@@ -34,7 +34,7 @@ yourself now and then, mainly for security fixes.
 ## 3. When to update
 
 - **Not in the last days before an event.** Give yourself time for a test print and a fix if something breaks.
-- **At home**, on the FRITZ!Box Wi-Fi or a cable, not on the LTE router (data volume) and not on weak Wi-Fi
+- **At home**, on the home Wi-Fi or a cable, not on the LTE router (data volume) and not on weak Wi-Fi
   (a failed download in the middle of an install costs time).
 - **Debian updates:** about once a month, and once before the event season.
 - **Booth software:** when a new fork commit has passed the full GitHub test run and photobooth-setup points to it.

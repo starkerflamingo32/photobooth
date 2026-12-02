@@ -159,7 +159,7 @@ to reprint a photo.
   and was then accepted because the booth was free. Meanwhile the phone's print screen did not follow
   the booth's stages (its state polls did not update it).
 - **Cause (laptop Apache access log, analysed 2026-11-30; Apache logs local time, CET = UTC+1):** the
-  request was held back **in the browser**, not on the server. The gallery device (192.168.178.25,
+  request was held back **in the browser**, not on the server. The gallery device (a PC on the home network,
   user agent Chrome on "Windows NT 10.0", i.e. a PC or a phone in desktop mode) opened `/gallery/` at
   20:05:56 UTC; with upstream's default `gallery.use_thumb = false` the gallery loads every photo at full
   size: 425 requests, 2.53 GB, 20:05:56–20:09:38. From 20:06:44 to 20:08:33 the log has **no** other
@@ -345,9 +345,8 @@ touch states sampled once a second). Times UTC.
 
 ### §17.4 item 12 (partly) and a local security finding
 
-- Event router TP-Link Archer MR200: security "WPA/WPA2 Personal" (TP-Link's name for the category) with
-  Version WPA2-PSK and Encryption AES (owner) — WPA2-only, meets NFR-15.1 by the router setting. The scan
-  half (WPA-FLAGS none, RSN ccmp/psk) is still to do when the MR200 is in range of the laptop.
+- Event LTE router: Wi-Fi security set to WPA2 only (owner) — meets NFR-15.1 by the router setting. The scan
+  half (WPA-FLAGS none, RSN ccmp/psk) is still to do when the event router is in range of the laptop.
 - NFR-15.5, config side: no Wi-Fi password anywhere in the Photobooth config; only the network name
   (`webserver.ssid`, shown under the QR code by upstream). Labels and a decoded result-screen QR still to
   check by the owner.
@@ -371,7 +370,7 @@ touch states sampled once a second). Times UTC.
 ### §17.4 item 7 — two devices decide the same error (print 16, request `171133-7bd85e`, job 149; times UTC)
 
 - Auto-resume off. `Paper Feed (02)` 17:11:50; refilled, held photo printed (two hangs), idle 17:13:45. Both an
-  iPhone and a Windows PC (Chrome, 192.168.178.25) had the printer page open and "Foto ist da" at its
+  iPhone and a Windows PC (Chrome, on the home network) had the printer page open and "Foto ist da" at its
   confirmation step; the PC confirmed first at 17:13:54.5 → one decision, DONE, one photo.
 - The moment the first confirmation went through, the confirmation step on the other device went away by
   itself (the page follows the state), so the second device could not send a decision — the log has a single
@@ -504,7 +503,7 @@ Torn ink sheet not provoked (R15); the same path provoked with an empty tray plu
 ### Install of v0.49 (fork 94e86117, setup b2de5a8)
 
 - First run failed at `git fetch` of the fork commit (`RPC failed; curl 56 … Connection reset by peer`): the
-  laptop's Wi-Fi to the FRITZ!Box was poor (33 % packet loss, 230–350 ms to github.com). **Finding F-A4-1:**
+  laptop's Wi-Fi to the home router was poor (33 % packet loss, 230–350 ms to github.com). **Finding F-A4-1:**
   install-booth.sh stops booth-printd and resets the checkout *before* the fetch, so a failed download leaves the
   booth unable to print (and the RemoteStorageService patch reverted) until a rerun succeeds. Proposal: fetch
   first, then stop and check out. Owner 2026-12-02: yes → photobooth-setup 3f645c5 (fetch first, 3 tries; a failed
