@@ -536,6 +536,11 @@ Owner had no empty cassette for §17.4 item 3 (06 left non-blocking); it happene
 - **Finding F-A4-2:** the drawn check mark on the final "Fertig" (FR-7.29) did not show as an animation — "seems
   like the page loads too late" (owner). Possible load from packagekitd/fwupd on that boot (see below); owner
   rebooted. Open — to analyse.
+- F-A4-2 after the fix 6412e78c (installed 2026-12-02 ~21:20 local, owner): the check mark is now drawn, but it
+  seems to be drawn right when the page reloads; quite fast, more like a hang than a smooth draw. **Parked by the
+  owner until after event 1.** Also installed then: data saver with packagekit/fwupd masked and GNOME Software not
+  autostarted for `photobooth_user` (setup 9343b30, "Re-apply"; verified over ssh: both masked and inactive,
+  autostart override in place, all saved Wi-Fi networks metered, timers disabled, Chromium policy present).
 
 ### Laptop slow (owner)
 
