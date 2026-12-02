@@ -20,6 +20,9 @@ start to apply once the print stack is installed.
 6. Recovery
 7. After the event: what was printed
 
+Separate: [Keeping the booth laptop up to date](Laptop-Updates.md) — Debian updates, the pinned print stack,
+booth software and firmware.
+
 ## 1. What you need
 
 - Event laptop (Acer Switch 3) with the booth installed natively
