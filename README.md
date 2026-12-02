@@ -1,7 +1,7 @@
-# Photobooth — booth fork
+# Photobooth for the Canon SELPHY CP1300 — booth fork
 
 Fork of [PhotoboothProject/photobooth](https://github.com/PhotoboothProject/photobooth) for one specific photo
-booth: a Canon EOS 80D and a Canon SELPHY CP1300 on an event laptop, run by staff with a phone. The fork adds a
+booth: a DSLR and a Canon SELPHY CP1300 on an event laptop, run by staff with a phone. The fork adds a
 **print stack** so that every requested photo is printed exactly once, only one print runs at a time, and the screen
 tells guests and staff what the printer is really doing. Everything else (taking photos, filters, collages, gallery,
 QR codes, admin panel) is upstream Photobooth, unchanged.
@@ -22,8 +22,9 @@ queue is stopped, and re-enabling the queue can print a photo twice. The full pr
   web server. It sends each copy to CUPS, follows it through the printer's stages (feeding, yellow, magenta, cyan,
   laminate), gates new print requests while one runs, and after a printer error reconciles the held CUPS job with
   the staff's decision, so no photo is lost or duplicated, also across restarts.
-- **Guest print screen** (`assets/js/booth-print.js`): the real stage and copy count, and every printer error with
-  its own German text and a hint for staff.
+- **Guest print screen** (`assets/js/booth-print.js`): only what the guest needs — the real stage, the copy count,
+  a loading circle while it prints, a drawn check mark at "Fertig", and a short German text for every printer
+  error. Staff hints, raw printer messages and counter warnings are on the printer status page.
 - **Printer status page for staff** (`/printer/`, `assets/js/booth-printer.js`, admin login): the current copy,
   the printer's own status answers as evidence, the decisions "Foto ist da" / "Foto fehlt" / "Behoben – nochmal
   drucken", automatic resume on clean evidence, queue release, paper and ink counters, and the list of requests.
@@ -40,10 +41,15 @@ German is the only language of the booth's own texts.
 | 1 | Virtual test setup: simulated SELPHY, browser roles, CI | done |
 | 2 | Print stack, guest print screen, staff page, counters, print image | done (tested in simulation) |
 | 3 | Bench session on the real printer | done |
-| 4 | Install on the event laptop, acceptance on the real booth | next |
-| 5 | First event with the print stack | — |
+| 4 | Install on the event laptop, acceptance on the real booth | done — installed 2026-11-29, acceptance runs A-1 to A-4 until 2026-12-02 |
+| 5 | First event with the print stack | next |
 
-Until Phase 4, events run on upstream Photobooth with plain CUPS printing.
+The event laptop runs FSD v0.49. Of the FSD's 147 Must/Should requirements, 142 have passing tests (unit,
+integration, e2e and real-printer checks) and none fail. Still open, by the owner's decision not blocking the
+first event: the checks that need the event router and the photo hosting (booth Wi-Fi security, QR codes, no
+access from the internet), one CI set-up test, and the check mark's animation on the laptop, which looks more like
+a jump than a drawing (finding F-A4-2, after event 1). Details: the
+[acceptance record](docs/Method/project/acceptance.md) and the test plan.
 
 ## Documentation
 
@@ -54,6 +60,8 @@ The fork's documentation has three planes; [`docs/00-Overview.md`](docs/00-Overv
 | What must be true? | [`docs/Functionality/fsd.md`](docs/Functionality/fsd.md): requirements, state model, verification contracts, German texts (Appendices B, C) |
 | How is it built and tested? | [`docs/Method/`](docs/Method/): workflow, standards, [booth code](docs/Method/project/booth.md), [test infrastructure](docs/Method/project/test-infrastructure.md) |
 | How do I run it at an event? | [`docs/UserDocumentation/User-Manual.md`](docs/UserDocumentation/User-Manual.md) |
+| How do I keep the laptop up to date? | [`docs/UserDocumentation/Laptop-Updates.md`](docs/UserDocumentation/Laptop-Updates.md) (the print stack is pinned) |
+| What happened on the real booth? | [`docs/Method/project/acceptance.md`](docs/Method/project/acceptance.md): acceptance runs and findings |
 
 The rest of `docs/` is upstream's own documentation, left as upstream ships it.
 
@@ -65,7 +73,7 @@ The rest of `docs/` is upstream's own documentation, left as upstream ships it.
 - **Test plan:** [`testing/test-plan.yaml`](testing/test-plan.yaml), one entry per FSD contract, with status from
   real runs (`testing/tools/test_plan.py`).
 - **CI:** `.github/workflows/ci.yml` (lint, static analysis, unit tests) and `e2e.yml` (integration and e2e suites)
-  on every push to `booth`.
+  on every push to `booth` (and by hand on other branches).
 
 The test stack builds on the booth's deployment repository, `photobooth-setup` (private), at the commit pinned in
 `testing/setup-ref`; CI reads it with the `PHOTOBOOTH_SETUP_TOKEN` secret.
@@ -73,8 +81,10 @@ The test stack builds on the booth's deployment repository, `photobooth-setup` (
 ## Deployment
 
 Not through upstream's installer. `photobooth-setup` installs this fork: as a Docker stack for development (the
-print service runs next to the web server in the Photobooth container) and natively on the event laptop (CUPS and
-Gutenprint today; the print service's systemd unit and sudo lines come with Phase 4).
+print service runs next to the web server in the Photobooth container) and natively on the event laptop with
+`native/install-booth.sh` — the fork at a pinned commit, the print service as a systemd unit with its fixed sudo
+lines, the web server rules, and CUPS, cups-filters and Gutenprint at pinned versions (FSD NFR-13.5). The laptop's
+kiosk, touchscreen lock and data saver are also in `photobooth-setup`.
 
 ## Upstream Photobooth
 

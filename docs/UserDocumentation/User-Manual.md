@@ -4,11 +4,8 @@ How to set up and run the booth at an event. Human procedures, present-state. Th
 ([`../Functionality/fsd.md`](../Functionality/fsd.md)) says what the booth does; this manual says how you make it do
 it.
 
-**Status: the booth print stack is built but not installed on the event laptop yet.** The print screen, operator
-web UI and supply counters described in the FSD are built and tested in simulation (FSD Phases 1 and 2); the laptop
-install and acceptance on the real booth are FSD Phase 4. Until then events run on upstream Photobooth with plain
-CUPS printing, installed through `photobooth-setup`. Chapters marked *(not installed yet)* describe procedures that
-start to apply once the print stack is installed.
+**Status (2026-12-02): the booth print stack is installed on the event laptop** (FSD v0.49) and accepted on the
+real booth (acceptance runs A-1 to A-4); the first event with it is next.
 
 ## Contents
 
@@ -26,7 +23,7 @@ booth software and firmware.
 ## 1. What you need
 
 - Event laptop (Acer Switch 3) with the booth installed natively
-- Canon EOS 80D on USB
+- DSLR camera on USB
 - Canon SELPHY CP1300 on USB, with postcard-size paper tray and ink cassette, plus spare paper and cassettes
 - The booth router, providing the booth Wi-Fi
 - A staff phone with a current browser (no app needed) and the admin login
@@ -124,11 +121,18 @@ never decides this error by itself, even with **Automatisch fortsetzen** on, and
 
 ## 6. Recovery
 
-*(not installed yet)* Written when the print stack is deployed.
+| Problem | What to do |
+|---|---|
+| The print screen waits for staff | Open `/printer/` on the phone and decide (chapter 5). The booth never resends a photo on its own unless **Automatisch fortsetzen** is on and the printer's answers are clear. |
+| "Druckwarteschlange angehalten" with no photo waiting | **Warteschlange freigeben** on the printer page, then **Bestätigen**. Jobs still in the queue are deleted, so nothing old prints later. |
+| The printer page shows nothing or does not update | Over ssh: `systemctl status booth-printd`; if it is not running, `sudo systemctl restart booth-printd`. A copy that was printing waits for your decision afterwards. |
+| The touchscreen does not react on the booth page | Press the laptop's volume-up button: touch is on for 3 minutes. Over ssh: `sudo booth-touch hold 600` (10 minutes). Restart the kiosk with Ctrl+Alt+P (USB keyboard). |
+| An update broke the booth | Install the previous fork commit again: `cd ~/photobooth-setup && sudo BOOTH_REF=<commit> ./native/install-booth.sh`. The configuration before each install is in `/var/backups/photobooth-config/`. See [Laptop-Updates.md](Laptop-Updates.md). |
+| `install-booth.sh` stopped with "could not fetch" | Nothing changed, the booth still runs. Fix the network and run it again. |
 
 ## 7. After the event: what was printed
 
-*(not installed yet)* The booth logs every print in `data/booth-print/print.log` in the Photobooth folder, one JSON
+The booth logs every print in `data/booth-print/print.log` in the Photobooth folder, one JSON
 object per line, and keeps it across restarts. Count from that file alone:
 
 - **requested**: the `copies` of every line with `"event":"request"`
