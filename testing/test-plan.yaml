@@ -11,9 +11,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-b
   verifies:
@@ -24,9 +24,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-c
   verifies:
@@ -37,9 +37,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-d
   verifies:
@@ -50,9 +50,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-e
   verifies:
@@ -63,9 +63,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-f
   verifies:
@@ -76,9 +76,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-g
   verifies:
@@ -89,9 +89,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-h
   verifies:
@@ -102,9 +102,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-i
   verifies:
@@ -115,9 +115,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-j
   verifies:
@@ -128,9 +128,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-k
   verifies:
@@ -141,9 +141,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-l
   verifies:
@@ -154,9 +154,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-a
   verifies:
@@ -167,10 +167,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-5-b
   verifies:
   - FR-5.9
@@ -180,9 +180,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-c
   verifies:
@@ -193,10 +193,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-5-d
   verifies:
   - FR-5.19
@@ -206,10 +206,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-5-e
   verifies:
   - FR-5.3
@@ -219,10 +219,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-5-f
   verifies:
   - FR-5.4
@@ -232,10 +232,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-5-g
   verifies:
   - FR-5.6
@@ -245,10 +245,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-5-h
   verifies:
   - FR-5.5
@@ -258,10 +258,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-5-i
   verifies:
   - FR-5.11
@@ -271,9 +271,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-j
   verifies:
@@ -284,9 +284,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-k
   verifies:
@@ -297,9 +297,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-l
   verifies:
@@ -310,10 +310,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-5-m
   verifies:
   - FR-5.15
@@ -351,9 +351,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-p
   verifies:
@@ -364,9 +364,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-q
   verifies:
@@ -377,9 +377,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-a
   verifies:
@@ -390,9 +390,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-b
   verifies:
@@ -403,9 +403,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-c
   verifies:
@@ -416,9 +416,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-d
   verifies:
@@ -429,9 +429,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-e
   verifies:
@@ -442,9 +442,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-f
   verifies:
@@ -455,9 +455,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-g
   verifies:
@@ -468,9 +468,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-h
   verifies:
@@ -481,9 +481,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-i
   verifies:
@@ -494,9 +494,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-j
   verifies:
@@ -520,9 +520,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-l
   verifies:
@@ -533,9 +533,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-m
   verifies:
@@ -546,9 +546,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, v0.48 unplug subset (T-9-t/T-6-u, T-9-c, T-6-m, T-12b-ac)
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-n
   verifies:
@@ -559,10 +559,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-6-o
   verifies:
   - FR-6.15
@@ -572,10 +572,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-a
   verifies:
   - FR-7.1
@@ -585,9 +585,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-b
   verifies:
@@ -598,9 +598,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-c
   verifies:
@@ -611,9 +611,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-d
   verifies:
@@ -624,9 +624,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-e
   verifies:
@@ -637,9 +637,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-f
   verifies:
@@ -650,9 +650,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-g
   verifies:
@@ -663,9 +663,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-h
   verifies:
@@ -676,9 +676,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-i
   verifies:
@@ -689,9 +689,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-j
   verifies:
@@ -702,9 +702,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-k
   verifies:
@@ -715,10 +715,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-l
   verifies:
   - FR-7.5
@@ -728,10 +728,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-m
   verifies:
   - FR-7.6
@@ -755,10 +755,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-o
   verifies:
   - FR-7.10
@@ -768,10 +768,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-p
   verifies:
   - FR-7.2
@@ -781,9 +781,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-q
   verifies:
@@ -792,7 +792,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/wording.spec.ts
   scenario: null
-  status: planned
+  status: passing
+  last_run:
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-r
   verifies:
   - FR-7.9
@@ -802,10 +807,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-s
   verifies:
   - FR-7.12
@@ -815,9 +820,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-t
   verifies:
@@ -826,7 +831,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
+  last_run:
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-u
   verifies:
   - FR-7.13
@@ -834,7 +844,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
+  last_run:
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-8-a
   verifies:
   - FR-8.1
@@ -844,9 +859,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-b
   verifies:
@@ -857,9 +872,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-c
   verifies:
@@ -868,7 +883,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
+  last_run:
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-d
   verifies:
   - FR-8.3
@@ -878,9 +898,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-e
   verifies:
@@ -891,9 +911,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-f
   verifies:
@@ -904,9 +924,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-g
   verifies:
@@ -915,7 +935,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
+  last_run:
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-h
   verifies:
   - FR-8.13
@@ -925,9 +950,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-i
   verifies:
@@ -938,9 +963,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-j
   verifies:
@@ -951,10 +976,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-8-k
   verifies:
   - FR-8.5
@@ -964,9 +989,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-l
   verifies:
@@ -977,10 +1002,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-8-m
   verifies:
   - FR-8.7
@@ -990,9 +1015,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-n
   verifies:
@@ -1003,9 +1028,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-o
   verifies:
@@ -1016,9 +1041,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-p
   verifies:
@@ -1029,9 +1054,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-q
   verifies:
@@ -1042,10 +1067,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-8-r
   verifies:
   - FR-8.16
@@ -1055,9 +1080,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-s
   verifies:
@@ -1068,9 +1093,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-t
   verifies:
@@ -1081,9 +1106,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-a
   verifies:
@@ -1094,9 +1119,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-b
   verifies:
@@ -1107,9 +1132,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions ci run 46662059351
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
     evidence: python.xml
 - id: T-8b-c
   verifies:
@@ -1120,9 +1145,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-d
   verifies:
@@ -1133,9 +1158,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8b-e
   verifies:
@@ -1146,9 +1171,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions ci run 46662059351
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
     evidence: python.xml
 - id: T-9-a
   verifies:
@@ -1159,9 +1184,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-b
   verifies:
@@ -1172,9 +1197,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-c
   verifies:
@@ -1185,9 +1210,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, v0.48 unplug subset (T-9-t/T-6-u, T-9-c, T-6-m, T-12b-ac)
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-d
   verifies:
@@ -1198,10 +1223,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-9-e
   verifies:
   - FR-9.5
@@ -1211,9 +1236,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-f
   verifies:
@@ -1224,9 +1249,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-g
   verifies:
@@ -1237,9 +1262,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-h
   verifies:
@@ -1250,10 +1275,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-9-i
   verifies:
   - FR-9.11
@@ -1263,9 +1288,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-j
   verifies:
@@ -1276,9 +1301,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-k
   verifies:
@@ -1289,9 +1314,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-l
   verifies:
@@ -1302,10 +1327,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-9-m
   verifies:
   - FR-9.12
@@ -1315,10 +1340,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-9-n
   verifies:
   - FR-9.12
@@ -1328,10 +1353,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-9-o
   verifies:
   - FR-9.9
@@ -1341,10 +1366,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-9-p
   verifies:
   - FR-9.13
@@ -1354,10 +1379,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-12b-a
   verifies:
   - FR-12b.2
@@ -1367,9 +1392,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-b
   verifies:
@@ -1380,9 +1405,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-c
   verifies:
@@ -1393,9 +1418,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-d
   verifies:
@@ -1406,9 +1431,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-e
   verifies:
@@ -1419,9 +1444,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-f
   verifies:
@@ -1432,9 +1457,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-g
   verifies:
@@ -1445,9 +1470,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-h
   verifies:
@@ -1458,9 +1483,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-i
   verifies:
@@ -1471,9 +1496,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-j
   verifies:
@@ -1484,9 +1509,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-k
   verifies:
@@ -1497,9 +1522,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-l
   verifies:
@@ -1510,9 +1535,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-m
   verifies:
@@ -1523,9 +1548,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-n
   verifies:
@@ -1536,10 +1561,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-12b-o
   verifies:
   - FR-12b.18
@@ -1549,9 +1574,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-p
   verifies:
@@ -1562,9 +1587,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-q
   verifies:
@@ -1575,9 +1600,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-r
   verifies:
@@ -1588,9 +1613,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-s
   verifies:
@@ -1601,9 +1626,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-t
   verifies:
@@ -1614,9 +1639,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-u
   verifies:
@@ -1627,9 +1652,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-v
   verifies:
@@ -1640,9 +1665,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-w
   verifies:
@@ -1653,9 +1678,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-x
   verifies:
@@ -1666,9 +1691,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-y
   verifies:
@@ -1679,9 +1704,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-z
   verifies:
@@ -1692,9 +1717,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aa
   verifies:
@@ -1705,9 +1730,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ab
   verifies:
@@ -1718,9 +1743,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ac
   verifies:
@@ -1731,9 +1756,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, v0.48 unplug subset (T-9-t/T-6-u, T-9-c, T-6-m, T-12b-ac)
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ad
   verifies:
@@ -1744,9 +1769,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ae
   verifies:
@@ -1757,9 +1782,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-af
   verifies:
@@ -1770,10 +1795,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-12b-ag
   verifies:
   - FR-12b.1
@@ -1783,9 +1808,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ah
   verifies:
@@ -1809,9 +1834,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aj
   verifies:
@@ -1822,9 +1847,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ak
   verifies:
@@ -1835,9 +1860,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-al
   verifies:
@@ -1848,9 +1873,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-am
   verifies:
@@ -1861,9 +1886,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-an
   verifies:
@@ -1874,9 +1899,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ao
   verifies:
@@ -1887,9 +1912,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ap
   verifies:
@@ -1900,9 +1925,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-a
   verifies:
@@ -1913,9 +1938,9 @@ tests:
   scenario: normal
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-b
   verifies:
@@ -1952,9 +1977,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-e
   verifies:
@@ -1978,9 +2003,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-14-b
   verifies:
@@ -1991,9 +2016,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-15-a
   verifies:
@@ -2043,9 +2068,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-15-e
   verifies:
@@ -2083,9 +2108,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-s
   verifies: *id001
@@ -2109,9 +2134,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-u
   verifies: *id002
@@ -2136,9 +2161,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.5-a
   verifies:
@@ -2214,9 +2239,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ar
   verifies:
@@ -2227,9 +2252,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, v0.48 unplug subset (T-9-t/T-6-u, T-9-c, T-6-m, T-12b-ac)
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-as
   verifies:
@@ -2240,9 +2265,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-at
   verifies:
@@ -2253,9 +2278,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-au
   verifies:
@@ -2266,10 +2291,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-v
   verifies:
   - FR-7.6
@@ -2277,7 +2302,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
+  last_run:
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-6-p
   verifies:
   - FR-6.18
@@ -2287,9 +2317,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-q
   verifies:
@@ -2300,9 +2330,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-av
   verifies:
@@ -2313,9 +2343,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-q
   verifies:
@@ -2326,9 +2356,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aw
   verifies:
@@ -2339,9 +2369,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-f
   verifies:
@@ -2352,9 +2382,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-13-g
   verifies:
@@ -2378,9 +2408,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-w
   verifies:
@@ -2391,9 +2421,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-9-r
   verifies:
@@ -2404,10 +2434,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-15-g
   verifies:
   - NFR-15.7
@@ -2430,9 +2460,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-15-i
   verifies:
@@ -2456,10 +2486,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-x
   verifies:
   - FR-7.24
@@ -2469,9 +2499,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-s
   verifies:
@@ -2482,10 +2512,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-6-t
   verifies:
   - FR-6.15
@@ -2495,9 +2525,9 @@ tests:
   scenario: empty-tray-laptop-hangs
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: GitHub Actions e2e run 46662059284
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-u
   verifies:
@@ -2508,10 +2538,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-9-s
   verifies:
   - FR-9.16
@@ -2521,10 +2551,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, PHPUnit (v0.48)
-    evidence: phpunit-v048.xml
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-9-t
   verifies:
   - FR-9.16
@@ -2534,9 +2564,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: eb314134+v0.48
-    where: local VM, v0.48 unplug subset (T-9-t/T-6-u, T-9-c, T-6-m, T-12b-ac)
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-y
   verifies:
@@ -2545,12 +2575,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-z
   verifies:
   - FR-7.26
@@ -2558,12 +2588,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-aa
   verifies:
   - FR-7.27
@@ -2571,38 +2601,38 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-ab
   verifies:
   - FR-7.27
   contract: 'Query results for the held copy: none, hang, *printing*, hang, *Idle*, *printing*, *unreachable*, *printing*, error → printing now only after *printing* and after the hang that follows it'
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/QueryTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-ac
   verifies:
   - FR-7.28
   contract: Screen data for `SENT`, before `SENT`, `FEEDING`, `LAYER_1`, `LAYER_4`, `ERROR` (query printing / not), `AWAIT_OPERATOR`, "Fertig", "Kopie 1 von 2 fertig", `CANCELLED` → circle for the printing stages and "Foto wird gedruckt"; check mark only for "Fertig"; none otherwise; printer-page text and hint unchanged
   tier: unit
-  file: null
+  file: tests/Unit/Booth/Print/ScreenTextTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run ci 46926132523
+    evidence: phpunit.xml
 - id: T-7-ad
   verifies:
   - FR-7.28
@@ -2610,12 +2640,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-ae
   verifies:
   - FR-7.29
@@ -2623,9 +2653,9 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-02'
+    commit: 6412e78c
+    where: GitHub Actions run e2e 46926132664
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
