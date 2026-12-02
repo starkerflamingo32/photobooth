@@ -128,7 +128,9 @@ test('T-12b-d logged in · 24 h later (session file and cookie aged), open the p
         await expect(bp(operator, 'stage')).toHaveText('Kein Druckauftrag');
         expect((await operatorState(operator)).operator, 'still logged in').toBe(true);
 
-        // The method can tell: past upstream's 48 h the session is gone.
+        // The method can tell: past upstream's 48 h the session is gone. Leave the page first: its own
+        // poll would redirect to the login and abort the goto below (CI 74a198f9: ERR_ABORTED).
+        await operator.goto('about:blank');
         await boothPrint.ageSessions(49);
         await operator.goto('/printer/');
         await expect(operator).toHaveURL(/\/login\/?/);

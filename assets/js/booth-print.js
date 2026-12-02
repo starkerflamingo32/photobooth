@@ -54,7 +54,8 @@ const boothPrint = (function () {
 #booth-print-screen .bp-indicator { width: 9vh; height: 9vh; color: currentColor; }
 #booth-print-screen .bp-indicator svg { width: 100%; height: 100%; display: block; }
 #booth-print-screen .bp-spinner { animation: bp-turn 1s linear infinite; }
-#booth-print-screen .bp-check path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: bp-draw .6s ease-out forwards; }
+#booth-print-screen .bp-check path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+#booth-print-screen .bp-check.bp-go path { animation: bp-draw .6s ease-out forwards; }
 @keyframes bp-turn { to { transform: rotate(360deg); } }
 @keyframes bp-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { #booth-print-screen .bp-spinner { animation-duration: 3s; } }
@@ -109,6 +110,13 @@ const boothPrint = (function () {
             node.innerHTML = want ? INDICATOR[want] : '';
         }
         node.hidden = !want;
+        // FR-7.29: start the draw only after the hidden check has been painted (two frames), so a busy
+        // first frame on a slow laptop does not swallow the 0.6 s animation (acceptance A-4, F-A4-2).
+        const check = node.querySelector('.bp-check:not(.bp-go)');
+        if (check && !check.dataset.bpQueued) {
+            check.dataset.bpQueued = '1';
+            requestAnimationFrame(() => requestAnimationFrame(() => check.classList.add('bp-go')));
+        }
     }
 
     // FR-7.25, FR-7.26: one background; the guest sees only the text, the copy count and the indicator.

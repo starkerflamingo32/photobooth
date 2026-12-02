@@ -173,6 +173,10 @@ test('T-7-ae 2 copies: no check mark after copy 1; after the last copy a drawn c
         await boothPrint.waitFor((s) => s.request?.phase === 'finishing', 'last copy done', 60_000);
         await expect(printScreen(booth).locator('[data-bp="text"]')).toHaveText('Fertig – bitte Foto entnehmen', { timeout: T_UI });
         await expect.poll(() => indicator(booth), { timeout: T_UI }).toBe('check');
+        // The draw starts two frames after the check is shown (F-A4-2).
+        await expect
+            .poll(() => booth.evaluate(`getComputedStyle(document.querySelector('#booth-print-screen .bp-check path')).animationName`), { timeout: T_UI })
+            .toBe('bp-draw');
         const anim = (await booth.evaluate(`(() => {
             const p = document.querySelector('#booth-print-screen .bp-check path');
             const s = getComputedStyle(p);
