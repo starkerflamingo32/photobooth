@@ -463,3 +463,82 @@ touch states sampled once a second). Times UTC.
 - T-13-e (CI queue set up by photobooth-setup's script): later, non-blocking (owner).
 - Recorded as passing from this run: T-13-b (item 11), T-13-c (item 6a), T-5-s (prints 12, 13, 20, 21),
   T-13-g and T-15-c (`install-booth.sh --check`).
+
+## Run A-4 — 2026-12-02 (fork 8ee408c4, FSD v0.48, then 94e86117, FSD v0.49; photobooth-setup 0030ff6, then b2de5a8)
+
+Owner at the booth, ~16:30–17:20 local; I read `print.log` / `state.json` over ssh after each step. Times UTC.
+
+### Install of v0.48
+
+- `git pull && sudo ./native/install-booth.sh` (owner): no `FORCE` needed. `/var/www/html` at 8ee408c4, only local
+  change the known RemoteStorageService patch; booth-printd started 15:34:01, FAST_RETURN check ok, auto-resume
+  on; `config/my.config.inc.php` → 403, `/` → 200. Paper counter was 0 → owner set 2.
+
+### §17.4 item 5 repeated — USB cable pulled mid-print (print 22, request `153708-a11074`, job 155)
+
+| Time | Event |
+|---|---|
+| 15:37:11 | job 155 accepted; FEEDING 15:37:13, YELLOW 15:37:33, MAGENTA 15:37:45 |
+| 15:37:49 | cable pulled: CUPS `Failure to receive data from printer (libusb error -4: (12/12 from 0x82))` → `printer-error`, **ERROR "Drucker nicht verbunden"** on the booth at once (owner); booth disabled the queue (`queue-disabled`, reason `not-connected`) |
+| 15:37:52 → | query: *printer not found* (unreachable); auto-resume on, **no automatic decision** |
+| 15:38:54 | cable back; the SELPHY had finished the photo; owner "Foto ist da" → job 155 cancelled in CUPS, queue re-enabled, DONE, counter 2 → 1 |
+
+- **Pass** — F-A3-1 closed: right text, queue held, no automatic decision (FR-6.15 (c), FR-9.16), exactly one photo.
+
+### T-5-u — held photo lost by a power cycle (print 23, request `154104-96b1cf`, job 156)
+
+Torn ink sheet not provoked (R15); the same path provoked with an empty tray plus a power cycle (auto-resume on).
+
+| Time | Event |
+|---|---|
+| 15:41:21 | FEEDING → `Paper Feed (02)` → ERROR, queue held |
+| 15:41:40 | SELPHY switched off → query *printer not found* (unreachable) |
+| 15:42:28 | paper in, SELPHY on → query *Idle*, no printing seen → **automatic "Foto fehlt"** (source printer query, "Drucker meldet keinen Druck"); job kept, queue re-enabled |
+| 15:42:29–15:43:30 | job 156 printed again: FEEDING, YELLOW … LAMINATE, `job completed` → DONE |
+
+- **Pass**: exactly one photo (owner) — the power cycle cleared the job the printer held (R18), FR-6.15 (b) decided.
+- Observation (owner): at switch-off the SELPHY's display said *"one sheet worth of ink may be consumed"*; owner
+  pressed OK. The booth counts no ink panel for this copy (only FEEDING reached, A7). Whether the cassette really
+  lost a panel is open (B-Q4/A7): count the panels left in that cassette.
+
+### Install of v0.49 (fork 94e86117, setup b2de5a8)
+
+- First run failed at `git fetch` of the fork commit (`RPC failed; curl 56 … Connection reset by peer`): the
+  laptop's Wi-Fi to the FRITZ!Box was poor (33 % packet loss, 230–350 ms to github.com). **Finding F-A4-1:**
+  install-booth.sh stops booth-printd and resets the checkout *before* the fetch, so a failed download leaves the
+  booth unable to print (and the RemoteStorageService patch reverted) until a rerun succeeds. Proposal: fetch
+  first, then stop and check out. Not changed yet (owner decision).
+- Rerun (owner): passed. After the owner's reboot: `/var/www/html` at 94e86117 + the patch, booth-printd active,
+  FAST_RETURN ok, queue running.
+
+### Print 24 — ink cassette ran empty between copies (request `160831-60c5b1`, 2 copies, jobs 157/158)
+
+Owner had no empty cassette for §17.4 item 3 (06 left non-blocking); it happened for real here.
+
+| Time | Event |
+|---|---|
+| 16:08:37 | copy 1 (job 157) FEEDING |
+| 16:08:46 | `Ink Cassette Empty (06)` → ERROR "Farbkassette leer", queue held |
+| 16:09:45 | new cassette in: query *printing* — the printer printed the held photo **by itself** (no button) |
+| 16:10:16–16:10:58 | two query hangs (`libusb error -7`, R14), then *Idle* 16:10:58 → **automatic "Foto ist da"** (FR-6.15 (a)), job 157 cancelled, counter 2 → 1 |
+| 16:11:01–16:11:58 | copy 2 (job 158): every stage shown on the booth (owner), DONE, counter 0 |
+
+- **Pass**: two copies, two photos, no duplicate. Closes the 06 gap of item 3 and Appendix B's "to be checked"
+  for 06 (printer prints by itself after the swap).
+- Note (owner): the booth showed "Fertig" for copy 1 about 15 s after the photo was out. Cause: the second query
+  hang (~19 s) covered the moment the printer went Idle; *Idle* was only seen when that query ended. Expected
+  with R14 (hangs allowed, FR-6.15 (a)); no change.
+
+### v0.49 guest print screen (owner, prints 24 ff.)
+
+- Background, guest-only texts, spinner, "Foto wird gedruckt" stages: as expected (owner).
+- **Finding F-A4-2:** the drawn check mark on the final "Fertig" (FR-7.29) did not show as an animation — "seems
+  like the page loads too late" (owner). Possible load from packagekitd/fwupd on that boot (see below); owner
+  rebooted. Open — to analyse.
+
+### Laptop slow (owner)
+
+- Laptop felt slow. Snapshot: load ~0.9, 2.3 GB RAM free, no swap, eMMC disk; busiest processes packagekitd and
+  fwupd (D-Bus activated) although data saver was ON. Owner masked both for that boot
+  (`systemctl mask --runtime`); setup da8554e notes the gap in `toggle-datasaver-mode.sh`. After the reboot fwupd
+  ran again.
