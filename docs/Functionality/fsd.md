@@ -150,7 +150,7 @@ Dependencies point downward only. §10–§12 (unit interface, ESP32 sensor unit
 | Phase | Scope | Exit criteria | Depends on |
 |---|---|---|---|
 | **1 — Virtual test setup** | §17.1: simulated SELPHY backend that emits the backend's stage messages, can inject SELPHY errors and pending/stopped-queue states, and answers printer status queries; browser test setup (§17.1.1); workflows (§17.2). **Done** (2026-11-28): setup built; its own checks (T-17.1-*), the integration and the e2e suites pass in GitHub Actions (`e2e.yml`, run 46136823690); §17.5 run against upstream 49b09a94 and `76d76e36^` and against `booth` (§17.5.1) | Every unit, integration and e2e test in this FSD can be run without hardware, in GitHub Actions; §17.5 run against upstream | — |
-| **2 — Booth logic + operator web UI + supply counters** | §5, §6, §7, §8, §8b, §9, §12b against the virtual test setup. **Done** (2026-11-29): increments 1–5 and the leftovers built; integration 92/92, e2e 21/21, unit 90 + 6 pass locally (923b4f1b, 2319bb8e). §8c mail alerts (v0.50) added on branch `mail` | All unit and integration tests pass; exactly-once contracts (§5.4) pass in simulation, with decisions made on the web UI | Phase 1 |
+| **2 — Booth logic + operator web UI + supply counters** | §5, §6, §7, §8, §8b, §9, §12b against the virtual test setup. **Done** (2026-11-29): increments 1–5 and the leftovers built; integration 92/92, e2e 21/21, unit 90 + 6 pass locally (923b4f1b, 2319bb8e). §8c mail alerts (v0.50, approved v0.51) on branch `mail-alerts`: unit, integration and e2e pass in CI (2d732fb) | All unit and integration tests pass; exactly-once contracts (§5.4) pass in simulation, with decisions made on the web UI | Phase 1 |
 | **3 — Bench session** | Bench session B-1 (§17.3) on the real SELPHY; **done 2026-11-27**, ahead of Phase 1 (§17.3.2) `[user]` | B-1 run; B-Q1…B-Q5 answered (B-Q6 if seen); Appendix A filled | — (B-1 needed only the real printer and the bench scripts; it was run before Phase 1 `[user]`. Its results feed Phase 2 as fixtures and limits.) |
 | **4 — Acceptance** | Booth stack from branch `booth` installed on the event laptop through photobooth-setup's native install; §17.4 on the real booth | Acceptance list passes, including the bench-tier contracts (§17.4 items 10–13) | Phases 2, 3 |
 | **5 — First event** | Event observation E-1 (§17.6): printer query logged next to every operator decision | E-Q1 answered; auto-resume default confirmed or changed | Phase 4 |
@@ -202,7 +202,7 @@ R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP3
 
 ### 4.4 Open decisions
 
-Open (v0.50):
+Open (v0.51):
 
 - OD14 — Should the booth also send a mail when a problem it mailed about is over (printing again, count refilled)? Not built: the mail alerts of §8c only call the operator to the booth. `(assumed)` no, to be decided by the owner.
 
@@ -579,25 +579,25 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
-| FR-8c.1 | Must | When a copy enters `ERROR` (a CUPS printer error, §5.2), the booth shall queue one mail alert whose subject is the error's Appendix B guest text and whose body has the staff hint, the raw CUPS message, the photo, copy k of N, the time and both counts (Appendix C). `[user]` 2026-12-03 | proposed |
-| FR-8c.2 | Must | When a copy enters `AWAIT_OPERATOR` (stall, status unclear, booth restart), the booth shall queue one mail alert whose subject is that state's Appendix B text. `[user]` 2026-12-03 | proposed |
-| FR-8c.3 | Must | When a printer error stops the queue while no request is unfinished, the booth shall queue one mail alert for that stop. `[derived]` FR-6.18 (the stopped queue rejects every print until released) | proposed |
-| FR-8c.4 | Must | When the booth lowers *paper left* or *prints left* (FR-8.1, FR-8.15) from above {{LOW_THRESHOLD}} to a value from 1 to {{LOW_THRESHOLD}}, it shall queue one low alert for that count, worded as FR-8.2. `[user]` 2026-12-03 | proposed |
-| FR-8c.5 | Must | When the booth lowers a count to 0, it shall queue one empty alert for that count, worded as FR-8.4. `[user]` 2026-12-03 | proposed |
-| FR-8c.6 | Must | A count entered by the operator (FR-8.3, FR-8.11) shall queue no alert. `[derived]` (the operator just looked at the printer) | proposed |
-| FR-8c.7 | Must | A state that lasts shall queue no further alert: none while the same copy stays in `ERROR` or `AWAIT_OPERATOR`, none while the same stop of FR-8c.3 lasts, none while a count stays in the level it entered. `[derived]` (the booth polls about once a second) | proposed |
-| FR-8c.8 | Must | The booth shall send each alert by e-mail through the admin panel's SMTP settings (`mail.host`, `mail.port`, `mail.secure`, `mail.username`, `mail.password`), from and to the sender address `mail.fromAddress`. `[user]` 2026-12-03 | proposed |
-| FR-8c.9 | Must | Sending shall not delay printing: while a send attempt runs or hangs, CUPS events still reach the tracker within {{T_cups_poll}} and the print screen and the printer status page still change within {{T_ui}}. `[derived]` G0, G2 | proposed |
-| FR-8c.10 | Must | A send attempt that has not ended after {{T_mail_send}} shall be stopped and count as failed. `[derived]` (the booth router may be off or without signal, §17.4 item 6) | proposed |
-| FR-8c.11 | Must | After a failed attempt the same alert shall be tried again {{T_mail_retry}} later; alerts are sent in the order they were queued. `[derived]` | proposed |
-| FR-8c.12 | Must | An alert not sent within {{T_mail_keep}} of being queued shall be dropped. `[derived]` (an old alert no longer describes the booth) | proposed |
-| FR-8c.13 | Must | At most {{MAIL_OUTBOX_MAX}} alerts shall wait; queuing one more drops the oldest waiting alert. `[derived]` | proposed |
-| FR-8c.14 | Must | Waiting alerts shall survive a booth restart. `[derived]` | proposed |
-| FR-8c.15 | Must | Every queued, sent, failed and dropped alert, and every alert not queued because of FR-8c.16 or FR-8c.18, shall be logged (FR-14.1) with its kind and cause; failed and dropped ones as warnings. `[derived]` FR-14.1 | proposed |
-| FR-8c.16 | Must | The printer status page shall have a switch "E-Mail bei Druckerproblemen" on / off, on by default; while it is off, no alert is queued. `[user]` 2026-12-03 | proposed |
-| FR-8c.17 | Must | The switch setting shall survive a booth restart, and each change shall be logged with time and browser. `[derived]` as FR-12b.36, FR-12b.38 | proposed |
-| FR-8c.18 | Must | While `mail.host` or `mail.fromAddress` is empty, not valid, or upstream's example value (`smtp.example.com`, `photobooth@example.com`), no alert shall be queued and the printer status page shall show "E-Mail nicht eingerichtet" (Appendix C). `[derived]` | proposed |
-| FR-8c.19 | Should | The printer status page shall show the recipient address, the time of the last sent alert and, while alerts wait, their number, the time of the next attempt and the last error (Appendix C). `[derived]` | proposed |
+| FR-8c.1 | Must | When a copy enters `ERROR` (a CUPS printer error, §5.2), the booth shall queue one mail alert whose subject is the error's Appendix B guest text and whose body has the staff hint, the raw CUPS message, the photo, copy k of N, the time and both counts (Appendix C). `[user]` 2026-12-03 | approved |
+| FR-8c.2 | Must | When a copy enters `AWAIT_OPERATOR` (stall, status unclear, booth restart), the booth shall queue one mail alert whose subject is that state's Appendix B text. `[user]` 2026-12-03 | approved |
+| FR-8c.3 | Must | When a printer error stops the queue while no request is unfinished, the booth shall queue one mail alert for that stop. `[derived]` FR-6.18 (the stopped queue rejects every print until released) | approved |
+| FR-8c.4 | Must | When the booth lowers *paper left* or *prints left* (FR-8.1, FR-8.15) from above {{LOW_THRESHOLD}} to a value from 1 to {{LOW_THRESHOLD}}, it shall queue one low alert for that count, worded as FR-8.2. `[user]` 2026-12-03 | approved |
+| FR-8c.5 | Must | When the booth lowers a count to 0, it shall queue one empty alert for that count, worded as FR-8.4. `[user]` 2026-12-03 | approved |
+| FR-8c.6 | Must | A count entered by the operator (FR-8.3, FR-8.11) shall queue no alert. `[derived]` (the operator just looked at the printer) | approved |
+| FR-8c.7 | Must | A state that lasts shall queue no further alert: none while the same copy stays in `ERROR` or `AWAIT_OPERATOR`, none while the same stop of FR-8c.3 lasts, none while a count stays in the level it entered. `[derived]` (the booth polls about once a second) | approved |
+| FR-8c.8 | Must | The booth shall send each alert by e-mail through the admin panel's SMTP settings (`mail.host`, `mail.port`, `mail.secure`, `mail.username`, `mail.password`), from and to the sender address `mail.fromAddress`. `[user]` 2026-12-03 | approved |
+| FR-8c.9 | Must | Sending shall not delay printing: while a send attempt runs or hangs, CUPS events still reach the tracker within {{T_cups_poll}} and the print screen and the printer status page still change within {{T_ui}}. `[derived]` G0, G2 | approved |
+| FR-8c.10 | Must | A send attempt that has not ended after {{T_mail_send}} shall be stopped and count as failed. `[derived]` (the booth router may be off or without signal, §17.4 item 6) | approved |
+| FR-8c.11 | Must | After a failed attempt the same alert shall be tried again {{T_mail_retry}} later; alerts are sent in the order they were queued. `[derived]` | approved |
+| FR-8c.12 | Must | An alert not sent within {{T_mail_keep}} of being queued shall be dropped. `[derived]` (an old alert no longer describes the booth) | approved |
+| FR-8c.13 | Must | At most {{MAIL_OUTBOX_MAX}} alerts shall wait; queuing one more drops the oldest waiting alert. `[derived]` | approved |
+| FR-8c.14 | Must | Waiting alerts shall survive a booth restart. `[derived]` | approved |
+| FR-8c.15 | Must | Every queued, sent, failed and dropped alert, and every alert not queued because of FR-8c.16 or FR-8c.18, shall be logged (FR-14.1) with its kind and cause; failed and dropped ones as warnings. `[derived]` FR-14.1 | approved |
+| FR-8c.16 | Must | The printer status page shall have a switch "E-Mail bei Druckerproblemen" on / off, on by default; while it is off, no alert is queued. `[user]` 2026-12-03 | approved |
+| FR-8c.17 | Must | The switch setting shall survive a booth restart, and each change shall be logged with time and browser. `[derived]` as FR-12b.36, FR-12b.38 | approved |
+| FR-8c.18 | Must | While `mail.host` or `mail.fromAddress` is empty, not valid, or upstream's example value (`smtp.example.com`, `photobooth@example.com`), no alert shall be queued and the printer status page shall show "E-Mail nicht eingerichtet" (Appendix C). `[derived]` | approved |
+| FR-8c.19 | Should | The printer status page shall show the recipient address, the time of the last sent alert and, while alerts wait, their number, the time of the next attempt and the last error (Appendix C). `[derived]` | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1235,7 +1235,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.50
+fsd_version: 0.51
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1420,6 +1420,8 @@ change_history:
       retry, expiry, outbox limit and restart survival (FR-8c.9–8c.14), logged (FR-8c.15), switch and status on
       the printer page (FR-8c.16–8c.19); T_mail_send, T_mail_retry, T_mail_keep, MAIL_OUTBOX_MAX and the
       Appendix C mail texts proposed; OD14 (mail when the problem is over) open; §17.4 item 14
+  - 2026-12-03 v0.51: FR-8c.1–8c.19 approved [user]; T_mail_send, T_mail_retry, T_mail_keep,
+      MAIL_OUTBOX_MAX and the Appendix C mail texts still proposed; OD14 still open
 superseded_requirements:
   # v0.49
   - FR-7.6 v0.48 (raw CUPS message small on the print screen) — printer status page only

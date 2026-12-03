@@ -119,7 +119,7 @@ switch the printer on, then look at the printer. The SELPHY often finishes the p
 never decides this error by itself, even with **Automatisch fortsetzen** on, and holds the queue until you do:
 **Foto ist da** if a complete photo came out, **Foto fehlt** if not (the booth then prints it again).
 
-### Mail alerts (FSD §8c, v0.50, proposed; on branch `mail` until merged)
+### Mail alerts (FSD §8c, approved v0.51; on branch `mail-alerts` until merged)
 
 The booth can send a mail about printer problems to its own mail address, so staff hear about them away from the
 booth: a printer error, a copy waiting for a decision, the print queue stopped by a printer error, and paper or ink
