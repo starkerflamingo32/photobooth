@@ -652,6 +652,10 @@ final class PrintService
         $this->lastPoll = null;
         $this->note($now, 'test-reset');
         $this->poll($now);
+        // What lasts from before the reset (a queue the last test left
+        // stopped) is known, not new: no alert for it (FR-8c.7).
+        $this->alerts->observe($this->state($now), $now);
+        $this->saveOutbox();
         return ['ok' => true];
     }
 

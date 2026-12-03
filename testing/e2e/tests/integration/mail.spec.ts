@@ -234,7 +234,8 @@ test('T-8c-s switch off · restart booth-printd → still off; the change logged
     const s = await boothPrint.restart();
     expect(s.mail?.on).toBe(false);
     const [change] = (await boothPrint.log()).filter((e) => e.event === 'mail-alerts');
-    expect([change.on, change.browser]).toEqual([false, 'test-setup']);
+    expect(change.on).toBe(false);
+    expect(String(change.browser)).toMatch(/^test-setup /);
     expect(typeof change.time).toBe('string');
     await openPrinterPage(operator);
     await expect(operator.locator('[data-bp="mail-alerts"]')).toHaveText('E-Mail bei Druckerproblemen: aus');

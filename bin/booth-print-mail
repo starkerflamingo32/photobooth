@@ -49,9 +49,10 @@ try {
     $mail->SMTPAuth = $username !== '';
     $mail->Username = $username;
     $mail->Password = (string) ($mailConfig['password'] ?? '');
-    // Below T_mail_send, so PHPMailer reports its own timeout first.
-    $mail->Timeout = 20;
-    $mail->getSMTPInstance()->Timelimit = 20;
+    // booth-printd stops the attempt after T_mail_send (FR-8c.10); this
+    // longer limit only ends an attempt whose booth-printd is gone.
+    $mail->Timeout = 120;
+    $mail->getSMTPInstance()->Timelimit = 120;
     $mail->CharSet = PHPMailer::CHARSET_UTF8;
     $ca = getenv('BOOTH_PRINT_MAIL_CAFILE');
     if (is_string($ca) && $ca !== '') {
