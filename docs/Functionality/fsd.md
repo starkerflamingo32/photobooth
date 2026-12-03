@@ -202,11 +202,9 @@ R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP3
 
 ### 4.4 Open decisions
 
-Open (v0.52):
+None open (v0.53). Decided and removed decisions, for traceability:
 
-- OD14 — Should the booth also send a mail when a problem it mailed about is over (printing again, count refilled)? Not built: the mail alerts of §8c only call the operator to the booth. `(assumed)` no, to be decided by the owner.
-
-Decided and removed decisions, for traceability:
+Decided in v0.53: OD14 — no mail when a problem the booth mailed about is over (printing again, queue released, count refilled); the mail alerts of §8c only call the operator to the booth, and a waiting alert about it is dropped (FR-8c.20). `[user]` 2026-12-03
 
 Decided in v0.29: R18 mitigation — power cycle before a manual "Foto fehlt" unless the printer is *Idle* without an error (FR-12b.22). `[user]`
 
@@ -1222,10 +1220,10 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Counter entry (FR-8.3, FR-8.11) v0.43, approved 2026-11-28 | Papier nachgefüllt · Farbkassette gewechselt · Blatt im Papierfach · Drucke auf der Farbkassette · Speichern · Abbrechen |
 | "Blatt verbraucht?" detail line (FR-8.10) v0.43, approved 2026-11-28 | Kopie k von N, Foto fehlt um hh:mm:ss |
 | Counter warnings, singular (FR-8.2) v0.43, approved 2026-11-28 | Farbkassette fast leer – noch 1 Druck *(instead of "1 Drucke")* |
-| Mail switch (FR-8c.16) v0.50, proposed | E-Mail bei Druckerproblemen: an / aus |
-| Mail status (FR-8c.18, FR-8c.19) v0.50, proposed | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
+| Mail switch (FR-8c.16) v0.50, approved 2026-12-03 | E-Mail bei Druckerproblemen: an / aus |
+| Mail status (FR-8c.18, FR-8c.19) v0.50, approved 2026-12-03 | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
 
-**Mail alerts (§8c)** v0.50, proposed. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, proposed) starts with the line: Gesendet verspätet um hh:mm:ss
+**Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
 | Alert | Subject text | Body |
 |---|---|---|
@@ -1240,7 +1238,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.52
+fsd_version: 0.53
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1430,6 +1428,8 @@ change_history:
   - 2026-12-03 v0.52: only current mails [user]: T_mail_send 20 s, T_mail_retry 30 s, T_mail_keep 15 min,
       MAIL_OUTBOX_MAX 10 approved [user]; FR-8c.20 (drop a waiting alert once its problem is over) and
       FR-8c.21 ("Gesendet verspätet um" line) proposed
+  - 2026-12-03 v0.53: Appendix C mail and printer page texts approved [user]; OD14 decided [user]: no mail
+      when a mailed problem is over
 superseded_requirements:
   # v0.49
   - FR-7.6 v0.48 (raw CUPS message small on the print screen) — printer status page only
@@ -1496,7 +1496,7 @@ superseded_requirements:
   - FR-10.3 v0.1, FR-10.4 (CUPS-only fallback stages) — replaced by OD1
   - NFR-12.2 (some mechanism re-enables the queue) — booth reconciliation (FR-6.4, FR-6.11)
   - FR-13.x → FR-14.x (renumbered with the new §12)
-open_decisions: OD14 (mail when a mailed problem is over, §4.4)
+open_decisions: none open
 related_test_baseline: P-1 2026-11-26 (pre-bench, §17.3.1); B-1 2026-11-27 (jobs 125–129, §17.3.2); V-2 2026-11-28 (§17.5 on 49b09a94, 76d76e36^ and booth in GitHub Actions, runs 46137659133 and 46139977667, §17.5.1); E-1 not run
 ```
 
