@@ -202,7 +202,7 @@ R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP3
 
 ### 4.4 Open decisions
 
-Open (v0.51):
+Open (v0.52):
 
 - OD14 — Should the booth also send a mail when a problem it mailed about is over (printing again, count refilled)? Not built: the mail alerts of §8c only call the operator to the booth. `(assumed)` no, to be decided by the owner.
 
@@ -598,6 +598,8 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.17 | Must | The switch setting shall survive a booth restart, and each change shall be logged with time and browser. `[derived]` as FR-12b.36, FR-12b.38 | approved |
 | FR-8c.18 | Must | While `mail.host` or `mail.fromAddress` is empty, not valid, or upstream's example value (`smtp.example.com`, `photobooth@example.com`), no alert shall be queued and the printer status page shall show "E-Mail nicht eingerichtet" (Appendix C). `[derived]` | approved |
 | FR-8c.19 | Should | The printer status page shall show the recipient address, the time of the last sent alert and, while alerts wait, their number, the time of the next attempt and the last error (Appendix C). `[derived]` | approved |
+| FR-8c.20 | Must | An alert waiting to be sent shall be dropped as soon as its problem is over: the copy left `ERROR` / `AWAIT_OPERATOR`, the queue stop of FR-8c.3 ended, or the count left the level it entered (refilled, or lowered into the next level, which queues its own alert). An attempt already running is not stopped. The drop is logged with cause `resolved`, not as a warning (an exception to FR-8c.15). `[user]` 2026-12-03 ("only current mails") | proposed |
+| FR-8c.21 | Should | An alert sent more than 60 s after it was queued shall start its body with "Gesendet verspätet um hh:mm:ss" (Appendix C). `[derived]` from FR-8c.20 (the operator sees that a mail is late) | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -622,6 +624,9 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.17 | Switch off · restart booth-printd | still off; the change logged with time and browser | back on; change not logged | integration |
 | FR-8c.18 | `mail.host` = `smtp.example.com` · printer error | page shows "E-Mail nicht eingerichtet …", no mail, `mail-skipped` (not set up) | a send attempt | e2e |
 | FR-8c.19 | Server refusing, one alert waiting | page shows the address, "Nicht gesendet: 1 – neuer Versuch hh:mm:ss" and the error; after the server accepts, "Zuletzt gesendet: hh:mm:ss" | stale count; no error shown | e2e |
+| FR-8c.20 | Server refusing, low alert waiting · operator enters a full count; server accepts | alert dropped (`resolved`, no warning), never sent | the alert sent after the refill; warning | integration |
+| FR-8c.20 | Alerts for a copy error, a queue stop and a low count · copy decided, queue released, count refilled or lowered to 0, one attempt running | each dropped; the running attempt kept; refs kept across a restart | stale alert sent; running attempt cut | unit |
+| FR-8c.21 | Alert sent at once; alert sent after 62 s | no late line; first line "Gesendet verspätet um hh:mm:ss" | late line on a prompt mail; none on a late one | unit |
 
 ---
 
@@ -1128,10 +1133,10 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_resume` | max delay from operator confirmation to queue enabled (incl. stopping a running printer query) | **5 s** `[user]` |
 | `T_busy_notice` | how long the busy notice stays on screen (FR-6.17) | **3 s** `[user]` (v0.36) |
 | `LOW_THRESHOLD` | supply count at which the low warning starts (not a timing value; FR-8.2) | **3** `[user]` |
-| `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10) | **30 s** (proposed) |
-| `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **60 s** (proposed) |
-| `T_mail_keep` | how long a mail alert may wait unsent before it is dropped (FR-8c.12) | **2 h** (proposed) |
-| `MAIL_OUTBOX_MAX` | most mail alerts waiting at once (not a timing value; FR-8c.13) | **20** (proposed) |
+| `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10) | **20 s** `[user]` approved 2026-12-03 (v0.50 proposal 30 s) |
+| `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **30 s** `[user]` approved 2026-12-03 (v0.50 proposal 60 s) |
+| `T_mail_keep` | how long a mail alert may wait unsent before it is dropped (FR-8c.12) | **15 min** `[user]` approved 2026-12-03 (v0.50 proposal 2 h; a backstop since FR-8c.20) |
+| `MAIL_OUTBOX_MAX` | most mail alerts waiting at once (not a timing value; FR-8c.13) | **10** `[user]` approved 2026-12-03 (v0.50 proposal 20) |
 | `T_cups_completed` | send → CUPS *completed*: ~17 s observed with fast return on `[code]`; with `FAST_RETURN=0` | observation, not a limit: **56.6–57.1 s** with `FAST_RETURN=0` (B-1, 3 prints; 1.2–1.3 s after the eject); fast return on: 10.4 s (P-1) |
 
 Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (replaced by the layer-message limits above), `T_rear_block`, `T_eject_settle`, `T_debounce`, `F_raw`, `T_fault`, `T_output_wait`, `T_confirm`, `T_alive`.
@@ -1220,7 +1225,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Mail switch (FR-8c.16) v0.50, proposed | E-Mail bei Druckerproblemen: an / aus |
 | Mail status (FR-8c.18, FR-8c.19) v0.50, proposed | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
 
-**Mail alerts (§8c)** v0.50, proposed. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists.
+**Mail alerts (§8c)** v0.50, proposed. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, proposed) starts with the line: Gesendet verspätet um hh:mm:ss
 
 | Alert | Subject text | Body |
 |---|---|---|
@@ -1235,7 +1240,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.51
+fsd_version: 0.52
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1422,6 +1427,9 @@ change_history:
       Appendix C mail texts proposed; OD14 (mail when the problem is over) open; §17.4 item 14
   - 2026-12-03 v0.51: FR-8c.1–8c.19 approved [user]; T_mail_send, T_mail_retry, T_mail_keep,
       MAIL_OUTBOX_MAX and the Appendix C mail texts still proposed; OD14 still open
+  - 2026-12-03 v0.52: only current mails [user]: T_mail_send 20 s, T_mail_retry 30 s, T_mail_keep 15 min,
+      MAIL_OUTBOX_MAX 10 approved [user]; FR-8c.20 (drop a waiting alert once its problem is over) and
+      FR-8c.21 ("Gesendet verspätet um" line) proposed
 superseded_requirements:
   # v0.49
   - FR-7.6 v0.48 (raw CUPS message small on the print screen) — printer status page only

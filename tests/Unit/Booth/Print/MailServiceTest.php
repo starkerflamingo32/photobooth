@@ -101,30 +101,72 @@ final class MailServiceTest extends TestCase
     {
         $s = $this->service(30.0);
         $t = 1000.0;
-        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 4], $t);
-        $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], $t);
         $this->mail->result = null; // hangs
-        // Paper error, then "Foto ist da" → DONE → paper 3 (low): two alerts.
-        $t = $this->steps($s, 2, $t);
-        $this->cups->stop('Printer error: No Ink (07)');
-        $t = $this->steps($s, 2, $t);
-        $id = $s->state($t)['request']['id'];
-        $s->handle(['op' => 'decide', 'decision' => 'foto-da', 'request' => $id, 'copy' => 1], $t);
-        $this->assertSame(['printer-error', 'low'], array_column($this->log('mail-queued'), 'kind'));
-        $t = $this->steps($s, 31, $t);
+        // Another program's job stops the queue with a printer error: one alert, the stop lasts.
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 32, $t);
         $failed = $this->log('mail-failed');
         $this->assertCount(1, $failed);
         $this->assertSame('warning', $failed[0]['level'] ?? null);
         $this->assertStringContainsString('no answer after 30 s', (string) ($failed[0]['error'] ?? ''));
         $this->assertSame(1, $this->mail->stops);
-        $this->assertSame(2, $s->state($t)['mail']['waiting'], 'both still waiting');
-        // Nothing is tried before T_mail_retry, not even the second alert (queue order).
+        $this->assertSame(1, $s->state($t)['mail']['waiting'], 'still waiting');
+        // Not tried again before T_mail_retry.
         $this->mail->result = ['ok' => true, 'error' => ''];
         $t = $this->steps($s, 58, $t);
         $this->assertCount(1, $this->mail->started);
         $t = $this->steps($s, 4, $t);
-        $this->assertSame(['Photobooth: Farbkassette fehlt', 'Photobooth: Farbkassette fehlt', 'Photobooth: Papier fast leer – noch 3 Blatt'], array_column($this->mail->started, 'subject'));
-        $this->assertCount(2, $this->log('mail-sent'));
+        $this->assertCount(2, $this->mail->started);
+        $this->assertCount(1, $this->log('mail-sent'));
+        $this->assertSame(0, $s->state($t)['mail']['waiting']);
+    }
+
+    /**
+     * T-8c-w, FR-8c.20: an alert whose problem is over is dropped, not sent: the
+     * copy decided while its error alert hangs, then fails; the low alert is
+     * still current and goes out. Logged as dropped (resolved), no warning.
+     */
+    public function testResolvedAlertDropped(): void
+    {
+        $s = $this->service(30.0);
+        $t = 1000.0;
+        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 4], $t);
+        $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], $t);
+        $this->mail->result = null; // hangs
+        $t = $this->steps($s, 2, $t);
+        $this->cups->stop('Printer error: No Ink (07)');
+        $t = $this->steps($s, 2, $t);
+        $id = $s->state($t)['request']['id'];
+        // "Foto ist da" → DONE → paper 3 (low): the error alert's problem is over.
+        $s->handle(['op' => 'decide', 'decision' => 'foto-da', 'request' => $id, 'copy' => 1], $t);
+        $this->assertSame(['printer-error', 'low'], array_column($this->log('mail-queued'), 'kind'));
+        $this->assertSame([], $this->log('mail-dropped'), 'the alert being sent is not dropped');
+        $t = $this->steps($s, 31, $t);
+        $this->assertCount(1, $this->log('mail-failed'));
+        $this->mail->result = ['ok' => true, 'error' => ''];
+        $t = $this->steps($s, 3, $t);
+        $dropped = $this->log('mail-dropped');
+        $this->assertSame([['printer-error', 'resolved']], array_map(fn ($d) => [$d['kind'] ?? null, $d['reason'] ?? null], $dropped));
+        $this->assertArrayNotHasKey('level', $dropped[0], 'not a warning');
+        $this->assertSame(['Photobooth: Farbkassette fehlt', 'Photobooth: Papier fast leer – noch 3 Blatt'], array_column($this->mail->started, 'subject'));
+        $this->assertCount(1, $this->log('mail-sent'));
+        $this->assertSame(0, $s->state($t)['mail']['waiting']);
+    }
+
+    /** T-8c-x, FR-8c.21: an alert sent more than 60 s after it was queued starts with "Gesendet verspätet um hh:mm:ss". */
+    public function testLateLine(): void
+    {
+        $s = $this->service(30.0);
+        $t = 1000.0;
+        $this->mail->result = ['ok' => false, 'error' => '421 down'];
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 2, $t);
+        $this->assertStringStartsWith('Papierkassette fehlt', $this->mail->started[0]['body'], 'sent at once: no late line');
+        $this->mail->result = ['ok' => true, 'error' => ''];
+        $t = $this->steps($s, 62, $t);
+        $this->assertCount(2, $this->mail->started);
+        $body = $this->mail->started[1]['body'];
+        $this->assertMatchesRegularExpression('/^Gesendet verspätet um \d\d:\d\d:\d\d\nPapierkassette fehlt/u', $body);
     }
 
     /** FR-8c.16, FR-8c.17, FR-8c.18: switch off or mail not set up → nothing queued, skipped with the cause. */

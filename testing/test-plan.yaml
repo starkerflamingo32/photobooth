@@ -2932,3 +2932,42 @@ tests:
     commit: null
     where: null
     evidence: null
+- id: T-8c-v
+  verifies:
+  - FR-8c.20
+  contract: Server refusing, low alert waiting · operator enters a full count; server accepts → alert dropped (`resolved`, no warning), never sent
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-w
+  verifies:
+  - FR-8c.20
+  contract: Alerts for a copy error, a queue stop and a low count · copy decided, queue released, count refilled or lowered to 0, one attempt running → each dropped; the running attempt kept; refs kept across a restart
+  tier: unit
+  file: tests/Unit/Booth/Print/MailAlertsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-03'
+    commit: c859407+mail-alerts (uncommitted)
+    where: local php:8.4-cli docker
+    evidence: phpunit tests/Unit/Booth (118 tests)
+- id: T-8c-x
+  verifies:
+  - FR-8c.21
+  contract: Alert sent at once; alert sent after 62 s → no late line; first line "Gesendet verspätet um hh:mm:ss"
+  tier: unit
+  file: tests/Unit/Booth/Print/MailAlertsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-03'
+    commit: c859407+mail-alerts (uncommitted)
+    where: local php:8.4-cli docker
+    evidence: phpunit tests/Unit/Booth (118 tests)

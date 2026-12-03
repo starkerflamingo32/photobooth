@@ -6,13 +6,13 @@ import { sim } from '../../lib/sim';
 import { boothPrint, type BoothState, type LogEntry } from '../../lib/booth-print';
 import { openBooth, printFromResult, recordPrintScreen, resultPhoto, takePhoto } from '../../lib/booth';
 import { openPrinterPage, setMailAlerts, setSupplies } from '../../lib/printer-page';
-import { MAIL_FROM, mailKeep, mailReady, mailSink } from '../../lib/mail';
+import { MAIL_FROM, mailKeep, mailReady, mailSend, mailSink } from '../../lib/mail';
 
 const copyOf = (s: BoothState) => s.request?.copies.at(-1) ?? null;
 const finished = (s: BoothState) => s.request?.phase === 'finishing' || s.request?.phase === 'finished';
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-/** {{T_mail_retry}} in the test stack: 60 s × SIM_TIME_SCALE, at least 2 s (Timing::scaled). */
-const T_MAIL_RETRY = Math.max(2, 60 * Number(process.env.SIM_TIME_SCALE ?? '0.1'));
+/** {{T_mail_retry}} in the test stack: 30 s × SIM_TIME_SCALE, at least 2 s (Timing::scaled). */
+const T_MAIL_RETRY = Math.max(2, 30 * Number(process.env.SIM_TIME_SCALE ?? '0.1'));
 
 async function print(booth: Page): Promise<string> {
     await openBooth(booth);
@@ -115,17 +115,17 @@ test('T-8c-g paper 1 · one print reaches DONE → one mail "Papier laut Zähler
     expect((await mailSink.messages()).map((x) => x.subject)).toEqual(['Photobooth: Papier laut Zähler leer – bitte nachfüllen']);
 });
 
-test('T-8c-k, T-8c-l mail server never answers · a print runs every stage on time; the attempt is stopped after T_mail_send (FR-8c.9, FR-8c.10)', async ({ booth, operator, admin }) => {
-    test.setTimeout(180_000);
+test('T-8c-k mail server never answers · a print runs every stage on time while the attempt hangs (FR-8c.9)', async ({ booth, operator, admin }) => {
+    test.setTimeout(120_000);
     await mailReady(admin);
-    // Real-time booth limits: T_mail_send 30 s, long enough to hold a whole simulated print.
-    await boothPrint.timeScale(1);
+    // Hold one attempt through a whole print: T_mail_send 60 s for this test.
+    await mailSend(60);
     await mailSink.mode('hang');
     await sim.scenario('normal');
     await setSupplies(operator, 4, 10);
     await print(booth);
     await boothPrint.waitFor((s) => copyOf(s)?.stage === 'DONE', 'first print DONE');
-    const queued = (await waitLog('mail-queued', 1, 'low alert'))[0];
+    await waitLog('mail-queued', 1, 'low alert');
     await boothPrint.waitFor((s) => s.mail?.sending === true, 'send attempt running');
 
     // The second print while the attempt hangs.
@@ -143,13 +143,22 @@ test('T-8c-k, T-8c-l mail server never answers · a print runs every stage on ti
     for (const t of ['Druck gestartet – Gelb wird gedruckt (1/4)', 'Magenta wird gedruckt (2/4)', 'Cyan wird gedruckt (3/4)', 'Schutzschicht wird aufgetragen (4/4)', 'Fertig – bitte Foto entnehmen']) {
         expect(texts, 'every stage shown').toContain(t);
     }
+});
 
-    // FR-8c.10: stopped after T_mail_send (30 s) ± 2 s, logged as failed.
-    const [failed] = await waitLog('mail-failed', 1, 'attempt stopped', 45_000);
+test('T-8c-l mail server never answers · the attempt is stopped after T_mail_send (20 s), logged as failed (FR-8c.10)', async ({ admin }) => {
+    test.setTimeout(90_000);
+    await mailReady(admin);
+    // Real-time booth limits: T_mail_send 20 s.
+    await boothPrint.timeScale(1);
+    await mailSink.mode('hang');
+    await sim.scenario('empty-tray');
+    await sim.lp();
+    const queued = (await waitLog('mail-queued', 1, 'queue stop alert'))[0];
+    const [failed] = await waitLog('mail-failed', 1, 'attempt stopped', 40_000);
     const took = failed.t - queued.t;
-    expect(took).toBeGreaterThanOrEqual(30);
-    expect(took).toBeLessThanOrEqual(32);
-    expect(String(failed.error)).toContain('no answer after 30 s');
+    expect(took).toBeGreaterThanOrEqual(20);
+    expect(took).toBeLessThanOrEqual(22);
+    expect(String(failed.error)).toContain('no answer after 20 s');
     expect(failed.level).toBe('warning');
 });
 
@@ -185,6 +194,23 @@ test('T-8c-p one alert waiting (server refusing) · restart booth-printd, server
     await mailSink.waitFor(1, 'sent after the restart', 30_000);
     await sleep(2_000);
     expect((await mailSink.messages()).map((m) => m.subject)).toEqual(['Photobooth: Papier fast leer – noch 3 Blatt']);
+});
+
+test('T-8c-v alert waiting (server refusing) · operator refills the paper → dropped as resolved, not sent when the server accepts (FR-8c.20)', async ({ booth, operator, admin }) => {
+    await mailReady(admin);
+    await mailSink.mode('refuse');
+    await sim.scenario('normal');
+    await setSupplies(operator, 4, 10);
+    await print(booth);
+    await boothPrint.waitFor(finished, 'print finished');
+    await waitLog('mail-failed', 1, 'low alert refused');
+    await setSupplies(operator, 18, 10);
+    const [dropped] = await waitLog('mail-dropped', 1, 'resolved');
+    expect([dropped.kind, dropped.reason, dropped.level]).toEqual(['low', 'resolved', undefined]);
+    expect((await boothPrint.state()).mail?.waiting).toBe(0);
+    await mailSink.mode('ok');
+    await sleep((T_MAIL_RETRY + 2) * 1000);
+    expect(await mailSink.messages()).toEqual([]);
 });
 
 test('T-8c-q queued, failed, dropped, sent and skipped alerts are logged with kind and cause; failed and dropped as warnings (FR-8c.15)', async ({ booth, operator, admin }) => {

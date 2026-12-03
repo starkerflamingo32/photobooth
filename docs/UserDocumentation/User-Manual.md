@@ -141,9 +141,10 @@ counter (*Papier fast leer – noch 3 Blatt*, *Papier laut Zähler leer – bitt
 count, not from the printer, and ask you to enter the new count after refilling; a mail about a printer error quotes
 the printer's message. Decide on the printer page, not in the mail.
 
-**What it does not do**: one mail per problem, none while it lasts and none when it is over. Without internet the
-alerts wait and are tried again every minute; an alert older than 2 hours is dropped, at most 20 wait. Mail never
-holds up a print. Every mail is logged in `print.log` (`mail-queued`, `mail-sent`, `mail-failed`, `mail-dropped`,
+**Only current mails**: one mail per problem, none while it lasts and none when it is over. Without internet the
+alerts wait and are tried again every 30 seconds. A waiting alert is dropped as soon as its problem is over (the copy
+decided, the queue released, the count refilled), after 15 minutes at the latest; at most 10 wait. A mail that goes
+out more than a minute late starts with **Gesendet verspätet um hh:mm:ss**. Mail never holds up a print. Every mail is logged in `print.log` (`mail-queued`, `mail-sent`, `mail-failed`, `mail-dropped`,
 `mail-skipped`).
 
 ## 6. Recovery
@@ -155,7 +156,7 @@ holds up a print. Every mail is logged in `print.log` (`mail-queued`, `mail-sent
 | The printer page shows nothing or does not update | Over ssh: `systemctl status booth-printd`; if it is not running, `sudo systemctl restart booth-printd`. A copy that was printing waits for your decision afterwards. |
 | The touchscreen does not react on the booth page | Press the laptop's volume-up button: touch is on for 3 minutes. Over ssh: `sudo booth-touch hold 600` (10 minutes). Restart the kiosk with Ctrl+Alt+P (USB keyboard). |
 | An update broke the booth | Install the previous fork commit again: `cd ~/photobooth-setup && sudo BOOTH_REF=<commit> ./native/install-booth.sh`. The configuration before each install is in `/var/backups/photobooth-config/`. See [Laptop-Updates.md](Laptop-Updates.md). |
-| No alert mails arrive | Printer page: is **E-Mail bei Druckerproblemen** on, does it show **E-Mail an …**? **Fehler: …** shows the mail server's answer; fix the settings in the admin panel → **E-Mail**. Alerts older than 2 hours are dropped. |
+| No alert mails arrive | Printer page: is **E-Mail bei Druckerproblemen** on, does it show **E-Mail an …**? **Fehler: …** shows the mail server's answer; fix the settings in the admin panel → **E-Mail**. Alerts are dropped once the problem is over, or after 15 minutes. |
 | `install-booth.sh` stopped with "could not fetch" | Nothing changed, the booth still runs. Fix the network and run it again. |
 
 ## 7. After the event: what was printed

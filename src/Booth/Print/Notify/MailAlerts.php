@@ -15,7 +15,9 @@ use Photobooth\Booth\Print\Web\ScreenText;
  * (Appendix C). Pure: booth-printd's state in, alerts out; it remembers only
  * what it alerted last, so a state that lasts queues nothing more (FR-8c.7).
  *
- * An alert is ['kind' => …, 'subject' => …, 'body' => …, 't' => …].
+ * An alert is ['kind' => …, 'subject' => …, 'body' => …, 't' => …, 'ref' => …];
+ * `ref` names the problem it is about, so a waiting alert can be dropped once
+ * that problem is over (FR-8c.20, current()).
  */
 final class MailAlerts
 {
@@ -26,6 +28,8 @@ final class MailAlerts
     public const KIND_EMPTY = 'empty';
 
     public const SUBJECT_PREFIX = 'Photobooth: ';
+    /** FR-8c.21: an alert sent later than this after it was queued says so. */
+    public const LATE = 60.0;
     private const DECIDE = 'Entscheiden auf der Druckerseite (Menü → Drucker).';
     private const REFILL = 'Nach dem Nachfüllen die Anzahl auf der Druckerseite eingeben.';
     private const RELEASE = 'Kein Druckauftrag betroffen. Drucker prüfen, dann auf der Druckerseite „Warteschlange freigeben“.';
@@ -59,24 +63,21 @@ final class MailAlerts
      * Alerts for the copy and queue in booth-printd's state (FR-8c.1, 8c.2, 8c.3, 8c.7).
      *
      * @param array<string, mixed> $state PrintService::state()
-     * @return list<array{kind: string, subject: string, body: string, t: float}>
+     * @return list<array{kind: string, subject: string, body: string, t: float, ref: string}>
      */
     public function observe(array $state, float $now): array
     {
         $out = [];
         $r = is_array($state['request'] ?? null) ? $state['request'] : null;
         $supplies = is_array($state['supplies'] ?? null) ? $state['supplies'] : [];
-        $copies = is_array($r['copies'] ?? null) ? $r['copies'] : [];
-        $copy = $copies === [] ? null : $copies[array_key_last($copies)];
-        $stage = is_array($copy) ? ($copy['stage'] ?? null) : null;
-        if ($r !== null && is_array($copy) && ($stage === Stage::ERROR->value || $stage === Stage::AWAIT_OPERATOR->value)) {
-            $key = $r['id'] . '/' . $copy['k'] . '@' . $copy['stage_since'];
-            if ($key !== $this->copyKey) {
-                $this->copyKey = $key;
-                $out[] = $stage === Stage::ERROR->value
-                    ? self::errorAlert($r, $copy, $supplies, $now)
-                    : self::waitingAlert($r, $copy, $supplies, $now);
-            }
+        $key = self::waitingCopyKey($state);
+        if ($key !== null && $key !== $this->copyKey && $r !== null) {
+            $this->copyKey = $key;
+            $copies = $r['copies'];
+            $copy = $copies[array_key_last($copies)];
+            $out[] = ($copy['stage'] ?? null) === Stage::ERROR->value
+                ? self::errorAlert($r, $copy, $supplies, $now) + ['ref' => 'copy:' . $key]
+                : self::waitingAlert($r, $copy, $supplies, $now) + ['ref' => 'copy:' . $key];
         }
 
         $cups = is_array($state['cups'] ?? null) ? $state['cups'] : [];
@@ -87,7 +88,7 @@ final class MailAlerts
         if ($errorStop && $noRequest) {
             if (!$this->queueAlerted) {
                 $this->queueAlerted = true;
-                $out[] = self::queueAlert($message, $supplies, $now);
+                $out[] = self::queueAlert($message, $supplies, $now) + ['ref' => 'queue'];
             }
         } else {
             $this->queueAlerted = false;
@@ -96,12 +97,56 @@ final class MailAlerts
     }
 
     /**
+     * Whether the problem an alert is about still lasts (FR-8c.20): the same
+     * copy still in ERROR / AWAIT_OPERATOR, the queue stop still alerted, the
+     * count still in the level it entered. Call after observe() with the same
+     * state. An alert without a ref (saved before v0.52) counts as current.
+     *
+     * @param array<string, mixed> $state PrintService::state()
+     */
+    public function current(string $ref, array $state): bool
+    {
+        if ($ref === '') {
+            return true;
+        }
+        if ($ref === 'queue') {
+            return $this->queueAlerted;
+        }
+        if (str_starts_with($ref, 'copy:')) {
+            return self::waitingCopyKey($state) === substr($ref, 5);
+        }
+        if (preg_match('/^supply:(\w+):(\w+)$/', $ref, $m) === 1) {
+            $supplies = is_array($state['supplies'] ?? null) ? $state['supplies'] : [];
+            $n = $supplies[$m[1]] ?? null;
+            return is_int($n) && Supplies::level($n) === $m[2];
+        }
+        return true;
+    }
+
+    /**
+     * request/k@stage_since of the newest copy while it is in ERROR or AWAIT_OPERATOR.
+     *
+     * @param array<string, mixed> $state
+     */
+    private static function waitingCopyKey(array $state): ?string
+    {
+        $r = is_array($state['request'] ?? null) ? $state['request'] : null;
+        $copies = is_array($r['copies'] ?? null) ? $r['copies'] : [];
+        $copy = $copies === [] ? null : $copies[array_key_last($copies)];
+        $stage = is_array($copy) ? ($copy['stage'] ?? null) : null;
+        if ($r === null || !is_array($copy) || ($stage !== Stage::ERROR->value && $stage !== Stage::AWAIT_OPERATOR->value)) {
+            return null;
+        }
+        return $r['id'] . '/' . $copy['k'] . '@' . $copy['stage_since'];
+    }
+
+    /**
      * The booth lowered a count (FR-8.1, FR-8.15): an alert when it entered
      * the low or the empty level (FR-8c.4, FR-8c.5). Operator entries never
      * come here (FR-8c.6).
      *
      * @param array<string, mixed> $supplies counts after the change
-     * @return array{kind: string, subject: string, body: string, t: float}|null
+     * @return array{kind: string, subject: string, body: string, t: float, ref: string}|null
      */
     public static function lowered(string $kind, ?int $before, ?int $after, array $supplies, float $now): ?array
     {
@@ -118,6 +163,7 @@ final class MailAlerts
             'subject' => self::SUBJECT_PREFIX . $text,
             'body' => self::body([$text, self::timeLine($now), ...self::countLines($supplies), self::REFILL]),
             't' => $now,
+            'ref' => 'supply:' . $kind . ':' . $level,
         ];
     }
 
@@ -190,6 +236,15 @@ final class MailAlerts
     private static function photoLine(array $r, array $copy): string
     {
         return 'Foto: ' . (string) ($r['photo'] ?? '?') . ', ' . ScreenText::copies((int) ($copy['k'] ?? 1), (int) ($r['n'] ?? 1));
+    }
+
+    /**
+     * FR-8c.21: the first body line of an alert sent more than LATE seconds
+     * after it was queued.
+     */
+    public static function lateLine(float $queued, float $sent): ?string
+    {
+        return $sent - $queued > self::LATE ? 'Gesendet verspätet um ' . date('H:i:s', (int) $sent) : null;
     }
 
     private static function timeLine(float $now): string

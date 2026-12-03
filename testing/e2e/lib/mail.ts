@@ -76,3 +76,9 @@ export async function mailKeep(seconds: number) {
     const r = await fetch((process.env.BOOTH_URL ?? 'http://host.docker.internal:18080') + '/api/booth/test.php?op=mail-keep&s=' + seconds, { method: 'POST' });
     expect(r.status, 'booth-printd mail keep: ' + (await r.text())).toBe(200);
 }
+
+/** {{T_mail_send}} for this test (reset by the next test's booth-printd reset). */
+export async function mailSend(seconds: number) {
+    const r = await fetch((process.env.BOOTH_URL ?? 'http://host.docker.internal:18080') + '/api/booth/test.php?op=mail-send&s=' + seconds, { method: 'POST' });
+    expect(r.status, 'booth-printd mail send limit: ' + (await r.text())).toBe(200);
+}

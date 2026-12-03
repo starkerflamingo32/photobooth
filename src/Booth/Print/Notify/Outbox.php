@@ -7,16 +7,16 @@ namespace Photobooth\Booth\Print\Notify;
 /**
  * Mail alerts waiting to be sent (FSD §8c): sent one at a time in queue order
  * (FR-8c.11), tried again {{T_mail_retry}} after a failure, dropped after
- * {{T_mail_keep}} (FR-8c.12) or when more than {{MAIL_OUTBOX_MAX}} wait
+ * {{T_mail_keep}} (FR-8c.12), once its problem is over (FR-8c.20) or when more than {{MAIL_OUTBOX_MAX}} wait
  * (FR-8c.13). Pure: times are passed in; booth-printd keeps it in
  * data/booth-print/mail-outbox.json (FR-8c.14) and logs every change.
  */
 final class Outbox
 {
     /** {{MAIL_OUTBOX_MAX}} (Appendix A). */
-    public const MAX = 20;
+    public const MAX = 10;
 
-    /** @var list<array{id: string, kind: string, subject: string, body: string, queued: float, attempts: int, next: float, error: ?string}> */
+    /** @var list<array{id: string, kind: string, subject: string, body: string, queued: float, attempts: int, next: float, error: ?string, ref: string}> */
     private array $items = [];
     public ?float $lastSent = null;
     public ?string $lastError = null;
@@ -29,7 +29,7 @@ final class Outbox
     /**
      * Queue an alert; returns the alert entry and the ones dropped to make room.
      *
-     * @param array{kind: string, subject: string, body: string, t: float} $alert
+     * @param array{kind: string, subject: string, body: string, t: float, ref?: string} $alert
      * @return array{0: array<string, mixed>, 1: list<array<string, mixed>>}
      */
     public function add(array $alert, float $now): array
@@ -43,6 +43,7 @@ final class Outbox
             'attempts' => 0,
             'next' => $now,
             'error' => null,
+            'ref' => $alert['ref'] ?? '',
         ];
         $this->items[] = $item;
         $dropped = [];
@@ -113,6 +114,25 @@ final class Outbox
         return $dropped;
     }
 
+    /**
+     * Drop alerts whose problem is over (FR-8c.20); $busy (the alert being sent) is kept.
+     *
+     * @param callable(string): bool $current
+     * @return list<array<string, mixed>>
+     */
+    public function resolve(callable $current, ?string $busy = null): array
+    {
+        $dropped = [];
+        $this->items = array_values(array_filter($this->items, function (array $item) use ($current, $busy, &$dropped): bool {
+            if ($item['id'] !== $busy && !$current($item['ref'])) {
+                $dropped[] = $item;
+                return false;
+            }
+            return true;
+        }));
+        return $dropped;
+    }
+
     public function count(): int
     {
         return count($this->items);
@@ -156,6 +176,7 @@ final class Outbox
                 'attempts' => (int) ($item['attempts'] ?? 0),
                 'next' => (float) ($item['next'] ?? 0.0),
                 'error' => isset($item['error']) ? (string) $item['error'] : null,
+                'ref' => (string) ($item['ref'] ?? ''),
             ];
         }
         $o->lastSent = isset($a['last_sent']) ? (float) $a['last_sent'] : null;

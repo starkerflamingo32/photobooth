@@ -86,6 +86,8 @@ final class PrintService
     private ?array $mailSettings = null;
     /** Test stack only: {{T_mail_keep}} for the next alerts (T-8c-n runs it at unit level; integration uses it for speed). */
     private ?float $testMailKeep = null;
+    /** Test stack only: {{T_mail_send}} for the next attempts (T-8c-k holds an attempt through a whole print). */
+    private ?float $testMailSend = null;
 
     /**
      * @param list<string> $queryCommand the fixed printer status query command line (NFR-15.4)
@@ -569,10 +571,16 @@ final class PrintService
         }
         $this->mailSettings();
         $remembered = $this->alerts->toArray();
-        foreach ($this->alerts->observe($this->state($now), $now) as $alert) {
+        $state = $this->state($now);
+        foreach ($this->alerts->observe($state, $now) as $alert) {
             $this->queueAlert($alert, $now);
         }
-        if ($this->alerts->toArray() !== $remembered) {
+        // FR-8c.20: an alert whose problem is over is not sent any more.
+        $resolved = $this->outbox->resolve(fn (string $ref): bool => $this->alerts->current($ref, $state), $this->mailSending);
+        foreach ($resolved as $d) {
+            $this->note($now, 'mail-dropped', ['id' => $d['id'], 'kind' => $d['kind'], 'subject' => $d['subject'], 'reason' => 'resolved', 'attempts' => $d['attempts']]);
+        }
+        if ($this->alerts->toArray() !== $remembered || $resolved !== []) {
             $this->saveOutbox();
         }
         $keep = $this->testMailKeep ?? $this->timing->mailKeep;
@@ -586,13 +594,14 @@ final class PrintService
         if ($this->mailSending !== null) {
             $id = $this->mailSending;
             $result = $this->mail->poll();
+            $limit = $this->testMailSend ?? $this->timing->mailSend;
             if ($result === null) {
-                if ($now - $this->mailStartedAt <= $this->timing->mailSend) {
+                if ($now - $this->mailStartedAt <= $limit) {
                     return;
                 }
                 // FR-8c.10: stopped after T_mail_send, a failed attempt.
                 $this->mail->stop();
-                $result = ['ok' => false, 'error' => sprintf('no answer after %.0f s', $this->timing->mailSend)];
+                $result = ['ok' => false, 'error' => sprintf('no answer after %.0f s', $limit)];
             }
             $this->mailSending = null;
             if ($result['ok']) {
@@ -608,7 +617,10 @@ final class PrintService
         if ($due !== null) {
             $this->mailSending = (string) $due['id'];
             $this->mailStartedAt = $now;
-            $this->mail->start(['subject' => (string) $due['subject'], 'body' => (string) $due['body']]);
+            // FR-8c.21: a late alert says when it was sent.
+            $late = MailAlerts::lateLine((float) $due['queued'], $now);
+            $body = ($late !== null ? $late . "\n" : '') . (string) $due['body'];
+            $this->mail->start(['subject' => (string) $due['subject'], 'body' => $body]);
             $this->dirty = true;
         }
     }
@@ -647,6 +659,7 @@ final class PrintService
         $this->alerts = new MailAlerts();
         $this->outbox = new Outbox();
         $this->testMailKeep = null;
+        $this->testMailSend = null;
         $this->saveOutbox();
         $this->store->writeSettings([]);
         $this->lastPoll = null;
@@ -712,6 +725,9 @@ final class PrintService
         }
         if (isset($req['mail_keep'])) {
             $this->testMailKeep = max(1.0, min(7200.0, (float) $req['mail_keep']));
+        }
+        if (isset($req['mail_send'])) {
+            $this->testMailSend = max(1.0, min(300.0, (float) $req['mail_send']));
         }
         if (isset($req['image_unreadable'])) {
             $this->testImageUnreadable = (bool) $req['image_unreadable'];

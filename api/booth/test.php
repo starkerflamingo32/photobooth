@@ -7,7 +7,7 @@
 // ?op=cups-job&job=N returns that CUPS job as booth-printd's CUPS interface reports it (T-9-c, T-9-f).
 // ?op=age-sessions&h=24 makes every PHP session file h hours older and runs the session GC once, as if
 // that much time had passed on the server (T-12b-d); the browser's cookie is aged by the test itself.
-// ?op=mail-keep&s=20 sets {{T_mail_keep}} until the next reset (FSD §8c tests).
+// ?op=mail-keep&s=20 sets {{T_mail_keep}}, ?op=mail-send&s=60 {{T_mail_send}}, until the next reset (FSD §8c tests).
 // ?op=packages returns the installed versions and hold state of the CUPS client packages (NFR-13.5).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
@@ -30,6 +30,7 @@ $ops = [
     'cups-job' => ['op' => 'test-cups-job', 'job' => (int) ($_GET['job'] ?? 0)],
     'time-scale' => ['op' => 'test-set', 'time_scale' => (float) ($_GET['scale'] ?? 1)],
     'mail-keep' => ['op' => 'test-set', 'mail_keep' => (float) ($_GET['s'] ?? 60)],
+    'mail-send' => ['op' => 'test-set', 'mail_send' => (float) ($_GET['s'] ?? 20)],
     // Done here, not in booth-printd; test-set only asks whether the test hooks are on.
     'age-sessions' => ['op' => 'test-set'],
     'packages' => ['op' => 'test-set'],

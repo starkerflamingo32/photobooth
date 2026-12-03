@@ -114,6 +114,48 @@ final class MailAlertsTest extends TestCase
         $this->assertStringContainsString('Nach dem Nachfüllen die Anzahl auf der Druckerseite eingeben.', $ink['body']);
     }
 
+    /** T-8c-w, FR-8c.20: an alert stays current only while its problem lasts. */
+    public function testCurrent(): void
+    {
+        $a = new MailAlerts();
+        $error = $a->observe(self::state('ERROR', 'No Ink (07)'), 1000.0)[0]['ref'];
+        $this->assertTrue($a->current($error, self::state('ERROR', 'No Ink (07)')));
+        $this->assertFalse($a->current($error, self::state('DONE')), 'decided');
+        $this->assertFalse($a->current($error, self::state('ERROR', 'No Ink (07)', null, 200.0)), 'a new error is a new problem');
+        $this->assertFalse($a->current($error, ['request' => null]), 'request gone');
+
+        $stop = ['request' => null, 'supplies' => [], 'cups' => ['queue_stopped' => true, 'printer_message' => 'Printer error: No Paper (03)']];
+        $queue = $a->observe($stop, 1000.0)[0]['ref'];
+        $this->assertTrue($a->current($queue, $stop));
+        $a->observe(['request' => null, 'cups' => ['queue_stopped' => false, 'printer_message' => '']], 1001.0);
+        $this->assertFalse($a->current($queue, $stop), 'released');
+
+        $low = MailAlerts::lowered('paper', 4, 3, ['paper' => 3], 1000.0);
+        $this->assertNotNull($low);
+        $this->assertTrue($a->current($low['ref'], ['supplies' => ['paper' => 2]]), 'still low');
+        $this->assertFalse($a->current($low['ref'], ['supplies' => ['paper' => 18]]), 'refilled');
+        $this->assertFalse($a->current($low['ref'], ['supplies' => ['paper' => 0]]), 'now empty: the empty alert says it');
+        $this->assertFalse($a->current($low['ref'], ['supplies' => ['paper' => null]]), 'count unknown');
+        $this->assertTrue($a->current('', []), 'saved before refs existed');
+
+        $o = new Outbox();
+        [$busy] = $o->add(['kind' => 'x', 'subject' => 'busy', 'body' => '', 't' => 1.0, 'ref' => 'gone'], 1.0);
+        $o->add(['kind' => 'x', 'subject' => 'over', 'body' => '', 't' => 1.0, 'ref' => 'gone'], 1.0);
+        $o->add(['kind' => 'x', 'subject' => 'lasts', 'body' => '', 't' => 1.0, 'ref' => 'here'], 1.0);
+        $dropped = $o->resolve(fn (string $ref): bool => $ref === 'here', $busy['id']);
+        $this->assertSame(['over'], array_column($dropped, 'subject'));
+        $this->assertSame(2, $o->count());
+        $o = Outbox::fromArray(json_decode((string) json_encode($o->toArray()), true));
+        $this->assertSame(['busy'], array_column($o->resolve(fn (string $ref): bool => $ref === 'here'), 'subject'), 'ref kept across a restart');
+    }
+
+    /** T-8c-x, FR-8c.21: the late line only after more than 60 s. */
+    public function testLateLine(): void
+    {
+        $this->assertNull(MailAlerts::lateLine(1000.0, 1060.0));
+        $this->assertSame('Gesendet verspätet um ' . date('H:i:s', 1061), MailAlerts::lateLine(1000.0, 1061.0));
+    }
+
     /** FR-8c.18: empty, invalid or upstream's example host / sender → not set up. */
     public function testSettingsCheck(): void
     {

@@ -21,9 +21,9 @@ final class Timing
         public readonly float $prepare = 10.0,
         public readonly float $busyNotice = 3.0,
         public readonly float $backendGone = 35.0,
-        public readonly float $mailSend = 30.0,
-        public readonly float $mailRetry = 60.0,
-        public readonly float $mailKeep = 7200.0,
+        public readonly float $mailSend = 20.0,
+        public readonly float $mailRetry = 30.0,
+        public readonly float $mailKeep = 900.0,
     ) {
     }
 
@@ -42,9 +42,9 @@ final class Timing
             cupsPoll: min(1.0, max(0.1, 1.0 * $scale)),
             printerPoll: 1.0 * $scale,
             queryHang: 25.0 * $scale,
-            mailSend: max(5.0, 30.0 * $scale),
-            mailRetry: max(2.0, 60.0 * $scale),
-            mailKeep: max(60.0, 7200.0 * $scale),
+            mailSend: max(5.0, 20.0 * $scale),
+            mailRetry: max(2.0, 30.0 * $scale),
+            mailKeep: max(60.0, 900.0 * $scale),
         );
     }
 }
