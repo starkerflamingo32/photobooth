@@ -119,6 +119,33 @@ switch the printer on, then look at the printer. The SELPHY often finishes the p
 never decides this error by itself, even with **Automatisch fortsetzen** on, and holds the queue until you do:
 **Foto ist da** if a complete photo came out, **Foto fehlt** if not (the booth then prints it again).
 
+### Mail alerts (FSD §8c, v0.50, proposed; on branch `mail` until merged)
+
+The booth can send a mail about printer problems to its own mail address, so staff hear about them away from the
+booth: a printer error, a copy waiting for a decision, the print queue stopped by a printer error, and paper or ink
+running low or empty by the counter.
+
+**Set-up** (once): admin panel → **E-Mail**: SMTP server, port, security (tls or ssl), user name, password and the
+sender address — the same settings that send photos by mail. The alerts go from that sender address to the same
+address; set up forwarding on the mail account if someone else should get them. Read the address on the printer
+page: **E-Mail an …**. If it says **E-Mail nicht eingerichtet**, the server or sender is missing or still the
+example value.
+
+**On the printer page**: **E-Mail bei Druckerproblemen: an / aus** (on by default). Below it:
+**Zuletzt gesendet** (the last alert that went out), **Nicht gesendet: n – neuer Versuch hh:mm:ss** with the mail
+server's error while alerts wait.
+
+**What a mail says**: the subject is the text the phone shows (for example *Photobooth: Farbkassette fehlt*). The
+body says what to do, the printer's own message, the photo and copy, the time and both counts. Mails about the
+counter (*Papier fast leer – noch 3 Blatt*, *Papier laut Zähler leer – bitte nachfüllen*) come from the booth's own
+count, not from the printer, and ask you to enter the new count after refilling; a mail about a printer error quotes
+the printer's message. Decide on the printer page, not in the mail.
+
+**What it does not do**: one mail per problem, none while it lasts and none when it is over. Without internet the
+alerts wait and are tried again every minute; an alert older than 2 hours is dropped, at most 20 wait. Mail never
+holds up a print. Every mail is logged in `print.log` (`mail-queued`, `mail-sent`, `mail-failed`, `mail-dropped`,
+`mail-skipped`).
+
 ## 6. Recovery
 
 | Problem | What to do |
@@ -128,6 +155,7 @@ never decides this error by itself, even with **Automatisch fortsetzen** on, and
 | The printer page shows nothing or does not update | Over ssh: `systemctl status booth-printd`; if it is not running, `sudo systemctl restart booth-printd`. A copy that was printing waits for your decision afterwards. |
 | The touchscreen does not react on the booth page | Press the laptop's volume-up button: touch is on for 3 minutes. Over ssh: `sudo booth-touch hold 600` (10 minutes). Restart the kiosk with Ctrl+Alt+P (USB keyboard). |
 | An update broke the booth | Install the previous fork commit again: `cd ~/photobooth-setup && sudo BOOTH_REF=<commit> ./native/install-booth.sh`. The configuration before each install is in `/var/backups/photobooth-config/`. See [Laptop-Updates.md](Laptop-Updates.md). |
+| No alert mails arrive | Printer page: is **E-Mail bei Druckerproblemen** on, does it show **E-Mail an …**? **Fehler: …** shows the mail server's answer; fix the settings in the admin panel → **E-Mail**. Alerts older than 2 hours are dropped. |
 | `install-booth.sh` stopped with "could not fetch" | Nothing changed, the booth still runs. Fix the network and run it again. |
 
 ## 7. After the event: what was printed

@@ -251,3 +251,9 @@ body {
 [hidden] {
   display: none !important;
 }
+
+// Mail alert status (FR-8c.18, FR-8c.19).
+.bp-line--warn {
+  color: var(--bp-warn);
+  font-weight: 600;
+}

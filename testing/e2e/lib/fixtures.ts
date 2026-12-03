@@ -55,12 +55,18 @@ export const test = base.extend<Roles & { rig: void }>({
             // last test before the simulator reset enables the queue (FR-9.11).
             await boothPrint.reset(testInfo.project.use.baseURL!);
             await sim.reset();
+            // The test mail server (§8c), when the stack has one (not in upstream characterisation runs).
+            await fetch((process.env.MAIL_URL ?? 'http://mail-sink:8025') + '/reset', { method: 'POST' }).catch(() => {});
             await use();
             const state = await sim.state();
             await testInfo.attach('simulator-state.json', { body: JSON.stringify(state, null, 1), contentType: 'application/json' });
             await testInfo.attach('cups-error_log.txt', { body: await sim.errorLog(), contentType: 'text/plain' });
             await testInfo.attach('cups-status.json', { body: JSON.stringify(await sim.cupsStatus(), null, 1), contentType: 'application/json' });
             await boothPrint.attachEvidence(testInfo);
+            const mails = await fetch((process.env.MAIL_URL ?? 'http://mail-sink:8025') + '/messages')
+                .then((r) => r.text())
+                .catch(() => null);
+            if (mails !== null) await testInfo.attach('mail-sink-messages.json', { body: mails, contentType: 'application/json' });
             if (state.violations.length) {
                 throw new Error('simulator recorded violations: ' + JSON.stringify(state.violations));
             }

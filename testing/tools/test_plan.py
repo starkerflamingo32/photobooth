@@ -42,7 +42,7 @@ STATUSES = {"planned", "written", "passing", "failing", "not-done", "retired"}
 
 
 def chapter_of(req):
-    m = re.match(r"(?:N?FR)-(\d+b?)\.", req)
+    m = re.match(r"(?:N?FR)-(\d+[bc]?)\.", req)
     return m.group(1) if m else None
 
 
@@ -71,7 +71,7 @@ def fsd_contracts():
     sec = text.split("### 5.4", 1)[1].split("\n## 6.", 1)[0]
     for block in re.findall(r"```yaml\n(.*?)```", sec, re.S):
         data = yaml.safe_load(block)
-        reqs = re.findall(r"N?FR-[\d]+b?\.\d+", data["id"])
+        reqs = re.findall(r"N?FR-[\d]+[bc]?\.\d+", data["id"])
         tier_text = data["verification"]["tier"]
         for tier in ("integration", "e2e", "bench"):
             if tier in tier_text:
@@ -216,7 +216,7 @@ def fsd_requirements():
     """Must/Should requirement IDs from the FSD requirement tables."""
     reqs = {}
     for line in FSD.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^\| (N?FR-\d+b?\.\d+) \| (Must|Should|May) \|", line)
+        m = re.match(r"^\| (N?FR-\d+[bc]?\.\d+) \| (Must|Should|May) \|", line)
         if m:
             reqs[m.group(1)] = m.group(2)
     return reqs

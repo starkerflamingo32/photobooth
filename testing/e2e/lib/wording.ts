@@ -8,7 +8,7 @@ import type { Page } from '@playwright/test';
 const FSD = process.env.BOOTH_FSD ?? '/work/fsd.md';
 
 /** Annotations in the appendix that stand for text the page fills in. */
-const PLACEHOLDERS = new Set(['text', 'photo', 'hint', 'raw CUPS message']);
+const PLACEHOLDERS = new Set(['text', 'photo', 'hint', 'raw CUPS message', 'address', 'SMTP error']);
 /** Annotations that give displayed alternatives (German), by annotation → the displayed text; all others are notes. */
 const ALTERNATIVES: Record<string, string> = {
     '1 Druck': '1 Druck',

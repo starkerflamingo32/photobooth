@@ -1,0 +1,209 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Photobooth\Tests\Unit\Booth\Print;
+
+use Photobooth\Booth\Print\Notify\MailTransport;
+use Photobooth\Booth\Print\Service\PrintService;
+use Photobooth\Booth\Print\Service\StateStore;
+use Photobooth\Booth\Print\Timing;
+use PHPUnit\Framework\TestCase;
+
+/**
+ * booth-printd's mail alerts (FSD §8c) against a fake CUPS and a fake mail
+ * transport: what is queued, sent, retried and logged.
+ */
+final class MailServiceTest extends TestCase
+{
+    private string $dir;
+    private FakeCups $cups;
+    private FakeMail $mail;
+
+    protected function setUp(): void
+    {
+        $this->dir = sys_get_temp_dir() . '/booth-mail-test-' . bin2hex(random_bytes(4));
+        mkdir($this->dir);
+        file_put_contents($this->dir . '/photo.jpg', 'x');
+        $this->cups = new FakeCups();
+        $this->mail = new FakeMail();
+    }
+
+    protected function tearDown(): void
+    {
+        foreach (glob($this->dir . '/{,.}*', GLOB_BRACE) ?: [] as $f) {
+            if (is_file($f)) {
+                unlink($f);
+            }
+        }
+        rmdir($this->dir);
+    }
+
+    private function service(float $mailSend = 30.0): PrintService
+    {
+        $timing = new Timing(cupsPoll: 0.0, printerPoll: 0.0, queryHang: 5.0, mailSend: $mailSend, mailRetry: 60.0);
+        $lines = 'INFO: Printer state: Idle';
+        return new PrintService($this->cups, new StateStore($this->dir), $timing, ['sh', '-c', 'printf "' . $lines . '\n" >&2'], null, null, $this->mail);
+    }
+
+    /** @return list<array<string, mixed>> */
+    private function log(string $event): array
+    {
+        $lines = @file($this->dir . '/print.log', FILE_IGNORE_NEW_LINES) ?: [];
+        $all = array_map(fn ($l) => (array) json_decode($l, true), $lines);
+        return array_values(array_filter($all, fn ($e) => ($e['event'] ?? '') === $event));
+    }
+
+    private function steps(PrintService $s, int $n, float $t0, float $dt = 1.0): float
+    {
+        $t = $t0;
+        for ($i = 0; $i < $n; $i++) {
+            $t += $dt;
+            $s->step($t);
+        }
+        return $t;
+    }
+
+    /** T-8c-h, FR-8c.6: counts the operator enters (2, then 0) queue no alert. */
+    public function testOperatorCountsQueueNothing(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 10], $t);
+        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 2], $t + 1);
+        $s->handle(['op' => 'set-supply', 'kind' => 'prints', 'value' => 0], $t + 2);
+        $this->steps($s, 5, $t + 2);
+        $this->assertSame([], $this->log('mail-queued'));
+        $this->assertSame([], $this->mail->started);
+    }
+
+    /** FR-8c.1, FR-8c.7: a printer error over many polls → one alert, sent once, logged. */
+    public function testErrorQueuedOnceAndSent(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], $t);
+        $t = $this->steps($s, 2, $t);
+        $this->cups->stop('Printer error: No Ink (07)');
+        $this->mail->result = ['ok' => true, 'error' => ''];
+        $t = $this->steps($s, 20, $t);
+        $this->assertSame('ERROR', $s->state($t)['request']['copies'][0]['stage']);
+        $this->assertCount(1, $this->log('mail-queued'));
+        $this->assertSame(['Photobooth: Farbkassette fehlt'], array_column($this->mail->started, 'subject'));
+        $sent = $this->log('mail-sent');
+        $this->assertCount(1, $sent);
+        $this->assertSame('booth@mail.test', $sent[0]['to'] ?? null);
+        $this->assertSame(0, $s->state($t)['mail']['waiting']);
+    }
+
+    /** FR-8c.10, FR-8c.11, FR-8c.15: a hanging attempt is stopped after T_mail_send, retried T_mail_retry later. */
+    public function testTimeoutAndRetry(): void
+    {
+        $s = $this->service(30.0);
+        $t = 1000.0;
+        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 4], $t);
+        $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], $t);
+        $this->mail->result = null; // hangs
+        // Paper error, then "Foto ist da" → DONE → paper 3 (low): two alerts.
+        $t = $this->steps($s, 2, $t);
+        $this->cups->stop('Printer error: No Ink (07)');
+        $t = $this->steps($s, 2, $t);
+        $id = $s->state($t)['request']['id'];
+        $s->handle(['op' => 'decide', 'decision' => 'foto-da', 'request' => $id, 'copy' => 1], $t);
+        $this->assertSame(['printer-error', 'low'], array_column($this->log('mail-queued'), 'kind'));
+        $t = $this->steps($s, 31, $t);
+        $failed = $this->log('mail-failed');
+        $this->assertCount(1, $failed);
+        $this->assertSame('warning', $failed[0]['level'] ?? null);
+        $this->assertStringContainsString('no answer after 30 s', (string) ($failed[0]['error'] ?? ''));
+        $this->assertSame(1, $this->mail->stops);
+        $this->assertSame(2, $s->state($t)['mail']['waiting'], 'both still waiting');
+        // Nothing is tried before T_mail_retry, not even the second alert (queue order).
+        $this->mail->result = ['ok' => true, 'error' => ''];
+        $t = $this->steps($s, 58, $t);
+        $this->assertCount(1, $this->mail->started);
+        $t = $this->steps($s, 4, $t);
+        $this->assertSame(['Photobooth: Farbkassette fehlt', 'Photobooth: Farbkassette fehlt', 'Photobooth: Papier fast leer – noch 3 Blatt'], array_column($this->mail->started, 'subject'));
+        $this->assertCount(2, $this->log('mail-sent'));
+    }
+
+    /** FR-8c.16, FR-8c.17, FR-8c.18: switch off or mail not set up → nothing queued, skipped with the cause. */
+    public function testSkipped(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $s->handle(['op' => 'set-mail-alerts', 'on' => false, 'browser' => 'A'], $t);
+        $this->assertSame([false, 'A'], [$this->log('mail-alerts')[0]['on'] ?? null, $this->log('mail-alerts')[0]['browser'] ?? null]);
+        $this->assertFalse($this->service()->state($t)['mail']['on'], 'kept across a restart');
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 3, $t);
+        $this->assertSame('off', $this->log('mail-skipped')[0]['reason'] ?? null);
+
+        $s->handle(['op' => 'set-mail-alerts', 'on' => true], $t);
+        $this->mail->settings = ['configured' => false, 'to' => null];
+        $this->cups->enable();
+        $t = $this->steps($s, 2, $t);
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 3, $t);
+        $this->assertSame('not-set-up', $this->log('mail-skipped')[1]['reason'] ?? null);
+        $this->assertSame([], $this->log('mail-queued'));
+        $this->assertFalse($s->state($t)['mail']['configured']);
+    }
+
+    /** FR-8c.14: an alert waiting when booth-printd stops is sent by the next one. */
+    public function testOutboxSurvivesRestart(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $this->mail->result = ['ok' => false, 'error' => '421 down'];
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 3, $t);
+        $this->assertCount(1, $this->log('mail-failed'));
+        $this->mail->result = ['ok' => true, 'error' => ''];
+        $s2 = $this->service();
+        $this->assertSame(1, $s2->state($t)['mail']['waiting']);
+        $this->steps($s2, 62, $t);
+        $this->assertCount(1, $this->log('mail-sent'));
+        $this->assertCount(1, $this->log('mail-queued'), 'the restart queues no second alert for the same stop (FR-8c.7)');
+    }
+}
+
+final class FakeMail implements MailTransport
+{
+    /** @var array{configured: bool, to: ?string} */
+    public array $settings = ['configured' => true, 'to' => 'booth@mail.test'];
+    /** @var array{ok: bool, error: string}|null result of every attempt; null hangs */
+    public ?array $result = ['ok' => true, 'error' => ''];
+    /** @var list<array{subject: string, body: string}> */
+    public array $started = [];
+    public int $stops = 0;
+    private bool $running = false;
+
+    public function settings(): array
+    {
+        return $this->settings;
+    }
+
+    public function start(array $mail): void
+    {
+        $this->started[] = $mail;
+        $this->running = true;
+    }
+
+    public function poll(): ?array
+    {
+        if (!$this->running || $this->result === null) {
+            return null;
+        }
+        $this->running = false;
+        return $this->result;
+    }
+
+    public function stop(): void
+    {
+        if ($this->running) {
+            $this->stops++;
+        }
+        $this->running = false;
+    }
+}

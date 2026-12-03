@@ -39,8 +39,8 @@ compose() { docker compose -f "$here/compose.yaml" "$@"; }
 
 up() {
     compose --profile base build cups-base
-    compose build cups dummy-dslr web-ftp photobooth
-    compose up -d --wait cups dummy-dslr web-ftp photobooth
+    compose build cups dummy-dslr web-ftp mail-sink photobooth
+    compose up -d --wait cups dummy-dslr web-ftp mail-sink photobooth
     echo "stack up: booth http://localhost:${TEST_PHOTOBOOTH_PORT:-18080}"
 }
 
@@ -57,6 +57,7 @@ collect() {
     # booth-printd: tracker / decision log (FR-14.1) and its last state.
     compose cp photobooth:/app/data/booth-print/print.log "$out/booth-print.log" 2>/dev/null || true
     compose cp photobooth:/app/data/booth-print/state.json "$out/booth-print-state.json" 2>/dev/null || true
+    compose cp photobooth:/app/data/booth-print/mail-outbox.json "$out/booth-print-mail-outbox.json" 2>/dev/null || true
     compose exec -T photobooth cat /app/config/my.config.inc.php > "$out/my.config.inc.php" 2>/dev/null || true
     # Test data only: no secrets beyond the fixed test passwords in compose.yaml.
     echo "evidence in $out"

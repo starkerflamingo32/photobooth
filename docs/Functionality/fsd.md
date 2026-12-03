@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-01 |
+| Last updated | 2026-12-03 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -150,7 +150,7 @@ Dependencies point downward only. §10–§12 (unit interface, ESP32 sensor unit
 | Phase | Scope | Exit criteria | Depends on |
 |---|---|---|---|
 | **1 — Virtual test setup** | §17.1: simulated SELPHY backend that emits the backend's stage messages, can inject SELPHY errors and pending/stopped-queue states, and answers printer status queries; browser test setup (§17.1.1); workflows (§17.2). **Done** (2026-11-28): setup built; its own checks (T-17.1-*), the integration and the e2e suites pass in GitHub Actions (`e2e.yml`, run 46136823690); §17.5 run against upstream 49b09a94 and `76d76e36^` and against `booth` (§17.5.1) | Every unit, integration and e2e test in this FSD can be run without hardware, in GitHub Actions; §17.5 run against upstream | — |
-| **2 — Booth logic + operator web UI + supply counters** | §5, §6, §7, §8, §8b, §9, §12b against the virtual test setup. **Done** (2026-11-29): increments 1–5 and the leftovers built; integration 92/92, e2e 21/21, unit 90 + 6 pass locally (923b4f1b, 2319bb8e) | All unit and integration tests pass; exactly-once contracts (§5.4) pass in simulation, with decisions made on the web UI | Phase 1 |
+| **2 — Booth logic + operator web UI + supply counters** | §5, §6, §7, §8, §8b, §9, §12b against the virtual test setup. **Done** (2026-11-29): increments 1–5 and the leftovers built; integration 92/92, e2e 21/21, unit 90 + 6 pass locally (923b4f1b, 2319bb8e). §8c mail alerts (v0.50) added on branch `mail` | All unit and integration tests pass; exactly-once contracts (§5.4) pass in simulation, with decisions made on the web UI | Phase 1 |
 | **3 — Bench session** | Bench session B-1 (§17.3) on the real SELPHY; **done 2026-11-27**, ahead of Phase 1 (§17.3.2) `[user]` | B-1 run; B-Q1…B-Q5 answered (B-Q6 if seen); Appendix A filled | — (B-1 needed only the real printer and the bench scripts; it was run before Phase 1 `[user]`. Its results feed Phase 2 as fixtures and limits.) |
 | **4 — Acceptance** | Booth stack from branch `booth` installed on the event laptop through photobooth-setup's native install; §17.4 on the real booth | Acceptance list passes, including the bench-tier contracts (§17.4 items 10–13) | Phases 2, 3 |
 | **5 — First event** | Event observation E-1 (§17.6): printer query logged next to every operator decision | E-Q1 answered; auto-resume default confirmed or changed | Phase 4 |
@@ -202,7 +202,11 @@ R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP3
 
 ### 4.4 Open decisions
 
-None open (v0.29). Decided and removed decisions, for traceability:
+Open (v0.50):
+
+- OD14 — Should the booth also send a mail when a problem it mailed about is over (printing again, count refilled)? Not built: the mail alerts of §8c only call the operator to the booth. `(assumed)` no, to be decided by the owner.
+
+Decided and removed decisions, for traceability:
 
 Decided in v0.29: R18 mitigation — power cycle before a manual "Foto fehlt" unless the printer is *Idle* without an error (FR-12b.22). `[user]`
 
@@ -563,6 +567,62 @@ Reference implementation: `testing/bench/prescale-for-selphy.py` (B-1). Preparin
 | FR-8b.5 | Same two cases | one warning each, naming the cause (unreadable / timeout) | silent fallback; cause missing | integration |
 | FR-8b.3 | Fixed reference photo set incl. EXIF orientation 6 and an embedded Adobe RGB profile · prepare | output equals the reference implementation's output (same Pillow version), maximum difference ≤ 1 per channel `[user]` | other resampling filter; orientation or colour profile ignored | unit |
 
+## 8c. Mail Alerts
+
+### 8c.1 Purpose
+
+Tells the operator by e-mail when the printer needs someone: a printer error, a copy waiting for a decision, and paper or ink running low or out by the counters (§8). The phone page (§12b) stays where the operator decides; the mail only calls them to it. The booth sends the mail itself, through the SMTP settings the admin panel already holds for upstream's photo mail, from the booth's mail address to the same address. `[user]` 2026-12-03
+
+The SELPHY reports no supply levels: *low* and *empty* come from the counters (§8) and are only as right as the entered counts; a tray or cassette that is really empty shows as a printer error (FR-8c.1). `[code]` R1
+
+### 8c.2 Requirements
+
+| ID | Pri | Requirement | Status |
+|---|---|---|---|
+| FR-8c.1 | Must | When a copy enters `ERROR` (a CUPS printer error, §5.2), the booth shall queue one mail alert whose subject is the error's Appendix B guest text and whose body has the staff hint, the raw CUPS message, the photo, copy k of N, the time and both counts (Appendix C). `[user]` 2026-12-03 | proposed |
+| FR-8c.2 | Must | When a copy enters `AWAIT_OPERATOR` (stall, status unclear, booth restart), the booth shall queue one mail alert whose subject is that state's Appendix B text. `[user]` 2026-12-03 | proposed |
+| FR-8c.3 | Must | When a printer error stops the queue while no request is unfinished, the booth shall queue one mail alert for that stop. `[derived]` FR-6.18 (the stopped queue rejects every print until released) | proposed |
+| FR-8c.4 | Must | When the booth lowers *paper left* or *prints left* (FR-8.1, FR-8.15) from above {{LOW_THRESHOLD}} to a value from 1 to {{LOW_THRESHOLD}}, it shall queue one low alert for that count, worded as FR-8.2. `[user]` 2026-12-03 | proposed |
+| FR-8c.5 | Must | When the booth lowers a count to 0, it shall queue one empty alert for that count, worded as FR-8.4. `[user]` 2026-12-03 | proposed |
+| FR-8c.6 | Must | A count entered by the operator (FR-8.3, FR-8.11) shall queue no alert. `[derived]` (the operator just looked at the printer) | proposed |
+| FR-8c.7 | Must | A state that lasts shall queue no further alert: none while the same copy stays in `ERROR` or `AWAIT_OPERATOR`, none while the same stop of FR-8c.3 lasts, none while a count stays in the level it entered. `[derived]` (the booth polls about once a second) | proposed |
+| FR-8c.8 | Must | The booth shall send each alert by e-mail through the admin panel's SMTP settings (`mail.host`, `mail.port`, `mail.secure`, `mail.username`, `mail.password`), from and to the sender address `mail.fromAddress`. `[user]` 2026-12-03 | proposed |
+| FR-8c.9 | Must | Sending shall not delay printing: while a send attempt runs or hangs, CUPS events still reach the tracker within {{T_cups_poll}} and the print screen and the printer status page still change within {{T_ui}}. `[derived]` G0, G2 | proposed |
+| FR-8c.10 | Must | A send attempt that has not ended after {{T_mail_send}} shall be stopped and count as failed. `[derived]` (the booth router may be off or without signal, §17.4 item 6) | proposed |
+| FR-8c.11 | Must | After a failed attempt the same alert shall be tried again {{T_mail_retry}} later; alerts are sent in the order they were queued. `[derived]` | proposed |
+| FR-8c.12 | Must | An alert not sent within {{T_mail_keep}} of being queued shall be dropped. `[derived]` (an old alert no longer describes the booth) | proposed |
+| FR-8c.13 | Must | At most {{MAIL_OUTBOX_MAX}} alerts shall wait; queuing one more drops the oldest waiting alert. `[derived]` | proposed |
+| FR-8c.14 | Must | Waiting alerts shall survive a booth restart. `[derived]` | proposed |
+| FR-8c.15 | Must | Every queued, sent, failed and dropped alert, and every alert not queued because of FR-8c.16 or FR-8c.18, shall be logged (FR-14.1) with its kind and cause; failed and dropped ones as warnings. `[derived]` FR-14.1 | proposed |
+| FR-8c.16 | Must | The printer status page shall have a switch "E-Mail bei Druckerproblemen" on / off, on by default; while it is off, no alert is queued. `[user]` 2026-12-03 | proposed |
+| FR-8c.17 | Must | The switch setting shall survive a booth restart, and each change shall be logged with time and browser. `[derived]` as FR-12b.36, FR-12b.38 | proposed |
+| FR-8c.18 | Must | While `mail.host` or `mail.fromAddress` is empty, not valid, or upstream's example value (`smtp.example.com`, `photobooth@example.com`), no alert shall be queued and the printer status page shall show "E-Mail nicht eingerichtet" (Appendix C). `[derived]` | proposed |
+| FR-8c.19 | Should | The printer status page shall show the recipient address, the time of the last sent alert and, while alerts wait, their number, the time of the next attempt and the last error (Appendix C). `[derived]` | proposed |
+
+| ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
+|---|---|---|---|---|
+| FR-8c.1 | Mail set up, switch on, paper 10 · print, printer reports `No Ink (07)` | one mail, subject "Photobooth: Farbkassette fehlt", body with the hint, `No Ink (07)`, the photo, "Kopie 1 von 1" and both counts | no mail; two mails; the raw line as subject | integration |
+| FR-8c.1 | Copy enters `ERROR` with `Paper Feed (02)`, paper 0 · build the alert | subject "Photobooth: Papier leer" (the count at the error, FR-8.6) | "Papiereinzug gestört" | unit |
+| FR-8c.2 | Copy stalls (a print layer runs past its limit) → `AWAIT_OPERATOR` | one mail "Photobooth: Drucker reagiert nicht – bitte Personal rufen" | no mail; the ERROR wording | integration |
+| FR-8c.3 | No request · the printer error stops the queue (job sent from outside the booth) | one mail naming the error and the queue release | no mail; one mail per CUPS poll | integration |
+| FR-8c.4 | Paper 4, prints 10 · one print reaches `DONE` | one mail "Photobooth: Papier fast leer – noch 3 Blatt" | no mail; a mail for the ink | integration |
+| FR-8c.4 | Paper 3 (already low) · one print | no low mail at 2 | a mail at 2 | unit |
+| FR-8c.5 | Paper 1 · one print reaches `DONE` | one mail "Photobooth: Papier laut Zähler leer – bitte nachfüllen" | no mail; a low mail instead | integration |
+| FR-8c.6 | Paper 10 · operator enters 2, then 0 | no mail | any mail | unit |
+| FR-8c.7 | Copy in `ERROR` for 20 CUPS polls and 20 printer queries; a stop that lasts 20 polls | one alert each | a second alert | unit |
+| FR-8c.8 | Admin panel SMTP set to the test stack's mail server · one alert | mail received from and to `mail.fromAddress`, through the configured host and port with STARTTLS and login | another sender or recipient; no login | integration |
+| FR-8c.9 | Mail server accepts the connection and never answers · print one photo | print screen shows every stage, `DONE` within the simulator's print time + {{T_cups_poll}} | a stage late by more than {{T_ui}}; the print waits for the mail | integration |
+| FR-8c.10 | Same hanging server | the attempt stopped after {{T_mail_send}} ± 2 s, logged as failed | an attempt longer than {{T_mail_send}} + 2 s | integration |
+| FR-8c.11 | Mail server refuses, then accepts · two alerts | first retry {{T_mail_retry}} ± 2 s after the failure; both mails arrive, in queue order | lost alert; order changed; retry at once in a loop | integration |
+| FR-8c.12 | Server refusing · alert older than {{T_mail_keep}} | dropped, warning logged, not sent later | sent after {{T_mail_keep}}; dropped silently | unit |
+| FR-8c.13 | {{MAIL_OUTBOX_MAX}} alerts waiting · one more | oldest dropped with a warning, newest kept | more than {{MAIL_OUTBOX_MAX}} waiting | unit |
+| FR-8c.14 | One alert waiting (server refusing) · restart booth-printd, server accepts | the alert is sent after the restart | alert lost | integration |
+| FR-8c.15 | The cases of FR-8c.1, 8c.11, 8c.12, 8c.16, 8c.18 | log entries `mail-queued`, `mail-sent`, `mail-failed` (warning), `mail-dropped` (warning), `mail-skipped` with the cause | an alert with no log entry | integration |
+| FR-8c.16 | Fresh install · open the printer status page; switch off · printer error | switch shown, on; with it off no mail, `mail-skipped` (off) | switch missing or off by default; a mail while off | e2e |
+| FR-8c.17 | Switch off · restart booth-printd | still off; the change logged with time and browser | back on; change not logged | integration |
+| FR-8c.18 | `mail.host` = `smtp.example.com` · printer error | page shows "E-Mail nicht eingerichtet …", no mail, `mail-skipped` (not set up) | a send attempt | e2e |
+| FR-8c.19 | Server refusing, one alert waiting | page shows the address, "Nicht gesendet: 1 – neuer Versuch hh:mm:ss" and the error; after the server accepts, "Zuletzt gesendet: hh:mm:ss" | stale count; no error shown | e2e |
+
 ---
 
 # Part B — Interfaces (L1)
@@ -809,8 +869,8 @@ How the booth is run at an event: [User Manual → At an event](../UserDocumenta
 
 | Tier | Where | Covers |
 |---|---|---|
-| unit | CI, no hardware | §5 state model, §7 text mapping, §8b image preparation, §9 query interpretation, gate logic as pure functions |
-| integration | Virtual test setup (§17.1) on the Docker stack, driven through the booth's HTTP API and CUPS | §5–§9, §12b, exactly-once contracts in simulation |
+| unit | CI, no hardware | §5 state model, §7 text mapping, §8b image preparation, §8c alert rules and outbox, §9 query interpretation, gate logic as pure functions |
+| integration | Virtual test setup (§17.1) on the Docker stack, driven through the booth's HTTP API and CUPS | §5–§9 (incl. §8c against a test mail server), §12b, exactly-once contracts in simulation |
 | e2e | Virtual test setup (§17.1) with real browsers (Playwright) acting as guest, admin and operator, the way people use the booth at an event | §6–§7, §12b, §17.5, exactly-once contracts as seen on screen |
 | bench | Event laptop + real SELPHY | B-1 (§17.3), §5.4 contracts on hardware, Appendix A |
 
@@ -968,6 +1028,7 @@ Logs on the laptop: `~/b1-*-20261127-*` (printer serial redacted in the copied `
 11. The backend stays attached until `Print complete` in the prints of item 1 (NFR-13.2, bench row).
 12. Booth Wi-Fi scanned: WPA2 or WPA3 (NFR-15.1); every guest page and QR code checked: no Wi-Fi password (NFR-15.5).
 13. With the booth router connected to the internet as at an event: the printer status page and the decision endpoint are not reachable from mobile data, through the public photo/QR host or the router's WAN address (NFR-15.3).
+14. Mail alerts (§8c) on the laptop with the event's SMTP settings: the ink cassette taken out mid-print → one mail "Photobooth: Farbkassette fehlt" arrives in the booth's mailbox; the booth router switched off, a paper error, router on again → the mail arrives within {{T_mail_retry}} after the router is back.
 
 Items 10, 12 and 13 (with their bench rows T-12b-ah, T-15-a, T-15-b, T-15-e) need the event router (the LTE
 router) and the photo hosting: they stay planned and are run when both are set up, but they do not block this
@@ -1067,6 +1128,10 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_resume` | max delay from operator confirmation to queue enabled (incl. stopping a running printer query) | **5 s** `[user]` |
 | `T_busy_notice` | how long the busy notice stays on screen (FR-6.17) | **3 s** `[user]` (v0.36) |
 | `LOW_THRESHOLD` | supply count at which the low warning starts (not a timing value; FR-8.2) | **3** `[user]` |
+| `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10) | **30 s** (proposed) |
+| `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **60 s** (proposed) |
+| `T_mail_keep` | how long a mail alert may wait unsent before it is dropped (FR-8c.12) | **2 h** (proposed) |
+| `MAIL_OUTBOX_MAX` | most mail alerts waiting at once (not a timing value; FR-8c.13) | **20** (proposed) |
 | `T_cups_completed` | send → CUPS *completed*: ~17 s observed with fast return on `[code]`; with `FAST_RETURN=0` | observation, not a limit: **56.6–57.1 s** with `FAST_RETURN=0` (B-1, 3 prints; 1.2–1.3 s after the eject); fast return on: 10.4 s (P-1) |
 
 Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (replaced by the layer-message limits above), `T_rear_block`, `T_eject_settle`, `T_debounce`, `F_raw`, `T_fault`, `T_output_wait`, `T_confirm`, `T_alive`.
@@ -1152,6 +1217,17 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Counter entry (FR-8.3, FR-8.11) v0.43, approved 2026-11-28 | Papier nachgefüllt · Farbkassette gewechselt · Blatt im Papierfach · Drucke auf der Farbkassette · Speichern · Abbrechen |
 | "Blatt verbraucht?" detail line (FR-8.10) v0.43, approved 2026-11-28 | Kopie k von N, Foto fehlt um hh:mm:ss |
 | Counter warnings, singular (FR-8.2) v0.43, approved 2026-11-28 | Farbkassette fast leer – noch 1 Druck *(instead of "1 Drucke")* |
+| Mail switch (FR-8c.16) v0.50, proposed | E-Mail bei Druckerproblemen: an / aus |
+| Mail status (FR-8c.18, FR-8c.19) v0.50, proposed | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
+
+**Mail alerts (§8c)** v0.50, proposed. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists.
+
+| Alert | Subject text | Body |
+|---|---|---|
+| Printer error (FR-8c.1) | the Appendix B guest text (`02` by the count at the error, FR-8.6) | *(guest text)* · Was tun: *(staff hint)* · Druckermeldung: *(raw CUPS message)* · Foto: *(photo)*, Kopie k von N · Zeit: dd.mm.yyyy hh:mm:ss · Papier: n Blatt / unbekannt · Farbkassette: n Drucke / unbekannt · Entscheiden auf der Druckerseite (Menü → Drucker). |
+| Copy in `AWAIT_OPERATOR` (FR-8c.2) | the Appendix B text of the state (stall, status unclear, `AWAIT_OPERATOR`) | the same lines without hint and raw message |
+| Queue stopped, no request (FR-8c.3) | Druckwarteschlange angehalten – *(guest text)* | *(guest text)* · Druckermeldung: *(raw)* · Kein Druckauftrag betroffen. Drucker prüfen, dann auf der Druckerseite „Warteschlange freigeben“. · Zeit · counts |
+| Counter low / empty (FR-8c.4, FR-8c.5) | the FR-8.2 / FR-8.4 text (Appendix B, Information) | that text · Zeit · counts · Nach dem Nachfüllen die Anzahl auf der Druckerseite eingeben. |
 
 The panel texts (old Appendix C, first table) were removed with the panel in v0.16.
 
@@ -1159,7 +1235,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.47
+fsd_version: 0.50
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1168,7 +1244,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-11-29
+last_updated: 2026-12-03
 change_history:
   - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
   - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
@@ -1338,6 +1414,12 @@ change_history:
       "Für das Personal" label removed); FR-7.27 "Foto wird gedruckt" while a copy is in ERROR and the
       printer query reports printing (tracker and phone unchanged; not in AWAIT_OPERATOR); FR-7.28 loading
       circle while printing; FR-7.29 animated check mark with the final "Fertig"
+  - 2026-12-03 v0.50: §8c mail alerts [user] 2026-12-03: one mail per printer error, copy waiting for the
+      operator, queue stopped without a request, counter low and counter empty (FR-8c.1–8c.7), through the
+      admin panel's SMTP settings to the booth's own address (FR-8c.8), never delaying printing, with timeout,
+      retry, expiry, outbox limit and restart survival (FR-8c.9–8c.14), logged (FR-8c.15), switch and status on
+      the printer page (FR-8c.16–8c.19); T_mail_send, T_mail_retry, T_mail_keep, MAIL_OUTBOX_MAX and the
+      Appendix C mail texts proposed; OD14 (mail when the problem is over) open; §17.4 item 14
 superseded_requirements:
   # v0.49
   - FR-7.6 v0.48 (raw CUPS message small on the print screen) — printer status page only
@@ -1404,7 +1486,7 @@ superseded_requirements:
   - FR-10.3 v0.1, FR-10.4 (CUPS-only fallback stages) — replaced by OD1
   - NFR-12.2 (some mechanism re-enables the queue) — booth reconciliation (FR-6.4, FR-6.11)
   - FR-13.x → FR-14.x (renumbered with the new §12)
-open_decisions: none open
+open_decisions: OD14 (mail when a mailed problem is over, §4.4)
 related_test_baseline: P-1 2026-11-26 (pre-bench, §17.3.1); B-1 2026-11-27 (jobs 125–129, §17.3.2); V-2 2026-11-28 (§17.5 on 49b09a94, 76d76e36^ and booth in GitHub Actions, runs 46137659133 and 46139977667, §17.5.1); E-1 not run
 ```
 

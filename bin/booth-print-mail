@@ -1,0 +1,75 @@
+#!/usr/bin/env php
+<?php
+
+// booth-print-mail: sends one mail alert of booth-printd (FSD §8c) through the
+// admin panel's SMTP settings, from and to mail.fromAddress (FR-8c.8).
+// Run by booth-printd as a child process: booth-print-mail <message.json>
+// (JSON {subject, body}). Exit 0 sent; 2 send failed; 3 mail not set up
+// (FR-8c.18); 4 bad message. The reason goes to stderr (last line).
+//
+// BOOTH_PRINT_MAIL_CAFILE (test stack only): a CA file to verify the SMTP
+// server's certificate with, for the test mail server's own CA.
+
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/vendor/autoload.php';
+
+use Photobooth\Booth\Print\Notify\MailSettings;
+use Photobooth\Service\ConfigurationService;
+use PHPMailer\PHPMailer\PHPMailer;
+
+$fail = function (int $code, string $why): never {
+    fwrite(STDERR, $why . "\n");
+    exit($code);
+};
+
+$raw = is_string($argv[1] ?? null) ? @file_get_contents($argv[1]) : false;
+$msg = is_string($raw) ? json_decode($raw, true) : null;
+if (!is_array($msg) || !is_string($msg['subject'] ?? null) || !is_string($msg['body'] ?? null)) {
+    $fail(4, 'bad message file');
+}
+
+$config = (new ConfigurationService())->getConfiguration();
+$mailConfig = is_array($config['mail'] ?? null) ? $config['mail'] : [];
+$check = MailSettings::check($mailConfig);
+if (!$check['configured'] || $check['to'] === null) {
+    $fail(3, 'mail not set up (admin panel: mail host and sender address)');
+}
+
+$secure = $mailConfig['secure'] ?? 'tls';
+$secure = $secure instanceof \BackedEnum ? (string) $secure->value : (string) $secure;
+$username = (string) ($mailConfig['username'] ?? '');
+
+$mail = new PHPMailer(true);
+try {
+    $mail->isSMTP();
+    $mail->Host = (string) $mailConfig['host'];
+    $mail->Port = (int) ($mailConfig['port'] ?? 587);
+    $mail->SMTPSecure = $secure;
+    $mail->SMTPAuth = $username !== '';
+    $mail->Username = $username;
+    $mail->Password = (string) ($mailConfig['password'] ?? '');
+    // Below T_mail_send, so PHPMailer reports its own timeout first.
+    $mail->Timeout = 20;
+    $mail->getSMTPInstance()->Timelimit = 20;
+    $mail->CharSet = PHPMailer::CHARSET_UTF8;
+    $ca = getenv('BOOTH_PRINT_MAIL_CAFILE');
+    if (is_string($ca) && $ca !== '') {
+        $mail->SMTPOptions = ['ssl' => ['cafile' => $ca, 'verify_peer' => true, 'verify_peer_name' => true]];
+    }
+    $mail->setFrom($check['to'], (string) ($mailConfig['fromName'] ?? 'Photobooth'));
+    $mail->addAddress($check['to']);
+    $mail->isHTML(false);
+    $mail->Subject = $msg['subject'];
+    $mail->Body = $msg['body'];
+    $mail->send();
+} catch (\Throwable $e) {
+    $why = $mail->ErrorInfo !== '' ? $mail->ErrorInfo : $e->getMessage();
+    // One readable line for the log and the printer page: no binary bytes from a failed TLS
+    // handshake, no repeated detail.
+    $why = (string) preg_replace('/\s*SMTP server error: QUIT command failed.*$/s', '', $why);
+    $why = (string) preg_replace('/[^\x20-\x7E\x{A0}-\x{FFFF}]+/u', ' ', mb_scrub($why, 'UTF-8'));
+    $why = trim((string) preg_replace('/\s+/', ' ', $why));
+    $fail(2, mb_substr($why, 0, 240));
+}
+exit(0);

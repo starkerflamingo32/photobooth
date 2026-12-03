@@ -57,6 +57,18 @@ final class StateStore
         return $this->readJson('settings.json') ?? [];
     }
 
+    /** @param array<string, mixed> $outbox mail alerts waiting (FR-8c.14) */
+    public function writeOutbox(array $outbox): void
+    {
+        $this->writeJson('mail-outbox.json', $outbox);
+    }
+
+    /** @return array<string, mixed>|null */
+    public function readOutbox(): ?array
+    {
+        return $this->readJson('mail-outbox.json');
+    }
+
     /** @param list<array<string, mixed>> $entries */
     public function appendLog(array $entries): void
     {

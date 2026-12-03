@@ -109,6 +109,15 @@ $boothPrinter = [
         <button type="button" class="bp-switch" data-bp="auto-resume" aria-pressed="true">Automatisch fortsetzen: an</button>
     </section>
 
+    <section class="bp-card" data-bp="mail-card">
+        <button type="button" class="bp-switch" data-bp="mail-alerts" aria-pressed="true">E-Mail bei Druckerproblemen: an</button>
+        <div class="bp-line bp-muted" data-bp="mail-to" hidden></div>
+        <div class="bp-line bp-muted" data-bp="mail-sent" hidden></div>
+        <div class="bp-line bp-line--warn" data-bp="mail-waiting" hidden></div>
+        <div class="bp-line bp-muted" data-bp="mail-error" hidden></div>
+        <div class="bp-line bp-line--warn" data-bp="mail-setup" hidden>E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen</div>
+    </section>
+
     <section class="bp-card">
         <h2>Aufträge seit dem Start</h2>
         <ol class="bp-list" data-bp="history"></ol>

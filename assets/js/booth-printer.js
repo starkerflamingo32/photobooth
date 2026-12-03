@@ -432,8 +432,30 @@
         sw.setAttribute('aria-pressed', s.auto_resume ? 'true' : 'false');
         sw.textContent = 'Automatisch fortsetzen: ' + (s.auto_resume ? 'an' : 'aus');
         sw.disabled = !page.connected;
+        renderMail(s.mail);
         renderSupplies(s);
         renderHistory(s.history || []);
+    }
+
+    // Mail alerts (FSD §8c): switch and status (FR-8c.16, FR-8c.18, FR-8c.19; Appendix C).
+    function renderMail(m) {
+        const card = $('mail-card');
+        card.hidden = !m || !m.available;
+        if (card.hidden) {
+            return;
+        }
+        const sw = $('mail-alerts');
+        sw.setAttribute('aria-pressed', m.on ? 'true' : 'false');
+        sw.textContent = 'E-Mail bei Druckerproblemen: ' + (m.on ? 'an' : 'aus');
+        sw.disabled = !page.connected;
+        show('mail-setup', m.configured ? '' : $('mail-setup').dataset.text);
+        show('mail-to', m.configured && m.to ? 'E-Mail an ' + m.to : '');
+        show('mail-sent', m.last_sent ? 'Zuletzt gesendet: ' + hms(m.last_sent) : '');
+        show(
+            'mail-waiting',
+            m.waiting > 0 && m.next ? 'Nicht gesendet: ' + m.waiting + ' – neuer Versuch ' + hms(m.next) : ''
+        );
+        show('mail-error', m.waiting > 0 && m.last_error ? 'Fehler: ' + m.last_error : '');
     }
 
     async function post(path, body) {
@@ -555,6 +577,15 @@
             page.releaseConfirm = false;
             await poll();
         }
+    });
+    $('mail-setup').dataset.text = $('mail-setup').textContent;
+    $('mail-alerts').addEventListener('click', async () => {
+        if (!page.state || !page.state.mail) {
+            return;
+        }
+        $('mail-alerts').disabled = true;
+        await post('mail-alerts.php', { on: !page.state.mail.on });
+        await poll();
     });
     $('auto-resume').addEventListener('click', async () => {
         if (!page.state) {

@@ -36,6 +36,7 @@ owner 2026-11-28). Namespace `Photobooth\Booth\Print`, directory `src/Booth/Prin
 | `Gate/` | §6 | Busy Gate decision and reconciliation (FR-6.4), auto-resume (FR-6.15). |
 | `Supply/` | §8 | Paper and ink counters (`Supplies`, pure): lowered on the tracker's `done` and `sheet-used` effects, kept in `data/booth-print/settings.json`. |
 | `Image/` | §8b | Print image preparation: `PrintImage` runs `bin/booth-print-image` (Python 3 + Pillow, the B-1 algorithm of FR-8b.3) as a child process, so the daemon loop keeps polling; one preparation per request, shared by all copies and resends; stopped after `T_prepare`. The prepared PNG (`data/booth-print/print-image/<request>.png`, the previous request's removed) is sent with `-o ppi=300`; on failure or timeout upstream's print image with `-o landscape -o fit-to-page`, logged as `print-image-fallback` with `level: warning` and the cause (`unreadable` / `timeout` / `failed`). Needs `python3-pil` (Debian) in every image and on the laptop. |
+| `Notify/` | §8c | Mail alerts: `MailAlerts` (pure) turns state changes and lowered counts into alerts with their Appendix C texts and remembers what it alerted; `Outbox` (pure) holds them in order with retry, expiry and the size limit; `ProcessMailTransport` sends one at a time through `bin/booth-print-mail` (PHPMailer with the admin panel's `mail.*` settings, sender = recipient = `mail.fromAddress`) as a child process, stopped after `T_mail_send`; `MailSettings` decides "set up". Outbox and alert memory are kept in `data/booth-print/mail-outbox.json`; the switch is `mail_alerts` in `settings.json`. `BOOTH_PRINT_MAIL_CAFILE` adds a CA file for the server's certificate (test stack only; verification stays on). |
 | `Service/` | — | The daemon loop (`bin/booth-printd`): socket server, timers, polling, state file. |
 | `Web/` | §7, §12b | Code the web endpoints share: socket client, state reader, session checks; `ScreenText` holds the print screen wording (Appendix B) so the laptop and the phone show the same text. |
 
@@ -47,13 +48,13 @@ while busy, and loads the start page with `location.replace` when the request is
 - **One writer.** Only `booth-printd` changes print state. It keeps it in `data/booth-print/state.json` (written
   atomically: temp file + rename) and appends to `data/booth-print/print.log` (FR-14.1).
 - **Web → service** over the Unix socket `data/booth-print/printd.sock`: one JSON request, one JSON answer per
-  connection (`print`, `decide`, `set-supply`, `sheet`, `set-auto-resume`, `state`). The service answers a print request
+  connection (`print`, `decide`, `set-supply`, `sheet`, `set-auto-resume`, `set-mail-alerts`, `state`). The service answers a print request
   only after the Busy Gate has decided, so two requests cannot both pass.
 - **Service → web** by polling: `api/booth/state.php` returns the state as JSON; the print screen and the printer
   status page poll it every 500 ms (`T_ui` 2 s).
 - **Printer status page** (§12b): `printer/index.php` (behind `admin/admin_boot.php`, so the admin panel's login
   rule), `assets/js/booth-printer.js`, `assets/sass/booth-printer.scss`. Decisions go to `api/booth/decide.php`, the
-  switch to `api/booth/auto-resume.php`, counts to `api/booth/supplies.php`, the answer to "Blatt verbraucht?" to
+  switch to `api/booth/auto-resume.php`, the mail switch to `api/booth/mail-alerts.php` (§8c), counts to `api/booth/supplies.php`, the answer to "Blatt verbraucht?" to
   `api/booth/sheet.php` (POST, CSRF, `Web/OperatorEndpoint`); refused calls are logged by the service. Counter
   warnings are worded once in `ScreenText::supplyNotices` and shown on the page and as a staff notice on the print
   screen. booth-printd checks "Foto fehlt" against the prompt the evidence needs (power-cycle > wait > confirm,
@@ -71,7 +72,7 @@ while busy, and loads the start page with `location.replace` when the request is
   preparation (`?op=image-delay&s=`, T_prepare timeout), a preparation that reads a missing file
   (`?op=image-unreadable`), the current request's prepared PNG (`?op=print-image`), and `?op=prepare` (POST a JPEG,
   get the PNG and the job options) for checking camera-sized photos; the simulator's `/photo?w=&h=` makes such a
-  photo and `/cups/cupsfilter?o=` runs the deployed PPD's filters to the CUPS raster and compares it with the image.
+  photo and `/cups/cupsfilter?o=` runs the deployed PPD's filters to the CUPS raster and compares it with the image. For §8c: `?op=mail-keep&s=` sets `T_mail_keep`; the mail timings are scaled like the others (`T_mail_send` at least 5 s, `T_mail_retry` at least 2 s, `T_mail_keep` at least 60 s).
 - **Python unit tests** for the preparation: `testing/unit/` (`python3 -m unittest discover -s testing/unit`, needs
   Pillow; CI `unit` job), comparing `bin/booth-print-image` with the B-1 reference `testing/bench/prescale-for-selphy.py`.
 

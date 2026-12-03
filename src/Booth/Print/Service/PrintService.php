@@ -9,6 +9,10 @@ use Photobooth\Booth\Print\Cups\CupsClient;
 use Photobooth\Booth\Print\Cups\CupsPort;
 use Photobooth\Booth\Print\Cups\FastReturnCheck;
 use Photobooth\Booth\Print\Image\PrintImage;
+use Photobooth\Booth\Print\Notify\MailAlerts;
+use Photobooth\Booth\Print\Notify\MailTransport;
+use Photobooth\Booth\Print\Notify\Outbox;
+use Photobooth\Booth\Print\Notify\ProcessMailTransport;
 use Photobooth\Booth\Print\Query\HeldCopyEvidence;
 use Photobooth\Booth\Print\Query\QueryResult;
 use Photobooth\Booth\Print\Supply\Supplies;
@@ -71,6 +75,17 @@ final class PrintService
     private Timing $baseTiming;
     /** @var list<array<string, mixed>> */
     private array $serviceLog = [];
+    /** §8c: the "E-Mail bei Druckerproblemen" switch (FR-8c.16), alert rules, waiting alerts. */
+    private bool $mailOn = true;
+    private MailAlerts $alerts;
+    private Outbox $outbox;
+    /** The alert being sent now, and when its attempt started (FR-8c.10). */
+    private ?string $mailSending = null;
+    private float $mailStartedAt = 0.0;
+    /** @var array{configured: bool, to: ?string}|null last mail settings seen (FR-8c.18) */
+    private ?array $mailSettings = null;
+    /** Test stack only: {{T_mail_keep}} for the next alerts (T-8c-n runs it at unit level; integration uses it for speed). */
+    private ?float $testMailKeep = null;
 
     /**
      * @param list<string> $queryCommand the fixed printer status query command line (NFR-15.4)
@@ -84,6 +99,7 @@ final class PrintService
         private readonly array $queryCommand,
         private readonly ?array $imageCommand = null,
         private readonly ?FastReturnCheck $fastReturnCheck = null,
+        private readonly ?MailTransport $mail = null,
     ) {
         $this->baseTiming = $timing;
         $this->tracker = new Tracker($timing);
@@ -94,6 +110,11 @@ final class PrintService
         $this->autoResume = (bool) ($settings['auto_resume'] ?? true);
         // Kept across restarts (FR-8.5); unknown until first set (FR-8.7).
         $this->supplies = Supplies::fromArray(is_array($settings['supplies'] ?? null) ? $settings['supplies'] : null);
+        // On by default (FR-8c.16), kept across restarts (FR-8c.17); waiting alerts too (FR-8c.14).
+        $this->mailOn = (bool) ($settings['mail_alerts'] ?? true);
+        $saved = $store->readOutbox();
+        $this->alerts = MailAlerts::fromArray(is_array($saved['alerted'] ?? null) ? $saved['alerted'] : null);
+        $this->outbox = Outbox::fromArray($saved);
     }
 
     /** @return list<string> */
@@ -120,6 +141,7 @@ final class PrintService
             self::defaultQueryCommand(),
             self::defaultImageCommand(),
             new FastReturnCheck(getenv('BOOTH_PRINT_CUPS_FILES_CONF') ?: null, self::adminPrefix()),
+            ProcessMailTransport::forBooth(StateStore::defaultDir()),
         );
     }
 
@@ -166,7 +188,7 @@ final class PrintService
             $this->fastReturn = $check['result'];
             $this->note($now, 'fast-return-check', $check + ($check['result'] !== FastReturnCheck::OK ? ['level' => 'warning'] : []));
         }
-        $this->note($now, 'service-start', ['auto_resume' => $this->autoResume]);
+        $this->note($now, 'service-start', ['auto_resume' => $this->autoResume, 'mail_alerts' => $this->mailOn, 'mail_waiting' => $this->outbox->count()]);
         $this->flush($now);
     }
 
@@ -202,6 +224,8 @@ final class PrintService
         }
         $this->stopQuery(microtime(true), 'service stop');
         $this->image?->abandon();
+        // An attempt cut off here is tried again after the restart (FR-8c.14).
+        $this->mail?->stop();
         $this->note(microtime(true), 'service-stop');
         $this->flush(microtime(true));
         fclose($server);
@@ -232,6 +256,7 @@ final class PrintService
             'print' => $this->opPrint($req, $now),
             'decide' => $this->opDecide($req, $now),
             'set-auto-resume' => $this->opAutoResume($req, $now),
+            'set-mail-alerts' => $this->opMailAlerts($req, $now),
             'release-queue' => $this->opReleaseQueue($req, $now),
             'set-supply' => $this->opSetSupply($req, $now),
             'sheet' => $this->opSheet($req, $now),
@@ -414,6 +439,15 @@ final class PrintService
         return ['ok' => true, 'auto_resume' => $this->autoResume];
     }
 
+    /** FR-8c.16, FR-8c.17: the "E-Mail bei Druckerproblemen" switch. @param array<string, mixed> $req */
+    private function opMailAlerts(array $req, float $now): array
+    {
+        $this->mailOn = (bool) ($req['on'] ?? true);
+        $this->store->writeSettings(['mail_alerts' => $this->mailOn] + $this->store->readSettings());
+        $this->note($now, 'mail-alerts', ['on' => $this->mailOn, 'browser' => $req['browser'] ?? null]);
+        return ['ok' => true, 'mail_alerts' => $this->mailOn];
+    }
+
     /**
      * FR-8.3, FR-8.11: the operator enters a count, at any time (also during a
      * print); logged with the old and new value (FR-8.12).
@@ -472,6 +506,114 @@ final class PrintService
     }
 
     /**
+     * FR-8c.4, FR-8c.5: a count the booth lowered entered the low or the empty level.
+     *
+     * @param array{paper: ?int, prints: ?int} $before
+     */
+    private function suppliesAlerts(array $before, float $now): void
+    {
+        $after = $this->supplies->toArray();
+        foreach ([Supplies::PAPER, Supplies::PRINTS] as $kind) {
+            $alert = MailAlerts::lowered($kind, $before[$kind], $after[$kind], $after, $now);
+            if ($alert !== null) {
+                $this->queueAlert($alert, $now);
+            }
+        }
+    }
+
+    /**
+     * Queue a mail alert, or log why not (FR-8c.15, FR-8c.16, FR-8c.18).
+     *
+     * @param array{kind: string, subject: string, body: string, t: float} $alert
+     */
+    private function queueAlert(array $alert, float $now): void
+    {
+        if ($this->mail === null) {
+            return;
+        }
+        $why = !$this->mailOn ? 'off' : (!$this->mailSettings()['configured'] ? 'not-set-up' : null);
+        if ($why !== null) {
+            $this->note($now, 'mail-skipped', ['kind' => $alert['kind'], 'subject' => $alert['subject'], 'reason' => $why]);
+            return;
+        }
+        [$item, $dropped] = $this->outbox->add($alert, $now);
+        $this->note($now, 'mail-queued', ['id' => $item['id'], 'kind' => $item['kind'], 'subject' => $item['subject']]);
+        foreach ($dropped as $d) {
+            $this->note($now, 'mail-dropped', ['level' => 'warning', 'id' => $d['id'], 'kind' => $d['kind'], 'subject' => $d['subject'], 'reason' => 'outbox-full', 'attempts' => $d['attempts']]);
+        }
+        $this->saveOutbox();
+    }
+
+    /** @return array{configured: bool, to: ?string} */
+    private function mailSettings(): array
+    {
+        $settings = $this->mail?->settings() ?? ['configured' => false, 'to' => null];
+        if ($settings !== $this->mailSettings) {
+            $this->mailSettings = $settings;
+            $this->dirty = true;
+        }
+        return $settings;
+    }
+
+    private function saveOutbox(): void
+    {
+        $this->store->writeOutbox($this->outbox->toArray() + ['alerted' => $this->alerts->toArray()]);
+        $this->dirty = true;
+    }
+
+    /** §8c: queue the alerts the state calls for, then expire, send and retry. */
+    private function runMail(float $now): void
+    {
+        if ($this->mail === null) {
+            return;
+        }
+        $this->mailSettings();
+        $remembered = $this->alerts->toArray();
+        foreach ($this->alerts->observe($this->state($now), $now) as $alert) {
+            $this->queueAlert($alert, $now);
+        }
+        if ($this->alerts->toArray() !== $remembered) {
+            $this->saveOutbox();
+        }
+        $keep = $this->testMailKeep ?? $this->timing->mailKeep;
+        $expired = $this->outbox->expire($now, $keep, $this->mailSending);
+        foreach ($expired as $d) {
+            $this->note($now, 'mail-dropped', ['level' => 'warning', 'id' => $d['id'], 'kind' => $d['kind'], 'subject' => $d['subject'], 'reason' => 'expired', 'attempts' => $d['attempts'], 'error' => $d['error']]);
+        }
+        if ($expired !== []) {
+            $this->saveOutbox();
+        }
+        if ($this->mailSending !== null) {
+            $id = $this->mailSending;
+            $result = $this->mail->poll();
+            if ($result === null) {
+                if ($now - $this->mailStartedAt <= $this->timing->mailSend) {
+                    return;
+                }
+                // FR-8c.10: stopped after T_mail_send, a failed attempt.
+                $this->mail->stop();
+                $result = ['ok' => false, 'error' => sprintf('no answer after %.0f s', $this->timing->mailSend)];
+            }
+            $this->mailSending = null;
+            if ($result['ok']) {
+                $item = $this->outbox->sent($id, $now);
+                $this->note($now, 'mail-sent', ['id' => $id, 'kind' => $item['kind'] ?? null, 'subject' => $item['subject'] ?? null, 'attempts' => $item['attempts'] ?? null, 'to' => $this->mailSettings()['to'], 's' => round($now - $this->mailStartedAt, 2)]);
+            } else {
+                $item = $this->outbox->failed($id, $result['error'], $now, $this->timing->mailRetry);
+                $this->note($now, 'mail-failed', ['level' => 'warning', 'id' => $id, 'kind' => $item['kind'] ?? null, 'attempts' => $item['attempts'] ?? null, 'error' => $result['error'], 'next' => $item !== null ? round($item['next'], 3) : null]);
+            }
+            $this->saveOutbox();
+        }
+        $due = $this->outbox->due($now);
+        if ($due !== null) {
+            $this->mailSending = (string) $due['id'];
+            $this->mailStartedAt = $now;
+            $this->mail->start(['subject' => (string) $due['subject'], 'body' => (string) $due['body']]);
+            $this->dirty = true;
+        }
+    }
+
+    /**
      * Test stack only (BOOTH_PRINT_TEST_HOOKS=1): forget the request and the
      * settings, as after a fresh install. The simulator reset clears CUPS.
      */
@@ -499,6 +641,13 @@ final class PrintService
         $this->autoResume = true;
         $this->supplies = new Supplies();
         $this->testPrepareDelay = 0.0;
+        $this->mail?->stop();
+        $this->mailSending = null;
+        $this->mailOn = true;
+        $this->alerts = new MailAlerts();
+        $this->outbox = new Outbox();
+        $this->testMailKeep = null;
+        $this->saveOutbox();
         $this->store->writeSettings([]);
         $this->lastPoll = null;
         $this->note($now, 'test-reset');
@@ -557,6 +706,9 @@ final class PrintService
         if (isset($req['image_delay'])) {
             $this->testImageDelay = max(0.0, min(30.0, (float) $req['image_delay']));
         }
+        if (isset($req['mail_keep'])) {
+            $this->testMailKeep = max(1.0, min(7200.0, (float) $req['mail_keep']));
+        }
         if (isset($req['image_unreadable'])) {
             $this->testImageUnreadable = (bool) $req['image_unreadable'];
         }
@@ -584,6 +736,7 @@ final class PrintService
             $this->send($now);
         }
         $this->runQuery($now);
+        $this->runMail($now);
         $this->flush($now);
     }
 
@@ -773,12 +926,16 @@ final class PrintService
                     $this->reconcile((string) $effect[1], $effect[2] === null ? null : (int) $effect[2], $now);
                     break;
                 case 'done':
+                    $before = $this->supplies->toArray();
                     $this->supplies->copyDone();
                     $this->suppliesUsed('done', $now, ['copy' => $effect[1]]);
+                    $this->suppliesAlerts($before, $now);
                     break;
                 case 'sheet-used':
+                    $before = $this->supplies->toArray();
                     $this->supplies->sheetUsed((bool) $effect[1]);
                     $this->suppliesUsed('sheet-used', $now, ['layer1' => (bool) $effect[1]]);
+                    $this->suppliesAlerts($before, $now);
                     break;
                 case 'finished':
                     break;
@@ -982,6 +1139,27 @@ final class PrintService
         ];
     }
 
+    /**
+     * §8c on the printer status page (FR-8c.16, FR-8c.18, FR-8c.19).
+     *
+     * @return array<string, mixed>
+     */
+    private function mailState(): array
+    {
+        $settings = $this->mailSettings ?? ['configured' => false, 'to' => null];
+        return [
+            'available' => $this->mail !== null,
+            'on' => $this->mailOn,
+            'configured' => $settings['configured'],
+            'to' => $settings['to'],
+            'waiting' => $this->outbox->count(),
+            'sending' => $this->mailSending !== null,
+            'next' => $this->outbox->nextAttempt(),
+            'last_sent' => $this->outbox->lastSent,
+            'last_error' => $this->outbox->lastError,
+        ];
+    }
+
     /** @return list<array<string, mixed>> */
     private function historyState(): array
     {
@@ -1009,6 +1187,7 @@ final class PrintService
             ],
             'busy' => $this->busy(),
             'auto_resume' => $this->autoResume,
+            'mail' => $this->mailState(),
             'supplies' => $this->suppliesState(),
             'request' => $r?->toArray(),
             'print_file' => $this->printFile,

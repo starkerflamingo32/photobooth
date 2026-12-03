@@ -2659,3 +2659,276 @@ tests:
     commit: 6412e78c
     where: GitHub Actions run e2e 46926132664
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
+- id: T-8c-a
+  verifies:
+  - FR-8c.1
+  contract: 'Mail set up, switch on, paper 10 · print, printer reports `No Ink (07)` → one mail, subject "Photobooth: Farbkassette fehlt", body with the hint, `No Ink (07)`, the photo, "Kopie 1 von 1" and both counts'
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-b
+  verifies:
+  - FR-8c.1
+  contract: 'Copy enters `ERROR` with `Paper Feed (02)`, paper 0 · build the alert → subject "Photobooth: Papier leer" (the count at the error, FR-8.6)'
+  tier: unit
+  file: tests/Unit/Booth/Print/MailAlertsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-03'
+    commit: 1c69659+mail (uncommitted)
+    where: local php:8.4-cli docker
+    evidence: phpunit tests/Unit/Booth (114 tests)
+- id: T-8c-c
+  verifies:
+  - FR-8c.2
+  contract: 'Copy stalls (a print layer runs past its limit) → `AWAIT_OPERATOR` → one mail "Photobooth: Drucker reagiert nicht – bitte Personal rufen"'
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-d
+  verifies:
+  - FR-8c.3
+  contract: No request · the printer error stops the queue (job sent from outside the booth) → one mail naming the error and the queue release
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-e
+  verifies:
+  - FR-8c.4
+  contract: 'Paper 4, prints 10 · one print reaches `DONE` → one mail "Photobooth: Papier fast leer – noch 3 Blatt"'
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-f
+  verifies:
+  - FR-8c.4
+  contract: Paper 3 (already low) · one print → no low mail at 2
+  tier: unit
+  file: tests/Unit/Booth/Print/MailAlertsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-03'
+    commit: 1c69659+mail (uncommitted)
+    where: local php:8.4-cli docker
+    evidence: phpunit tests/Unit/Booth (114 tests)
+- id: T-8c-g
+  verifies:
+  - FR-8c.5
+  contract: 'Paper 1 · one print reaches `DONE` → one mail "Photobooth: Papier laut Zähler leer – bitte nachfüllen"'
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-h
+  verifies:
+  - FR-8c.6
+  contract: Paper 10 · operator enters 2, then 0 → no mail
+  tier: unit
+  file: tests/Unit/Booth/Print/MailServiceTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-03'
+    commit: 1c69659+mail (uncommitted)
+    where: local php:8.4-cli docker
+    evidence: phpunit tests/Unit/Booth (114 tests)
+- id: T-8c-i
+  verifies:
+  - FR-8c.7
+  contract: Copy in `ERROR` for 20 CUPS polls and 20 printer queries; a stop that lasts 20 polls → one alert each
+  tier: unit
+  file: tests/Unit/Booth/Print/MailAlertsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-03'
+    commit: 1c69659+mail (uncommitted)
+    where: local php:8.4-cli docker
+    evidence: phpunit tests/Unit/Booth (114 tests)
+- id: T-8c-j
+  verifies:
+  - FR-8c.8
+  contract: Admin panel SMTP set to the test stack's mail server · one alert → mail received from and to `mail.fromAddress`, through the configured host and port with STARTTLS and login
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-k
+  verifies:
+  - FR-8c.9
+  contract: Mail server accepts the connection and never answers · print one photo → print screen shows every stage, `DONE` within the simulator's print time + {{T_cups_poll}}
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-l
+  verifies:
+  - FR-8c.10
+  contract: Same hanging server → the attempt stopped after {{T_mail_send}} ± 2 s, logged as failed
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-m
+  verifies:
+  - FR-8c.11
+  contract: Mail server refuses, then accepts · two alerts → first retry {{T_mail_retry}} ± 2 s after the failure; both mails arrive, in queue order
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-n
+  verifies:
+  - FR-8c.12
+  contract: Server refusing · alert older than {{T_mail_keep}} → dropped, warning logged, not sent later
+  tier: unit
+  file: tests/Unit/Booth/Print/MailAlertsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-03'
+    commit: 1c69659+mail (uncommitted)
+    where: local php:8.4-cli docker
+    evidence: phpunit tests/Unit/Booth (114 tests)
+- id: T-8c-o
+  verifies:
+  - FR-8c.13
+  contract: '{{MAIL_OUTBOX_MAX}} alerts waiting · one more → oldest dropped with a warning, newest kept'
+  tier: unit
+  file: tests/Unit/Booth/Print/MailAlertsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-03'
+    commit: 1c69659+mail (uncommitted)
+    where: local php:8.4-cli docker
+    evidence: phpunit tests/Unit/Booth (114 tests)
+- id: T-8c-p
+  verifies:
+  - FR-8c.14
+  contract: One alert waiting (server refusing) · restart booth-printd, server accepts → the alert is sent after the restart
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-q
+  verifies:
+  - FR-8c.15
+  contract: The cases of FR-8c.1, 8c.11, 8c.12, 8c.16, 8c.18 → log entries `mail-queued`, `mail-sent`, `mail-failed` (warning), `mail-dropped` (warning), `mail-skipped` with the cause
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-r
+  verifies:
+  - FR-8c.16
+  contract: Fresh install · open the printer status page; switch off · printer error → switch shown, on; with it off no mail, `mail-skipped` (off)
+  tier: e2e
+  file: testing/e2e/tests/e2e/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-s
+  verifies:
+  - FR-8c.17
+  contract: Switch off · restart booth-printd → still off; the change logged with time and browser
+  tier: integration
+  file: testing/e2e/tests/integration/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-t
+  verifies:
+  - FR-8c.18
+  contract: '`mail.host` = `smtp.example.com` · printer error → page shows "E-Mail nicht eingerichtet …", no mail, `mail-skipped` (not set up)'
+  tier: e2e
+  file: testing/e2e/tests/e2e/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-u
+  verifies:
+  - FR-8c.19
+  contract: 'Server refusing, one alert waiting → page shows the address, "Nicht gesendet: 1 – neuer Versuch hh:mm:ss" and the error; after the server accepts, "Zuletzt gesendet: hh:mm:ss"'
+  tier: e2e
+  file: testing/e2e/tests/e2e/mail.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null

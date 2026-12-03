@@ -74,3 +74,16 @@ export async function enterSupply(page: Page, kind: 'paper' | 'prints', value?: 
     await bp(page, 'entry-save').click();
     await expect(bp(page, 'entry')).toBeHidden();
 }
+
+/** Set the "E-Mail bei Druckerproblemen" switch through the page's own endpoint (FR-8c.16). Needs the page open. */
+export async function setMailAlerts(page: Page, on: boolean) {
+    const r = (await page.evaluate(`(async () => {
+        const r = await fetch(boothPrinterConfig.api + '/mail-alerts.php', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ on: ${on}, csrf: boothPrinterConfig.csrf, browser: 'test-setup' }),
+        });
+        return r.json();
+    })()`)) as { ok: boolean; mail_alerts: boolean };
+    expect(r.ok, 'mail switch set').toBe(true);
+    await expect(bp(page, 'mail-alerts')).toHaveText('E-Mail bei Druckerproblemen: ' + (on ? 'an' : 'aus'));
+}

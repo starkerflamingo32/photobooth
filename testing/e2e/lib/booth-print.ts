@@ -32,6 +32,17 @@ export type LogEntry = { t: number; source: string; event: string; [key: string]
 export type BoothState = {
     busy: boolean;
     auto_resume: boolean;
+    mail?: {
+        available: boolean;
+        on: boolean;
+        configured: boolean;
+        to: string | null;
+        waiting: number;
+        sending: boolean;
+        next: number | null;
+        last_sent: number | null;
+        last_error: string | null;
+    };
     service: { started_at: number; pid: number; fast_return: 'ok' | 'missing' | 'unreadable' | null };
     supplies: Supplies;
     cups: { queue_stopped: boolean; printer_message: string; reachable: boolean; release: boolean };

@@ -56,6 +56,17 @@ services:
       FTP_USER: photobooth
       FTP_PASSWORD: test-only-ftp
 
+  # Test mail server for the mail alerts (FSD §8c): SMTP with STARTTLS and
+  # login on 587, control API on 8025. Its CA goes to the mail-ca volume.
+  mail-sink:
+    build: ./stack/mail-sink
+    volumes:
+      - mail-ca:/run/mail-ca
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8025/health')"]
+      interval: 2s
+      retries: 30
+
   photobooth:
     build:
       # BOOTH_SRC: source tree to build (default this working tree; run.sh
@@ -73,6 +84,8 @@ services:
         condition: service_started
       web-ftp:
         condition: service_started
+      mail-sink:
+        condition: service_healthy
     ports:
       - "${TEST_PHOTOBOOTH_PORT:-18080}:80"
     extra_hosts:
@@ -93,8 +106,11 @@ services:
       BOOTH_PRINT_TEST_HOOKS: "1"
       # As in photobooth-setup's compose.yaml: the cups service's cups-files.conf.
       BOOTH_PRINT_CUPS_FILES_CONF: /run/booth-cups/cups-files.conf
+      # The test mail server's own CA, so the mail alert sender verifies it (§8c).
+      BOOTH_PRINT_MAIL_CAFILE: /run/mail-ca/ca.pem
     volumes:
       - cups-files:/run/booth-cups:ro
+      - mail-ca:/run/mail-ca:ro
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/"]
       interval: 3s
@@ -112,6 +128,7 @@ services:
     environment:
       BOOTH_URL: http://host.docker.internal:${TEST_PHOTOBOOTH_PORT:-18080}
       SIM_URL: http://cups:8631
+      MAIL_URL: http://mail-sink:8025
       HOME: /tmp
       SIM_TIME_SCALE: ${SIM_TIME_SCALE:-0.1}
       CI: ${CI:-}
@@ -130,3 +147,4 @@ services:
 
 volumes:
   cups-files:
+  mail-ca:
