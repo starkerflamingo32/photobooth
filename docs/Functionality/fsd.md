@@ -150,7 +150,7 @@ Dependencies point downward only. §10–§12 (unit interface, ESP32 sensor unit
 | Phase | Scope | Exit criteria | Depends on |
 |---|---|---|---|
 | **1 — Virtual test setup** | §17.1: simulated SELPHY backend that emits the backend's stage messages, can inject SELPHY errors and pending/stopped-queue states, and answers printer status queries; browser test setup (§17.1.1); workflows (§17.2). **Done** (2026-11-28): setup built; its own checks (T-17.1-*), the integration and the e2e suites pass in GitHub Actions (`e2e.yml`, run 46136823690); §17.5 run against upstream 49b09a94 and `76d76e36^` and against `booth` (§17.5.1) | Every unit, integration and e2e test in this FSD can be run without hardware, in GitHub Actions; §17.5 run against upstream | — |
-| **2 — Booth logic + operator web UI + supply counters** | §5, §6, §7, §8, §8b, §9, §12b against the virtual test setup. **Done** (2026-11-29): increments 1–5 and the leftovers built; integration 92/92, e2e 21/21, unit 90 + 6 pass locally (923b4f1b, 2319bb8e). §8c mail alerts (v0.50, approved v0.51) on branch `mail-alerts`: unit, integration and e2e pass in CI (2d732fb) | All unit and integration tests pass; exactly-once contracts (§5.4) pass in simulation, with decisions made on the web UI | Phase 1 |
+| **2 — Booth logic + operator web UI + supply counters** | §5, §6, §7, §8, §8b, §9, §12b against the virtual test setup. **Done** (2026-11-29): increments 1–5 and the leftovers built; integration 92/92, e2e 21/21, unit 90 + 6 pass locally (923b4f1b, 2319bb8e). §8c mail alerts (v0.50, approved v0.51) on branch `mail-alerts`: unit, integration and e2e pass in CI (3b02881f, runs 47097283571, 47097288284); FR-8c.20–8c.21 approved v0.54 | All unit and integration tests pass; exactly-once contracts (§5.4) pass in simulation, with decisions made on the web UI | Phase 1 |
 | **3 — Bench session** | Bench session B-1 (§17.3) on the real SELPHY; **done 2026-11-27**, ahead of Phase 1 (§17.3.2) `[user]` | B-1 run; B-Q1…B-Q5 answered (B-Q6 if seen); Appendix A filled | — (B-1 needed only the real printer and the bench scripts; it was run before Phase 1 `[user]`. Its results feed Phase 2 as fixtures and limits.) |
 | **4 — Acceptance** | Booth stack from branch `booth` installed on the event laptop through photobooth-setup's native install; §17.4 on the real booth | Acceptance list passes, including the bench-tier contracts (§17.4 items 10–13) | Phases 2, 3 |
 | **5 — First event** | Event observation E-1 (§17.6): printer query logged next to every operator decision | E-Q1 answered; auto-resume default confirmed or changed | Phase 4 |
@@ -596,8 +596,8 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.17 | Must | The switch setting shall survive a booth restart, and each change shall be logged with time and browser. `[derived]` as FR-12b.36, FR-12b.38 | approved |
 | FR-8c.18 | Must | While `mail.host` or `mail.fromAddress` is empty, not valid, or upstream's example value (`smtp.example.com`, `photobooth@example.com`), no alert shall be queued and the printer status page shall show "E-Mail nicht eingerichtet" (Appendix C). `[derived]` | approved |
 | FR-8c.19 | Should | The printer status page shall show the recipient address, the time of the last sent alert and, while alerts wait, their number, the time of the next attempt and the last error (Appendix C). `[derived]` | approved |
-| FR-8c.20 | Must | An alert waiting to be sent shall be dropped as soon as its problem is over: the copy left `ERROR` / `AWAIT_OPERATOR`, the queue stop of FR-8c.3 ended, or the count left the level it entered (refilled, or lowered into the next level, which queues its own alert). An attempt already running is not stopped. The drop is logged with cause `resolved`, not as a warning (an exception to FR-8c.15). `[user]` 2026-12-03 ("only current mails") | proposed |
-| FR-8c.21 | Should | An alert sent more than 60 s after it was queued shall start its body with "Gesendet verspätet um hh:mm:ss" (Appendix C). `[derived]` from FR-8c.20 (the operator sees that a mail is late) | proposed |
+| FR-8c.20 | Must | An alert waiting to be sent shall be dropped as soon as its problem is over: the copy left `ERROR` / `AWAIT_OPERATOR`, the queue stop of FR-8c.3 ended, or the count left the level it entered (refilled, or lowered into the next level, which queues its own alert). An attempt already running is not stopped. The drop is logged with cause `resolved`, not as a warning (an exception to FR-8c.15). `[user]` 2026-12-03 ("only current mails") | approved |
+| FR-8c.21 | Should | An alert sent more than 60 s after it was queued shall start its body with "Gesendet verspätet um hh:mm:ss" (Appendix C). `[derived]` from FR-8c.20 (the operator sees that a mail is late) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1238,7 +1238,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.53
+fsd_version: 0.54
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1430,6 +1430,7 @@ change_history:
       FR-8c.21 ("Gesendet verspätet um" line) proposed
   - 2026-12-03 v0.53: Appendix C mail and printer page texts approved [user]; OD14 decided [user]: no mail
       when a mailed problem is over
+  - 2026-12-03 v0.54: FR-8c.20 and FR-8c.21 approved [user]; §8c merged into branch booth for event 1
 superseded_requirements:
   # v0.49
   - FR-7.6 v0.48 (raw CUPS message small on the print screen) — printer status page only
