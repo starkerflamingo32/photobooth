@@ -4,8 +4,8 @@ How to set up and run the booth at an event. Human procedures, present-state. Th
 ([`../Functionality/fsd.md`](../Functionality/fsd.md)) says what the booth does; this manual says how you make it do
 it.
 
-**Status (2026-12-02): the booth print stack is installed on the event laptop** (FSD v0.49) and accepted on the
-real booth (acceptance runs A-1 to A-4); the first event with it is next.
+**Status (2026-12-03): the booth print stack is installed on the event laptop** (FSD v0.54, with mail alerts) and
+accepted on the real booth (acceptance runs A-1 to A-5); the first event with it is next.
 
 ## Contents
 
