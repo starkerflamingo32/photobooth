@@ -35,6 +35,8 @@ $check = MailSettings::check($mailConfig);
 if (!$check['configured'] || $check['to'] === null) {
     $fail(3, 'mail not set up (admin panel: mail host and sender address)');
 }
+// FR-8c.8, FR-8c.22: the recipient set on the printer status page, else the sender address.
+$to = is_string($msg['to'] ?? null) && MailSettings::validRecipient(trim($msg['to'])) ? trim($msg['to']) : $check['to'];
 
 $secure = $mailConfig['secure'] ?? 'tls';
 $secure = $secure instanceof \BackedEnum ? (string) $secure->value : (string) $secure;
@@ -59,7 +61,7 @@ try {
         $mail->SMTPOptions = ['ssl' => ['cafile' => $ca, 'verify_peer' => true, 'verify_peer_name' => true]];
     }
     $mail->setFrom($check['to'], (string) ($mailConfig['fromName'] ?? 'Photobooth'));
-    $mail->addAddress($check['to']);
+    $mail->addAddress($to);
     $mail->isHTML(false);
     $mail->Subject = $msg['subject'];
     $mail->Body = $msg['body'];

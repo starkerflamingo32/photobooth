@@ -37,6 +37,8 @@ export type BoothState = {
         on: boolean;
         configured: boolean;
         to: string | null;
+        from: string | null;
+        to_set: boolean;
         waiting: number;
         sending: boolean;
         next: number | null;

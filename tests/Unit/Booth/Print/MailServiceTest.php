@@ -169,6 +169,52 @@ final class MailServiceTest extends TestCase
         $this->assertMatchesRegularExpression('/^Gesendet verspätet um \d\d:\d\d:\d\d\nPapierkassette fehlt/u', $body);
     }
 
+    /** T-8c-z, FR-8c.22: a valid recipient is used, an invalid one refused (recipient unchanged), empty = the sender address. */
+    public function testRecipientSetting(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $s->step($t);
+        $m = $s->state($t)['mail'];
+        $this->assertSame(['booth@mail.test', 'booth@mail.test', false], [$m['to'], $m['from'], $m['to_set']]);
+        $this->assertTrue($s->handle(['op' => 'set-mail-to', 'to' => ' staff@mail.test ', 'browser' => 'A'], $t)['ok']);
+        $m = $s->state($t)['mail'];
+        $this->assertSame(['staff@mail.test', 'booth@mail.test', true], [$m['to'], $m['from'], $m['to_set']]);
+        foreach (['nope', 'a@b', 'photobooth@example.com', str_repeat('a', 250) . '@mail.test', "x@mail.test\nBcc: y@mail.test"] as $bad) {
+            $r = $s->handle(['op' => 'set-mail-to', 'to' => $bad, 'browser' => 'A'], $t);
+            $this->assertSame([false, 'invalid'], [$r['ok'], $r['error'] ?? null], $bad);
+        }
+        $this->assertSame('staff@mail.test', $s->state($t)['mail']['to'], 'unchanged after refusals');
+        $this->assertCount(5, $this->log('mail-to-refused'));
+        $this->assertTrue($s->handle(['op' => 'set-mail-to', 'to' => '', 'browser' => 'A'], $t)['ok']);
+        $m = $s->state($t)['mail'];
+        $this->assertSame(['booth@mail.test', false], [$m['to'], $m['to_set']]);
+    }
+
+    /**
+     * T-8c-ab, FR-8c.23: the recipient survives a restart; a waiting alert
+     * goes to the recipient set while it waited; each change logged with old,
+     * new value and browser; mail-sent names the recipient.
+     */
+    public function testRecipientAppliesAndPersists(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $this->mail->result = ['ok' => false, 'error' => '421 down'];
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 2, $t);
+        $this->assertSame('booth@mail.test', $this->mail->started[0]['to']);
+        $s->handle(['op' => 'set-mail-to', 'to' => 'staff@mail.test', 'browser' => 'phone-a'], $t);
+        $this->mail->result = ['ok' => true, 'error' => ''];
+        $s2 = $this->service();
+        $this->assertSame('staff@mail.test', $s2->state($t)['mail']['to'], 'kept across a restart');
+        $this->steps($s2, 62, $t);
+        $this->assertSame('staff@mail.test', $this->mail->started[count($this->mail->started) - 1]['to'], 'the waiting alert goes to the new recipient');
+        $this->assertSame('staff@mail.test', $this->log('mail-sent')[0]['to'] ?? null);
+        $change = $this->log('mail-to')[0];
+        $this->assertSame(['staff@mail.test', null, 'phone-a'], [$change['to'] ?? null, $change['old'] ?? null, $change['browser'] ?? null]);
+    }
+
     /** FR-8c.16, FR-8c.17, FR-8c.18: switch off or mail not set up → nothing queued, skipped with the cause. */
     public function testSkipped(): void
     {
@@ -216,7 +262,7 @@ final class FakeMail implements MailTransport
     public array $settings = ['configured' => true, 'to' => 'booth@mail.test'];
     /** @var array{ok: bool, error: string}|null result of every attempt; null hangs */
     public ?array $result = ['ok' => true, 'error' => ''];
-    /** @var list<array{subject: string, body: string}> */
+    /** @var list<array{subject: string, body: string, to: string}> */
     public array $started = [];
     public int $stops = 0;
     private bool $running = false;
