@@ -2666,12 +2666,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-b
   verifies:
   - FR-8c.1
@@ -2692,12 +2692,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-d
   verifies:
   - FR-8c.3
@@ -2705,12 +2705,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-e
   verifies:
   - FR-8c.4
@@ -2718,12 +2718,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-f
   verifies:
   - FR-8c.4
@@ -2744,12 +2744,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-h
   verifies:
   - FR-8c.6
@@ -2783,12 +2783,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-k
   verifies:
   - FR-8c.9
@@ -2796,12 +2796,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-l
   verifies:
   - FR-8c.10
@@ -2809,12 +2809,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-m
   verifies:
   - FR-8c.11
@@ -2822,12 +2822,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-n
   verifies:
   - FR-8c.12
@@ -2861,12 +2861,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-q
   verifies:
   - FR-8c.15
@@ -2874,12 +2874,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-r
   verifies:
   - FR-8c.16
@@ -2887,12 +2887,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-s
   verifies:
   - FR-8c.17
@@ -2900,12 +2900,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-t
   verifies:
   - FR-8c.18
@@ -2913,12 +2913,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-u
   verifies:
   - FR-8c.19
@@ -2926,12 +2926,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-v
   verifies:
   - FR-8c.20
@@ -2939,12 +2939,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-w
   verifies:
   - FR-8c.20
@@ -2978,12 +2978,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-z
   verifies:
   - FR-8c.22
@@ -3004,12 +3004,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-05'
+    commit: 7164d07
+    where: GitHub Actions run e2e 47451907146
+    evidence: e2e-evidence (integration 117/117, e2e 25/25)
 - id: T-8c-ab
   verifies:
   - FR-8c.23
