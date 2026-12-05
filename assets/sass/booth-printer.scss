@@ -86,6 +86,8 @@ body {
 
 .bp-line {
   margin-top: 8px;
+  // A long mail address (FR-8c.22) wraps instead of widening the phone page (FR-12b.31).
+  overflow-wrap: anywhere;
 }
 
 .bp-muted {

@@ -5,8 +5,8 @@ import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint, type BoothState, type LogEntry } from '../../lib/booth-print';
 import { openBooth, printFromResult, recordPrintScreen, resultPhoto, takePhoto } from '../../lib/booth';
-import { openPrinterPage, setMailAlerts, setSupplies } from '../../lib/printer-page';
-import { MAIL_FROM, mailKeep, mailReady, mailSend, mailSink } from '../../lib/mail';
+import { openPrinterPage, setMailAlerts, setMailTo, setSupplies } from '../../lib/printer-page';
+import { MAIL_FROM, MAIL_STAFF, mailKeep, mailReady, mailSend, mailSink } from '../../lib/mail';
 
 const copyOf = (s: BoothState) => s.request?.copies.at(-1) ?? null;
 const finished = (s: BoothState) => s.request?.phase === 'finishing' || s.request?.phase === 'finished';
@@ -265,4 +265,20 @@ test('T-8c-s switch off · restart booth-printd → still off; the change logged
     expect(typeof change.time).toBe('string');
     await openPrinterPage(operator);
     await expect(operator.locator('[data-bp="mail-alerts"]')).toHaveText('E-Mail bei Druckerproblemen: aus');
+});
+
+test('T-8c-y recipient set through the printer page endpoint · one alert → received by the recipient only, from the sender address; mail-sent names it (FR-8c.8)', async ({ operator, admin }) => {
+    await mailReady(admin);
+    await openPrinterPage(operator);
+    expect((await setMailTo(operator, MAIL_STAFF)).ok).toBe(true);
+    await boothPrint.waitFor((s) => s.mail?.to === MAIL_STAFF && s.mail?.to_set === true, 'recipient set');
+    await sim.scenario('empty-tray');
+    await sim.lp();
+    const [m] = await mailSink.waitFor(1, 'queue stop mail');
+    expect(m.envelope_to).toEqual([MAIL_STAFF]);
+    expect(m.to).toContain(MAIL_STAFF);
+    expect(m.envelope_from).toBe(MAIL_FROM);
+    expect(m.from).toContain(MAIL_FROM);
+    const [sent] = await waitLog('mail-sent', 1, 'sent');
+    expect(sent.to).toBe(MAIL_STAFF);
 });

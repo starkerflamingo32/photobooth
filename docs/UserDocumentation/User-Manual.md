@@ -119,17 +119,22 @@ switch the printer on, then look at the printer. The SELPHY often finishes the p
 never decides this error by itself, even with **Automatisch fortsetzen** on, and holds the queue until you do:
 **Foto ist da** if a complete photo came out, **Foto fehlt** if not (the booth then prints it again).
 
-### Mail alerts (FSD §8c, approved v0.54)
+### Mail alerts (FSD §8c, approved v0.56)
 
-The booth can send a mail about printer problems to its own mail address, so staff hear about them away from the
+The booth can send a mail about printer problems to an address of your choice, so staff hear about them away from the
 booth: a printer error, a copy waiting for a decision, the print queue stopped by a printer error, and paper or ink
 running low or empty by the counter.
 
 **Set-up** (once): admin panel → **E-Mail**: SMTP server, port, security (tls or ssl), user name, password and the
-sender address — the same settings that send photos by mail. The alerts go from that sender address to the same
-address; set up forwarding on the mail account if someone else should get them. Read the address on the printer
-page: **E-Mail an …**. If it says **E-Mail nicht eingerichtet**, the server or sender is missing or still the
-example value.
+sender address — the same settings that send photos by mail. The alerts go from that sender address to the
+recipient set on the printer page, or to the sender address itself while none is set. The printer page shows where they go: **E-Mail an …**, with
+**(Absenderadresse)** while no recipient is set. If it says **E-Mail nicht eingerichtet**, the server or sender is
+missing or still the example value.
+
+**Recipient**: printer page → **Empfänger ändern**, enter the address, **Speichern**. An empty field means the
+sender address again. A mistyped address is refused with **Ungültige E-Mail-Adresse**. The new recipient also gets
+the alerts still waiting to be sent. Guests never see this address: it is only on the printer page, behind the admin
+login, and never in a photo mail.
 
 **On the printer page**: **E-Mail bei Druckerproblemen: an / aus** (on by default). Below it:
 **Zuletzt gesendet** (the last alert that went out), **Nicht gesendet: n – neuer Versuch hh:mm:ss** with the mail

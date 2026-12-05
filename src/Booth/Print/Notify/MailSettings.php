@@ -28,4 +28,13 @@ final class MailSettings
         $fromOk = $from !== '' && $from !== self::EXAMPLE_ADDRESS && PHPMailer::validateAddress($from);
         return ['configured' => $hostOk && $fromOk, 'to' => $fromOk ? $from : null];
     }
+
+    /**
+     * FR-8c.22: a recipient the operator may enter on the printer status page:
+     * a valid address, not upstream's example, at most 254 characters.
+     */
+    public static function validRecipient(string $to): bool
+    {
+        return $to !== '' && strlen($to) <= 254 && $to !== self::EXAMPLE_ADDRESS && PHPMailer::validateAddress($to);
+    }
 }

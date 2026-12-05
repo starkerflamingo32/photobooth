@@ -55,7 +55,7 @@ final class ProcessMailTransport implements MailTransport
     public function start(array $mail): void
     {
         $this->stop();
-        file_put_contents($this->messageFile, json_encode(['subject' => $mail['subject'], 'body' => $mail['body']], JSON_UNESCAPED_UNICODE));
+        file_put_contents($this->messageFile, json_encode(['subject' => $mail['subject'], 'body' => $mail['body'], 'to' => $mail['to']], JSON_UNESCAPED_UNICODE));
         @chmod($this->messageFile, 0640);
         $this->process = new Process(array_merge($this->command, [$this->messageFile]));
     }

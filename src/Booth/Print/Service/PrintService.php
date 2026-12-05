@@ -10,6 +10,7 @@ use Photobooth\Booth\Print\Cups\CupsPort;
 use Photobooth\Booth\Print\Cups\FastReturnCheck;
 use Photobooth\Booth\Print\Image\PrintImage;
 use Photobooth\Booth\Print\Notify\MailAlerts;
+use Photobooth\Booth\Print\Notify\MailSettings;
 use Photobooth\Booth\Print\Notify\MailTransport;
 use Photobooth\Booth\Print\Notify\Outbox;
 use Photobooth\Booth\Print\Notify\ProcessMailTransport;
@@ -84,6 +85,10 @@ final class PrintService
     private float $mailStartedAt = 0.0;
     /** @var array{configured: bool, to: ?string}|null last mail settings seen (FR-8c.18) */
     private ?array $mailSettings = null;
+    /** FR-8c.22: the recipient entered on the printer status page; null = the sender address. */
+    private ?string $mailTo = null;
+    /** The recipient of the attempt running now (logged with mail-sent). */
+    private ?string $mailSendingTo = null;
     /** Test stack only: {{T_mail_keep}} for the next alerts (T-8c-n runs it at unit level; integration uses it for speed). */
     private ?float $testMailKeep = null;
     /** Test stack only: {{T_mail_send}} for the next attempts (T-8c-k holds an attempt through a whole print). */
@@ -114,6 +119,8 @@ final class PrintService
         $this->supplies = Supplies::fromArray(is_array($settings['supplies'] ?? null) ? $settings['supplies'] : null);
         // On by default (FR-8c.16), kept across restarts (FR-8c.17); waiting alerts too (FR-8c.14).
         $this->mailOn = (bool) ($settings['mail_alerts'] ?? true);
+        $savedTo = is_string($settings['mail_to'] ?? null) ? $settings['mail_to'] : '';
+        $this->mailTo = MailSettings::validRecipient($savedTo) ? $savedTo : null;
         $saved = $store->readOutbox();
         $this->alerts = MailAlerts::fromArray(is_array($saved['alerted'] ?? null) ? $saved['alerted'] : null);
         $this->outbox = Outbox::fromArray($saved);
@@ -190,7 +197,7 @@ final class PrintService
             $this->fastReturn = $check['result'];
             $this->note($now, 'fast-return-check', $check + ($check['result'] !== FastReturnCheck::OK ? ['level' => 'warning'] : []));
         }
-        $this->note($now, 'service-start', ['auto_resume' => $this->autoResume, 'mail_alerts' => $this->mailOn, 'mail_waiting' => $this->outbox->count()]);
+        $this->note($now, 'service-start', ['auto_resume' => $this->autoResume, 'mail_alerts' => $this->mailOn, 'mail_to' => $this->mailTo, 'mail_waiting' => $this->outbox->count()]);
         $this->flush($now);
     }
 
@@ -259,6 +266,7 @@ final class PrintService
             'decide' => $this->opDecide($req, $now),
             'set-auto-resume' => $this->opAutoResume($req, $now),
             'set-mail-alerts' => $this->opMailAlerts($req, $now),
+            'set-mail-to' => $this->opMailTo($req, $now),
             'release-queue' => $this->opReleaseQueue($req, $now),
             'set-supply' => $this->opSetSupply($req, $now),
             'sheet' => $this->opSheet($req, $now),
@@ -451,6 +459,35 @@ final class PrintService
     }
 
     /**
+     * FR-8c.22, FR-8c.23: the operator sets the alert recipient; empty = the
+     * sender address again. Applies from the next send attempt, also to alerts
+     * already waiting; kept across a restart; logged with the old and new value.
+     *
+     * @param array<string, mixed> $req
+     * @return array<string, mixed>
+     */
+    private function opMailTo(array $req, float $now): array
+    {
+        $to = trim((string) ($req['to'] ?? ''));
+        if ($to !== '' && !MailSettings::validRecipient($to)) {
+            $this->note($now, 'mail-to-refused', ['to' => mb_substr($to, 0, 254), 'browser' => $req['browser'] ?? null]);
+            return ['ok' => false, 'error' => 'invalid'];
+        }
+        $old = $this->mailTo;
+        $this->mailTo = $to === '' ? null : $to;
+        $this->store->writeSettings(['mail_to' => $this->mailTo] + $this->store->readSettings());
+        $this->note($now, 'mail-to', ['to' => $this->mailTo, 'old' => $old, 'browser' => $req['browser'] ?? null]);
+        $this->dirty = true;
+        return ['ok' => true, 'mail_to' => $this->mailTo];
+    }
+
+    /** FR-8c.8, FR-8c.22: where alerts go: the entered recipient, else the sender address. */
+    private function mailRecipient(): ?string
+    {
+        return $this->mailTo ?? $this->mailSettings()['to'];
+    }
+
+    /**
      * FR-8.3, FR-8.11: the operator enters a count, at any time (also during a
      * print); logged with the old and new value (FR-8.12).
      *
@@ -606,7 +643,7 @@ final class PrintService
             $this->mailSending = null;
             if ($result['ok']) {
                 $item = $this->outbox->sent($id, $now);
-                $this->note($now, 'mail-sent', ['id' => $id, 'kind' => $item['kind'] ?? null, 'subject' => $item['subject'] ?? null, 'attempts' => $item['attempts'] ?? null, 'to' => $this->mailSettings()['to'], 's' => round($now - $this->mailStartedAt, 2)]);
+                $this->note($now, 'mail-sent', ['id' => $id, 'kind' => $item['kind'] ?? null, 'subject' => $item['subject'] ?? null, 'attempts' => $item['attempts'] ?? null, 'to' => $this->mailSendingTo, 's' => round($now - $this->mailStartedAt, 2)]);
             } else {
                 $item = $this->outbox->failed($id, $result['error'], $now, $this->timing->mailRetry);
                 $this->note($now, 'mail-failed', ['level' => 'warning', 'id' => $id, 'kind' => $item['kind'] ?? null, 'attempts' => $item['attempts'] ?? null, 'error' => $result['error'], 'next' => $item !== null ? round($item['next'], 3) : null]);
@@ -620,7 +657,8 @@ final class PrintService
             // FR-8c.21: a late alert says when it was sent.
             $late = MailAlerts::lateLine((float) $due['queued'], $now);
             $body = ($late !== null ? $late . "\n" : '') . (string) $due['body'];
-            $this->mail->start(['subject' => (string) $due['subject'], 'body' => $body]);
+            $this->mailSendingTo = (string) $this->mailRecipient();
+            $this->mail->start(['subject' => (string) $due['subject'], 'body' => $body, 'to' => $this->mailSendingTo]);
             $this->dirty = true;
         }
     }
@@ -656,6 +694,7 @@ final class PrintService
         $this->mail?->stop();
         $this->mailSending = null;
         $this->mailOn = true;
+        $this->mailTo = null;
         $this->alerts = new MailAlerts();
         $this->outbox = new Outbox();
         $this->testMailKeep = null;
@@ -1171,7 +1210,10 @@ final class PrintService
             'available' => $this->mail !== null,
             'on' => $this->mailOn,
             'configured' => $settings['configured'],
-            'to' => $settings['to'],
+            // FR-8c.19, FR-8c.22: where alerts go, the sender address, and whether a recipient was entered.
+            'to' => $this->mailTo ?? $settings['to'],
+            'from' => $settings['to'],
+            'to_set' => $this->mailTo !== null,
             'waiting' => $this->outbox->count(),
             'sending' => $this->mailSending !== null,
             'next' => $this->outbox->nextAttempt(),

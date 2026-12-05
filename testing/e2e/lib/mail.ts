@@ -7,6 +7,8 @@ import { boothPrint } from './booth-print';
 export const MAIL_URL = process.env.MAIL_URL ?? 'http://mail-sink:8025';
 /** The booth's own address: sender and recipient of every alert (FR-8c.8). Test data only. */
 export const MAIL_FROM = 'booth@mail-sink.test';
+/** A recipient other than the sender (FR-8c.22). Test data only. */
+export const MAIL_STAFF = 'staff@mail-sink.test';
 export const MAIL_SETTINGS = {
     'mail[host]': 'mail-sink',
     'mail[port]': 587,

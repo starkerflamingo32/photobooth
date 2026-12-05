@@ -11,13 +11,13 @@ namespace Photobooth\Booth\Print\Notify;
 interface MailTransport
 {
     /**
-     * Whether the admin panel's mail settings can send (FR-8c.18), and to whom (FR-8c.8).
+     * Whether the admin panel's mail settings can send (FR-8c.18), and its sender address (FR-8c.8).
      *
      * @return array{configured: bool, to: ?string}
      */
     public function settings(): array;
 
-    /** @param array{subject: string, body: string} $mail */
+    /** @param array{subject: string, body: string, to: string} $mail `to`: the recipient (FR-8c.8, FR-8c.22) */
     public function start(array $mail): void;
 
     /**

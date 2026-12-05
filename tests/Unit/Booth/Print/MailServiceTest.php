@@ -169,6 +169,63 @@ final class MailServiceTest extends TestCase
         $this->assertMatchesRegularExpression('/^Gesendet verspätet um \d\d:\d\d:\d\d\nPapierkassette fehlt/u', $body);
     }
 
+    /**
+     * T-8c-z, FR-8c.22, FR-8c.23: a valid recipient is used (up to 254 characters), an invalid one refused
+     * (recipient unchanged, logged with the browser), empty = the sender address.
+     */
+    public function testRecipientSetting(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $s->step($t);
+        $m = $s->state($t)['mail'];
+        $this->assertSame(['booth@mail.test', 'booth@mail.test', false], [$m['to'], $m['from'], $m['to_set']]);
+        $this->assertTrue($s->handle(['op' => 'set-mail-to', 'to' => ' staff@mail.test ', 'browser' => 'A'], $t)['ok']);
+        $m = $s->state($t)['mail'];
+        $this->assertSame(['staff@mail.test', 'booth@mail.test', true], [$m['to'], $m['from'], $m['to_set']]);
+        // 254 characters is the limit; the parts stay within their own limits (local 64, label 63).
+        $long = fn (int $n): string => str_repeat('a', 64) . '@' . str_repeat('b', 63) . '.' . str_repeat('c', 63) . '.' . str_repeat('d', $n - 64 - 1 - 64 - 64 - 5) . '.test';
+        $this->assertSame([254, 255], [strlen($long(254)), strlen($long(255))]);
+        foreach (['nope', 'a@b', 'photobooth@example.com', $long(255), "x@mail.test\nBcc: y@mail.test"] as $bad) {
+            $r = $s->handle(['op' => 'set-mail-to', 'to' => $bad, 'browser' => 'B'], $t);
+            $this->assertSame([false, 'invalid'], [$r['ok'], $r['error'] ?? null], $bad);
+        }
+        $this->assertSame('staff@mail.test', $s->state($t)['mail']['to'], 'unchanged after refusals');
+        // FR-8c.23: each refused entry logged with the browser.
+        $refused = $this->log('mail-to-refused');
+        $this->assertCount(5, $refused);
+        $this->assertSame(array_fill(0, 5, 'B'), array_map(fn ($e) => $e['browser'] ?? null, $refused));
+        $this->assertTrue($s->handle(['op' => 'set-mail-to', 'to' => $long(254), 'browser' => 'A'], $t)['ok'], '254 characters accepted');
+        $this->assertSame($long(254), $s->state($t)['mail']['to']);
+        $this->assertTrue($s->handle(['op' => 'set-mail-to', 'to' => '', 'browser' => 'A'], $t)['ok']);
+        $m = $s->state($t)['mail'];
+        $this->assertSame(['booth@mail.test', false], [$m['to'], $m['to_set']]);
+    }
+
+    /**
+     * T-8c-ab, FR-8c.23: the recipient survives a restart; a waiting alert
+     * goes to the recipient set while it waited; each change logged with old,
+     * new value and browser; mail-sent names the recipient.
+     */
+    public function testRecipientAppliesAndPersists(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $this->mail->result = ['ok' => false, 'error' => '421 down'];
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 2, $t);
+        $this->assertSame('booth@mail.test', $this->mail->started[0]['to']);
+        $s->handle(['op' => 'set-mail-to', 'to' => 'staff@mail.test', 'browser' => 'phone-a'], $t);
+        $this->mail->result = ['ok' => true, 'error' => ''];
+        $s2 = $this->service();
+        $this->assertSame('staff@mail.test', $s2->state($t)['mail']['to'], 'kept across a restart');
+        $this->steps($s2, 62, $t);
+        $this->assertSame('staff@mail.test', $this->mail->started[count($this->mail->started) - 1]['to'], 'the waiting alert goes to the new recipient');
+        $this->assertSame('staff@mail.test', $this->log('mail-sent')[0]['to'] ?? null);
+        $change = $this->log('mail-to')[0];
+        $this->assertSame(['staff@mail.test', null, 'phone-a'], [$change['to'] ?? null, $change['old'] ?? null, $change['browser'] ?? null]);
+    }
+
     /** FR-8c.16, FR-8c.17, FR-8c.18: switch off or mail not set up → nothing queued, skipped with the cause. */
     public function testSkipped(): void
     {
@@ -216,7 +273,7 @@ final class FakeMail implements MailTransport
     public array $settings = ['configured' => true, 'to' => 'booth@mail.test'];
     /** @var array{ok: bool, error: string}|null result of every attempt; null hangs */
     public ?array $result = ['ok' => true, 'error' => ''];
-    /** @var list<array{subject: string, body: string}> */
+    /** @var list<array{subject: string, body: string, to: string}> */
     public array $started = [];
     public int $stops = 0;
     private bool $running = false;
