@@ -564,3 +564,20 @@ active. Admin panel → E-Mail filled in by the owner (port and security left at
   retry path itself is covered by the failure above; the router case stays for the event router.
 - **Open for event 1:** the SMTP password is empty again (owner, for safety), so no mail is sent until it is
   entered again in the admin panel → E-Mail.
+
+## A-6 — mail alert recipient, install of 06753aaa (2026-12-05)
+
+Fork 06753aaa (FSD v0.56, PR #1 "separate recipient") installed by the owner with setup bee326b
+(`install-booth.sh`, ~17:45 local); booth-printd active, `service-start` logs `mail_to` (16:45 UTC). Evidence: laptop
+`data/booth-print/print.log`, read over ssh.
+
+- Printer page "Empfänger ändern": one save with an empty entry logged as `mail-to` (to and old empty) with the
+  browser (FR-8c.23). A recipient other than the sender and an alert to it were **not run** on the laptop (covered in
+  CI: T-8c-y, T-8c-aa); no printer error since the install.
+- SMTP password entered again by the owner (17:51 local); login checked from the laptop (port 587, STARTTLS): ok.
+- Upstream photo mail: sent to the sender's own mailbox, arrives (owner, after port 587 was set again; 465 with tls
+  had failed). HTML mail with `<br>` set by the owner for line breaks.
+- **Open:** the current mail account (die-fotobox@e-mail.de, IONOS) has **no DKIM** configured: Gmail refuses its
+  photo mails (`550 5.7.30 DKIM … did not pass`), while the booth shows "email sent". Mails to IONOS mailboxes
+  arrive. To be solved on the mail account side before guests with Gmail addresses are expected.
+- Also seen: remote storage (FTP) "Unable to login/authenticate with FTP" at 16:46 UTC — FTP credentials to check.

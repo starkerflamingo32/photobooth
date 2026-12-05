@@ -41,11 +41,11 @@ German is the only language of the booth's own texts.
 | 1 | Virtual test setup: simulated SELPHY, browser roles, CI | done |
 | 2 | Print stack, guest print screen, staff page, counters, print image | done (tested in simulation) |
 | 3 | Bench session on the real printer | done |
-| 4 | Install on the event laptop, acceptance on the real booth | done — installed 2026-11-29, acceptance runs A-1 to A-5 until 2026-12-03 |
+| 4 | Install on the event laptop, acceptance on the real booth | done — installed 2026-11-29, acceptance runs A-1 to A-6 until 2026-12-05 |
 | 5 | First event with the print stack | next |
 
-The event laptop runs FSD v0.54 (with mail alerts about printer problems). Of the FSD's 168 Must/Should
-requirements, 163 have passing tests (unit,
+The event laptop runs FSD v0.56 (with mail alerts about printer problems, to a recipient set on the printer page).
+Of the FSD's 170 Must/Should requirements, 165 have passing tests (unit,
 integration, e2e and real-printer checks) and none fail. Still open, by the owner's decision not blocking the
 first event: the checks that need the event router and the photo hosting (booth Wi-Fi security, QR codes, no
 access from the internet), one CI set-up test, and the check mark's animation on the laptop, which looks more like

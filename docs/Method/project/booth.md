@@ -15,6 +15,12 @@
   `login/menu.php`, the print entry points behind the Busy Gate), the change is the smallest hook that calls into
   booth code, so upstream merges stay small. A hook is as small as the change allows; replacing a whole upstream flow
   (e.g. the guest print screen) takes a larger one.
+- Upstream's photo mail (`api/sendPic.php`, unchanged in the fork) hands PHPMailer `mail.secure` as the
+  `MailSecurityTypeEnum` object, not a string. With port 587 that works (PHPMailer switches to STARTTLS by itself); with
+  `ssl` on port 465 PHPMailer does not see "ssl" and connects unencrypted, so photo mails fail. `bin/booth-print-mail`
+  converts the enum and is not affected. sendPic logs its errors only at debug level, and shows "email sent" as soon as
+  the SMTP server accepted the mail: a later refusal by the guest's provider (e.g. Gmail `5.7.30`, no DKIM) reaches
+  only the sender's inbox. Found on the laptop 2026-12-05.
 - Upstream workflows the fork does not need are disabled, not deleted
   ([test infrastructure → GitHub Actions plan](test-infrastructure.md#github-actions-plan)).
 

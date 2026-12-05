@@ -4,8 +4,8 @@ How to set up and run the booth at an event. Human procedures, present-state. Th
 ([`../Functionality/fsd.md`](../Functionality/fsd.md)) says what the booth does; this manual says how you make it do
 it.
 
-**Status (2026-12-03): the booth print stack is installed on the event laptop** (FSD v0.54, with mail alerts) and
-accepted on the real booth (acceptance runs A-1 to A-5); the first event with it is next.
+**Status (2026-12-05): the booth print stack is installed on the event laptop** (FSD v0.56, with mail alerts to a
+recipient of your choice) and accepted on the real booth (acceptance runs A-1 to A-6); the first event with it is next.
 
 ## Contents
 
@@ -131,6 +131,13 @@ recipient set on the printer page, or to the sender address itself while none is
 **(Absenderadresse)** while no recipient is set. If it says **E-Mail nicht eingerichtet**, the server or sender is
 missing or still the example value.
 
+**Port and security** must match: port **587** with **tls** (works with IONOS/1&1). Port 465 with tls fails after a
+few seconds with an empty error. Do not use 465 with ssl either: upstream's photo mail does not pass "ssl" on to the
+mail library correctly (booth alerts would work, photo mails not).
+
+**Photo mail text**: the text field in the admin panel is one line; a typed `\n` appears as `\n` in the guest's
+mail. For line breaks, turn on HTML mail and write `<br>`, and set the alternative text to a one-line version.
+
 **Recipient**: printer page → **Empfänger ändern**, enter the address, **Speichern**. An empty field means the
 sender address again. A mistyped address is refused with **Ungültige E-Mail-Adresse**. The new recipient also gets
 the alerts still waiting to be sent. Guests never see this address: it is only on the printer page, behind the admin
@@ -162,6 +169,7 @@ out more than a minute late starts with **Gesendet verspätet um hh:mm:ss**. Mai
 | The touchscreen does not react on the booth page | Press the laptop's volume-up button: touch is on for 3 minutes. Over ssh: `sudo booth-touch hold 600` (10 minutes). Restart the kiosk with Ctrl+Alt+P (USB keyboard). |
 | An update broke the booth | Install the previous fork commit again: `cd ~/photobooth-setup && sudo BOOTH_REF=<commit> ./native/install-booth.sh`. The configuration before each install is in `/var/backups/photobooth-config/`. See [Laptop-Updates.md](Laptop-Updates.md). |
 | No alert mails arrive | Printer page: is **E-Mail bei Druckerproblemen** on, does it show **E-Mail an …**? **Fehler: …** shows the mail server's answer; fix the settings in the admin panel → **E-Mail**. Alerts are dropped once the problem is over, or after 15 minutes. |
+| The screen says "email sent" but the guest gets no photo mail | The mail server accepted it; the guest's provider refused it later. The refusal ("Mail delivery failed") arrives in the sender's inbox and names the reason. Gmail refuses mail without a DKIM signature (`5.7.30`): the sender account must sign its mails (check: Gmail → "Original anzeigen" shows DKIM PASS). Otherwise check the address typed and the guest's spam folder. |
 | `install-booth.sh` stopped with "could not fetch" | Nothing changed, the booth still runs. Fix the network and run it again. |
 
 ## 7. After the event: what was printed
