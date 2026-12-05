@@ -60,7 +60,7 @@ test('T-8c-u server refusing → page shows the address, "Nicht gesendet: 1 – 
     await mailReady(admin);
     await mailSink.mode('refuse');
     await openPrinterPage(operator);
-    await expect(bp(operator, 'mail-to')).toHaveText('E-Mail an ' + MAIL_FROM);
+    await expect(bp(operator, 'mail-to')).toHaveText('E-Mail an ' + MAIL_FROM + ' (Absenderadresse)');
     await expect(bp(operator, 'mail-setup')).toBeHidden();
     await queueStop();
     await expect(bp(operator, 'mail-waiting')).toHaveText(/^Nicht gesendet: 1 – neuer Versuch \d\d:\d\d:\d\d$/, { timeout: 20_000 });
