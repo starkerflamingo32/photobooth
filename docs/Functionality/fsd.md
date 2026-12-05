@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-04 |
+| Last updated | 2026-12-05 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -202,7 +202,7 @@ R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP3
 
 ### 4.4 Open decisions
 
-None open (v0.54). Decided and removed decisions, for traceability:
+None open (v0.55). Decided and removed decisions, for traceability:
 
 Decided in v0.53: OD14 — no mail when a problem the booth mailed about is over (printing again, queue released, count refilled); the mail alerts of §8c only call the operator to the booth, and a waiting alert about it is dropped (FR-8c.20). `[user]` 2026-12-03
 
@@ -584,7 +584,7 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.5 | Must | When the booth lowers a count to 0, it shall queue one empty alert for that count, worded as FR-8.4. `[user]` 2026-12-03 | approved |
 | FR-8c.6 | Must | A count entered by the operator (FR-8.3, FR-8.11) shall queue no alert. `[derived]` (the operator just looked at the printer) | approved |
 | FR-8c.7 | Must | A state that lasts shall queue no further alert: none while the same copy stays in `ERROR` or `AWAIT_OPERATOR`, none while the same stop of FR-8c.3 lasts, none while a count stays in the level it entered. `[derived]` (the booth polls about once a second) | approved |
-| FR-8c.8 | Must | The booth shall send each alert by e-mail through the admin panel's SMTP settings (`mail.host`, `mail.port`, `mail.secure`, `mail.username`, `mail.password`), from the sender address `mail.fromAddress`, to the recipient set on the printer status page (FR-8c.22), or to `mail.fromAddress` while none is set. `[user]` 2026-12-03; recipient `[user]` 2026-12-04 (v0.54) | proposed |
+| FR-8c.8 | Must | The booth shall send each alert by e-mail through the admin panel's SMTP settings (`mail.host`, `mail.port`, `mail.secure`, `mail.username`, `mail.password`), from the sender address `mail.fromAddress`, to the recipient set on the printer status page (FR-8c.22), or to `mail.fromAddress` while none is set. `[user]` 2026-12-03; recipient `[user]` 2026-12-04 (v0.54) | approved |
 | FR-8c.9 | Must | Sending shall not delay printing: while a send attempt runs or hangs, CUPS events still reach the tracker within {{T_cups_poll}} and the print screen and the printer status page still change within {{T_ui}}. `[derived]` G0, G2 | approved |
 | FR-8c.10 | Must | A send attempt that has not ended after {{T_mail_send}} shall be stopped and count as failed. `[derived]` (the booth router may be off or without signal, §17.4 item 6) | approved |
 | FR-8c.11 | Must | After a failed attempt the same alert shall be tried again {{T_mail_retry}} later; alerts are sent in the order they were queued. `[derived]` | approved |
@@ -596,10 +596,10 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.17 | Must | The switch setting shall survive a booth restart, and each change shall be logged with time and browser. `[derived]` as FR-12b.36, FR-12b.38 | approved |
 | FR-8c.18 | Must | While `mail.host` or `mail.fromAddress` is empty, not valid, or upstream's example value (`smtp.example.com`, `photobooth@example.com`), no alert shall be queued and the printer status page shall show "E-Mail nicht eingerichtet" (Appendix C). `[derived]` | approved |
 | FR-8c.19 | Should | The printer status page shall show the recipient address, the time of the last sent alert and, while alerts wait, their number, the time of the next attempt and the last error (Appendix C). `[derived]` | approved |
-| FR-8c.20 | Must | An alert waiting to be sent shall be dropped as soon as its problem is over: the copy left `ERROR` / `AWAIT_OPERATOR`, the queue stop of FR-8c.3 ended, or the count left the level it entered (refilled, or lowered into the next level, which queues its own alert). An attempt already running is not stopped. The drop is logged with cause `resolved`, not as a warning (an exception to FR-8c.15). `[user]` 2026-12-03 ("only current mails") | proposed |
-| FR-8c.21 | Should | An alert sent more than 60 s after it was queued shall start its body with "Gesendet verspätet um hh:mm:ss" (Appendix C). `[derived]` from FR-8c.20 (the operator sees that a mail is late) | proposed |
-| FR-8c.22 | Must | The printer status page shall show where alerts go and offer "Empfänger ändern": an entry for the recipient address with "Speichern" / "Abbrechen"; an empty entry means the sender address again. An address that is not valid, longer than 254 characters or upstream's example value shall be refused with "Ungültige E-Mail-Adresse" and the recipient left unchanged. `[user]` 2026-12-04 | proposed |
-| FR-8c.23 | Must | The recipient shall survive a booth restart and apply from the next send attempt, also to alerts already waiting; each change shall be logged with the old and new address and the browser, each refused entry with the browser (FR-14.1). `[derived]` as FR-8c.17 | proposed |
+| FR-8c.20 | Must | An alert waiting to be sent shall be dropped as soon as its problem is over: the copy left `ERROR` / `AWAIT_OPERATOR`, the queue stop of FR-8c.3 ended, or the count left the level it entered (refilled, or lowered into the next level, which queues its own alert). An attempt already running is not stopped. The drop is logged with cause `resolved`, not as a warning (an exception to FR-8c.15). `[user]` 2026-12-03 ("only current mails") | approved |
+| FR-8c.21 | Should | An alert sent more than 60 s after it was queued shall start its body with "Gesendet verspätet um hh:mm:ss" (Appendix C). `[derived]` from FR-8c.20 (the operator sees that a mail is late) | approved |
+| FR-8c.22 | Must | The printer status page shall show where alerts go and offer "Empfänger ändern": an entry for the recipient address with "Speichern" / "Abbrechen"; an empty entry means the sender address again. An address that is not valid, longer than 254 characters or upstream's example value shall be refused with "Ungültige E-Mail-Adresse" and the recipient left unchanged. `[user]` 2026-12-04 | approved |
+| FR-8c.23 | Must | The recipient shall survive a booth restart and apply from the next send attempt, also to alerts already waiting; each change shall be logged with the old and new address and the browser, each refused entry with the browser (FR-14.1). `[derived]` as FR-8c.17 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1228,9 +1228,9 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Counter warnings, singular (FR-8.2) v0.43, approved 2026-11-28 | Farbkassette fast leer – noch 1 Druck *(instead of "1 Drucke")* |
 | Mail switch (FR-8c.16) v0.50, approved 2026-12-03 | E-Mail bei Druckerproblemen: an / aus |
 | Mail status (FR-8c.18, FR-8c.19) v0.50, approved 2026-12-03 | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
-| Mail recipient (FR-8c.22) v0.54, proposed | Empfänger ändern · E-Mail-Empfänger (leer: Absenderadresse) · Ungültige E-Mail-Adresse · Speichern · Abbrechen · E-Mail an *(address)* (Absenderadresse) |
+| Mail recipient (FR-8c.22) v0.54, approved 2026-12-05 | Empfänger ändern · E-Mail-Empfänger (leer: Absenderadresse) · Ungültige E-Mail-Adresse · Speichern · Abbrechen · E-Mail an *(address)* (Absenderadresse) |
 
-**Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
+**Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-05; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
 | Alert | Subject text | Body |
 |---|---|---|
@@ -1245,7 +1245,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.54
+fsd_version: 0.55
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1254,7 +1254,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 change_history:
   - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
   - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
@@ -1440,6 +1440,8 @@ change_history:
   - 2026-12-04 v0.54: separate alert recipient [user] 2026-12-04: FR-8c.8 amended (to the recipient set on
       the printer page, else the sender address), FR-8c.22 (entry on the printer page), FR-8c.23 (kept,
       applies to waiting alerts, logged), Appendix C recipient texts; all proposed
+  - 2026-12-05 v0.55: FR-8c.8 (amended), FR-8c.20, FR-8c.21, FR-8c.22, FR-8c.23 and the Appendix C
+      recipient texts approved [user]; no requirement left proposed
 superseded_requirements:
   # v0.54
   - FR-8c.8 v0.50 (from and to the sender address) — FR-8c.8 v0.54 (to the recipient, else the sender address)
