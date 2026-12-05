@@ -150,7 +150,7 @@ Dependencies point downward only. §10–§12 (unit interface, ESP32 sensor unit
 | Phase | Scope | Exit criteria | Depends on |
 |---|---|---|---|
 | **1 — Virtual test setup** | §17.1: simulated SELPHY backend that emits the backend's stage messages, can inject SELPHY errors and pending/stopped-queue states, and answers printer status queries; browser test setup (§17.1.1); workflows (§17.2). **Done** (2026-11-28): setup built; its own checks (T-17.1-*), the integration and the e2e suites pass in GitHub Actions (`e2e.yml`, run 46136823690); §17.5 run against upstream 49b09a94 and `76d76e36^` and against `booth` (§17.5.1) | Every unit, integration and e2e test in this FSD can be run without hardware, in GitHub Actions; §17.5 run against upstream | — |
-| **2 — Booth logic + operator web UI + supply counters** | §5, §6, §7, §8, §8b, §9, §12b against the virtual test setup. **Done** (2026-11-29): increments 1–5 and the leftovers built; integration 92/92, e2e 21/21, unit 90 + 6 pass locally (923b4f1b, 2319bb8e). §8c mail alerts (v0.50, approved v0.51) on branch `mail-alerts`: unit, integration and e2e pass in CI (2d732fb) | All unit and integration tests pass; exactly-once contracts (§5.4) pass in simulation, with decisions made on the web UI | Phase 1 |
+| **2 — Booth logic + operator web UI + supply counters** | §5, §6, §7, §8, §8b, §9, §12b against the virtual test setup. **Done** (2026-11-29): increments 1–5 and the leftovers built; integration 92/92, e2e 21/21, unit 90 + 6 pass locally (923b4f1b, 2319bb8e). §8c mail alerts (v0.50, approved v0.51) on branch `mail-alerts`: unit, integration and e2e pass in CI (3b02881f, runs 47097283571, 47097288284); FR-8c.20–8c.21 approved v0.54; separate recipient (FR-8c.22–8c.23, approved v0.56) on branch `mail-recipient`: unit, integration and e2e pass in CI (7164d07, run 47451907146) | All unit and integration tests pass; exactly-once contracts (§5.4) pass in simulation, with decisions made on the web UI | Phase 1 |
 | **3 — Bench session** | Bench session B-1 (§17.3) on the real SELPHY; **done 2026-11-27**, ahead of Phase 1 (§17.3.2) `[user]` | B-1 run; B-Q1…B-Q5 answered (B-Q6 if seen); Appendix A filled | — (B-1 needed only the real printer and the bench scripts; it was run before Phase 1 `[user]`. Its results feed Phase 2 as fixtures and limits.) |
 | **4 — Acceptance** | Booth stack from branch `booth` installed on the event laptop through photobooth-setup's native install; §17.4 on the real booth | Acceptance list passes, including the bench-tier contracts (§17.4 items 10–13) | Phases 2, 3 |
 | **5 — First event** | Event observation E-1 (§17.6): printer query logged next to every operator decision | E-Q1 answered; auto-resume default confirmed or changed | Phase 4 |
@@ -202,7 +202,7 @@ R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP3
 
 ### 4.4 Open decisions
 
-None open (v0.55). Decided and removed decisions, for traceability:
+None open (v0.56). Decided and removed decisions, for traceability:
 
 Decided in v0.53: OD14 — no mail when a problem the booth mailed about is over (printing again, queue released, count refilled); the mail alerts of §8c only call the operator to the booth, and a waiting alert about it is dropped (FR-8c.20). `[user]` 2026-12-03
 
@@ -584,7 +584,7 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.5 | Must | When the booth lowers a count to 0, it shall queue one empty alert for that count, worded as FR-8.4. `[user]` 2026-12-03 | approved |
 | FR-8c.6 | Must | A count entered by the operator (FR-8.3, FR-8.11) shall queue no alert. `[derived]` (the operator just looked at the printer) | approved |
 | FR-8c.7 | Must | A state that lasts shall queue no further alert: none while the same copy stays in `ERROR` or `AWAIT_OPERATOR`, none while the same stop of FR-8c.3 lasts, none while a count stays in the level it entered. `[derived]` (the booth polls about once a second) | approved |
-| FR-8c.8 | Must | The booth shall send each alert by e-mail through the admin panel's SMTP settings (`mail.host`, `mail.port`, `mail.secure`, `mail.username`, `mail.password`), from the sender address `mail.fromAddress`, to the recipient set on the printer status page (FR-8c.22), or to `mail.fromAddress` while none is set. `[user]` 2026-12-03; recipient `[user]` 2026-12-04 (v0.54) | approved |
+| FR-8c.8 | Must | The booth shall send each alert by e-mail through the admin panel's SMTP settings (`mail.host`, `mail.port`, `mail.secure`, `mail.username`, `mail.password`), from the sender address `mail.fromAddress`, to the recipient set on the printer status page (FR-8c.22), or to `mail.fromAddress` while none is set. `[user]` 2026-12-03; recipient `[user]` 2026-12-04 (v0.55) | approved |
 | FR-8c.9 | Must | Sending shall not delay printing: while a send attempt runs or hangs, CUPS events still reach the tracker within {{T_cups_poll}} and the print screen and the printer status page still change within {{T_ui}}. `[derived]` G0, G2 | approved |
 | FR-8c.10 | Must | A send attempt that has not ended after {{T_mail_send}} shall be stopped and count as failed. `[derived]` (the booth router may be off or without signal, §17.4 item 6) | approved |
 | FR-8c.11 | Must | After a failed attempt the same alert shall be tried again {{T_mail_retry}} later; alerts are sent in the order they were queued. `[derived]` | approved |
@@ -1228,9 +1228,9 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Counter warnings, singular (FR-8.2) v0.43, approved 2026-11-28 | Farbkassette fast leer – noch 1 Druck *(instead of "1 Drucke")* |
 | Mail switch (FR-8c.16) v0.50, approved 2026-12-03 | E-Mail bei Druckerproblemen: an / aus |
 | Mail status (FR-8c.18, FR-8c.19) v0.50, approved 2026-12-03 | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
-| Mail recipient (FR-8c.22) v0.54, approved 2026-12-05 | Empfänger ändern · E-Mail-Empfänger (leer: Absenderadresse) · Ungültige E-Mail-Adresse · Speichern · Abbrechen · E-Mail an *(address)* (Absenderadresse) |
+| Mail recipient (FR-8c.22) v0.55, approved 2026-12-05 | Empfänger ändern · E-Mail-Empfänger (leer: Absenderadresse) · Ungültige E-Mail-Adresse · Speichern · Abbrechen · E-Mail an *(address)* (Absenderadresse) |
 
-**Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-05; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
+**Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
 | Alert | Subject text | Body |
 |---|---|---|
@@ -1245,7 +1245,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.55
+fsd_version: 0.56
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1437,14 +1437,15 @@ change_history:
       FR-8c.21 ("Gesendet verspätet um" line) proposed
   - 2026-12-03 v0.53: Appendix C mail and printer page texts approved [user]; OD14 decided [user]: no mail
       when a mailed problem is over
-  - 2026-12-04 v0.54: separate alert recipient [user] 2026-12-04: FR-8c.8 amended (to the recipient set on
+  - 2026-12-03 v0.54: FR-8c.20 and FR-8c.21 approved [user]; §8c merged into branch booth for event 1
+  - 2026-12-04 v0.55: separate alert recipient [user] 2026-12-04: FR-8c.8 amended (to the recipient set on
       the printer page, else the sender address), FR-8c.22 (entry on the printer page), FR-8c.23 (kept,
       applies to waiting alerts, logged), Appendix C recipient texts; all proposed
-  - 2026-12-05 v0.55: FR-8c.8 (amended), FR-8c.20, FR-8c.21, FR-8c.22, FR-8c.23 and the Appendix C
-      recipient texts approved [user]; no requirement left proposed
+  - 2026-12-05 v0.56: FR-8c.8 (amended), FR-8c.22, FR-8c.23 and the Appendix C recipient texts approved
+      [user]; no requirement left proposed
 superseded_requirements:
-  # v0.54
-  - FR-8c.8 v0.50 (from and to the sender address) — FR-8c.8 v0.54 (to the recipient, else the sender address)
+  # v0.55
+  - FR-8c.8 v0.50 (from and to the sender address) — FR-8c.8 v0.55 (to the recipient, else the sender address)
   # v0.49
   - FR-7.6 v0.48 (raw CUPS message small on the print screen) — printer status page only
   - FR-7.13 v0.48 (staff hint on the print screen) — printer status page only

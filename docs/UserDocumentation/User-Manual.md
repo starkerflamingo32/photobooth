@@ -4,8 +4,8 @@ How to set up and run the booth at an event. Human procedures, present-state. Th
 ([`../Functionality/fsd.md`](../Functionality/fsd.md)) says what the booth does; this manual says how you make it do
 it.
 
-**Status (2026-12-02): the booth print stack is installed on the event laptop** (FSD v0.49) and accepted on the
-real booth (acceptance runs A-1 to A-4); the first event with it is next.
+**Status (2026-12-03): the booth print stack is installed on the event laptop** (FSD v0.54, with mail alerts) and
+accepted on the real booth (acceptance runs A-1 to A-5); the first event with it is next.
 
 ## Contents
 
@@ -119,7 +119,7 @@ switch the printer on, then look at the printer. The SELPHY often finishes the p
 never decides this error by itself, even with **Automatisch fortsetzen** on, and holds the queue until you do:
 **Foto ist da** if a complete photo came out, **Foto fehlt** if not (the booth then prints it again).
 
-### Mail alerts (FSD §8c, approved v0.55; on branch `mail-recipient` until merged)
+### Mail alerts (FSD §8c, approved v0.56)
 
 The booth can send a mail about printer problems to an address of your choice, so staff hear about them away from the
 booth: a printer error, a copy waiting for a decision, the print queue stopped by a printer error, and paper or ink
@@ -127,8 +127,7 @@ running low or empty by the counter.
 
 **Set-up** (once): admin panel → **E-Mail**: SMTP server, port, security (tls or ssl), user name, password and the
 sender address — the same settings that send photos by mail. The alerts go from that sender address to the
-recipient set on the printer page, or to the sender address itself while none is set (FSD v0.55; on
-branch `mail-recipient` until merged). The printer page shows where they go: **E-Mail an …**, with
+recipient set on the printer page, or to the sender address itself while none is set (FSD v0.56). The printer page shows where they go: **E-Mail an …**, with
 **(Absenderadresse)** while no recipient is set. If it says **E-Mail nicht eingerichtet**, the server or sender is
 missing or still the example value.
 

@@ -547,3 +547,20 @@ Owner had no empty cassette for §17.4 item 3 (06 left non-blocking); it happene
   fwupd (D-Bus activated) although data saver was ON. Owner masked both for that boot
   (`systemctl mask --runtime`); setup da8554e notes the gap in `toggle-datasaver-mode.sh`. After the reboot fwupd
   ran again.
+
+## A-5 — mail alerts §8c (2026-12-03)
+
+Fork f688c4d7 (FSD v0.54) installed by the owner with setup 9ee9a54 (`install-booth.sh`, ~18:28 local); booth-printd
+active. Admin panel → E-Mail filled in by the owner (port and security left at the defaults). Evidence: laptop
+`data/booth-print/print.log`, read over ssh.
+
+- §17.4 item 14, first half: three printer errors during prints (subject "Photobooth: Papier- oder Farbkassette
+  fehlt", 18:41, 18:51, 18:53 local) → each `mail-queued` and `mail-sent` on the first attempt within 2–3 s;
+  "emails work" (owner). **Pass.**
+- Failure path seen on the real laptop: the owner then removed the SMTP password. The next error (18:55) failed
+  with "SMTP Error: Could not authenticate.", was tried again every ~31 s (24 attempts, FR-8c.11), and was dropped
+  with cause `resolved` once the error was over (19:07, FR-8c.20); printing went on meanwhile.
+- §17.4 item 14, second half (router off during an error, mail after the router is back): **not run.** The
+  retry path itself is covered by the failure above; the router case stays for the event router.
+- **Open for event 1:** the SMTP password is empty again (owner, for safety), so no mail is sent until it is
+  entered again in the admin panel → E-Mail.
