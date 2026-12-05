@@ -127,7 +127,7 @@ running low or empty by the counter.
 
 **Set-up** (once): admin panel → **E-Mail**: SMTP server, port, security (tls or ssl), user name, password and the
 sender address — the same settings that send photos by mail. The alerts go from that sender address to the
-recipient set on the printer page, or to the sender address itself while none is set (FSD v0.56). The printer page shows where they go: **E-Mail an …**, with
+recipient set on the printer page, or to the sender address itself while none is set. The printer page shows where they go: **E-Mail an …**, with
 **(Absenderadresse)** while no recipient is set. If it says **E-Mail nicht eingerichtet**, the server or sender is
 missing or still the example value.
 
