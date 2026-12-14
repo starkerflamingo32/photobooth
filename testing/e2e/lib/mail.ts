@@ -29,6 +29,8 @@ export type Mail = {
     body: string;
     login: string | null;
     tls: boolean;
+    /** Attachments in mail order (FSD §8d tests). */
+    attachments: { filename: string; content_type: string; size: number; sha256: string }[];
 };
 
 async function call(method: string, path: string, body?: unknown): Promise<any> {

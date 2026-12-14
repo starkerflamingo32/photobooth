@@ -15,6 +15,8 @@ final class MailConfiguration
             ->children()
                 ->booleanNode('enabled')->defaultValue(false)->end()
                 ->booleanNode('send_all_later')->defaultValue(false)->end()
+                // Booth (FSD §8d, FR-8d.3): attach the original from data/tmp/ as well
+                ->booleanNode('attach_original')->defaultValue(true)->end()
                 ->booleanNode('virtualKeyboard')->defaultValue(false)->end()
                 ->enumNode('keyboardLayout')
                     ->values(['azerty', 'qwerty', 'qwertz'])

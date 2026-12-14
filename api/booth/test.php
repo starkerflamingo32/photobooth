@@ -9,6 +9,8 @@
 // that much time had passed on the server (T-12b-d); the browser's cookie is aged by the test itself.
 // ?op=mail-keep&s=20 sets {{T_mail_keep}}, ?op=mail-send&s=60 {{T_mail_send}}, until the next reset (FSD §8c tests).
 // ?op=packages returns the installed versions and hold state of the CUPS client packages (NFR-13.5).
+// ?op=photo-file&dir=images|tmp&name=F returns size and SHA-256 of a photo file, ?op=photo-original-remove&name=F
+// deletes its original in data/tmp/, ?op=main-log&n=50 returns the last lines of upstream's main log (FSD §8d tests).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -34,6 +36,9 @@ $ops = [
     // Done here, not in booth-printd; test-set only asks whether the test hooks are on.
     'age-sessions' => ['op' => 'test-set'],
     'packages' => ['op' => 'test-set'],
+    'photo-file' => ['op' => 'test-set'],
+    'photo-original-remove' => ['op' => 'test-set'],
+    'main-log' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -91,6 +96,22 @@ if ($op === 'packages' && ($r['ok'] ?? false)) {
     }
     $held = preg_split('/\s+/', trim((string) shell_exec('apt-mark showhold 2>/dev/null'))) ?: [];
     $r = ['ok' => true, 'versions' => $versions, 'held' => array_values(array_intersect($names, $held))];
+}
+if (in_array($op, ['photo-file', 'photo-original-remove', 'main-log'], true) && ($r['ok'] ?? false)) {
+    $name = basename((string) ($_GET['name'] ?? ''));
+    $dirs = ['images' => 'data/images', 'tmp' => 'data/tmp'];
+    if ($op === 'main-log') {
+        $lines = @file(__DIR__ . '/../../var/log/main.log', FILE_IGNORE_NEW_LINES) ?: [];
+        $r = ['ok' => true, 'lines' => array_slice($lines, -max(1, min(500, (int) ($_GET['n'] ?? 50))))];
+    } elseif ($name === '' || !preg_match('/^[A-Za-z0-9._-]+$/', $name)) {
+        $r = ['ok' => false, 'error' => 'bad name'];
+    } elseif ($op === 'photo-original-remove') {
+        $f = __DIR__ . '/../../data/tmp/' . $name;
+        $r = ['ok' => is_file($f) && unlink($f)];
+    } else {
+        $f = __DIR__ . '/../../' . ($dirs[(string) ($_GET['dir'] ?? '')] ?? 'none') . '/' . $name;
+        $r = is_file($f) ? ['ok' => true, 'size' => filesize($f), 'sha256' => hash_file('sha256', $f)] : ['ok' => false, 'error' => 'no file'];
+    }
 }
 http_response_code(($r['ok'] ?? false) ? 200 : 404);
 echo json_encode($r);

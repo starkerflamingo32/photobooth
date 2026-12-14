@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-05 |
+| Last updated | 2026-12-14 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -53,7 +53,7 @@ The goal: each photo is printed exactly once, only one print runs at a time, and
 - Sensors on the paper path (ESP32 unit, IR barriers) and a hardware operator panel: removed in v0.16. `[user]`
 - Languages other than German. `[user]`
 - Supporting printers other than the SELPHY CP1300. `[user]` (A2)
-- Changing how photos are taken, uploaded or shared.
+- Changing how photos are taken, uploaded or shared, except the photo mail's attachments (§8d, v0.57). `[user]` 2026-12-14
 - A fixed print limit ("N prints, then stop"): not used and not built; the booth is not rented out. Upstream's limit stays off (FR-8.8). `[user]`
 - Auto-print (`print.auto`, `print.auto_delay`): out of scope until characterised (§17.5). `[user]`
 
@@ -134,7 +134,7 @@ Decided:
 ### 2.4 Component layering
 
 ```text
-L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b)
+L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b) │ Mail Alerts (§8c) │ Photo Mail Attachments (§8d)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
 L1 Interfaces   │ CUPS Status Interface incl. printer status query (§9) │ Operator Web UI (§12b)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
@@ -631,6 +631,31 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.22 | Set a valid address (spaces around it), five invalid ones (no domain, no TLD, upstream example, 255 characters, a header line), then empty | used; each invalid refused and the recipient unchanged; empty → the sender address | invalid address stored; header injection; no way back to the sender | unit |
 | FR-8c.22 | Printer page: "Empfänger ändern" · enter an address, save; enter "nope", save; clear, save; a printer error after each valid change | page shows "E-Mail an *(address)*", then "Ungültige E-Mail-Adresse" with the address unchanged, then "E-Mail an *(sender)* (Absenderadresse)"; each mail to the address shown | mail to another address; invalid address saved | e2e |
 | FR-8c.23 | Alert waiting (server refusing) · set a recipient · restart · server accepts | the alert goes to the new recipient; the recipient kept across the restart; change logged with old, new and browser | alert to the old address; recipient lost on restart | unit |
+
+## 8d. Photo Mail Attachments
+
+### 8d.1 Purpose
+
+A guest who asks for the photo by e-mail (upstream's mail dialog; upstream sends it at once through `api/sendPic.php`) gets the framed photo and also the **original**: the file upstream keeps in `data/tmp/` under the same name while `picture.keep_original` is on — the camera picture before frame and filters (for a collage, the collage before its frame). `[user]` 2026-12-10, details 2026-12-14
+
+Storing addresses for later (`mail.send_all_later`) is unchanged: it sends no mail at once. The SMTP settings, subject and text are upstream's. `[user]` 2026-12-14
+
+### 8d.2 Requirements
+
+| ID | Pri | Requirement | Status |
+|---|---|---|---|
+| FR-8d.1 | Must | While `mail.attach_original` is on and the original `data/tmp/<f>` can be read, a photo mail for photo `<f>` shall carry two attachments: first the framed photo `data/images/<f>` named `<f>`, then the original named `<name>-original.<ext>` (`<f>` = `<name>.<ext>`, e.g. `20260101_120000-original.jpg`); both byte-identical to the stored files. `[user]` 2026-12-14 | proposed |
+| FR-8d.2 | Must | While the original cannot be read (missing, e.g. `picture.keep_original` was off or the file was deleted), the photo mail shall be sent with the framed photo only, the guest shall get the same success answer as with both, and a warning naming the photo shall be written to upstream's main log (shown from `dev.loglevel` 1). `[user]` 2026-12-14 | proposed |
+| FR-8d.3 | Must | The admin panel's mail section shall have a switch `mail.attach_original`, labelled "Original-Foto zusätzlich anhängen" (German UI), on by default; while it is off, the photo mail carries the framed photo only, as upstream, and logs no warning. `[user]` 2026-12-14 | proposed |
+| FR-8d.4 | Must | A photo mail to several recipients (comma-separated, upstream sends one mail each) shall carry the attachments of FR-8d.1 / FR-8d.2 in every mail. `[derived]` FR-8d.1 | proposed |
+
+| ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
+|---|---|---|---|---|
+| FR-8d.1 | Mail set up with the test mail server, `mail.attach_original` default, photo `<f>` taken · send it to one guest address through `api/sendPic.php` | answer `success: true`; one mail with two attachments in this order: `<f>` with the SHA-256 of `data/images/<f>`, `<name>-original.jpg` with the SHA-256 of `data/tmp/<f>` | one attachment; both named alike; the original first; changed bytes | integration |
+| FR-8d.1 | Unit: image names `20260101_120000.jpg`, `a.b.jpeg`, `noext` | original names `20260101_120000-original.jpg`, `a.b-original.jpeg`, `noext-original` | a path in the name; the extension lost | unit |
+| FR-8d.2 | As FR-8d.1, `data/tmp/<f>` removed, `dev.loglevel` 1 · send | `success: true`; one mail with `<f>` only; a WARNING in `var/log/main.log` naming `<f>` | error to the guest; no mail; an empty second attachment | integration |
+| FR-8d.3 | Fresh config · open the admin panel's mail section; set the switch off, save · send | switch shown and on; with it off one mail with `<f>` only and no warning; on again → two attachments | switch missing or off by default; the original attached while off | integration |
+| FR-8d.4 | As FR-8d.1 · send to two addresses in one entry | two mails, each with both attachments in order | a mail without the original; one mail to both | integration |
 
 ---
 
@@ -1245,7 +1270,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.56
+fsd_version: 0.57
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1254,7 +1279,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-12-05
+last_updated: 2026-12-14
 change_history:
   - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
   - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
@@ -1443,6 +1468,9 @@ change_history:
       applies to waiting alerts, logged), Appendix C recipient texts; all proposed
   - 2026-12-05 v0.56: FR-8c.8 (amended), FR-8c.22, FR-8c.23 and the Appendix C recipient texts approved
       [user]; no requirement left proposed
+  - 2026-12-14 v0.57: §8d photo mail attachments [user] 2026-12-10/14: framed photo plus the original
+      `<name>-original.<ext>` (FR-8d.1), framed only when the original is missing (FR-8d.2), admin switch
+      `mail.attach_original` on by default (FR-8d.3), every recipient (FR-8d.4); all proposed; §1.4 non-goal narrowed
 superseded_requirements:
   # v0.55
   - FR-8c.8 v0.50 (from and to the sender address) — FR-8c.8 v0.55 (to the recipient, else the sender address)

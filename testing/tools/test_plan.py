@@ -42,7 +42,7 @@ STATUSES = {"planned", "written", "passing", "failing", "not-done", "retired"}
 
 
 def chapter_of(req):
-    m = re.match(r"(?:N?FR)-(\d+[bc]?)\.", req)
+    m = re.match(r"(?:N?FR)-(\d+[a-z]?)\.", req)
     return m.group(1) if m else None
 
 

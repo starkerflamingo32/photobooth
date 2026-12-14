@@ -2380,6 +2380,13 @@ return [
             'name' => 'mail[send_all_later]',
             'value' => $config['mail']['send_all_later'],
         ],
+        // Booth (FSD §8d, FR-8d.3)
+        'mail_attach_original' => [
+            'view' => 'basic',
+            'type' => 'checkbox',
+            'name' => 'mail[attach_original]',
+            'value' => $config['mail']['attach_original'],
+        ],
         'mail_virtualKeyboard' => [
             'view' => 'basic',
             'type' => 'checkbox',

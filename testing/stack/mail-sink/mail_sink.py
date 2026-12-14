@@ -6,7 +6,8 @@ SMTP on port 587 with STARTTLS (a certificate from its own CA, written to
 accepts any login. Every message is kept in memory.
 
 Control API (HTTP, port 8025), for tests only:
-  GET  /messages          received messages: from, to, subject, body, login, tls, time
+  GET  /messages          received messages: from, to, subject, body, login, tls, time,
+                          attachments (filename, content_type, size, sha256)
   POST /reset             forget messages, mode back to "ok"
   POST /mode {"mode": m}  ok      accept mail
                           refuse  answer "421" at connect and close (server down)
@@ -19,6 +20,7 @@ Standard library only.
 import base64
 import email
 import email.policy
+import hashlib
 import json
 import socket
 import socketserver
@@ -61,7 +63,7 @@ class Smtp(socketserver.StreamRequestHandler):
                 return
             line = raw.decode("utf-8", "replace").rstrip("\r\n")
             verb = line.split(" ", 1)[0].upper()
-            arg = line[len(verb):].strip()
+            arg = line[len(verb) :].strip()
             if verb in ("EHLO", "HELO"):
                 lines = ["mail-sink", "AUTH PLAIN LOGIN", "8BITMIME", "SMTPUTF8"]
                 if not tls:
@@ -114,20 +116,36 @@ class Smtp(socketserver.StreamRequestHandler):
                     if l.startswith(b".."):
                         l = l[1:]
                     data.append(l)
-                msg = email.message_from_bytes(b"".join(data), policy=email.policy.default)
+                msg = email.message_from_bytes(
+                    b"".join(data), policy=email.policy.default
+                )
                 body = msg.get_body(preferencelist=("plain",))
+                attachments = []
+                for part in msg.iter_attachments():
+                    raw = part.get_payload(decode=True) or b""
+                    attachments.append(
+                        {
+                            "filename": part.get_filename(),
+                            "content_type": part.get_content_type(),
+                            "size": len(raw),
+                            "sha256": hashlib.sha256(raw).hexdigest(),
+                        }
+                    )
                 with lock:
-                    messages.append({
-                        "time": time.time(),
-                        "envelope_from": sender,
-                        "envelope_to": rcpts,
-                        "from": str(msg.get("From", "")),
-                        "to": str(msg.get("To", "")),
-                        "subject": str(msg.get("Subject", "")),
-                        "body": body.get_content() if body is not None else "",
-                        "login": login,
-                        "tls": tls,
-                    })
+                    messages.append(
+                        {
+                            "time": time.time(),
+                            "envelope_from": sender,
+                            "envelope_to": rcpts,
+                            "from": str(msg.get("From", "")),
+                            "to": str(msg.get("To", "")),
+                            "subject": str(msg.get("Subject", "")),
+                            "body": body.get_content() if body is not None else "",
+                            "login": login,
+                            "tls": tls,
+                            "attachments": attachments,
+                        }
+                    )
                 self.send("250 queued")
             elif verb == "RSET":
                 sender, rcpts = None, []
@@ -170,7 +188,12 @@ class Control(BaseHTTPRequestHandler):
                 messages.clear()
             mode["value"] = "ok"
             self.reply({"ok": True})
-        elif self.path == "/mode" and body.get("mode") in ("ok", "refuse", "hang", "fail"):
+        elif self.path == "/mode" and body.get("mode") in (
+            "ok",
+            "refuse",
+            "hang",
+            "fail",
+        ):
             mode["value"] = body["mode"]
             self.reply({"ok": True, "mode": mode["value"]})
         else:
@@ -184,5 +207,7 @@ class SmtpServer(socketserver.ThreadingTCPServer):
 
 if __name__ == "__main__":
     socket.setdefaulttimeout(None)
-    threading.Thread(target=SmtpServer(("0.0.0.0", 587), Smtp).serve_forever, daemon=True).start()
+    threading.Thread(
+        target=SmtpServer(("0.0.0.0", 587), Smtp).serve_forever, daemon=True
+    ).start()
     ThreadingHTTPServer(("0.0.0.0", 8025), Control).serve_forever()

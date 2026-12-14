@@ -95,10 +95,15 @@ export async function adminSet(page: Page, values: Record<string, string | numbe
     }, values);
     expect(missing, 'admin fields exist').toEqual([]);
     const saved = page.waitForResponse((r) => r.url().includes('/api/admin.php') && r.request().method() === 'POST');
+    // The panel reloads itself after the save (admin/buttons.js); wait for it, so a following
+    // goto is not interrupted by that reload (T-8d-a, 2026-12-14).
+    const reloaded = page.waitForEvent('framenavigated', { predicate: (f) => f === page.mainFrame(), timeout: 15_000 });
     await page.locator('#save-admin-btn').click();
     const res = await saved;
     const body = await res.json().catch(() => ({}));
     expect(body.status ?? 'success', JSON.stringify(body)).toBe('success');
+    await reloaded;
+    await page.waitForLoadState('load');
 }
 
 /** The admin panel's reset button with the given checkboxes (others off). */

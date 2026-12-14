@@ -4,6 +4,7 @@
 
 require_once '../lib/boot.php';
 
+use Photobooth\Booth\Mail\PhotoAttachments;
 use Photobooth\Enum\FolderEnum;
 use Photobooth\Service\DatabaseManagerService;
 use Photobooth\Service\LanguageService;
@@ -124,6 +125,17 @@ $mailText = trim($config['mail']['text']) !== ''
 
 $path = FolderEnum::IMAGES->absolute() . DIRECTORY_SEPARATOR;
 
+// Booth (FSD §8d): the framed photo, then the original kept in data/tmp/ (FR-8d.1–8d.3).
+$attachments = new PhotoAttachments(
+    $postImage,
+    FolderEnum::IMAGES->absolute(),
+    FolderEnum::TEMP->absolute(),
+    (bool) ($config['mail']['attach_original'] ?? true),
+);
+if ($attachments->originalMissing()) {
+    $logger->warning('photo mail: original not readable, framed photo only', ['image' => $postImage]);
+}
+
 foreach ($recipients as $recipient) {
     // Create a new PHPMailer object for each recipient
     $mail = new PHPMailer();
@@ -157,8 +169,16 @@ foreach ($recipients as $recipient) {
         $mail->Body = $mailText;
     }
 
-    // Add attachment
-    if (!$mail->addAttachment($path . $postImage)) {
+    // Add attachments: the framed photo (as upstream), then the original (FSD §8d)
+    foreach ($attachments->list() as $i => [$file, $name]) {
+        if ($mail->addAttachment($file, $name)) {
+            continue;
+        }
+        if ($i > 0) {
+            // FR-8d.2: the original could not be attached, send the framed photo only
+            $logger->warning('photo mail: original not attached, framed photo only', ['image' => $postImage]);
+            continue;
+        }
         $data = [
             'success' => false,
             'error' => 'File error: ' . $path . $postImage,
