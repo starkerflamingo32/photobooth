@@ -448,6 +448,8 @@ touch states sampled once a second). Times UTC.
   passed. Not provoked: 06 (no empty cassette), 05/08/0a (no other sizes), 0b paper jam and 0c torn ink sheet
   (would risk the printer) — covered by the simulator tests (T-5-o/p, T-6-m, T-7-q walk).
 - Item 3 **done** (owner 2026-12-01: no empty cassette or other sizes available).
+- 06 happened for real in A-4 (print 24) and 0b (real paper jam) in A-7 (2026-12-14): both passed; A-7 found
+  F-A7-2 (automatic resend after the power cycle blocks clearing the jam).
 
 ### Bench rows checked on the laptop (2026-12-01)
 
@@ -581,3 +583,43 @@ Fork 06753aaa (FSD v0.56, PR #1 "separate recipient") installed by the owner wit
   photo mails (`550 5.7.30 DKIM … did not pass`), while the booth shows "email sent". Mails to IONOS mailboxes
   arrive. To be solved on the mail account side before guests with Gmail addresses are expected.
 - Also seen: remote storage (FTP) "Unable to login/authenticate with FTP" at 16:46 UTC — FTP credentials to check.
+
+## A-7 — real paper jam on the laptop (2026-12-14)
+
+Fork 06753aaa (FSD v0.56), setup bee326b, unchanged since A-6. The owner reprinted two gallery photos on
+already printed sheets with a used, rewound ink cassette. The coated sheets gave too much resistance, the ink
+sheet tore and the printer reported a **real paper jam** — the `0b` case §17.4 item 3 had left unprovoked (R15).
+Evidence: laptop `data/booth-print/print.log`, read over ssh; owner's report. Times local.
+
+### Print A7-1 — used sheet, paper/ink errors (request `164740-435a1f`, job 281)
+
+| Time | Event |
+|---|---|
+| 17:47:49 | `No Paper (03)` in FEEDING → ERROR, mail "Papierkassette fehlt" sent |
+| 17:48:39 | query *Idle*, nothing printed → automatic "Foto fehlt" (FR-6.15), job resent |
+| 17:48:44 | `No Paper and Ink (09)` → ERROR, mail "Papier- oder Farbkassette fehlt" sent |
+| 17:51:25 | query *printing* → *Idle* → automatic "Foto ist da", job cancelled, counters lowered once |
+
+### Print A7-2 — paper jam `0b` (request `165735-fc1084`, job 282)
+
+| Time | Event |
+|---|---|
+| 17:57:56 | Printing YELLOW (LAYER_1) |
+| 17:58:08 | `Paper jam (0b)` → ERROR "Papierstau"; mail "Photobooth: Papierstau" sent 17:58:09 |
+| 17:58:19–18:01:43 | printer off (query: printer not found); owner power-cycles as the printer display asks |
+| 18:01:44 | printer on, query *Idle*, nothing printed → **automatic "Foto fehlt"**, job resent at once |
+| 18:01:48 | `No Ink (07)` — owner had pulled the cassette to free the jam |
+| 18:02–18:07 | owner switches the printer off/unplugs it several times; each time it comes on it starts printing again (query *printing* 18:02:01, 18:03:44, 18:05:38) before the jammed cassette can be released; errors in between `No Ink`, `Ink Cassette Empty`, `No Paper and Ink`, `No Paper` |
+| 18:07:33–18:08:28 | printing → *Idle* → automatic "Foto ist da", job cancelled, counters lowered once |
+
+- **Pass:** jam recognised with the right text, the alert mail arrived (owner), and in the end **exactly one good
+  photo** (owner) — no duplicate. Confirms A4 for a real jam: the power cycle drops the held photo and a resend is
+  correct.
+- **Finding F-A7-2 (fail for the operator):** after a jam the printer must be switched on with the ink cassette still
+  jammed so that it can release it. Because the booth resends automatically as soon as the query sees *Idle*
+  after the power cycle (FR-6.15), the printer started printing immediately and the owner could not free the
+  cassette; it took several unplug cycles. With upstream alone (no automatic resend) the printer stayed idle after
+  power-on and the jam could be cleared. Proposal (owner decides, FSD change): no automatic resend after `0b`
+  (and `0c`, torn ink sheet); the copy waits for the operator's "Foto fehlt" on the phone after the printer has
+  been cleared. Also check the Appendix B staff hint for `0b` (still marked "to be checked").
+- Note: printing on already printed sheets / a rewound cassette is not a supported use; it caused the jam.
