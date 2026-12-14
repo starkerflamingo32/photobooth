@@ -1542,7 +1542,7 @@ superseded_requirements:
   - NFR-12.2 (some mechanism re-enables the queue) — booth reconciliation (FR-6.4, FR-6.11)
   - FR-13.x → FR-14.x (renumbered with the new §12)
 open_decisions: none open
-related_test_baseline: P-1 2026-11-26 (pre-bench, §17.3.1); B-1 2026-11-27 (jobs 125–129, §17.3.2); V-2 2026-11-28 (§17.5 on 49b09a94, 76d76e36^ and booth in GitHub Actions, runs 46137659133 and 46139977667, §17.5.1); E-1 not run
+related_test_baseline: P-1 2026-11-26 (pre-bench, §17.3.1); B-1 2026-11-27 (jobs 125–129, §17.3.2); V-2 2026-11-28 (§17.5 on 49b09a94, 76d76e36^ and booth in GitHub Actions, runs 46137659133 and 46139977667, §17.5.1); E-1 first event (acceptance.md → E-1; E-Q1 answered in part, repeat at the next event)
 ```
 
 ## Related

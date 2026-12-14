@@ -21,6 +21,14 @@
   converts the enum and is not affected. sendPic logs its errors only at debug level, and shows "email sent" as soon as
   the SMTP server accepted the mail: a later refusal by the guest's provider (e.g. Gmail `5.7.30`, no DKIM) reaches
   only the sender's inbox. Found on the laptop 2026-12-05.
+- More on upstream's photo mail (laptop logs, 2026-12-14): `api/sendPic.php` is otherwise unchanged; since v0.57 it only
+  adds the original as a second attachment (§8d, `src/Booth/Mail/PhotoAttachments.php`). Its per-session limit
+  ("Rate limit exceeded", 10 per minute) counts only successful sends, and the kiosk is one session for all guests.
+  When the provider refuses (e.g. a send limit of the mail account), the guest sees the SMTP error. When the error
+  text holds bytes that are not UTF-8 (a failed STARTTLS leaves TLS bytes in `ErrorInfo`), `json_encode` fails and the
+  page gets an empty answer. With `dev.loglevel` 0 (errors only) nothing of the photo mail is logged; the only trace
+  is Apache's access log (`POST /api/sendPic.php`, response size: a success is ~413 bytes). Guest photo mails and the
+  booth's alerts share one mail account and so one send limit.
 - Upstream workflows the fork does not need are disabled, not deleted
   ([test infrastructure → GitHub Actions plan](test-infrastructure.md#github-actions-plan)).
 
@@ -123,6 +131,13 @@ testing/run.sh test e2e
 Found on CUPS 2.4 in the virtual test setup, 2026-11-28 (probes against the deployed CUPS image); the requirements
 they led to are named.
 
+- **Debian restarts CUPS every night** (laptop, 2026-12-14): `logrotate.timer` runs daily at 00:00, and
+  `/etc/logrotate.d/cups-daemon` does `invoke-rc.d cups restart` in `postrotate`. A job printing at that moment is
+  stopped and, after the restart, CUPS runs it again from the start: the printer finished the first sheet and printed
+  a second one (job 267: backend `Sending spool data` again after `Printing LAMINATE`, YMCL again, paper count one
+  short later). The booth took the repeated stages as "not later" and raised a stall (`AWAIT_OPERATOR`) while the
+  printer was still printing. Fix planned: rotate the CUPS logs without a restart (or not during event hours), and
+  treat a restarted job's stages as progress.
 - **Stopping a queue under a running print** (`cupsdisable`, IPP Pause-Printer) ends the job's backend with
   SIGTERM and kills it only after `JobKillDelay` (default 30 s). From the stop on, IPP shows the job `pending`
   (reason `job-printing`) and the printer `stopped`/`paused`; nothing tells when the backend has gone. Hence

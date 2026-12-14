@@ -623,3 +623,33 @@ Evidence: laptop `data/booth-print/print.log`, read over ssh; owner's report. Ti
   (and `0c`, torn ink sheet); the copy waits for the operator's "Foto fehlt" on the phone after the printer has
   been cleared. Also check the Appendix B staff hint for `0b` (still marked "to be checked").
 - Note: printing on already printed sheets / a rewound cassette is not a supported use; it caused the jam.
+
+## E-1 — event observation (FSD §17.6), first event
+
+Fork 06753aaa (FSD v0.56), setup bee326b (tag `known-good-1`), auto-resume on, mail alerts on. Evidence: the
+laptop's `print.log`, CUPS `error_log`, Apache access log and journal (copied by the owner, analysed 2026-12-14).
+Event date and times are not recorded here.
+
+- **Volume:** 149 photos; 98 print requests (91 × 1, 7 × 2 copies) = 105 copies, every one ended `DONE`; no request
+  lost. The last ~20 photos were not printed (ink and paper used up).
+- **Printer errors (10) and one stall:** `Paper Feed (02)` 7× (mostly the tray running empty at a count of 0–1),
+  `No Paper (03)` 2×, `Ink Cassette Empty (06)` 2× — counted per error event, one copy had two. The counts were
+  often one sheet off when the tray really ran empty.
+- **E-Q1 (auto-resume):** decisions: printer query "Drucker hat gedruckt" 9×, printer query "Drucker meldet keinen
+  Druck" (resend) 1×, operator "Foto fehlt" 3×, operator "Foto da" 2×. Query results: 681 error, 284 printing, 10 idle,
+  25 no answer (13 × `libusb error -7` hangs of ~17 s, 12 × printer not found while switched off). The owner reported no
+  missing or duplicate photo from an automatic decision; per-error outcomes were not noted, so E-Q1 is answered only
+  in part — **repeat at the next event** with the outcome noted per error. Default of auto-resume stays on.
+- **F-E1-1 — double print through a CUPS restart:** the daily log rotation restarted CUPS during a print (booth.md
+  → CUPS behaviour); CUPS ran the job again, the printer printed a second sheet, and the booth showed "Drucker
+  reagiert nicht" (stall) while it was still printing. The guest thought nothing was printed; two operator "Foto
+  fehlt" on the finished job each ended in "Druckstatus unklar", then "Foto da". Fix planned (CUPS log rotation
+  without restart; stages of a restarted job count as progress).
+- **F-E1-2 — mail send limit:** guest photo mails: 21 sent; then every send failed with an SMTP error about the mail
+  limit (owner) until the booth was shut down; 22 more refused sends were most likely empty or mistyped addresses,
+  several tapped 7–9 times within seconds (no feedback while sending). The account had sent ~58 mails that day,
+  booth alerts included (33). Plans: photobooth-setup `event-1-findings.md` §1 (failover accounts); spinner while
+  sending (owner wish).
+- **F-E1-3 — no internet for the first minutes:** the router came up after the laptop; the first alert failed on DNS
+  and was dropped once its error was over (FR-8c.20). Switch the router on first.
+- Alerts: 32 sent, 1 dropped (F-E1-3); the operator switched alerts off for ~10 minutes once.
