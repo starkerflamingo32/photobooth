@@ -61,3 +61,9 @@ test-results/
 
 # Python bytecode (booth tools, simulator, tests)
 __pycache__/
+
+# sabre/dav command line tools (composer bin-dir), not part of the booth
+/bin/generate_vcards
+/bin/naturalselection
+/bin/sabredav
+/bin/vobject

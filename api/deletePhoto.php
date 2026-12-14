@@ -84,6 +84,19 @@ foreach ($filesToDelete as $fileName) {
         $remoteStorage->delete($remoteStorage->getStorageFolder() . '/images/' . $fileName);
         $remoteStorage->delete($remoteStorage->getStorageFolder() . '/thumbs/' . $fileName);
     }
+
+    // WebDAV (booth FSD FR-8e.9): a failure is logged, the local delete stands.
+    if ($config['webdav']['enabled'] && $config['webdav']['delete']) {
+        try {
+            RemoteStorageService::getInstance(RemoteStorageService::SECTION_WEBDAV)->deletePhoto($fileName);
+        } catch (\Throwable $e) {
+            $logger->error('WebDAV delete failed.', [
+                'photo' => $fileName,
+                'url' => $config['webdav']['url'],
+                'error' => $e->getMessage(),
+            ]);
+        }
+    }
 }
 
 if (!$logData['success'] || $config['dev']['loglevel'] > 1) {

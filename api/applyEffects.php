@@ -345,6 +345,21 @@ try {
             }
         }
 
+        // WebDAV upload (booth FSD §8e), independent of FTP. A failed upload
+        // is logged and the guest still gets the photo (FR-8e.4).
+        if ($config['webdav']['enabled']) {
+            try {
+                RemoteStorageService::getInstance(RemoteStorageService::SECTION_WEBDAV)
+                    ->uploadPhoto($vars['singleImageFile'], $vars['resultFile'], $vars['thumbFile']);
+            } catch (\Throwable $e) {
+                $logger->error('WebDAV upload failed.', [
+                    'photo' => $vars['singleImageFile'],
+                    'url' => $config['webdav']['url'],
+                    'error' => $e->getMessage(),
+                ]);
+            }
+        }
+
         // Change permissions
         $picture_permissions = $config['picture']['permissions'];
         if (!chmod($vars['resultFile'], (int)octdec($picture_permissions))) {

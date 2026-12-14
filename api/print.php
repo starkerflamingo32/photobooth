@@ -157,18 +157,8 @@ if (!file_exists($vars['printFile'])) {
         }
 
         if ($config['print']['qrcode']) {
-            $url = $config['qr']['url'];
-            if ($config['ftp']['enabled'] && $config['ftp']['useForQr']) {
-                $remoteStorageService = RemoteStorageService::getInstance();
-                $url = $remoteStorageService->getWebpageUri();
-                if ($config['qr']['append_filename']) {
-                    $url .= '/images/';
-                }
-            }
-            if ($config['qr']['append_filename']) {
-                $url .= $vars['fileName'];
-            }
-            $imageHandler->qrUrl = PathUtility::getPublicPath($url, true);
+            // qr.url, or the FTP or WebDAV upload's webpage (booth FSD FR-8e.7/8e.8).
+            $imageHandler->qrUrl = PathUtility::getPublicPath(RemoteStorageService::getQrUrl($config, $vars['fileName']), true);
             $imageHandler->qrSize = $config['print']['qrSize'];
             $imageHandler->qrMargin = $config['print']['qrMargin'];
             $imageHandler->qrColor = $config['print']['qrBgColor'];
