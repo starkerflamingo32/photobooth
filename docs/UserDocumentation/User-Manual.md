@@ -138,7 +138,7 @@ mail library correctly (booth alerts would work, photo mails not).
 **Photo mail text**: the text field in the admin panel is one line; a typed `\n` appears as `\n` in the guest's
 mail. For line breaks, turn on HTML mail and write `<br>`, and set the alternative text to a one-line version.
 
-**Photo mail attachments** (FSD §8d, v0.57, proposed): the guest gets the framed photo (`20260101_120000.jpg`) and
+**Photo mail attachments** (FSD §8d, approved v0.58): the guest gets the framed photo (`20260101_120000.jpg`) and
 the original without frame (`20260101_120000-original.jpg`), taken from the tmp folder — so keep **Pictures → Keep
 original images in tmp folder** on. Switch: admin panel → **E-Mail** → **Original-Foto zusätzlich anhängen** (on by
 default); off sends the framed photo only, as before. Without an original (deleted, or kept-originals was off) only
