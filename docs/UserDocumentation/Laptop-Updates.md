@@ -152,3 +152,40 @@ needed, at home, on mains power:
 If anything fails, don't start an event with it: note what you updated and ask the developer. The previous
 configuration is in `/var/backups/photobooth-config/`, and the previous fork commit can be installed again with
 `sudo BOOTH_REF=<commit> ./native/install-booth.sh`.
+
+## 9. Going back to the known-good version
+
+The version that ran at the first event is the fallback for every later event: if a newer version is not ready or
+misbehaves, install this one again. It is tagged **`known-good-1`** in both repos:
+
+| Part | Version |
+|---|---|
+| photobooth-setup | `bee326b` (tag `known-good-1`) |
+| Photobooth fork (what `bee326b` installs) | `06753aaa`, FSD v0.56 (tag `known-good-1`) |
+| Print stack (pinned, §6) | CUPS 2.4.2-3+deb12u9, Gutenprint 5.3.4.20220624T01008808d602-1 |
+
+**Go back** (as `photobooth_admin`, with internet; several minutes):
+
+```sh
+cd ~/photobooth-setup
+git fetch --tags && git checkout known-good-1   # the setup of that event; it installs fork 06753aaa
+sudo ./native/install-booth.sh
+sudo ./native/install-booth.sh --check           # every line ok
+```
+
+Then run the checks of §8. The admin settings stay as they are: a setting added by a newer version is ignored by
+the old one. Kiosk files only need copying again (§5) if `native/kiosk/` differs between the two setup versions
+(`git diff known-good-1 main -- native/kiosk` shows it).
+
+**Settings of that event**, if they were changed since: the laptop keeps a copy in `~/known-good-1/` of
+`photobooth_admin` (readable only by that user — it holds the mail password): the admin settings
+(`config/my.config.inc.php`), frames and themes (`private/`), the start-screen backgrounds, the Chromium policies, the
+go2rtc camera config, `cups-files.conf`, the kiosk user's GNOME gesture setting and the package versions. To put back
+only the admin settings:
+
+```sh
+sudo tar xzf ~/known-good-1/photobooth-local-files.tgz -C /var/www/html config/my.config.inc.php
+sudo chown www-data:www-data /var/www/html/config/my.config.inc.php
+```
+
+**Back to the newest version** later: `cd ~/photobooth-setup && git checkout main && git pull`, then §5.
