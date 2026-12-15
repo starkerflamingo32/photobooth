@@ -53,7 +53,7 @@ The goal: each photo is printed exactly once, only one print runs at a time, and
 - Sensors on the paper path (ESP32 unit, IR barriers) and a hardware operator panel: removed in v0.16. `[user]`
 - Languages other than German. `[user]`
 - Supporting printers other than the SELPHY CP1300. `[user]` (A2)
-- Changing how photos are taken, uploaded or shared, except the photo mail's attachments (§8d, v0.57). `[user]` 2026-12-14
+- Changing how photos are taken, uploaded or shared, except the photo mail's attachments (§8d, v0.57) and the guest mail dialog's waiting state, answers and the view after sending (§8e, v0.60). `[user]` 2026-12-14; §8e `[user]` 2026-12-15
 - A fixed print limit ("N prints, then stop"): not used and not built; the booth is not rented out. Upstream's limit stays off (FR-8.8). `[user]`
 - Auto-print (`print.auto`, `print.auto_delay`): out of scope until characterised (§17.5). `[user]`
 
@@ -68,7 +68,7 @@ Guest presses "Drucken" (N copies)
                                  → Gelb / Magenta / Cyan / Schutzschicht (1/4…4/4)
   → backend reports "Print complete", CUPS job completed → copy k done
       k < N: "Kopie k von N fertig – bitte Foto entnehmen" for T_take_hint, then copy k+1 (a photo left on the tray does no harm)
-      k = N: "Fertig – bitte Foto entnehmen" for T_take_hint, then start screen
+      k = N: "Fertig – bitte Foto entnehmen" for T_take_hint, then start screen (or the photo view again, FR-7.30)
 CUPS printer error at any point  → error screen + phone UI; queue stopped by the backend
   → booth queries the printer itself while the queue is stopped (printing → idle = photo printed)
   → operator fixes the printer; the printer usually prints the held photo by itself (P-1)
@@ -134,7 +134,7 @@ Decided:
 ### 2.4 Component layering
 
 ```text
-L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b) │ Mail Alerts (§8c) │ Photo Mail Attachments (§8d)
+L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b) │ Mail Alerts (§8c) │ Photo Mail Attachments (§8d) │ Photo Mail Dialog (§8e)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
 L1 Interfaces   │ CUPS Status Interface incl. printer status query (§9) │ Operator Web UI (§12b)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
@@ -425,8 +425,8 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 |---|---|---|---|
 | FR-7.1 | Must | After the guest presses Drucken, the print screen shall show the current stage of that request until the last copy is `DONE` or `CANCELLED`. `[user]` | approved |
 | FR-7.14 | Must | While a print request is unfinished, the print screen shall offer no way to leave it, including during `ERROR` and `AWAIT_OPERATOR`; no photo can be started until it closes. `[user]` (Staff opening the admin login on the laptop, FR-12b.20, is not a guest way out.) | approved |
-| FR-7.15 | Must | When the print screen closes after the last copy is `DONE`, the booth shall show the guest start screen within {{T_ui}}. `[user]` | approved |
-| FR-7.22 | Must | After the print screen closes, the result view of that photo, with its print button, shall not be shown again. `[user]` (split from FR-7.15 v0.36) | approved |
+| FR-7.15 | Must | When the print screen closes after the last copy is `DONE`, the booth shall show the guest start screen within {{T_ui}}, unless FR-7.30 brings back the photo view. `[user]`; exception FR-7.30 `[user]` 2026-12-15 | proposed |
+| FR-7.22 | Must | After the print screen closes, the result view of that photo, with its print button, shall not be shown again, except once by FR-7.30, and then with its print button only while FR-7.31 is off; browser back and a reload never bring it back. `[user]` (split from FR-7.15 v0.36); exception FR-7.30/7.31 `[user]` 2026-12-15 | proposed |
 | FR-7.24 | Must | Settings saved in the admin panel shall reach an open booth page by itself: the page reloads within {{T_ui}} once it is on the idle start screen, never during a photo, the result view, a dialog or the print screen. `[user]` 2026-11-29 (acceptance A-1, F-A1-5: `print.max_multi` raised to 3, the booth offered no copies until reloaded; at the 2026-11-19 event the opposite — copies turned off, still offered, printing failed) | approved |
 | FR-7.23 | Must | While the print screen is open, upstream's automatic return to the start screen (result view timeout `picture.time_to_live`) and other upstream page reloads shall not reload the page; a reload held back this way happens only if the screen closes without a finished request (refused request). `[derived]` FR-7.14 v0.46 (acceptance A-1, F-A1-1: with `time_to_live` 60 s the start screen flashed up during the last layer of a ~67 s print) | approved |
 | FR-7.18 | Must | After the last copy of a request is `DONE` (single or multi-copy), the print screen shall show "Fertig – bitte Foto entnehmen" for {{T_take_hint}} and then close. `[user]` | approved |
@@ -449,6 +449,8 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.27 | Must | While a copy is in `ERROR` and the printer status query (FR-9.7) reports *printing*, the print screen shall show "Foto wird gedruckt" instead of the error text, within {{T_ui}} of that query result. A query hang after *printing* (`libusb error -7`, R14) keeps it; *Idle*, a printer error, *unreachable* or not connected bring the error text back. Only the print screen changes: the tracker stays in `ERROR` and the phone and printer status page keep the error and the decision until it is decided (FR-6.15 or the operator). Not in `AWAIT_OPERATOR` (no query runs while the backend may hold the printer or the queue runs; left out `[user]` 2026-12-01). `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
 | FR-7.28 | Must | A loading circle shall turn below the text while the copy is printing: `SENT`, `FEEDING`, `LAYER_1`…`LAYER_4` and "Foto wird gedruckt" (FR-7.27). None in `ERROR`, `AWAIT_OPERATOR`, `CANCELLED`, the "fertig" texts and the busy rejection. `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
 | FR-7.29 | Must | With "Fertig – bitte Foto entnehmen" (last copy, FR-7.18) a check mark shall be drawn by an animation (about 0.6 s) in the text colour, in the place of the loading circle, and stay until the screen closes. Not with "Kopie k von N fertig" (FR-7.19). `[user]` v0.49 2026-12-01 (owner, after acceptance A-3: the booth showed staff details and kept the error after the printer was printing again) | approved |
+| FR-7.30 | Must | The admin panel's print section shall have a switch `print.back_to_photo`, labelled "Nach dem Druck zur Fotoansicht zurückkehren" (German UI), off by default. While it is on and the print screen closes after "Fertig – bitte Foto entnehmen" (FR-7.18) of a request started from the photo view (upstream's result view after taking the photo) on this page, the booth shall show that photo view again within {{T_ui}} instead of the start screen, and upstream's automatic return to the start screen (`picture.time_to_live`) shall start again from then. A request started from the gallery, a print screen rebuilt after a reload (FR-7.12) and a request that ends `CANCELLED` go to the start screen (FR-7.15). `[user]` 2026-12-15 | proposed |
+| FR-7.31 | Must | The admin panel's print section shall have a switch `print.hide_button_after`, labelled "Drucken-Knopf nach dem Druck ausblenden" (German UI), on by default. While it is on, the photo view shown again by FR-7.30 shall have no print button, and the print key (`print.key`) shall not print from it, until that photo view closes (start screen, a new photo); the next photo has its print button again, and printing from the gallery stays possible (FR-7.17). `[user]` 2026-12-15 | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -458,6 +460,7 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.15 | Full print · "Fertig" screen closes | start screen shown within T_ui | another screen shown first; start screen later than T_ui | integration |
 | FR-7.22 | Full print · "Fertig" screen closes, then browser back and a reload | start screen | result view of that photo shown; its print button pressable | integration |
 | FR-7.24 | Booth on the start screen · save `print.max_multi` 3 in the admin panel / booth on the result view · save a setting | start screen reloaded within T_ui + one poll, the copies choice offered / no reload while on the result view, reload after it returned to the start screen | no reload; reload during the result view | integration |
+| FR-7.24 | Booth on the start screen, gallery open, the mail dialog open on a photo · save a setting in the admin panel | no reload while the gallery or the dialog is open; reload within T_ui + one poll after both closed on the start screen | reload under the open dialog or gallery | integration |
 | FR-7.23 | `picture.time_to_live` 12 s · photo, print, `ERROR` holds the screen open past the timeout | no page load; print screen stays; the reload is held | page reloads; start screen shown under or instead of the print screen | integration |
 | FR-7.18 | Single print | "Fertig – bitte Foto entnehmen" for T_take_hint, then start screen | screen stays; closes early | e2e |
 | FR-7.19 | 2 copies · copy 1 `DONE`, photo not taken | "Kopie 1 von 2 fertig – bitte Foto entnehmen" for T_take_hint, then copy 2 sent | screen closes after copy 1; copy 2 waits for the photo to be taken | e2e |
@@ -482,6 +485,12 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.28 | Screen data for `SENT`, before `SENT`, `FEEDING`, `LAYER_1`, `LAYER_4`, `ERROR` (query printing / not), `AWAIT_OPERATOR`, "Fertig", "Kopie 1 von 2 fertig", `CANCELLED` | circle for the printing stages and "Foto wird gedruckt"; check mark only for "Fertig"; none otherwise; printer-page text and hint unchanged | circle in an error; check mark between copies; error text lost for the printer page | unit |
 | FR-7.28 | Print in `LAYER_2` · then `ERROR` · then `AWAIT_OPERATOR` · then "Fertig" | loading circle visible in `LAYER_2` only | circle during an error, `AWAIT_OPERATOR` or "Fertig" | integration |
 | FR-7.29 | 2 copies · "Kopie 1 von 2 fertig", then "Fertig" | no check mark after copy 1; check mark with a draw animation after the last copy, no loading circle | check mark between copies; static check mark; circle and check mark together | integration |
+| FR-7.30 | `print.back_to_photo` on · photo, Drucken from the photo view, the print ends `DONE`, "Fertig" closes; `picture.time_to_live` 12 s | the photo view of that photo within T_ui of the close; the start screen 12 s (± 2 s) after the return | start screen right after the close; another photo shown; the start screen earlier, measured from the photo, not from the return | integration |
+| FR-7.30 | `print.back_to_photo` on · print the photo from the gallery; separately, reload the page during the print | start screen within T_ui of the close, both times | photo view after a gallery print or after a reload | integration |
+| FR-7.30 | Fresh config · open the admin panel's print section | switch "Nach dem Druck zur Fotoansicht zurückkehren" shown and off; with it off a finished print goes to the start screen (FR-7.15) | switch missing or on by default | integration |
+| FR-7.31 | `print.back_to_photo` on, `print.hide_button_after` default · print, back on the photo view · press the print key (`print.key`); then take a new photo | no print button on the photo view and no print request from the key; the new photo's view has its print button | a print button or a print request after the return; the new photo without its print button | integration |
+| FR-7.31 | `print.back_to_photo` on, `print.hide_button_after` off · print, back on the photo view · press its print button | the print button shown; a second print request accepted by the Busy Gate | no print button; the photo view left | integration |
+| FR-7.22 | `print.back_to_photo` on · the print ends, the photo view comes back · reload the page; separately, browser back | start screen both times | the photo view or its print button after the reload or back | integration |
 
 ## 8. Supply Counters (Phase 2)
 
@@ -682,6 +691,48 @@ Storing addresses for later (`mail.send_all_later`) is unchanged: it sends no ma
 | FR-8d.2 | As FR-8d.1, `data/tmp/<f>` removed, `dev.loglevel` 1 · send | `success: true`; one mail with `<f>` only; a WARNING in `var/log/main.log` naming `<f>` | error to the guest; no mail; an empty second attachment | integration |
 | FR-8d.3 | Fresh config · open the admin panel's mail section; set the switch off, save · send | switch shown and on; with it off one mail with `<f>` only and no warning; on again → two attachments | switch missing or off by default; the original attached while off | integration |
 | FR-8d.4 | As FR-8d.1 · send to two addresses in one entry | two mails, each with both attachments in order | a mail without the original; one mail to both | integration |
+
+
+## 8e. Photo Mail Dialog
+
+### 8e.1 Purpose
+
+The guest's mail dialog (upstream's `showMailForm`, opened from the photo view's mail button or from the gallery; it sends at once through `api/sendPic.php`) gives no sign while the mail is on its way and answers in English. At event 1 (acceptance E-1, F-E1-2) guests tapped "Senden" 7–9 times within seconds. The dialog shall show that it is sending, take one send at a time, answer in German, close by itself after a sent mail, and then leave the guest on the photo view or take them to the start screen, as the admin panel says. `[user]` 2026-12-15
+
+Storing addresses for later (`mail.send_all_later`) goes through the same dialog and the same answers ("E-Mail-Adresse gespeichert"). The mail itself, its attachments (§8d) and the SMTP settings are unchanged. `[user]` 2026-12-15
+
+### 8e.2 Requirements
+
+| ID | Pri | Requirement | Status |
+|---|---|---|---|
+| FR-8e.1 | Must | From the guest's send (the dialog's send button, or Enter on the on-screen or a real keyboard) until `api/sendPic.php` answers, a dark layer shall cover the whole mail dialog with the loading circle of FR-7.28 and "E-Mail wird gesendet …" (Appendix B, photo mail dialog); it shall be shown before the request leaves the page. `[user]` 2026-12-15 | proposed |
+| FR-8e.2 | Must | While the layer of FR-8e.1 is shown, only that one request shall be sent: the send button, Enter, the address field, the on-screen keyboard and the dialog's close button shall not react; no photo shall start (buzzer, keys), the print key shall not print, and upstream's automatic return to the start screen (`picture.time_to_live`) and other upstream page reloads shall wait until the layer is gone. `[user]` 2026-12-15 | proposed |
+| FR-8e.3 | Must | On a successful answer the layer shall show, in place of the loading circle, the check mark of FR-7.29 drawn by its animation and "E-Mail gesendet" (with `mail.send_all_later`: "E-Mail-Adresse gespeichert") for {{T_mail_done}}; then the mail dialog shall close by itself. `[user]` 2026-12-15 | proposed |
+| FR-8e.4 | Must | On a refused or failed answer the layer shall close, the dialog stays open with the address still in the field, and the dialog shall show the German text of the cause from Appendix B (photo mail dialog) under the field: no address, an invalid address, too many mails (upstream's limit per browser), or not sent (any other cause: the mail server refused or failed — the provider's send limit included —, the photo is missing, the server answered with an error). No English server text shall be shown to the guest. `[user]` 2026-12-15 | proposed |
+| FR-8e.5 | Must | If `api/sendPic.php` has not answered {{T_mail_wait}} after the send, the layer shall close as for "not sent" (FR-8e.4) and the dialog can be used again. (The server may still deliver that mail; a second send by the guest may then arrive twice.) `[user]` 2026-12-15 | proposed |
+| FR-8e.6 | Must | A photo mail on its way shall not hold up the booth page's other requests: `api/sendPic.php` shall release the browser's PHP session before it talks to the mail server, so print state, print requests and a second page of the same browser answer as without the mail; each wait for the mail server (connect, each reply) is limited to {{T_mail_send}}. Upstream's limit of 10 sends per minute per browser counts each send that reaches the mail server, refused or not. `[derived]` FR-8e.2, FR-8e.5, FR-8c.9 | proposed |
+| FR-8e.7 | Must | The admin panel's mail section shall have a switch `mail.back_to_photo`, labelled "Nach dem Senden auf der Fotoansicht bleiben" (German UI), on by default. When the dialog closes after a successful send (FR-8e.3) and was opened from the photo view: with the switch on, the photo view stays and upstream's automatic return to the start screen starts again from then; with it off, the booth shall show the start screen within {{T_ui}}, and browser back and a reload do not bring that photo view back. Opened from the gallery, the gallery stays, whatever the switch. `[user]` 2026-12-15 | proposed |
+| FR-8e.8 | Must | The admin panel's mail section shall have a switch `mail.hide_print_button`, labelled "Drucken-Knopf nach dem Senden ausblenden" (German UI), off by default. While it is on, after a successful send from the photo view that stays (FR-8e.7) the photo view shall have no print button, and the print key shall not print from it, until that photo view closes, as in FR-7.31; the mail button stays. `[user]` 2026-12-15 | proposed |
+| FR-8e.9 | Must | The texts of the dialog's layer and answers shall be German and match Appendix B (photo mail dialog) word for word. `[derived]` FR-7.3, FR-7.9 | proposed |
+
+| ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
+|---|---|---|---|---|
+| FR-8e.1 | Photo taken, mail dialog open from the photo view, a guest address entered, the answer of `api/sendPic.php` held 3 s · tap "Senden" | layer with the loading circle and "E-Mail wird gesendet …" over the whole dialog before the request is seen by the page's network, until the answer | no layer; the layer only after the answer; the dialog's buttons visible and clear above the layer | e2e |
+| FR-8e.1 | As above with the on-screen keyboard (`mail.virtualKeyboard` on) · press its Enter / a real keyboard's Enter | the same layer, one request each | the form sent without the layer | e2e |
+| FR-8e.2 | Layer shown, answer held 3 s · tap "Senden" 5 times, press Enter, tap the close button, type a letter, press the print key and the photo key | exactly one `api/sendPic.php` request; the dialog still open with the address unchanged; no print request, no countdown | a second request; the dialog closed; the address changed; a print or photo started | e2e |
+| FR-8e.2 | `picture.time_to_live` 5 s · layer shown, answer held 8 s | no page reload while the layer is shown; the photo view stays after it | a reload or the start screen under the layer | e2e |
+| FR-8e.3 | Mail set up with the test mail server · send to one guest address from the photo view | check mark drawn and "E-Mail gesendet" in the layer; the dialog closes by itself T_mail_done (± 0.5 s) later; one mail at the test mail server | dialog still open after T_mail_done + 1 s; English or upstream text; two mails | integration |
+| FR-8e.3 | `mail.send_all_later` on · add an address | "E-Mail-Adresse gespeichert" with the check mark, then the dialog closes | "E-Mail gesendet" for a stored address | e2e |
+| FR-8e.4 | Mail set up · send with an empty field; with "nope"; with the test mail server failing (`fail`) | "Bitte E-Mail-Adresse eingeben"; "Ungültige E-Mail-Adresse – bitte prüfen" with "nope" still in the field; "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; the dialog usable again each time | English server text ("Invalid email addresses", "Failed to send"); the field cleared after a refusal; the dialog closed | integration |
+| FR-8e.4 | Test mail server failing · 11 sends within a minute from one browser | sends 1–10 "E-Mail konnte nicht gesendet werden …"; send 11 "Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen" | "Rate limit exceeded" shown; more than 10 sends reach the mail server | integration |
+| FR-8e.5 | Answer of `api/sendPic.php` held for good · send | the layer closes T_mail_wait (± 2 s) after the send with "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; a second send possible | layer stays; page reload; the dialog closed | e2e |
+| FR-8e.6 | Test mail server not answering (`hang`) · send a photo mail from the photo view; while it waits, fetch `api/booth/state.php` from the page and open the booth page in a second tab of the same browser | the state answers and the second page's start screen loads within T_ui each; the mail request ends with "not sent" within T_mail_send + T_ui | the state or the second page waiting for the mail; the mail request still open after T_mail_wait | integration |
+| FR-8e.7 | Mail set up, `mail.back_to_photo` default · send from the photo view | after the dialog closes, the photo view of that photo with its mail and print buttons; the start screen `picture.time_to_live` after the close | the start screen right after the send; the timeout counted from the photo | integration |
+| FR-8e.7 | `mail.back_to_photo` off · send from the photo view; then browser back | the start screen within T_ui of the dialog's close; back does not show the photo view | the photo view stays; the start screen before the check mark | integration |
+| FR-8e.7 | Either switch value · send from the gallery | the dialog closes; the gallery stays open on that photo | the start screen or the photo view after a gallery send | integration |
+| FR-8e.7 | Fresh config · open the admin panel's mail section | switches "Nach dem Senden auf der Fotoansicht bleiben" shown and on, "Drucken-Knopf nach dem Senden ausblenden" shown and off | a switch missing; other defaults | integration |
+| FR-8e.8 | `mail.hide_print_button` on · send from the photo view; press the print key; then take a new photo | the photo view without its print button, the mail button still there; no print request; the new photo's view has its print button | the print button after the send; a print from the key; the next photo without its print button | integration |
+| FR-8e.9 | Walk every layer and answer text (sending, sent, stored, each refusal, not sent, no answer) · collect the dialog's visible text | every string equals its Appendix B row | other wording; English text | e2e |
 
 ---
 
@@ -1195,7 +1246,9 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_resume` | max delay from operator confirmation to queue enabled (incl. stopping a running printer query) | **5 s** `[user]` |
 | `T_busy_notice` | how long the busy notice stays on screen (FR-6.17) | **3 s** `[user]` (v0.36) |
 | `LOW_THRESHOLD` | supply count at which the low warning starts (not a timing value; FR-8.2); one operator setting for paper and ink (FR-8.18) | **3** until set `[user]`; settable 2 to 99 (at least 2 `[user]` 2026-12-15; 99 proposed) |
-| `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10) | **20 s** `[user]` approved 2026-12-03 (v0.50 proposal 30 s) |
+| `T_mail_done` | how long the mail dialog shows the check mark and "E-Mail gesendet" before it closes (FR-8e.3) | **2 s** `[user]` 2026-12-15 ("about 2 s") |
+| `T_mail_wait` | how long the mail dialog waits for `api/sendPic.php` before it gives up (FR-8e.5) | **30 s** proposed |
+| `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10); for the photo mail, each wait for the mail server (FR-8e.6) | **20 s** `[user]` approved 2026-12-03 (v0.50 proposal 30 s) |
 | `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **30 s** `[user]` approved 2026-12-03 (v0.50 proposal 60 s) |
 | `T_mail_keep` | how long a mail alert may wait unsent before it is dropped (FR-8c.12) | **15 min** `[user]` approved 2026-12-03 (v0.50 proposal 2 h; a backstop since FR-8c.20) |
 | `MAIL_OUTBOX_MAX` | most mail alerts waiting at once (not a timing value; FR-8c.13) | **10** `[user]` approved 2026-12-03 (v0.50 proposal 20) |
@@ -1251,6 +1304,18 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Counter | low (FR-8.2) | Papier fast leer – noch n Blatt / Farbkassette fast leer – noch n Drucke *(printer status page only, FR-7.26)* |
 | Counter | zero (FR-8.4) | Papier laut Zähler leer / Farbkassette laut Zähler leer – bitte nachfüllen *(printer status page only, FR-7.26; printing continues)* |
 
+**Photo mail dialog (§8e)** v0.60, proposed — the guest's mail dialog; the stored-address text only with `mail.send_all_later`.
+
+| Situation | Text |
+|---|---|
+| Sending (FR-8e.1) | E-Mail wird gesendet … |
+| Sent (FR-8e.3) | E-Mail gesendet |
+| Address stored (FR-8e.3, `mail.send_all_later`) | E-Mail-Adresse gespeichert |
+| No address (FR-8e.4) | Bitte E-Mail-Adresse eingeben |
+| Invalid address (FR-8e.4) | Ungültige E-Mail-Adresse – bitte prüfen |
+| Too many mails (FR-8e.4; upstream's limit, 10 per minute per browser) | Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen |
+| Not sent (FR-8e.4, FR-8e.5) | E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen |
+
 ## Appendix C — Operator texts (German; wording approved `[user]` v0.24)
 
 **Web UI (phone, §12b)** — shows the full Appendix B texts, the raw CUPS message and the evidence list.
@@ -1290,6 +1355,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Settings section (FR-12b.44) v0.59, proposed | Einstellungen ▸ *(closed)* · Einstellungen ▾ *(open)* |
 | Low threshold (FR-8.18, FR-8.19) v0.59, proposed | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 99) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 99 eingeben |
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, proposed | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
+| Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, proposed | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben · Drucken-Knopf nach dem Senden ausblenden |
 
 **Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
@@ -1307,7 +1373,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.59
+fsd_version: 0.60
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1515,7 +1581,17 @@ change_history:
       last alert at 1 (FR-8c.24) with FR-8c.4 narrowed to 2…LOW_THRESHOLD; switches for the low and the last
       alert, mail only, the printer page warnings stay (FR-8c.25–8c.27); a settings section, closed on every
       page load (FR-12b.44, 12b.45); Appendix A and C texts; all proposed
+  - 2026-12-15 v0.60: guest mail dialog [user] 2026-12-15 (acceptance E-1, F-E1-2: no feedback while sending,
+      guests tapped 7–9 times): a layer with the loading circle while sending, one send at a time, everything locked
+      incl. close, the check mark and "E-Mail gesendet" for T_mail_done, then the dialog closes; German answers for
+      each cause; T_mail_wait; the mail does not hold the page's session (FR-8e.1–8e.9, §8e); admin switches for the
+      view after a mail (photo view / start screen) and after a print (FR-7.30, FR-7.15 and FR-7.22 amended), and
+      for hiding the print button after each (FR-7.31, FR-8e.8); FR-7.24 contract row for upstream's mail dialog
+      (a div, not a <dialog>) and the gallery; §1.4 widened; Appendix A, B and C texts; all proposed
 superseded_requirements:
+  # v0.60
+  - FR-7.15 v0.3 (always the start screen after "Fertig") — FR-7.15 v0.60 (unless FR-7.30)
+  - FR-7.22 v0.36 (the result view never again) — FR-7.22 v0.60 (once by FR-7.30, print button per FR-7.31)
   # v0.59
   - FR-8c.4 v0.50 (low alert down to 1) — FR-8c.4 v0.59 (low alert 2…LOW_THRESHOLD; at 1 the last alert, FR-8c.24)
   # v0.55
