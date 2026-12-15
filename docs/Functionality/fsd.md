@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-14 |
+| Last updated | 2026-12-15 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -512,6 +512,11 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 | FR-8.15 | Must | "Ja" shall lower *paper left* by one, and *prints left* by one if `LAYER_1` (`Printing YELLOW`) was reported for that copy (the ink panels are then assumed used, A7). `[user]` (split from FR-8.10 v0.36) | approved |
 | FR-8.16 | Must | "Nein", or no answer before the request finishes, shall leave both counts unchanged. `[user]` (split from FR-8.10 v0.36) | approved |
 | FR-8.17 | Must | The resend of the copy (FR-5.12) shall not wait for the answer to "Blatt verbraucht?". `[user]` (split from FR-8.10 v0.36) | approved |
+| FR-8.18 | Must | In the settings section of the printer status page (FR-12b.44) the operator shall be able to set {{LOW_THRESHOLD}}, one whole number for both *paper left* and *prints left*, from 2 to 99; until it is set, it is 3 (Appendix A). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5); upper bound 99 (a typo guard) proposed | proposed |
+| FR-8.19 | Must | An entry that is not a whole number from 2 to 99 shall be refused with "Ungültiger Wert – bitte 2 bis 99 eingeben" (Appendix C) and the threshold left unchanged. `[derived]` FR-8.18 | proposed |
+| FR-8.20 | Must | The threshold shall survive a booth restart; each change shall be logged with the old and new value and the browser, each refused entry with the browser (FR-14.1). `[derived]` as FR-8.12, FR-8c.23 | proposed |
+| FR-8.21 | Must | Every open printer status page shall show the warnings of FR-8.2 by a changed threshold, and the threshold itself, within {{T_ui}} of the change, without a reload. `[derived]` as FR-12b.39 | proposed |
+| FR-8.22 | Must | A change of the threshold shall queue no mail alert (as FR-8c.6); a waiting low alert whose count is no longer in the low level is dropped by FR-8c.20. `[derived]` FR-8c.6, FR-8c.20 | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -536,6 +541,13 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 | FR-8.16 | "Foto fehlt" → Nein, or no answer until the request is done | counts unchanged | counts lowered | e2e |
 | FR-8.17 | "Foto fehlt" confirmed, question left open | copy resent within T_resume of the confirmation | resend waits for the answer | integration |
 | FR-8.9 | Paper 12, prints 40 · open the printer status page while idle, then during a print and in `ERROR` | both counts visible in every state without opening a menu, tab or dialog | counts hidden while idle; shown only after a print | integration |
+| FR-8.18 | Fresh install · read the threshold; set 5, 2, 99 | 3; then 5, 2, 99 each used for the levels (paper 5 low at 5, ok at 6) | another default; low only at 3 | unit |
+| FR-8.18 | Printer page, settings section open · "Ändern", enter 5, save; paper 6 · one print reaches `DONE` | "Warnung „fast leer“ ab 5" shown; "Papier fast leer – noch 5 Blatt" on the page | value not shown; warning only at 3 | e2e |
+| FR-8.19 | Enter 1, 0, 100, 2.5, "x", -3 · then 2 | each refused, threshold unchanged, `low-threshold-refused` logged; then 2 used | invalid value stored; refused entry not logged | unit |
+| FR-8.19 | Printer page, settings open · enter 1, save | "Ungültiger Wert – bitte 2 bis 99 eingeben", the shown value unchanged | value 1 shown or used | e2e |
+| FR-8.20 | Threshold set to 5 · restart booth-printd | still 5; log entry `low-threshold` with old 3, new 5 and the browser | back to 3; change not logged | unit |
+| FR-8.21 | Paper 4, two printer pages open · set the threshold to 5 on one | both pages show "Warnung „fast leer“ ab 5" and "Papier fast leer – noch 4 Blatt" within T_ui | the other page stale; warning only after a reload | e2e |
+| FR-8.22 | Mail on, paper 4 · set the threshold to 5, then 3; then paper 3 low alert waiting (server refusing) · set the threshold to 2 | no alert queued by the changes; the waiting alert dropped with cause `resolved` | a mail queued by a threshold change; the stale low alert sent | unit |
 
 ## 8b. Print Image
 
@@ -573,6 +585,8 @@ Tells the operator by e-mail when the printer needs someone: a printer error, a 
 
 The SELPHY reports no supply levels: *low* and *empty* come from the counters (§8) and are only as right as the entered counts; a tray or cassette that is really empty shows as a printer error (FR-8c.1). `[code]` R1
 
+For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHOLD}}), *low* (2 to {{LOW_THRESHOLD}}), *last* (1) and *empty* (0); FR-8c.4, FR-8c.24 and FR-8c.5 queue one alert when the booth lowers a count into the low, last and empty level. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §4)
+
 ### 8c.2 Requirements
 
 | ID | Pri | Requirement | Status |
@@ -580,7 +594,7 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.1 | Must | When a copy enters `ERROR` (a CUPS printer error, §5.2), the booth shall queue one mail alert whose subject is the error's Appendix B guest text and whose body has the staff hint, the raw CUPS message, the photo, copy k of N, the time and both counts (Appendix C). `[user]` 2026-12-03 | approved |
 | FR-8c.2 | Must | When a copy enters `AWAIT_OPERATOR` (stall, status unclear, booth restart), the booth shall queue one mail alert whose subject is that state's Appendix B text. `[user]` 2026-12-03 | approved |
 | FR-8c.3 | Must | When a printer error stops the queue while no request is unfinished, the booth shall queue one mail alert for that stop. `[derived]` FR-6.18 (the stopped queue rejects every print until released) | approved |
-| FR-8c.4 | Must | When the booth lowers *paper left* or *prints left* (FR-8.1, FR-8.15) from above {{LOW_THRESHOLD}} to a value from 1 to {{LOW_THRESHOLD}}, it shall queue one low alert for that count, worded as FR-8.2. `[user]` 2026-12-03 | approved |
+| FR-8c.4 | Must | When the booth lowers *paper left* or *prints left* (FR-8.1, FR-8.15) from above {{LOW_THRESHOLD}} to a value from 2 to {{LOW_THRESHOLD}}, it shall queue one low alert for that count, worded as FR-8.2. `[user]` 2026-12-03; lower end 2 (1 is the last level, FR-8c.24) `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §4) | proposed |
 | FR-8c.5 | Must | When the booth lowers a count to 0, it shall queue one empty alert for that count, worded as FR-8.4. `[user]` 2026-12-03 | approved |
 | FR-8c.6 | Must | A count entered by the operator (FR-8.3, FR-8.11) shall queue no alert. `[derived]` (the operator just looked at the printer) | approved |
 | FR-8c.7 | Must | A state that lasts shall queue no further alert: none while the same copy stays in `ERROR` or `AWAIT_OPERATOR`, none while the same stop of FR-8c.3 lasts, none while a count stays in the level it entered. `[derived]` (the booth polls about once a second) | approved |
@@ -600,6 +614,10 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.21 | Should | An alert sent more than 60 s after it was queued shall start its body with "Gesendet verspätet um hh:mm:ss" (Appendix C). `[derived]` from FR-8c.20 (the operator sees that a mail is late) | approved |
 | FR-8c.22 | Must | The printer status page shall show where alerts go and offer "Empfänger ändern": an entry for the recipient address with "Speichern" / "Abbrechen"; an empty entry means the sender address again. An address that is not valid, longer than 254 characters or upstream's example value shall be refused with "Ungültige E-Mail-Adresse" and the recipient left unchanged. `[user]` 2026-12-04 | approved |
 | FR-8c.23 | Must | The recipient shall survive a booth restart and apply from the next send attempt, also to alerts already waiting; each change shall be logged with the old and new address and the browser, each refused entry with the browser (FR-14.1). `[derived]` as FR-8c.17 | approved |
+| FR-8c.24 | Must | When the booth lowers *paper left* or *prints left* (FR-8.1, FR-8.15) from 2 or more to 1, it shall queue one last alert for that count ("Papier – nur noch 1 Blatt" / "Farbkassette – nur noch 1 Druck", Appendix C). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §4) | proposed |
+| FR-8c.25 | Must | The settings section of the printer status page (FR-12b.44) shall have a switch "E-Mail bei fast leer" on / off, on by default; while it is off, no low alert (FR-8c.4) is queued, and each one not queued is logged as `mail-skipped` with cause `low-off`. The warnings on the printer status page (FR-8.2, FR-8.4) and the last and empty alerts (FR-8c.24, FR-8c.5) do not depend on it. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | proposed |
+| FR-8c.26 | Must | The settings section shall have a switch "E-Mail bei letztem Blatt / Druck" on / off, on by default; while it is off, no last alert (FR-8c.24) is queued, and each one not queued is logged as `mail-skipped` with cause `last-off`. `[user]` 2026-12-15 (the last alert switchable too) | proposed |
+| FR-8c.27 | Must | The switches of FR-8c.25 and FR-8c.26 shall survive a booth restart and apply from the next alert; each change shall be logged with time and browser, and every open printer status page shall show the current setting within {{T_ui}}. `[derived]` as FR-8c.17, FR-12b.39 | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -631,6 +649,14 @@ The SELPHY reports no supply levels: *low* and *empty* come from the counters (�
 | FR-8c.22 | Set a valid address (spaces around it), five invalid ones (no domain, no TLD, upstream example, 255 characters, a header line), then empty | used; each invalid refused and the recipient unchanged; empty → the sender address | invalid address stored; header injection; no way back to the sender | unit |
 | FR-8c.22 | Printer page: "Empfänger ändern" · enter an address, save; enter "nope", save; clear, save; a printer error after each valid change | page shows "E-Mail an *(address)*", then "Ungültige E-Mail-Adresse" with the address unchanged, then "E-Mail an *(sender)* (Absenderadresse)"; each mail to the address shown | mail to another address; invalid address saved | e2e |
 | FR-8c.23 | Alert waiting (server refusing) · set a recipient · restart · server accepts | the alert goes to the new recipient; the recipient kept across the restart; change logged with old, new and browser | alert to the old address; recipient lost on restart | unit |
+| FR-8c.4 | Threshold 3, paper 3 → 2 → 1 | no low alert at 2 or 1 | a low alert "noch 1 Blatt" | unit |
+| FR-8c.24 | Mail set up, switches on, paper 2, prints 10 · one print reaches `DONE` | one mail "Photobooth: Papier – nur noch 1 Blatt" with the time, both counts and the refill line | no mail; a low mail "noch 1 Blatt"; a mail for the ink | integration |
+| FR-8c.24 | Paper 2 → 1 → 0; prints 2 → 1 by "Blatt verbraucht?" → Ja after `LAYER_1` (FR-8.15); a last alert waiting when its count reaches 0 | one last alert per count at 1, "Farbkassette – nur noch 1 Druck" for the ink; empty alert at 0; the waiting last alert dropped (`resolved`) | a second last alert; a last alert at 2 or 0 | unit |
+| FR-8c.25 | Low switch off, threshold 3 · paper 4 → 3 → 2 → 1 → 0 | no low alert, `mail-skipped` with cause `low-off` at 3; last alert at 1, empty alert at 0 | a low alert while off; last or empty alert skipped | unit |
+| FR-8c.25 | Printer page, settings open · switch "E-Mail bei fast leer" off; paper 4 · one print | switch shows "aus"; "Papier fast leer – noch 3 Blatt" on the page; no mail | warning gone from the page; a low mail | e2e |
+| FR-8c.26 | Last switch off · paper 2 → 1 → 0; threshold 3, paper 4 → 3 | no last alert, `mail-skipped` with cause `last-off` at 1; empty alert at 0; low alert at 3 | a last alert while off; low or empty alert skipped | unit |
+| FR-8c.27 | Both switches off · restart booth-printd | both still off; each change logged (`mail-low`, `mail-last`) with time and browser | back on; change not logged | unit |
+| FR-8c.27 | Two printer pages open, settings open on both · switch "E-Mail bei letztem Blatt / Druck" off on one | the other page shows "aus" within T_ui | the other page stale | e2e |
 
 ## 8d. Photo Mail Attachments
 
@@ -767,6 +793,8 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.40 | Must | When the operator chooses "Foto fehlt", the latest printer status query result is *Idle* with no printer error, *printing* has not been seen since the copy's error, and the printer has not been unreachable (switched off) since, the printer status page shall show the wait prompt (Appendix C), which asks whether the photo really did not print and suggests waiting {{T_selfprint_wait}}, instead of the normal confirmation. `[user]` 2026-11-28, R18 (after a paper or ink fix the printer is *Idle* for up to ~16 s before it prints the held photo by itself, B-1; the simulator models this) | approved |
 | FR-12b.41 | Must | The wait prompt shall offer "Abbrechen und warten", which closes it, sends nothing and leaves the copy in its state, and "Trotzdem senden", which applies "Foto fehlt" at once without a further confirmation step. `[user]` 2026-11-28 | approved |
 | FR-12b.42 | Must | A "Foto fehlt" applied through the wait prompt shall be logged as sent through it (FR-14.1). `[derived]` FR-12b.24 | approved |
+| FR-12b.44 | Must | The printer status page shall have a section "Einstellungen" holding the threshold entry (FR-8.18) and the switches of FR-8c.25 and FR-8c.26; a button "Einstellungen" opens the section and closes it again. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) (kept out of sight so the page stays clear) | proposed |
+| FR-12b.45 | Must | The settings section shall be closed whenever the page is loaded or reloaded, and shall stay open or closed as the operator left it while the page updates (FR-12b.6). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -809,6 +837,11 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.41 | Wait prompt shown · "Abbrechen und warten"; the printer then prints the held photo | nothing sent; copy stays in `ERROR`; evidence "Drucker hat gedruckt"; exactly one photo | copy resent; duplicate photo | integration |
 | FR-12b.41 | Wait prompt shown · "Trotzdem senden" | "Foto fehlt" applied at once, copy resent once | another confirmation step; decision not applied | integration |
 | FR-12b.42 | "Trotzdem senden" | log entry for the decision marks the wait prompt, with time and browser | decision logged without it | unit |
+| FR-12b.44 | Printer page loaded · tap "Einstellungen"; tap it again | threshold entry and both switches hidden on load; shown after the first tap; hidden after the second | settings visible on load; button does not close them | e2e |
+| FR-12b.45 | Settings open · a print runs (page updates for its stages); then reload | section still open after the print; closed after the reload | closed by an update; open after a reload | e2e |
+| FR-12b.9 | Settings section open, threshold entry open, an invalid entry refused | all text German (Appendix C) | English text | e2e |
+| FR-12b.31 | 360×800 viewport · settings section open, threshold entry open | page width ≤ 360 px | horizontal scrolling | e2e |
+| FR-12b.32 | 360×800 viewport · settings section open, threshold entry open | every button, input and switch ≥ 48×48 CSS px | a target under 48 px in either dimension | e2e |
 | FR-12b.1 | Mobile browser (360×800 viewport) on the booth network, nothing installed · open `login/`, log in, menu → "Drucker" | printer status page shown | app, plugin or desktop browser needed | e2e |
 | FR-12b.1 | Real booth, operator phone on the booth Wi-Fi · type the address from the label inside the booth | upstream login page loads | label missing or its address wrong | bench |
 | FR-12b.9 | Every printer status page state (idle, printing, `ERROR` with decisions, confirmation, power-cycle prompt, "Blatt verbraucht?", counter entry) | all text German (Appendix C; raw CUPS message excepted) | English text | e2e |
@@ -1161,7 +1194,7 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_ui` | max delay from event to screen (booth screen and operator web UI), and for print buttons to change state | **2 s** `[user]` |
 | `T_resume` | max delay from operator confirmation to queue enabled (incl. stopping a running printer query) | **5 s** `[user]` |
 | `T_busy_notice` | how long the busy notice stays on screen (FR-6.17) | **3 s** `[user]` (v0.36) |
-| `LOW_THRESHOLD` | supply count at which the low warning starts (not a timing value; FR-8.2) | **3** `[user]` |
+| `LOW_THRESHOLD` | supply count at which the low warning starts (not a timing value; FR-8.2); one operator setting for paper and ink (FR-8.18) | **3** until set `[user]`; settable 2 to 99 (at least 2 `[user]` 2026-12-15; 99 proposed) |
 | `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10) | **20 s** `[user]` approved 2026-12-03 (v0.50 proposal 30 s) |
 | `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **30 s** `[user]` approved 2026-12-03 (v0.50 proposal 60 s) |
 | `T_mail_keep` | how long a mail alert may wait unsent before it is dropped (FR-8c.12) | **15 min** `[user]` approved 2026-12-03 (v0.50 proposal 2 h; a backstop since FR-8c.20) |
@@ -1254,6 +1287,9 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Mail switch (FR-8c.16) v0.50, approved 2026-12-03 | E-Mail bei Druckerproblemen: an / aus |
 | Mail status (FR-8c.18, FR-8c.19) v0.50, approved 2026-12-03 | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
 | Mail recipient (FR-8c.22) v0.55, approved 2026-12-05 | Empfänger ändern · E-Mail-Empfänger (leer: Absenderadresse) · Ungültige E-Mail-Adresse · Speichern · Abbrechen · E-Mail an *(address)* (Absenderadresse) |
+| Settings section (FR-12b.44) v0.59, proposed | Einstellungen ▸ *(closed)* · Einstellungen ▾ *(open)* |
+| Low threshold (FR-8.18, FR-8.19) v0.59, proposed | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 99) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 99 eingeben |
+| Supply mail switches (FR-8c.25, FR-8c.26) v0.59, proposed | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
 
 **Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
@@ -1263,6 +1299,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Copy in `AWAIT_OPERATOR` (FR-8c.2) | the Appendix B text of the state (stall, status unclear, `AWAIT_OPERATOR`) | the same lines without hint and raw message |
 | Queue stopped, no request (FR-8c.3) | Druckwarteschlange angehalten – *(guest text)* | *(guest text)* · Druckermeldung: *(raw)* · Kein Druckauftrag betroffen. Drucker prüfen, dann auf der Druckerseite „Warteschlange freigeben“. · Zeit · counts |
 | Counter low / empty (FR-8c.4, FR-8c.5) | the FR-8.2 / FR-8.4 text (Appendix B, Information) | that text · Zeit · counts · Nach dem Nachfüllen die Anzahl auf der Druckerseite eingeben. |
+| Counter last (FR-8c.24) v0.59, proposed | Papier – nur noch 1 Blatt / Farbkassette – nur noch 1 Druck | the same lines as low / empty |
 
 The panel texts (old Appendix C, first table) were removed with the panel in v0.16.
 
@@ -1270,7 +1307,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.58
+fsd_version: 0.59
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1279,7 +1316,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-12-14
+last_updated: 2026-12-15
 change_history:
   - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
   - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
@@ -1473,7 +1510,14 @@ change_history:
       `mail.attach_original` on by default (FR-8d.3), every recipient (FR-8d.4); all proposed; §1.4 non-goal narrowed
   - 2026-12-14 v0.58: FR-8d.1–8d.4, the admin label "Original-Foto zusätzlich anhängen" and the §1.4 change
       approved [user]; no requirement left proposed
+  - 2026-12-15 v0.59: event 1 (photobooth-setup event-1-findings.md §4, §5) [user] 2026-12-15: LOW_THRESHOLD
+      an operator setting, one value for paper and ink, at least 2 (FR-8.18–8.22; upper bound 99 proposed);
+      last alert at 1 (FR-8c.24) with FR-8c.4 narrowed to 2…LOW_THRESHOLD; switches for the low and the last
+      alert, mail only, the printer page warnings stay (FR-8c.25–8c.27); a settings section, closed on every
+      page load (FR-12b.44, 12b.45); Appendix A and C texts; all proposed
 superseded_requirements:
+  # v0.59
+  - FR-8c.4 v0.50 (low alert down to 1) — FR-8c.4 v0.59 (low alert 2…LOW_THRESHOLD; at 1 the last alert, FR-8c.24)
   # v0.55
   - FR-8c.8 v0.50 (from and to the sender address) — FR-8c.8 v0.55 (to the recipient, else the sender address)
   # v0.49

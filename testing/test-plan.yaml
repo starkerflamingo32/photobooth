@@ -3088,3 +3088,263 @@ tests:
     commit: 71a1f480
     where: GitHub Actions run e2e 49361087997
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
+- id: T-8-v
+  verifies:
+  - FR-8.18
+  contract: Fresh install · read the threshold; set 5, 2, 99 → 3; then 5, 2, 99 each used for the levels (paper 5 low at 5, ok at 6)
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8-w
+  verifies:
+  - FR-8.18
+  contract: Printer page, settings section open · "Ändern", enter 5, save; paper 6 · one print reaches `DONE` → "Warnung „fast leer“ ab 5" shown; "Papier fast leer – noch 5 Blatt" on the page
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8-x
+  verifies:
+  - FR-8.19
+  contract: Enter 1, 0, 100, 2.5, "x", -3 · then 2 → each refused, threshold unchanged, `low-threshold-refused` logged; then 2 used
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8-y
+  verifies:
+  - FR-8.19
+  contract: Printer page, settings open · enter 1, save → "Ungültiger Wert – bitte 2 bis 99 eingeben", the shown value unchanged
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8-z
+  verifies:
+  - FR-8.20
+  contract: Threshold set to 5 · restart booth-printd → still 5; log entry `low-threshold` with old 3, new 5 and the browser
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8-aa
+  verifies:
+  - FR-8.21
+  contract: Paper 4, two printer pages open · set the threshold to 5 on one → both pages show "Warnung „fast leer“ ab 5" and "Papier fast leer – noch 4 Blatt" within T_ui
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8-ab
+  verifies:
+  - FR-8.22
+  contract: Mail on, paper 4 · set the threshold to 5, then 3; then paper 3 low alert waiting (server refusing) · set the threshold to 2 → no alert queued by the changes; the waiting alert dropped with cause `resolved`
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ac
+  verifies:
+  - FR-8c.4
+  contract: Threshold 3, paper 3 → 2 → 1 → no low alert at 2 or 1
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ad
+  verifies:
+  - FR-8c.24
+  contract: 'Mail set up, switches on, paper 2, prints 10 · one print reaches `DONE` → one mail "Photobooth: Papier – nur noch 1 Blatt" with the time, both counts and the refill line'
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ae
+  verifies:
+  - FR-8c.24
+  contract: Paper 2 → 1 → 0; prints 2 → 1 by "Blatt verbraucht?" → Ja after `LAYER_1` (FR-8.15); a last alert waiting when its count reaches 0 → one last alert per count at 1, "Farbkassette – nur noch 1 Druck" for the ink; empty alert at 0; the waiting last alert dropped (`resolved`)
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-af
+  verifies:
+  - FR-8c.25
+  contract: Low switch off, threshold 3 · paper 4 → 3 → 2 → 1 → 0 → no low alert, `mail-skipped` with cause `low-off` at 3; last alert at 1, empty alert at 0
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ag
+  verifies:
+  - FR-8c.25
+  contract: Printer page, settings open · switch "E-Mail bei fast leer" off; paper 4 · one print → switch shows "aus"; "Papier fast leer – noch 3 Blatt" on the page; no mail
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ah
+  verifies:
+  - FR-8c.26
+  contract: Last switch off · paper 2 → 1 → 0; threshold 3, paper 4 → 3 → no last alert, `mail-skipped` with cause `last-off` at 1; empty alert at 0; low alert at 3
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ai
+  verifies:
+  - FR-8c.27
+  contract: Both switches off · restart booth-printd → both still off; each change logged (`mail-low`, `mail-last`) with time and browser
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-aj
+  verifies:
+  - FR-8c.27
+  contract: Two printer pages open, settings open on both · switch "E-Mail bei letztem Blatt / Druck" off on one → the other page shows "aus" within T_ui
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-ax
+  verifies:
+  - FR-12b.44
+  contract: Printer page loaded · tap "Einstellungen"; tap it again → threshold entry and both switches hidden on load; shown after the first tap; hidden after the second
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-ay
+  verifies:
+  - FR-12b.45
+  contract: Settings open · a print runs (page updates for its stages); then reload → section still open after the print; closed after the reload
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-az
+  verifies:
+  - FR-12b.9
+  contract: Settings section open, threshold entry open, an invalid entry refused → all text German (Appendix C)
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-ba
+  verifies:
+  - FR-12b.31
+  contract: 360×800 viewport · settings section open, threshold entry open → page width ≤ 360 px
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-bb
+  verifies:
+  - FR-12b.32
+  contract: 360×800 viewport · settings section open, threshold entry open → every button, input and switch ≥ 48×48 CSS px
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
