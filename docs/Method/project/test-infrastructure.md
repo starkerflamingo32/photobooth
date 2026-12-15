@@ -136,7 +136,7 @@ Real browsers do what people do at an event, against the virtual stack. `[user]`
 
 - Several browsers run at the same time in one test, so cross-page effects (busy gate, stale pages, two operator phones) are tested as they happen.
 - Each test checks what is on screen (texts from Appendix B/C, enabled/disabled buttons) and what reached the simulated SELPHY (number of jobs, duplicates).
-- Each run keeps, per browser: video (CI runs only; local runs set `BOOTH_VIDEO=off` by default because recording every browser starves the booth's timers on the dev VM, `BOOTH_VIDEO=on testing/run.sh …` turns it on), screenshots at every step, a Playwright trace; plus the CUPS `error_log`, the simulated SELPHY job log, the printer query log, the tracker log and the booth's `data/` print files (`printed.csv`, `print.count`, `print.lock`).
+- Each run keeps, per browser: video only with `BOOTH_VIDEO=on testing/run.sh …` (off by default, also in CI, owner 2026-12-15: never used, and recording every browser starves the booth's timers on the dev VM), screenshots at every step, a Playwright trace; plus the CUPS `error_log`, the simulated SELPHY job log, the printer query log, the tracker log and the booth's `data/` print files (`printed.csv`, `print.count`, `print.lock`).
 - Roles are fixtures in `testing/e2e/lib/fixtures.ts`: `booth` (1920×1200, touch), `admin` (1440×900), `operator`/`operator2` (360×800, touch), `stale` (booth viewport).
 - Test data is synthetic only (fake-DSLR images, test passwords); no event photos or real credentials, since artifacts of the public fork can be downloaded by others. `[derived]`
 
@@ -147,7 +147,7 @@ All workflows run in the fork. `[user]`
 | Workflow | Trigger | Does | Time |
 |---|---|---|---|
 | `ci.yml` | every push / PR to `booth` except docs-only ones | upstream build and checks (cgl, lint, PHPStan, PHPUnit, ESLint), test plan coverage in the run summary, shellcheck of `testing/` scripts | ~3 min |
-| `e2e.yml` | every push to `booth` except docs-only ones, by hand | three jobs (integration shard 1 and 2, e2e), each building the virtual stack (above; the `cups-base` and Photobooth images through the Actions layer cache) and running its part on 2 stacks; upload Playwright report, videos, traces and logs as artifacts `e2e-evidence-integration-1`, `-integration-2`, `-e2e` (each with its own `results-<suite>.json` for `test_plan.py record`); failed tests listed in the run summary | see below |
+| `e2e.yml` | every push to `booth` except docs-only ones, by hand | three jobs (integration shard 1 and 2, e2e), each building the virtual stack (above; the `cups-base` and Photobooth images through the Actions layer cache) and running its part on 2 stacks; upload Playwright report, traces and logs as artifacts `e2e-evidence-integration-1`, `-integration-2`, `-e2e` (each with its own `results-<suite>.json` for `test_plan.py record`); failed tests listed in the run summary | see below |
 | `upstream-characterisation.yml` | by hand, inputs: refs (default upstream `dev` 49b09a94, `76d76e36^`, and `booth`), grep (optional test-title filter, e.g. `S4`) | run the FSD §17.5 suite against each ref; publish the L-Q answers as the run summary and an artifact | ~17 min for all of S1–S5; artifacts ~315 MB per ref |
 | `upstream-drift.yml` | weekly | merge upstream `dev` into a scratch branch, run `ci.yml` + `e2e.yml`; open an issue if anything breaks | |
 | `package.yml` (existing, adapted) | tag | prebuilt release package so the laptop needs no npm/gulp build | |

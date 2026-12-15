@@ -291,7 +291,7 @@ def record(results_path, where):
     for s in report.get("suites", []):
         walk(s)
     write_outcome(
-        outcome, where, "test-results/ (Playwright report, videos, traces, stack logs)"
+        outcome, where, "test-results/ (Playwright report, traces, stack logs)"
     )
 
 

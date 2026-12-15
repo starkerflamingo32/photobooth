@@ -18,7 +18,7 @@ if (STACKS > 1) {
 }
 
 // Suites of the virtual test setup (FSD §17.0/§17.1). Each project is one tier
-// or suite; select with --project. Evidence per test: video (BOOTH_VIDEO, off in local runs), screenshots,
+// or suite; select with --project. Evidence per test: video (BOOTH_VIDEO, off by default), screenshots,
 // trace, plus the simulator state and CUPS error_log attached by lib/fixtures.
 export default defineConfig({
     testDir: './tests',

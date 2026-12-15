@@ -12,8 +12,8 @@
 #
 # Environment: SETUP_DIR (photobooth-setup checkout, default ../photobooth-setup
 # next to this fork), SIM_TIME_SCALE (default 0.1), BOOTH_VIDEO (on|off; default
-# on in CI, off locally: recording every browser starves the booth's timers on a
-# small machine; traces and screenshots are always kept), TEST_PARALLEL (default
+# off, also in CI (owner 2026-12-15: never used; recording every browser starves
+# the booth's timers on a small machine); traces and screenshots are always kept), TEST_PARALLEL (default
 # for --parallel, 1), TEST_PROJECT (compose project and image prefix, default
 # booth-test; stack k > 1 is <TEST_PROJECT>-k), TEST_PORT_BASE (host ports of
 # stack k start at base + 10·(k-1), default 18080), TEST_PREBUILT (services whose
@@ -25,7 +25,7 @@ root=$(dirname "$here")
 export SETUP_DIR=${SETUP_DIR:-$(cd "$root/.." && pwd)/photobooth-setup}
 [ -d "$SETUP_DIR/cups" ] || { echo "photobooth-setup not found at $SETUP_DIR (set SETUP_DIR)" >&2; exit 2; }
 export TESTING_DIR=$here
-if [ -n "${CI:-}" ]; then export BOOTH_VIDEO=${BOOTH_VIDEO:-on}; else export BOOTH_VIDEO=${BOOTH_VIDEO:-off}; fi
+export BOOTH_VIDEO=${BOOTH_VIDEO:-off}
 # BOOTH_REF: build Photobooth from this commit/ref instead of the working tree
 # (e.g. upstream refs for §17.5). Cloned into test-results/src (ignored).
 if [ -n "${BOOTH_REF:-}" ]; then
