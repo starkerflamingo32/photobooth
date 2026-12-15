@@ -26,13 +26,14 @@ export async function openBooth(page: Page, path = '/') {
     await printScreenClosed();
     // The page itself may still be closing its print screen: booth-print.js then
     // goes to `?refresh=1` (FR-7.15) and interrupts this navigation (T-5-r,
-    // 2026-11-29). The start screen is where both go, so try once more.
+    // 2026-11-29); Chromium may report that as net::ERR_ABORTED instead (T-8c-k,
+    // 2026-12-15). The start screen is where both go, so try once more.
     for (let attempt = 0; ; attempt++) {
         try {
             await page.goto(path);
             break;
         } catch (e) {
-            if (attempt >= 2 || !/interrupted by another navigation/i.test(String(e))) throw e;
+            if (attempt >= 2 || !/interrupted by another navigation|net::ERR_ABORTED/i.test(String(e))) throw e;
             await page.waitForLoadState();
         }
     }
