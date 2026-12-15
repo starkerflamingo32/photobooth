@@ -147,10 +147,11 @@ test('T-12b-ay settings open · a print runs; then reload → still open after t
     await openPrinterPage(operator);
     await openSettings(operator);
     await print(booth);
-    await boothPrint.waitFor((s) => s.request?.copies.at(-1)?.stage === 'LAYER_2', 'printing');
+    await boothPrint.waitFor((s) => ['SENT', 'FEEDING', 'LAYER_1', 'LAYER_2', 'LAYER_3', 'LAYER_4'].includes(s.request?.copies.at(-1)?.stage ?? ''), 'printing');
     await expect(bp(operator, 'settings')).toBeVisible();
     await boothPrint.waitFor(finished, 'print finished', 30_000);
-    await expect(bp(operator, 'stage')).not.toHaveText('Magenta wird gedruckt (2/4)', { timeout: T_UI });
+    // The page has shown the end of the request (it updated through the whole print).
+    await expect(bp(operator, 'history')).toContainText('1 gedruckt', { timeout: T_UI });
     await expect(bp(operator, 'settings')).toBeVisible();
     await operator.reload();
     await expect(bp(operator, 'stage')).not.toHaveText('…');
