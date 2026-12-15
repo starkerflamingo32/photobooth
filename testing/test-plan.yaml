@@ -3098,8 +3098,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    commit: '1b65aed'
+    where: local phpunit (PHP 8.3) at 1b65aedf, 166 tests OK
     evidence: phpunit.xml
 - id: T-8-w
   verifies:
