@@ -5,7 +5,7 @@ import { test, expect } from '../../lib/fixtures';
 import { adminSet, stage } from '../../lib/booth';
 import { mailReady, mailSink } from '../../lib/mail';
 import {
-    GUEST, MAIL_TEXT, T_MAIL_DONE, T_MAIL_SEND, expectAdminLabels, T_MAIL_WAIT, VIEW_DEFAULTS, countRequests, holdSendPic, mailDialog,
+    GUEST, MAIL_TEXT, T_MAIL_DONE, T_MAIL_SEND, expectAdminLabels, T_MAIL_WAIT, VIEW_DEFAULTS, holdSendPic, mailDialog,
     mailLayer, mailMessage, mailTimes, openGalleryViewer, openMailDialog, photoView, recipient, resultButton, sendButton,
     watchMailDialog, withAdmin,
 } from '../../lib/photo-mail';
@@ -117,7 +117,7 @@ test('T-8e-j mail server silent · while the photo mail waits, the state and a s
     await expect(mailMessage(booth)).toHaveText(MAIL_TEXT.failed);
 });
 
-test('T-8e-k default · send from the photo view → the photo view stays with its buttons; the start screen picture.time_to_live after the close (FR-8e.7)', async ({ booth, admin }) => {
+test('T-8e-k default · send from the photo view → the photo view stays with its print button, its mail button hidden; the start screen picture.time_to_live after the close (FR-8e.7, FR-8e.8)', async ({ booth, admin }) => {
     test.setTimeout(120_000);
     await withAdmin(admin, { 'picture[time_to_live]': 12 }, { 'picture[time_to_live]': 90 }, async () => {
         const name = await photoView(booth);
@@ -131,7 +131,7 @@ test('T-8e-k default · send from the photo view → the photo view stays with i
         const closedAt = Date.now();
         await expect(stage(booth, 'result')).toHaveClass(/stage--active/);
         expect(await booth.evaluate('photoBooth.filename')).toBe(name);
-        await expect(resultButton(booth, 'mailbtn')).toBeVisible();
+        await expect(resultButton(booth, 'mailbtn')).toBeHidden();
         await expect(resultButton(booth, 'printbtn')).toBeVisible();
         await expect(stage(booth, 'start')).toHaveClass(/stage--active/, { timeout: 20_000 });
         const after = Date.now() - closedAt;
@@ -177,36 +177,43 @@ test('T-8e-m either switch value · send from the gallery → the dialog closes,
     }
 });
 
-test('T-8e-n fresh config · admin mail section: "Nach dem Senden auf der Fotoansicht bleiben" on, "Drucken-Knopf nach dem Senden ausblenden" off (FR-8e.7, FR-8e.8)', async ({ admin }) => {
+test('T-8e-n fresh config · admin mail section: "Nach dem Senden auf der Fotoansicht bleiben" on, "E-Mail-Knopf nach dem Senden ausblenden" on (FR-8e.7, FR-8e.8)', async ({ admin }) => {
     await admin.goto('/admin/');
     const back = admin.locator('input[type="checkbox"][name="mail[back_to_photo]"]');
-    const hide = admin.locator('input[type="checkbox"][name="mail[hide_print_button]"]');
+    const hide = admin.locator('input[type="checkbox"][name="mail[hide_mail_button]"]');
     await expect(back).toBeAttached();
     await expect(hide).toBeAttached();
     expect(await back.isChecked()).toBe(true);
-    expect(await hide.isChecked()).toBe(false);
+    expect(await hide.isChecked()).toBe(true);
     await expectAdminLabels(admin, {
         'mail:mail_back_to_photo': 'Nach dem Senden auf der Fotoansicht bleiben',
-        'mail:mail_hide_print_button': 'Drucken-Knopf nach dem Senden ausblenden',
+        'mail:mail_hide_mail_button': 'E-Mail-Knopf nach dem Senden ausblenden',
     });
 });
 
-test('T-8e-o mail.hide_print_button on · send; print key; a new photo → no print button, no print; the new photo has it (FR-8e.8)', async ({ booth, admin }) => {
-    await withAdmin(admin, { 'mail[hide_print_button]': true, 'print[key]': 80 }, { ...VIEW_DEFAULTS, 'print[key]': '' }, async () => {
+test('T-8e-o mail.hide_mail_button on · send; tap the place of the mail button; a new photo → no mail button, no dialog; the new photo has it; off → it stays (FR-8e.8)', async ({ booth, admin }) => {
+    test.setTimeout(180_000);
+    await photoView(booth);
+    await openMailDialog(booth);
+    expect((await send(booth, GUEST)).success).toBe(true);
+    await expect(mailDialog(booth)).toBeHidden({ timeout: T_MAIL_DONE + 1_000 });
+    await expect(stage(booth, 'result')).toHaveClass(/stage--active/);
+    await expect(resultButton(booth, 'mailbtn')).toBeHidden();
+    await expect(resultButton(booth, 'printbtn')).toBeVisible();
+    // Upstream's button handler called directly: still no dialog from this photo view.
+    await booth.evaluate("$('.stage[data-stage=\"result\"] .mailbtn').first().trigger('click')");
+    await booth.waitForTimeout(1_000);
+    await expect(mailDialog(booth)).toBeHidden();
+    await resultButton(booth, 'newpic').click();
+    await expect(stage(booth, 'result')).toHaveClass(/stage--active/, { timeout: 60_000 });
+    await expect(resultButton(booth, 'mailbtn')).toBeVisible({ timeout: 60_000 });
+    await withAdmin(admin, { 'mail[hide_mail_button]': false }, { 'mail[hide_mail_button]': true }, async () => {
         await photoView(booth);
         await openMailDialog(booth);
         expect((await send(booth, GUEST)).success).toBe(true);
         await expect(mailDialog(booth)).toBeHidden({ timeout: T_MAIL_DONE + 1_000 });
-        await expect(stage(booth, 'result')).toHaveClass(/stage--active/);
-        await expect(resultButton(booth, 'printbtn')).toBeHidden();
         await expect(resultButton(booth, 'mailbtn')).toBeVisible();
-        const prints = countRequests(booth, '/api/print.php');
-        await booth.keyboard.press('p');
-        await booth.waitForTimeout(1_500);
-        expect(prints.n, 'no print from the key').toBe(0);
-        await resultButton(booth, 'newpic').click();
-        await expect(stage(booth, 'result')).toHaveClass(/stage--active/, { timeout: 60_000 });
-        await expect(resultButton(booth, 'printbtn')).toBeVisible({ timeout: 60_000 });
+        await expect(resultButton(booth, 'printbtn')).toBeVisible();
     });
 });
 

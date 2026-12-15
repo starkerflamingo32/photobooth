@@ -3572,7 +3572,7 @@ tests:
 - id: T-8e-k
   verifies:
   - FR-8e.7
-  contract: Mail set up, `mail.back_to_photo` default · send from the photo view → after the dialog closes, the photo view of that photo with its mail and print buttons; the start screen `picture.time_to_live` after the close
+  contract: Mail set up, `mail.back_to_photo` default · send from the photo view → after the dialog closes, the photo view of that photo with its print button, its mail button hidden (FR-8e.8 default); the start screen `picture.time_to_live` after the close
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
@@ -3611,7 +3611,7 @@ tests:
 - id: T-8e-n
   verifies:
   - FR-8e.7
-  contract: Fresh config · open the admin panel's mail section → switches "Nach dem Senden auf der Fotoansicht bleiben" shown and on, "Drucken-Knopf nach dem Senden ausblenden" shown and off
+  contract: Fresh config · open the admin panel's mail section → switches "Nach dem Senden auf der Fotoansicht bleiben" shown and on, "E-Mail-Knopf nach dem Senden ausblenden" shown and on
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
@@ -3624,7 +3624,7 @@ tests:
 - id: T-8e-o
   verifies:
   - FR-8e.8
-  contract: '`mail.hide_print_button` on · send from the photo view; press the print key; then take a new photo → the photo view without its print button, the mail button still there; no print request; the new photo''s view has its print button'
+  contract: '`mail.hide_mail_button` on (default) · send from the photo view; call upstream''s mail button handler on that view; take a new photo; then with the switch off, send again → the photo view without its mail button, the print button there; no dialog opens; the new photo''s view has its mail button; with the switch off the mail button stays after the send'
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
@@ -3641,9 +3641,9 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: passing
+  status: written
   last_run:
     date: '2026-12-15'
     commit: 22411985
     where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    evidence: 'This run was before FSD v0.63; the test now turns mail.hide_mail_button off for its last answer. Run again.'

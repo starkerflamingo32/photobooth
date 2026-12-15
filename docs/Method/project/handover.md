@@ -24,6 +24,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 | e004496 | fixes from e2e 49533221282 (mail server reply limit, admin label tests, e2e job 120 min); **not run yet** |
 | 1b65aed, c3c8237 | FSD v0.61: threshold 2 to 60, `T_mail_wait` 30 s, rate-limit text "in einer Minute" (owner) |
 | d2e5e7b | FSD v0.62: v0.59–v0.61 texts and requirements approved (owner) |
+| (this commit) | FSD v0.63: the mail switch hides the mail button after a mail (`mail.hide_mail_button`, on), not the print button |
 
 ## What was built
 
@@ -46,9 +47,10 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 - `api/sendPic.php`: a `code` per refusal (`empty`, `invalid`, `rate`, `image`, `send`); the session is released
   before SMTP; PHPMailer timeout 20 s per wait.
 - Four admin switches (owner 2026-12-15, defaults chosen by the owner): `mail.back_to_photo` (on; off = start
-  screen after a mail), `mail.hide_print_button` (off), `print.back_to_photo` (off; on = photo view again after
-  "Fertig"), `print.hide_button_after` (on). A hidden print button stays hidden until the next photo; the print
-  key does not print meanwhile; gallery prints stay possible. From the gallery only the spinner and texts apply.
+  screen after a mail), `mail.hide_mail_button` (on; v0.63, replaced `mail.hide_print_button`: the owner wants
+  the mail button hidden after a mail, not the print button), `print.back_to_photo` (off; on = photo view again
+  after "Fertig"), `print.hide_button_after` (on). A hidden button stays hidden until the next photo; the print
+  key does not print meanwhile; gallery prints and gallery mails stay possible. From the gallery only the spinner and texts apply.
 
 ## Waiting for the owner
 
@@ -136,5 +138,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
    T-8e-o, T-7-af, T-7-ai, T-7-aj, T-7-ak, T-7-al. Quick run of only the new files:
    `npx playwright test tests/integration/mail-dialog.spec.ts tests/integration/print-return.spec.ts
    tests/e2e/mail-dialog.spec.ts` (in `testing/e2e`, against the test stack).
-   Also run again (their texts changed in v0.61): T-8-y, T-12b-az, T-8e-h.
+   Also run again (their texts changed in v0.61): T-8-y, T-12b-az, T-8e-h; and T-8e-k, T-8e-n, T-8e-o, T-8e-p (changed
+   for FR-8e.8 v0.63).
+   Open: the owner confirms the label "E-Mail-Knopf nach dem Senden ausblenden" (Appendix C, v0.63, proposed).
 2. After the owner's local test: merge to `booth`, setup bump.

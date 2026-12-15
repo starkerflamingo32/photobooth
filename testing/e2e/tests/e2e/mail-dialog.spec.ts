@@ -1,6 +1,7 @@
 // Guest photo mail dialog end to end (FSD §8e): the layer while sending, the lock, the wait
 // limit and the German texts. The answer of api/sendPic.php is held by the test where the
 // timing matters; the mail itself goes to the test mail server. Test IDs are the test plan's.
+import type { Page } from '@playwright/test';
 import { test, expect } from '../../lib/fixtures';
 import { adminSet, stage } from '../../lib/booth';
 import { mailReady, mailSink } from '../../lib/mail';
@@ -146,7 +147,12 @@ test('T-8e-i answer held for good · send → the layer closes T_mail_wait later
     await expect(mailLayer(booth)).toHaveText(MAIL_TEXT.sent, { timeout: 30_000 });
 });
 
-test('T-8e-p every layer and answer text equals Appendix B (FR-8e.9)', async ({ booth }) => {
+test('T-8e-p every layer and answer text equals Appendix B (FR-8e.9)', async ({ booth, admin }) => {
+    // The last answer needs the dialog again after a stored address; FR-8e.8 (on by default) would hide the mail button.
+    await withAdmin(admin, { 'mail[hide_mail_button]': false }, { 'mail[hide_mail_button]': true }, () => textWalk(booth));
+});
+
+async function textWalk(booth: Page) {
     await photoView(booth);
     await openMailDialog(booth);
     await recipient(booth).fill(GUEST);
@@ -201,4 +207,4 @@ test('T-8e-p every layer and answer text equals Appendix B (FR-8e.9)', async ({ 
     }
     expect(sendingSeen).toBe(MAIL_TEXT.sending);
     expect(seen).toEqual(expected);
-});
+}

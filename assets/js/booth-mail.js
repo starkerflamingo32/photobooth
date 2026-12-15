@@ -45,7 +45,9 @@ const boothMail = (function () {
         // The layer is shown: a send is on its way, or its check mark is.
         busy: false,
         // An upstream page reload came while the layer was shown (FR-8e.2).
-        reloadHeld: false
+        reloadHeld: false,
+        // FR-8e.8: the photo view's mail button is hidden after a sent mail.
+        resultMailHidden: false
     };
 
     // The print screen's look (FR-7.25 background, FR-7.28 circle, FR-7.29 check mark),
@@ -63,11 +65,21 @@ const boothMail = (function () {
 @keyframes bm-turn { to { transform: rotate(360deg); } }
 @keyframes bm-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { #booth-mail-layer .bp-spinner { animation-duration: 3s; } }
+.booth-mail-hidden { display: none !important; }
 `;
 
     function indicator(kind) {
         const set = typeof boothPrint !== 'undefined' && boothPrint.indicators ? boothPrint.indicators : {};
         return set[kind] || '';
+    }
+
+    // FR-8e.8: no mail button on the photo view after a sent mail until that view closes;
+    // core.js renders the next photo through renderPic, which shows it again (wrapped in api.start).
+    function setResultMailHidden(hidden) {
+        api.resultMailHidden = hidden;
+        document
+            .querySelectorAll('.stage[data-stage="result"] [data-command="mailbtn"]')
+            .forEach((b) => b.classList.toggle('booth-mail-hidden', hidden));
     }
 
     function photoViewShown() {
@@ -188,8 +200,8 @@ const boothMail = (function () {
                     goToStart();
                     return;
                 }
-                if (config.mail.hide_print_button && typeof boothPrint !== 'undefined') {
-                    boothPrint.hideResultPrint();
+                if (config.mail.hide_mail_button) {
+                    setResultMailHidden(true);
                 }
                 releaseLock();
             }, MAIL_DONE_MS);
@@ -221,6 +233,9 @@ const boothMail = (function () {
     api.show = function (image) {
         // FR-8e.7: where the dialog was opened decides the view after the mail.
         const fromPhotoView = photoViewShown();
+        if (fromPhotoView && api.resultMailHidden) {
+            return;
+        }
         photoboothTools.modal.open('mail');
         const modal = photoboothTools.modal.element;
         const body = modal.querySelector('.modal-body');
@@ -298,6 +313,14 @@ const boothMail = (function () {
             return;
         }
         photoBooth.showMailForm = api.show;
+        // FR-8e.8: a new photo has its mail button again.
+        if (typeof photoBooth.renderPic === 'function') {
+            const renderPic = photoBooth.renderPic;
+            photoBooth.renderPic = (...args) => {
+                setResultMailHidden(false);
+                return renderPic(...args);
+            };
+        }
         BLOCKED.forEach((type) => window.addEventListener(type, block, { capture: true, passive: false }));
         // FR-8e.2: no photo while the layer is shown (buzzer and keys call thrill).
         if (typeof photoBooth.thrill === 'function') {

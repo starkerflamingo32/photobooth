@@ -170,7 +170,7 @@ const boothPrint = (function () {
     }
     api.photoViewShown = photoViewShown;
 
-    // FR-7.31, FR-8e.8: no print button on the photo view until it closes; core.js renders
+    // FR-7.31: no print button on the photo view until it closes; core.js renders
     // the next photo through renderPic, which shows it again (wrapped in api.start).
     api.hideResultPrint = function () {
         api.resultPrintHidden = true;
@@ -396,7 +396,7 @@ const boothPrint = (function () {
             const thrill = photoBooth.thrill;
             photoBooth.thrill = (...args) => (api.isOpen() ? undefined : thrill(...args));
         }
-        // FR-7.31, FR-8e.8: a new photo has its print button again.
+        // FR-7.31: a new photo has its print button again.
         if (typeof photoBooth !== 'undefined' && typeof photoBooth.renderPic === 'function') {
             const renderPic = photoBooth.renderPic;
             photoBooth.renderPic = (...args) => {

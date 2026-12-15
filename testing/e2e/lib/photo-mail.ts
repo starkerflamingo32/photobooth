@@ -25,7 +25,7 @@ export const T_MAIL_SEND = 20_000;
 /** The admin defaults of the switches this feature adds, and the settings the tests touch. */
 export const VIEW_DEFAULTS = {
     'mail[back_to_photo]': true,
-    'mail[hide_print_button]': false,
+    'mail[hide_mail_button]': true,
     'print[back_to_photo]': false,
     'print[hide_button_after]': true,
 };

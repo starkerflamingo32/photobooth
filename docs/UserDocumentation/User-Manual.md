@@ -158,12 +158,12 @@ reason is in upstream's main log.
 | Switch | Section | Default | On | Off |
 |---|---|---|---|---|
 | Nach dem Senden auf der Fotoansicht bleiben | E-Mail | on | the guest stays on the photo view | the booth goes to the start screen |
-| Drucken-Knopf nach dem Senden ausblenden | E-Mail | off | that photo view has no print button any more | the print button stays |
+| E-Mail-Knopf nach dem Senden ausblenden | E-Mail | on | that photo view has no mail button any more (no second mail by mistake; the next photo and the gallery have it) | the guest can send the photo again, e.g. to another address |
 | Nach dem Druck zur Fotoansicht zurückkehren | Drucken | off | after **Fertig** the booth shows the photo again | the start screen, as before |
 | Drucken-Knopf nach dem Druck ausblenden | Drucken | on | the photo view shown again has no print button (no double print by mistake) | the guest can print the photo again |
 
-The hidden print button comes back with the next photo; the print key does not print while it is hidden, and
-staff can still print from the gallery. A mail sent from the gallery leaves the gallery open, and a print from the
+The hidden print or mail button comes back with the next photo; the print key does not print while the print
+button is hidden, and staff can still print and mail from the gallery. A mail sent from the gallery leaves the gallery open, and a print from the
 gallery (or a print whose page was reloaded) still ends on the start screen. Upstream's return to the start screen
 (**Pictures → time to live**) counts again from the moment the photo view comes back.
 

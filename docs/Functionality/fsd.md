@@ -712,7 +712,7 @@ Storing addresses for later (`mail.send_all_later`) goes through the same dialog
 | FR-8e.5 | Must | If `api/sendPic.php` has not answered {{T_mail_wait}} after the send, the layer shall close as for "not sent" (FR-8e.4) and the dialog can be used again. (The server may still deliver that mail; a second send by the guest may then arrive twice.) `[user]` 2026-12-15 | approved |
 | FR-8e.6 | Must | A photo mail on its way shall not hold up the booth page's other requests: `api/sendPic.php` shall release the browser's PHP session before it talks to the mail server, so print state, print requests and a second page of the same browser answer as without the mail; each wait for the mail server (connect, each reply) is limited to {{T_mail_send}}. Upstream's limit of 10 sends per minute per browser counts each send that reaches the mail server, refused or not. `[derived]` FR-8e.2, FR-8e.5, FR-8c.9 | approved |
 | FR-8e.7 | Must | The admin panel's mail section shall have a switch `mail.back_to_photo`, labelled "Nach dem Senden auf der Fotoansicht bleiben" (German UI), on by default. When the dialog closes after a successful send (FR-8e.3) and was opened from the photo view: with the switch on, the photo view stays and upstream's automatic return to the start screen starts again from then; with it off, the booth shall show the start screen within {{T_ui}}, and browser back and a reload do not bring that photo view back. Opened from the gallery, the gallery stays, whatever the switch. `[user]` 2026-12-15 | approved |
-| FR-8e.8 | Must | The admin panel's mail section shall have a switch `mail.hide_print_button`, labelled "Drucken-Knopf nach dem Senden ausblenden" (German UI), off by default. While it is on, after a successful send from the photo view that stays (FR-8e.7) the photo view shall have no print button, and the print key shall not print from it, until that photo view closes, as in FR-7.31; the mail button stays. `[user]` 2026-12-15 | approved |
+| FR-8e.8 | Must | The admin panel's mail section shall have a switch `mail.hide_mail_button`, labelled "E-Mail-Knopf nach dem Senden ausblenden" (German UI), on by default. While it is on, after a successful send from the photo view that stays (FR-8e.7) the photo view shall have no mail button, and no mail dialog shall open from it, until that photo view closes; the next photo's view has it again; the print button stays; the gallery keeps its mail button. `[user]` 2026-12-15 (v0.63; replaces hiding the print button after a mail) | approved |
 | FR-8e.9 | Must | The texts of the dialog's layer and answers shall be German and match Appendix B (photo mail dialog) word for word. `[derived]` FR-7.3, FR-7.9 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
@@ -727,11 +727,11 @@ Storing addresses for later (`mail.send_all_later`) goes through the same dialog
 | FR-8e.4 | Test mail server failing · 11 sends within a minute from one browser | sends 1–10 "E-Mail konnte nicht gesendet werden …"; send 11 "Zu viele E-Mails – bitte in einer Minute noch einmal versuchen" | "Rate limit exceeded" shown; more than 10 sends reach the mail server | integration |
 | FR-8e.5 | Answer of `api/sendPic.php` held for good · send | the layer closes T_mail_wait (± 2 s) after the send with "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; a second send possible | layer stays; page reload; the dialog closed | e2e |
 | FR-8e.6 | Test mail server not answering (`hang`) · send a photo mail from the photo view; while it waits, fetch `api/booth/state.php` from the page and open the booth page in a second tab of the same browser | the state answers and the second page's start screen loads within T_ui each; the mail request ends with "not sent" within T_mail_send + T_ui | the state or the second page waiting for the mail; the mail request still open after T_mail_wait | integration |
-| FR-8e.7 | Mail set up, `mail.back_to_photo` default · send from the photo view | after the dialog closes, the photo view of that photo with its mail and print buttons; the start screen `picture.time_to_live` after the close | the start screen right after the send; the timeout counted from the photo | integration |
+| FR-8e.7 | Mail set up, `mail.back_to_photo` default · send from the photo view | after the dialog closes, the photo view of that photo with its print button, its mail button hidden (FR-8e.8 default); the start screen `picture.time_to_live` after the close | the start screen right after the send; the timeout counted from the photo | integration |
 | FR-8e.7 | `mail.back_to_photo` off · send from the photo view; then browser back | the start screen within T_ui of the dialog's close; back does not show the photo view | the photo view stays; the start screen before the check mark | integration |
 | FR-8e.7 | Either switch value · send from the gallery | the dialog closes; the gallery stays open on that photo | the start screen or the photo view after a gallery send | integration |
-| FR-8e.7 | Fresh config · open the admin panel's mail section | switches "Nach dem Senden auf der Fotoansicht bleiben" shown and on, "Drucken-Knopf nach dem Senden ausblenden" shown and off | a switch missing; other defaults | integration |
-| FR-8e.8 | `mail.hide_print_button` on · send from the photo view; press the print key; then take a new photo | the photo view without its print button, the mail button still there; no print request; the new photo's view has its print button | the print button after the send; a print from the key; the next photo without its print button | integration |
+| FR-8e.7 | Fresh config · open the admin panel's mail section | switches "Nach dem Senden auf der Fotoansicht bleiben" shown and on, "E-Mail-Knopf nach dem Senden ausblenden" shown and on | a switch missing; other defaults | integration |
+| FR-8e.8 | `mail.hide_mail_button` on (default) · send from the photo view; call upstream's mail button handler on that view; take a new photo; then with the switch off, send again | the photo view without its mail button, the print button there; no dialog opens; the new photo's view has its mail button; with the switch off the mail button stays after the send | the mail button after the send; a dialog from the hidden button; the next photo without its mail button | integration |
 | FR-8e.9 | Walk every layer and answer text (sending, sent, stored, each refusal, not sent, no answer) · collect the dialog's visible text | every string equals its Appendix B row | other wording; English text | e2e |
 
 ---
@@ -1355,7 +1355,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Settings section (FR-12b.44) v0.59, approved 2026-12-15 | Einstellungen ▸ *(closed)* · Einstellungen ▾ *(open)* |
 | Low threshold (FR-8.18, FR-8.19) v0.59, approved 2026-12-15 | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 60) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 60 eingeben |
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, approved 2026-12-15 | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
-| Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben · Drucken-Knopf nach dem Senden ausblenden |
+| Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
+| Mail button switch (FR-8e.8) v0.63, proposed | E-Mail-Knopf nach dem Senden ausblenden |
 
 **Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
@@ -1373,7 +1374,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.62
+fsd_version: 0.63
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1596,7 +1597,13 @@ change_history:
   - 2026-12-15 v0.62: all Appendix B and C texts of v0.59 and v0.60 and every requirement of v0.59–v0.61
       (FR-7.15, 7.22, 7.30, 7.31, FR-8.18–8.22, FR-8c.4, 8c.24–8c.27, FR-8e.1–8e.9, FR-12b.44, 12b.45) approved
       [user] 2026-12-15; no requirement left proposed
+  - 2026-12-15 v0.63: FR-8e.8 [user] 2026-12-15: after a sent mail the switch hides the photo view's mail button
+      (`mail.hide_mail_button`, on by default; the owner's choice), not its print button; FR-8e.7 and FR-8e.8
+      contract rows follow; Appendix C label "E-Mail-Knopf nach dem Senden ausblenden" proposed
 superseded_requirements:
+  # v0.63
+  - FR-8e.8 v0.60 (`mail.hide_print_button`, off: no print button after a mail) — FR-8e.8 v0.63
+      (`mail.hide_mail_button`, on: no mail button after a mail)
   # v0.60
   - FR-7.15 v0.3 (always the start screen after "Fertig") — FR-7.15 v0.60 (unless FR-7.30)
   - FR-7.22 v0.36 (the result view never again) — FR-7.22 v0.60 (once by FR-7.30, print button per FR-7.31)

@@ -2407,11 +2407,11 @@ return [
             'name' => 'mail[back_to_photo]',
             'value' => $config['mail']['back_to_photo'],
         ],
-        'mail_hide_print_button' => [
+        'mail_hide_mail_button' => [
             'view' => 'basic',
             'type' => 'checkbox',
-            'name' => 'mail[hide_print_button]',
-            'value' => $config['mail']['hide_print_button'],
+            'name' => 'mail[hide_mail_button]',
+            'value' => $config['mail']['hide_mail_button'],
         ],
         'mail_virtualKeyboard' => [
             'view' => 'basic',
