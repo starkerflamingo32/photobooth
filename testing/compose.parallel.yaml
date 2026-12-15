@@ -1,0 +1,13 @@
+# Parallel run (testing/run.sh test <suite> --parallel N), on top of compose.yaml:
+# N stacks as compose projects <TEST_PROJECT>, <TEST_PROJECT>-2 … with their own
+# volumes and networks. One runner (in the first project) reaches every stack
+# through the host's published ports, so the simulator's and the mail server's
+# control APIs are published too (base+3, base+4; booth base, gallery base+1,
+# camera base+2, with base = TEST_PORT_BASE + 10 per stack).
+services:
+  cups:
+    ports:
+      - "${TEST_SIM_PORT:-18083}:8631"
+  mail-sink:
+    ports:
+      - "${TEST_MAIL_PORT:-18084}:8025"

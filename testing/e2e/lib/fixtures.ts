@@ -53,6 +53,8 @@ export const test = base.extend<Roles & { rig: void }>({
         async ({}, use, testInfo) => {
             // booth-printd first: it stops a printer status query left from the
             // last test before the simulator reset enables the queue (FR-9.11).
+            // Parallel run: which stack's logs (test-results/stack-<k>) belong to this test.
+            if (process.env.BOOTH_STACK) testInfo.annotations.push({ type: 'stack', description: process.env.BOOTH_STACK });
             await boothPrint.reset(testInfo.project.use.baseURL!);
             await sim.reset();
             // The test mail server (§8c), when the stack has one (not in upstream characterisation runs).

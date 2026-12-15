@@ -9,6 +9,10 @@ import { openBooth, printFromResult, resultPhoto, takePhoto, withMaxMulti } from
 import { bp, choice, openPrinterPage, postDecision, setAutoResume, setSupplies } from '../../lib/printer-page';
 import { catalog, check, collectTexts } from '../../lib/wording';
 
+// The two walks set up everything they need: in a parallel run they go to
+// different stacks (13 min of the e2e suite in one file otherwise).
+test.describe.configure({ mode: 'parallel' });
+
 const REAL_TIME = 'clock: {scale: 1}\n';
 const copyOf = (s: BoothState) => s.request?.copies.at(-1) ?? null;
 const finished = (s: BoothState) => s.request?.phase === 'finished' || s.request?.phase === 'finishing';

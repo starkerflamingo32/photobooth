@@ -7,7 +7,10 @@
 #
 #   SETUP_DIR   photobooth-setup checkout (default: sibling clone)
 #   SIM_TIME_SCALE   real seconds per simulated second (default 0.1)
+#   TEST_IMAGE_PREFIX  image names (default booth-test): every stack of a
+#                    parallel run (run.sh --parallel) uses the same images
 #
+# compose.parallel.yaml adds what parallel stacks need on top of this file.
 # Run through testing/run.sh, which also collects the evidence.
 
 name: booth-test
@@ -20,6 +23,7 @@ services:
     profiles: [base]
 
   cups:
+    image: ${TEST_IMAGE_PREFIX:-booth-test}-cups
     build:
       context: ./stack/cups-sim
       additional_contexts:
@@ -41,11 +45,13 @@ services:
       retries: 60
 
   dummy-dslr:
+    image: ${TEST_IMAGE_PREFIX:-booth-test}-dummy-dslr
     build: ${SETUP_DIR:-../../photobooth-setup}/dummy-dslr
     ports:
       - "${TEST_CAMERA_PORT:-18082}:8080"
 
   web-ftp:
+    image: ${TEST_IMAGE_PREFIX:-booth-test}-web-ftp
     build: ${SETUP_DIR:-../../photobooth-setup}/web-ftp
     ports:
       - "${TEST_GALLERY_PORT:-18081}:80"
@@ -59,6 +65,7 @@ services:
   # Test mail server for the mail alerts (FSD §8c): SMTP with STARTTLS and
   # login on 587, control API on 8025. Its CA goes to the mail-ca volume.
   mail-sink:
+    image: ${TEST_IMAGE_PREFIX:-booth-test}-mail-sink
     build: ./stack/mail-sink
     volumes:
       - mail-ca:/run/mail-ca
@@ -68,6 +75,7 @@ services:
       retries: 30
 
   photobooth:
+    image: ${TEST_IMAGE_PREFIX:-booth-test}-photobooth
     build:
       # BOOTH_SRC: source tree to build (default this working tree; run.sh
       # sets it to a clone of BOOTH_REF for upstream characterisation).
@@ -118,6 +126,7 @@ services:
 
   # Playwright runner: integration and e2e suites (testing/e2e).
   runner:
+    image: ${TEST_IMAGE_PREFIX:-booth-test}-runner
     build: ./e2e
     profiles: [test]
     depends_on:
@@ -132,6 +141,10 @@ services:
       HOME: /tmp
       SIM_TIME_SCALE: ${SIM_TIME_SCALE:-0.1}
       CI: ${CI:-}
+      # Parallel run (run.sh --parallel N): N stacks, Playwright worker k uses
+      # stack k through its published ports (playwright.config.ts).
+      BOOTH_STACKS: ${BOOTH_STACKS:-1}
+      BOOTH_STACK_PORT_BASE: ${TEST_PORT_BASE:-18080}
       BOOTH_VIDEO: ${BOOTH_VIDEO:-on}
     ipc: host
     # Evidence files belong to the user running the tests (run.sh sets these).
