@@ -130,11 +130,12 @@ final class MailAlertsTest extends TestCase
     public function testLastAlert(): void
     {
         $paper = MailAlerts::lowered('paper', 2, 1, ['paper' => 1, 'prints' => 10], 1000.0);
-        $this->assertSame([MailAlerts::KIND_LAST, 'Photobooth: Papier – nur noch 1 Blatt'], [$paper['kind'] ?? null, $paper['subject'] ?? null]);
-        $this->assertSame('supply:paper:last', $paper['ref'] ?? null);
+        $this->assertNotNull($paper);
+        $this->assertSame([MailAlerts::KIND_LAST, 'Photobooth: Papier – nur noch 1 Blatt'], [$paper['kind'], $paper['subject']]);
+        $this->assertSame('supply:paper:last', $paper['ref']);
         $this->assertSame(
             "Papier – nur noch 1 Blatt\nZeit: " . date('d.m.Y H:i:s', 1000) . "\nPapier: 1 Blatt\nFarbkassette: 10 Drucke\nNach dem Nachfüllen die Anzahl auf der Druckerseite eingeben.\n",
-            $paper['body'] ?? null,
+            $paper['body'],
         );
         $ink = MailAlerts::lowered('prints', 2, 1, ['paper' => 1, 'prints' => 1], 1000.0);
         $this->assertSame([MailAlerts::KIND_LAST, 'Photobooth: Farbkassette – nur noch 1 Druck'], [$ink['kind'] ?? null, $ink['subject'] ?? null]);
