@@ -144,7 +144,7 @@ original images in tmp folder** on. Switch: admin panel → **E-Mail** → **Ori
 default); off sends the framed photo only, as before. Without an original (deleted, or kept-originals was off) only
 the framed photo goes out; the guest sees no error. At JPEG quality 85 a mail with both is about 3–4 MB.
 
-**Photo mail dialog** (FSD §8e, v0.60, proposed): after **Senden** a dark layer with a turning circle and
+**Photo mail dialog** (FSD §8e, v0.60): after **Senden** a dark layer with a turning circle and
 **E-Mail wird gesendet …** covers the dialog; until the answer nothing in the dialog reacts (no second send, no
 close). A sent mail shows a check mark and **E-Mail gesendet** for 2 s, then the dialog closes by itself. A refused
 send keeps the address in the field and says why, in German: **Bitte E-Mail-Adresse eingeben**, **Ungültige
@@ -153,7 +153,7 @@ allows 10 sends per minute per browser) or **E-Mail konnte nicht gesendet werden
 versuchen** (the mail server refused, e.g. the provider's send limit, or did not answer within 30 s). The real
 reason is in upstream's main log.
 
-**After a mail or a print** (admin panel, v0.60, proposed):
+**After a mail or a print** (admin panel, v0.60):
 
 | Switch | Section | Default | On | Off |
 |---|---|---|---|---|
@@ -182,7 +182,7 @@ counter (*Papier fast leer – noch 3 Blatt*, *Papier laut Zähler leer – bitt
 count, not from the printer, and ask you to enter the new count after refilling; a mail about a printer error quotes
 the printer's message. Decide on the printer page, not in the mail.
 
-**Settings section** (FSD v0.59, proposed): at the bottom of the printer page, **Einstellungen ▸** opens a section
+**Settings section** (FSD v0.59): at the bottom of the printer page, **Einstellungen ▸** opens a section
 that is closed again on every page load:
 
 - **Warnung „fast leer“ ab n (Papier und Farbe)** — **Ändern**, enter a whole number from 2 to 60, **Speichern**

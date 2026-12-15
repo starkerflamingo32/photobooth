@@ -10,7 +10,8 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
   2026-12-15: fork branch only).
 - **The owner tests locally before anything else.** Do not dispatch `ci.yml` / `e2e.yml` from a session until the
   owner asks again (owner 2026-12-15).
-- Everything new in the FSD (v0.59, v0.60) is `proposed`. Only the owner moves it to `approved`.
+- FSD v0.59–v0.62: everything **approved** by the owner 2026-12-15 (v0.61: threshold 2 to 60, `T_mail_wait` 30 s,
+  rate-limit text "in einer Minute"; v0.62: all Appendix B/C texts and requirements). No requirement left proposed.
 
 | Commit | What |
 |---|---|
@@ -21,6 +22,8 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 | af61a78 | v0.60 code and tests |
 | 2241198 | fixes from e2e 49516454603 (print screen `[hidden]`, T-8e-e timing) |
 | e004496 | fixes from e2e 49533221282 (mail server reply limit, admin label tests, e2e job 120 min); **not run yet** |
+| 1b65aed, c3c8237 | FSD v0.61: threshold 2 to 60, `T_mail_wait` 30 s, rate-limit text "in einer Minute" (owner) |
+| (this commit) | FSD v0.62: v0.59–v0.61 texts and requirements approved (owner) |
 
 ## What was built
 
@@ -49,16 +52,12 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 
 ## Waiting for the owner
 
-1. **Approve FSD v0.59 and v0.60.** Decided by the owner 2026-12-15 (FSD v0.61): threshold upper bound **60**,
-   `T_mail_wait` **30 s**, too-many-mails text **"… bitte in einer Minute noch einmal versuchen"**. Still open: the
-   Appendix B and C texts marked "v0.59, proposed" / "v0.60, proposed" (listed to the owner 2026-12-15); after
-   that the owner approves the requirements. T-8-y, T-12b-az and T-8e-h are back to `written` (their text changed).
-2. **Branch protection on `booth`**: the owner wants force pushes and deletion blocked (2026-12-15). A session
+1. **Branch protection on `booth`**: the owner wants force pushes and deletion blocked (2026-12-15). A session
    cannot do it — the GitHub proxy refuses writes to repository settings (`POST …/rulesets` → 403). The owner
    creates the ruleset by hand: Settings → Rules → Rulesets → New branch ruleset, target the default branch,
    only "Restrict deletions" and "Block force pushes", no bypass. A session can check it afterwards with
    `gh api repos/starkerflamingo32/photobooth/rulesets`.
-3. Merge into `booth`, then bump photobooth-setup (`PHOTOBOOTH_REF`, `BOOTH_REF`) — after the owner's local test.
+2. Merge into `booth`, then bump photobooth-setup (`PHOTOBOOTH_REF`, `BOOTH_REF`) — after the owner's local test.
 
 ## Findings from this session
 
@@ -99,7 +98,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
   photo), but not for the deployment: photobooth-setup has no WebDAV server or config, and the server must also
   serve the photos over HTTP (and PHP for the gallery page) — a plain Nextcloud folder does not.
 - **Event 1 plans** (photobooth-setup `event-1-findings.md`): §4, §5 and the mail spinner are built on this branch
-  (proposed). Still open: §1 mail accounts with failover (reproduce the limit first), §2 paper tray (hardware),
+  (approved 2026-12-15). Still open: §1 mail accounts with failover (reproduce the limit first), §2 paper tray (hardware),
   §3 ink vs paper count, F-E1-1 (CUPS log rotation restarts CUPS during a print), the E-Q1 repeat at the next event.
 
 ## Working in a cloud session (limits met here)
@@ -137,4 +136,5 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
    T-8e-o, T-7-af, T-7-ai, T-7-aj, T-7-ak, T-7-al. Quick run of only the new files:
    `npx playwright test tests/integration/mail-dialog.spec.ts tests/integration/print-return.spec.ts
    tests/e2e/mail-dialog.spec.ts` (in `testing/e2e`, against the test stack).
-2. After the owner's local test and approval: FSD statuses to `approved` (owner), merge to `booth`, setup bump.
+   Also run again (their texts changed in v0.61): T-8-y, T-12b-az, T-8e-h.
+2. After the owner's local test: merge to `booth`, setup bump.
