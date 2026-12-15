@@ -17,6 +17,9 @@ $config['ftp']['username'] = 'secret';
 $config['ftp']['password'] = 'secret';
 $config['webdav']['username'] = 'secret';
 $config['webdav']['password'] = 'secret';
+// Booth (FSD NFR-8c.34): the admin mail account's login.
+$config['mail']['admin_username'] = 'secret';
+$config['mail']['admin_password'] = 'secret';
 
 if (!empty($config['logo']['path'])) {
     $config['logo']['path'] = PathUtility::getPublicPath($config['logo']['path']);

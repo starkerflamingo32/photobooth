@@ -113,22 +113,12 @@ $boothPrinter = [
     <section class="bp-card" data-bp="mail-card">
         <button type="button" class="bp-switch" data-bp="mail-alerts" aria-pressed="true">E-Mail bei Druckerproblemen: an</button>
         <div class="bp-line bp-muted" data-bp="mail-to" hidden></div>
-        <div class="bp-actions" data-bp="mail-to-buttons">
-            <button type="button" class="bp-btn" data-bp="mail-to-change">Empfänger ändern</button>
-        </div>
-        <form class="bp-entry" data-bp="mail-to-entry" novalidate hidden>
-            <label for="bp-mail-to-value">E-Mail-Empfänger (leer: Absenderadresse)</label>
-            <input id="bp-mail-to-value" data-bp="mail-to-value" type="email" inputmode="email" autocomplete="off" maxlength="254">
-            <div class="bp-line bp-line--warn" data-bp="mail-to-invalid" hidden>Ungültige E-Mail-Adresse</div>
-            <div class="bp-actions">
-                <button type="submit" class="bp-btn bp-btn--ok" data-bp="mail-to-save">Speichern</button>
-                <button type="button" class="bp-btn" data-bp="mail-to-cancel">Abbrechen</button>
-            </div>
-        </form>
+        <div class="bp-line bp-muted" data-bp="mail-account" hidden></div>
         <div class="bp-line bp-muted" data-bp="mail-sent" hidden></div>
         <div class="bp-line bp-line--warn" data-bp="mail-waiting" hidden></div>
         <div class="bp-line bp-muted" data-bp="mail-error" hidden></div>
         <div class="bp-line bp-line--warn" data-bp="mail-setup" hidden>E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen</div>
+        <div class="bp-line bp-line--warn" data-bp="mail-admin-incomplete" hidden>Admin-Mailkonto unvollständig – Versand über Gast-Konto</div>
     </section>
 
     <section class="bp-card">

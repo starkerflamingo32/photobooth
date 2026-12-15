@@ -61,6 +61,10 @@ foreach ($configsetup as $section => $fields) {
             case 'hidden':
                 echo AdminInput::renderHidden($setting);
                 break;
+            // Booth (FSD FR-8c.28): a block title inside a section, no input.
+            case 'heading':
+                echo '<h3 class="text-lg font-bold">' . htmlspecialchars($languageService->translate($i18ntag)) . '</h3>';
+                break;
             case 'checkbox':
                 echo AdminInput::renderCheckbox($setting, $i18ntag);
                 break;

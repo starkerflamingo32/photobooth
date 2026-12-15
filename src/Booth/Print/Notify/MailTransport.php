@@ -11,13 +11,17 @@ namespace Photobooth\Booth\Print\Notify;
 interface MailTransport
 {
     /**
-     * Whether the admin panel's mail settings can send (FR-8c.18), and its sender address (FR-8c.8).
+     * Which accounts can send an admin mail and to whom (FR-8c.18, FR-8c.28–8c.32,
+     * FR-8c.35; MailSettings::accounts()).
      *
-     * @return array{configured: bool, to: ?string}
+     * @return array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string}
      */
     public function settings(): array;
 
-    /** @param array{subject: string, body: string, to: string} $mail `to`: the recipient (FR-8c.8, FR-8c.22) */
+    /**
+     * @param array{subject: string, body: string, to: string, account: string} $mail
+     *        `to`: the recipient (FR-8c.35); `account`: "admin" or "guest" (FR-8c.29, FR-8c.31)
+     */
     public function start(array $mail): void;
 
     /**

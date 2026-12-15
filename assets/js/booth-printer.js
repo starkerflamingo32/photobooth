@@ -64,7 +64,6 @@
         // The queue release confirmation is open (FR-12b.43).
         releaseConfirm: false,
         // The mail recipient entry is open (FR-8c.22).
-        mailToEntry: false,
         // The settings section is open (FR-12b.44); closed on every load (FR-12b.45).
         settings: false,
         // The threshold entry is open (FR-8.18).
@@ -484,12 +483,14 @@
         sw.textContent = 'E-Mail bei Druckerproblemen: ' + (m.on ? 'an' : 'aus');
         sw.disabled = !page.connected;
         show('mail-setup', m.configured ? '' : $('mail-setup').dataset.text);
+        // FR-8c.22: where admin mails go, shown only (set in the admin panel, FR-8c.35).
         show('mail-to', m.configured && m.to ? 'E-Mail an ' + m.to + (m.to_set ? '' : ' (Absenderadresse)') : '');
-        // FR-8c.22: change the recipient; empty = the sender address.
-        $('mail-to-buttons').hidden = page.mailToEntry;
-        $('mail-to-change').disabled = !page.connected;
-        $('mail-to-entry').hidden = !page.mailToEntry;
-        $('mail-to-save').disabled = !page.connected || page.sending;
+        // FR-8c.33: the account that sends; FR-8c.32: admin account switched on but not complete.
+        show(
+            'mail-account',
+            m.configured && m.account ? 'Versand über ' + (m.account === 'admin' ? 'Admin-Konto' : 'Gast-Konto') : ''
+        );
+        show('mail-admin-incomplete', m.configured && m.admin_incomplete ? $('mail-admin-incomplete').dataset.text : '');
         show('mail-sent', m.last_sent ? 'Zuletzt gesendet: ' + hms(m.last_sent) : '');
         show(
             'mail-waiting',
@@ -624,36 +625,7 @@
         }
     });
     $('mail-setup').dataset.text = $('mail-setup').textContent;
-    $('mail-to-change').addEventListener('click', () => {
-        const m = (page.state && page.state.mail) || {};
-        page.mailToEntry = true;
-        $('mail-to-value').value = m.to_set ? m.to : '';
-        $('mail-to-invalid').hidden = true;
-        render();
-        $('mail-to-value').focus();
-    });
-    $('mail-to-cancel').addEventListener('click', () => {
-        page.mailToEntry = false;
-        render();
-    });
-    $('mail-to-entry').addEventListener('submit', async (ev) => {
-        ev.preventDefault();
-        if (page.sending) {
-            return;
-        }
-        page.sending = true;
-        render();
-        try {
-            const r = await post('mail-to.php', { to: $('mail-to-value').value.trim() });
-            $('mail-to-invalid').hidden = r.error !== 'invalid';
-            if (r.ok) {
-                page.mailToEntry = false;
-            }
-        } finally {
-            page.sending = false;
-            await poll();
-        }
-    });
+    $('mail-admin-incomplete').dataset.text = $('mail-admin-incomplete').textContent;
     $('mail-alerts').addEventListener('click', async () => {
         if (!page.state || !page.state.mail) {
             return;

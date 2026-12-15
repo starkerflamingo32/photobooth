@@ -12,7 +12,10 @@ Control API (HTTP, port 8025), for tests only:
   POST /mode {"mode": m}  ok      accept mail
                           refuse  answer "421" at connect and close (server down)
                           hang    accept the connection and never answer (no route)
-                          fail    "451" to MAIL FROM (server error)
+                          fail    "451" to MAIL FROM (server error); with
+                                  "login": only for that login, the others are
+                                  accepted (booth FSD FR-8c.31: admin account
+                                  failing, guest account working)
   GET  /health
 Standard library only.
 """
@@ -34,7 +37,7 @@ KEY = "/etc/mail-sink/server.key"
 
 lock = threading.Lock()
 messages = []
-mode = {"value": "ok"}
+mode = {"value": "ok", "login": None}
 
 
 class Smtp(socketserver.StreamRequestHandler):
@@ -97,7 +100,7 @@ class Smtp(socketserver.StreamRequestHandler):
                     continue
                 self.send("235 ok")
             elif verb == "MAIL":
-                if mode["value"] == "fail":
+                if mode["value"] == "fail" and mode["login"] in (None, login):
                     self.send("451 mail-sink temporary failure")
                     continue
                 sender = arg.split(":", 1)[1].strip().split(" ")[0].strip("<>")
@@ -187,6 +190,7 @@ class Control(BaseHTTPRequestHandler):
             with lock:
                 messages.clear()
             mode["value"] = "ok"
+            mode["login"] = None
             self.reply({"ok": True})
         elif self.path == "/mode" and body.get("mode") in (
             "ok",
@@ -195,7 +199,9 @@ class Control(BaseHTTPRequestHandler):
             "fail",
         ):
             mode["value"] = body["mode"]
-            self.reply({"ok": True, "mode": mode["value"]})
+            login = body.get("login")
+            mode["login"] = login if isinstance(login, str) and login else None
+            self.reply({"ok": True, "mode": mode["value"], "login": mode["login"]})
         else:
             self.reply({"error": "bad request"}, 400)
 

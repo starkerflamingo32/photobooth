@@ -7,8 +7,32 @@ import { boothPrint } from './booth-print';
 export const MAIL_URL = process.env.MAIL_URL ?? 'http://mail-sink:8025';
 /** The booth's own address: sender and recipient of every alert (FR-8c.8). Test data only. */
 export const MAIL_FROM = 'booth@mail-sink.test';
-/** A recipient other than the sender (FR-8c.22). Test data only. */
+/** A recipient other than the sender (FR-8c.35). Test data only. */
 export const MAIL_STAFF = 'staff@mail-sink.test';
+/** The admin mail account's sender address and login (FR-8c.28). Test data only. */
+export const MAIL_ADMIN_FROM = 'admin@mail-sink.test';
+export const MAIL_ADMIN_LOGIN = 'admin-test';
+/** Admin mail account switched on and complete, on the same test mail server (FR-8c.28, FR-8c.29). */
+export const MAIL_ADMIN_SETTINGS = {
+    'mail[admin_account]': true,
+    'mail[admin_host]': 'mail-sink',
+    'mail[admin_port]': 587,
+    'mail[admin_secure]': 'tls',
+    'mail[admin_username]': MAIL_ADMIN_LOGIN,
+    'mail[admin_password]': 'test-only-admin-mail',
+    'mail[admin_fromAddress]': MAIL_ADMIN_FROM,
+};
+/** Back to no admin account and no recipient (the defaults). */
+export const MAIL_ADMIN_OFF = {
+    'mail[admin_account]': false,
+    'mail[admin_host]': '',
+    'mail[admin_port]': 587,
+    'mail[admin_secure]': 'tls',
+    'mail[admin_username]': '',
+    'mail[admin_password]': '',
+    'mail[admin_fromAddress]': '',
+    'mail[admin_to]': '',
+};
 export const MAIL_SETTINGS = {
     'mail[host]': 'mail-sink',
     'mail[port]': 587,
@@ -45,8 +69,8 @@ async function call(method: string, path: string, body?: unknown): Promise<any> 
 
 export const mailSink = {
     reset: () => call('POST', '/reset', {}),
-    /** ok | refuse (421 at connect) | hang (never answers) | fail (451 to MAIL FROM) */
-    mode: (mode: 'ok' | 'refuse' | 'hang' | 'fail') => call('POST', '/mode', { mode }),
+    /** ok | refuse (421 at connect) | hang (never answers) | fail (451 to MAIL FROM; with login: only for that login) */
+    mode: (mode: 'ok' | 'refuse' | 'hang' | 'fail', login?: string) => call('POST', '/mode', login ? { mode, login } : { mode }),
     messages: async (): Promise<Mail[]> =>
         ((await call('GET', '/messages')).messages as Mail[]).map((m) => ({ ...m, body: m.body.replace(/\r\n/g, '\n') })),
     /** Wait until n mails have arrived; returns them. */
@@ -68,9 +92,13 @@ export const mailSink = {
  */
 export async function mailReady(admin: Page) {
     const s = await boothPrint.state();
-    if (!(s.mail?.configured && s.mail.to === MAIL_FROM)) {
-        await adminSet(admin, MAIL_SETTINGS);
-        await boothPrint.waitFor((x) => x.mail?.configured === true && x.mail.to === MAIL_FROM, 'mail settings read by booth-printd', 10_000);
+    if (!(s.mail?.configured && s.mail.to === MAIL_FROM && s.mail.account === 'guest' && !s.mail.to_set)) {
+        await adminSet(admin, { ...MAIL_SETTINGS, ...MAIL_ADMIN_OFF });
+        await boothPrint.waitFor(
+            (x) => x.mail?.configured === true && x.mail.to === MAIL_FROM && x.mail.account === 'guest' && !x.mail.to_set,
+            'mail settings read by booth-printd',
+            10_000,
+        );
     }
     await mailSink.reset();
 }

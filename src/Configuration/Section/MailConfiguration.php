@@ -56,6 +56,35 @@ final class MailConfiguration
                         })
                         ->end()
                     ->end()
+                // Booth (FSD §8c, FR-8c.28, FR-8c.35): own SMTP account for the
+                // admin mails (printer alerts, booth-mode test mail) and their recipient.
+                ->booleanNode('admin_account')->defaultValue(false)->end()
+                ->scalarNode('admin_host')->defaultValue('')->end()
+                ->integerNode('admin_port')
+                    ->defaultValue(587)
+                    ->beforeNormalization()
+                        ->ifString()
+                        ->then(function (string $value): int {
+                            return intval($value);
+                        })
+                        ->end()
+                    ->end()
+                ->enumNode('admin_secure')
+                    ->values(MailSecurityTypeEnum::cases())
+                    ->defaultValue(MailSecurityTypeEnum::TLS)
+                    ->beforeNormalization()
+                        ->always(function ($value) {
+                            if (is_string($value)) {
+                                $value = MailSecurityTypeEnum::from($value);
+                            }
+                            return $value;
+                        })
+                        ->end()
+                    ->end()
+                ->scalarNode('admin_username')->defaultValue('')->end()
+                ->scalarNode('admin_password')->defaultValue('')->end()
+                ->scalarNode('admin_fromAddress')->defaultValue('')->end()
+                ->scalarNode('admin_to')->defaultValue('')->end()
             ->end();
     }
 }

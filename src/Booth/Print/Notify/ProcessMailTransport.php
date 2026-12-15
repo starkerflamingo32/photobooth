@@ -17,8 +17,8 @@ final class ProcessMailTransport implements MailTransport
 {
     private ?Process $process = null;
     private ?string $configStamp = null;
-    /** @var array{configured: bool, to: ?string} */
-    private array $settings = ['configured' => false, 'to' => null];
+    /** @var array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string} */
+    private array $settings = MailSettings::NONE;
 
     /**
      * @param list<string> $command the sender and leading arguments; the message file is appended
@@ -44,9 +44,9 @@ final class ProcessMailTransport implements MailTransport
             $this->configStamp = $stamp;
             try {
                 $config = (new ConfigurationService())->getConfiguration();
-                $this->settings = MailSettings::check(is_array($config['mail'] ?? null) ? $config['mail'] : []);
+                $this->settings = MailSettings::accounts(is_array($config['mail'] ?? null) ? $config['mail'] : []);
             } catch (\Throwable $e) {
-                $this->settings = ['configured' => false, 'to' => null];
+                $this->settings = MailSettings::NONE;
             }
         }
         return $this->settings;
@@ -55,7 +55,7 @@ final class ProcessMailTransport implements MailTransport
     public function start(array $mail): void
     {
         $this->stop();
-        file_put_contents($this->messageFile, json_encode(['subject' => $mail['subject'], 'body' => $mail['body'], 'to' => $mail['to']], JSON_UNESCAPED_UNICODE));
+        file_put_contents($this->messageFile, json_encode(['subject' => $mail['subject'], 'body' => $mail['body'], 'to' => $mail['to'], 'account' => $mail['account']], JSON_UNESCAPED_UNICODE));
         @chmod($this->messageFile, 0640);
         $this->process = new Process(array_merge($this->command, [$this->messageFile]));
     }

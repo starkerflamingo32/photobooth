@@ -148,6 +148,17 @@ final class Outbox
         return false;
     }
 
+    /** @return array<string, mixed>|null */
+    public function item(string $id): ?array
+    {
+        foreach ($this->items as $item) {
+            if ($item['id'] === $id) {
+                return $item;
+            }
+        }
+        return null;
+    }
+
     public function nextAttempt(): ?float
     {
         return $this->items[0]['next'] ?? null;

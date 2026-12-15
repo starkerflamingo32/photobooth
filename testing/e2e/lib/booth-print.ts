@@ -44,6 +44,9 @@ export type BoothState = {
         to: string | null;
         from: string | null;
         to_set: boolean;
+        // FR-8c.32, FR-8c.33: the account that sends first; admin account on but not complete.
+        account: 'admin' | 'guest' | null;
+        admin_incomplete: boolean;
         waiting: number;
         sending: boolean;
         next: number | null;

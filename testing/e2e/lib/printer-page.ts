@@ -1,4 +1,5 @@
 // The printer status page (FSD §12b, printer/index.php) as an operator uses it.
+import { adminSet } from './booth';
 import { expect, type Page } from '@playwright/test';
 
 export const bp = (page: Page, name: string) => page.locator(`[data-bp="${name}"]`);
@@ -88,14 +89,7 @@ export async function setMailAlerts(page: Page, on: boolean) {
     await expect(bp(page, 'mail-alerts')).toHaveText('E-Mail bei Druckerproblemen: ' + (on ? 'an' : 'aus'));
 }
 
-/** Set the alert recipient through the page's own endpoint (FR-8c.22); '' = the sender address. Needs the page open. */
-export async function setMailTo(page: Page, to: string) {
-    const r = (await page.evaluate(`(async () => {
-        const r = await fetch(boothPrinterConfig.api + '/mail-to.php', {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ to: ${JSON.stringify(to)}, csrf: boothPrinterConfig.csrf, browser: 'test-setup' }),
-        });
-        return r.json();
-    })()`)) as { ok: boolean; error?: string };
-    return r;
+/** Set the recipient of admin mails in the admin panel (FR-8c.35); '' = the sender address. */
+export async function setMailTo(admin: Page, to: string) {
+    await adminSet(admin, { 'mail[admin_to]': to });
 }

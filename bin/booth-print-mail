@@ -1,11 +1,18 @@
 #!/usr/bin/env php
 <?php
-
-// booth-print-mail: sends one mail alert of booth-printd (FSD §8c) through the
-// admin panel's SMTP settings, from and to mail.fromAddress (FR-8c.8).
-// Run by booth-printd as a child process: booth-print-mail <message.json>
-// (JSON {subject, body}). Exit 0 sent; 2 send failed; 3 mail not set up
-// (FR-8c.18); 4 bad message. The reason goes to stderr (last line).
+// booth-print-mail: sends one admin mail (FSD §8c: a mail alert of booth-printd,
+// or the test mail of booth-mode event, FR-16b.14).
+// Run as: booth-print-mail <message.json>
+// JSON {subject, body, account?, to?}:
+//   account "admin" | "guest": send through that account only (booth-printd
+//     picks it per attempt, FR-8c.29, FR-8c.31);
+//   no account: the admin account if it can send (switch on and complete,
+//     FR-8c.29), and on failure at once the guest account (FR-8c.31); else the
+//     guest account (FR-8c.30, FR-8c.32);
+//   to: the recipient; without it the admin panel's "Empfänger der
+//     Admin-Mails" (FR-8c.35), else the sender address of the account used.
+// Exit 0 sent; 2 send failed; 3 mail not set up (FR-8c.18, FR-8c.32); 4 bad
+// message. The reason goes to stderr (last line); passwords never.
 //
 // BOOTH_PRINT_MAIL_CAFILE (test stack only): a CA file to verify the SMTP
 // server's certificate with, for the test mail server's own CA.
@@ -28,51 +35,93 @@ $msg = is_string($raw) ? json_decode($raw, true) : null;
 if (!is_array($msg) || !is_string($msg['subject'] ?? null) || !is_string($msg['body'] ?? null)) {
     $fail(4, 'bad message file');
 }
+$account = $msg['account'] ?? null;
+if ($account !== null && !in_array($account, ['admin', 'guest'], true)) {
+    $fail(4, 'bad account');
+}
 
 $config = (new ConfigurationService())->getConfiguration();
 $mailConfig = is_array($config['mail'] ?? null) ? $config['mail'] : [];
-$check = MailSettings::check($mailConfig);
-if (!$check['configured'] || $check['to'] === null) {
-    $fail(3, 'mail not set up (admin panel: mail host and sender address)');
-}
-// FR-8c.8, FR-8c.22: the recipient set on the printer status page, else the sender address.
-$to = is_string($msg['to'] ?? null) && MailSettings::validRecipient(trim($msg['to'])) ? trim($msg['to']) : $check['to'];
+$accounts = MailSettings::accounts($mailConfig);
 
-$secure = $mailConfig['secure'] ?? 'tls';
-$secure = $secure instanceof \BackedEnum ? (string) $secure->value : (string) $secure;
-$username = (string) ($mailConfig['username'] ?? '');
-
-$mail = new PHPMailer(true);
-try {
-    $mail->isSMTP();
-    $mail->Host = (string) $mailConfig['host'];
-    $mail->Port = (int) ($mailConfig['port'] ?? 587);
-    $mail->SMTPSecure = $secure;
-    $mail->SMTPAuth = $username !== '';
-    $mail->Username = $username;
-    $mail->Password = (string) ($mailConfig['password'] ?? '');
-    // booth-printd stops the attempt after T_mail_send (FR-8c.10); this
-    // longer limit only ends an attempt whose booth-printd is gone.
-    $mail->Timeout = 120;
-    $mail->getSMTPInstance()->Timelimit = 120;
-    $mail->CharSet = PHPMailer::CHARSET_UTF8;
-    $ca = getenv('BOOTH_PRINT_MAIL_CAFILE');
-    if (is_string($ca) && $ca !== '') {
-        $mail->SMTPOptions = ['ssl' => ['cafile' => $ca, 'verify_peer' => true, 'verify_peer_name' => true]];
+if ($account !== null) {
+    if (!$accounts[$account]) {
+        $fail(3, $account . ' account not set up');
     }
-    $mail->setFrom($check['to'], (string) ($mailConfig['fromName'] ?? 'Photobooth'));
-    $mail->addAddress($to);
-    $mail->isHTML(false);
-    $mail->Subject = $msg['subject'];
-    $mail->Body = $msg['body'];
-    $mail->send();
-} catch (\Throwable $e) {
-    $why = $mail->ErrorInfo !== '' ? $mail->ErrorInfo : $e->getMessage();
-    // One readable line for the log and the printer page: no binary bytes from a failed TLS
-    // handshake, no repeated detail.
-    $why = (string) preg_replace('/\s*SMTP server error: QUIT command failed.*$/s', '', $why);
-    $why = (string) preg_replace('/[^\x20-\x7E\x{A0}-\x{FFFF}]+/u', ' ', mb_scrub($why, 'UTF-8'));
-    $why = trim((string) preg_replace('/\s+/', ' ', $why));
-    $fail(2, mb_substr($why, 0, 240));
+    $plan = [$account];
+} else {
+    $plan = array_values(array_unique(array_filter([MailSettings::accountFor($accounts, 0), MailSettings::accountFor($accounts, 1)])));
+    if ($plan === []) {
+        $fail(3, 'mail not set up (admin panel: mail host and sender address)');
+    }
 }
-exit(0);
+
+/**
+ * One attempt through one account; null when sent, else the reason.
+ *
+ * @param array<string, mixed> $mailConfig
+ * @param array<string, mixed> $accounts
+ * @param array<string, mixed> $msg
+ */
+$send = function (string $which, array $mailConfig, array $accounts, array $msg): ?string {
+    $p = $which === 'admin' ? 'admin_' : '';
+    $from = (string) ($which === 'admin' ? $accounts['admin_from'] : $accounts['guest_from']);
+    $to = is_string($msg['to'] ?? null) && MailSettings::validRecipient(trim($msg['to'])) ? trim($msg['to']) : ($accounts['to'] ?? $from);
+    $secure = $mailConfig[$p . 'secure'] ?? 'tls';
+    $secure = $secure instanceof \BackedEnum ? (string) $secure->value : (string) $secure;
+    $username = (string) ($mailConfig[$p . 'username'] ?? '');
+
+    $mail = new PHPMailer(true);
+    try {
+        $mail->isSMTP();
+        $mail->Host = trim((string) $mailConfig[$p . 'host']);
+        $mail->Port = (int) ($mailConfig[$p . 'port'] ?? 587);
+        $mail->SMTPSecure = $secure;
+        $mail->SMTPAuth = $username !== '';
+        $mail->Username = $username;
+        $mail->Password = (string) ($mailConfig[$p . 'password'] ?? '');
+        // booth-printd stops the attempt after T_mail_send (FR-8c.10); this
+        // longer limit only ends an attempt whose booth-printd is gone.
+        $mail->Timeout = 120;
+        $mail->getSMTPInstance()->Timelimit = 120;
+        $mail->CharSet = PHPMailer::CHARSET_UTF8;
+        $ca = getenv('BOOTH_PRINT_MAIL_CAFILE');
+        if (is_string($ca) && $ca !== '') {
+            $mail->SMTPOptions = ['ssl' => ['cafile' => $ca, 'verify_peer' => true, 'verify_peer_name' => true]];
+        }
+        $mail->setFrom($from, (string) ($mailConfig['fromName'] ?? 'Photobooth'));
+        $mail->addAddress($to);
+        $mail->isHTML(false);
+        $mail->Subject = $msg['subject'];
+        $mail->Body = $msg['body'];
+        $mail->send();
+        return null;
+    } catch (\Throwable $e) {
+        $why = $mail->ErrorInfo !== '' ? $mail->ErrorInfo : $e->getMessage();
+        // One readable line for the log and the printer page: no binary bytes from a failed TLS
+        // handshake, no repeated detail.
+        $why = (string) preg_replace('/\s*SMTP server error: QUIT command failed.*$/s', '', $why);
+        $why = (string) preg_replace('/[^\x20-\x7E\x{A0}-\x{FFFF}]+/u', ' ', mb_scrub($why, 'UTF-8'));
+        $why = trim((string) preg_replace('/\s+/', ' ', $why));
+        // NFR-8c.34: a password never reaches a log, also not inside an error text.
+        foreach (['password', 'admin_password'] as $key) {
+            $secret = (string) ($mailConfig[$key] ?? '');
+            if ($secret !== '') {
+                $why = str_replace($secret, '***', $why);
+            }
+        }
+        return mb_substr($why, 0, 200);
+    }
+};
+
+$errors = [];
+foreach ($plan as $which) {
+    $why = $send($which, $mailConfig, $accounts, $msg);
+    if ($why === null) {
+        // Which account sent, for booth-mode's self-check line.
+        fwrite(STDOUT, 'sent via ' . $which . "\n");
+        exit(0);
+    }
+    $errors[] = count($plan) > 1 ? $which . ': ' . $why : $why;
+}
+$fail(2, implode('; ', $errors));

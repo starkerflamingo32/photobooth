@@ -635,7 +635,6 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.33 | Should | The printer status page's mail status shall name the account that sends: "Versand über Admin-Konto" or "Versand über Gast-Konto" (Appendix C). `[derived]` FR-8c.19 | approved |
 | NFR-8c.34 | Must | `mail.admin_username` and `mail.admin_password` shall not reach guest pages (`api/settings.php` carries `secret` for both, as for upstream's mail login) and no password shall be written to a log. `[derived]` §15 | approved |
 | FR-8c.35 | Must | The recipient of admin mails shall be set in the admin panel's mail section: `mail.admin_to` "Empfänger der Admin-Mails" (German UI), empty by default, used whatever `mail.admin_account` is; empty means the sender address of the account the attempt goes through. An address that is not valid or upstream's example value shall not be saved and the admin panel shall mark the setting. `[user]` 2026-12-15 | approved |
-| FR-8c.36 | Must | A recipient set on the printer status page before v0.71 shall become `mail.admin_to` once, at the first start of the booth with this version, while `mail.admin_to` is empty; the takeover shall be logged. `[derived]` FR-8c.35 (the address an operator set must not be lost by the update) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -685,7 +684,6 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.33 | Switch on, account complete; then switch off · open the printer status page | "Versand über Admin-Konto"; then "Versand über Gast-Konto" | no account named; the wrong one | e2e |
 | NFR-8c.34 | Admin login set, `dev.loglevel` 2 · load `api/settings.php` as a guest; send an alert with B refusing | both `secret`; B's password in no log file | the real login in the page; the password in a log | integration |
 | FR-8c.35 | Admin browser · set "Empfänger der Admin-Mails" to R, save, alert; set "nope", save; clear, save, alert through A | alert to R; "nope" not saved and the setting marked; cleared → alert to A's sender address | mail to another address; invalid address saved | e2e |
-| FR-8c.36 | booth-printd settings with a printer-page recipient R from before v0.71, `mail.admin_to` empty · start the booth; set `mail.admin_to` to S, restart | after the first start `mail.admin_to` = R and the takeover logged; after the restart S stays | R lost; S overwritten by R | unit |
 
 ## 8d. Photo Mail Attachments
 
@@ -1493,7 +1491,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.72
+fsd_version: 0.73
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1756,7 +1754,11 @@ change_history:
       FR-8c.8 recipient amended); Appendix C rows; the rest proposed
   - 2026-12-15 v0.72: FR-8c.8 (amended), FR-8c.22, 8c.23, 8c.28, 8c.29, 8c.31, 8c.32, 8c.35, 8c.36 and the v0.71
       Appendix C rows approved as written [user] 2026-12-15; no requirement left proposed
+  - 2026-12-15 v0.73: FR-8c.36 (takeover of the printer-page recipient) dropped [user] 2026-12-15 (it only
+      matters once; the recipient is entered in the admin panel after the update)
 superseded_requirements:
+  # v0.73
+  - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]
   # v0.71
   - FR-8c.22 v0.55 (recipient entry "Empfänger ändern" on the printer status page) — FR-8c.22 v0.71 (shown only;
       set in the admin panel, FR-8c.35)
