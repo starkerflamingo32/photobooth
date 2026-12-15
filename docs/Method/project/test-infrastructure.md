@@ -24,8 +24,10 @@ The same test stack (one compose file in `testing/`) runs in two places. `[user]
   test plan is updated by hand from the log's `✓`/`✘` lines, naming the run (details in [handover.md](handover.md)).
 - The test stack's admin panel is in English (`ui.language`). Tests check German admin labels in
   `/resources/lang/de.json`, never by looking for them on the page (`expectAdminLabels()`).
-- The full `e2e.yml` run takes ~1.6 h (integration then e2e); its job limit is 120 min. Keep that limit above the run time
-  when adding tests, or the job is cancelled during the e2e part and its results are lost (e2e 49533221282).
+- `e2e.yml` runs three jobs side by side, each with 2 stacks (`--parallel 2`): the integration suite in two Playwright
+  shards (`--shard=1/2`, `2/2`, split by spec file, ~28 serial minutes each) and the e2e suite. Serially, in one job,
+  they took ~63 + 24 min (run 49486510377; e2e 49533221282 was cancelled at 90 min). Keep each job's limit (90 min)
+  well above its run time when adding tests, or the job is cancelled and its results are lost.
 
 ## Test plan
 
@@ -100,10 +102,24 @@ previous one": the booth polls, so the screen may still show an earlier stage.
 
 ```sh
 testing/run.sh test integration            # or e2e, characterisation; extra args go to playwright test
+testing/run.sh test integration --parallel 2   # 2 stacks, one Playwright worker each
 testing/run.sh test e2e -g T-17.1-k        # one test
 BOOTH_REF=49b09a94 testing/run.sh test characterisation   # Photobooth built from another ref
-testing/run.sh up | collect | down
+TEST_PROJECT=booth-mine TEST_PORT_BASE=19080 testing/run.sh test e2e   # next to another run
+testing/run.sh up [--parallel N] | collect | down
 ```
+
+**Parallel stacks.** Tests on one stack share its state (simulated printer, booth-printd, config, mail server), so a
+stack runs one test at a time. `--parallel N` starts N independent stacks — compose projects `booth-test`,
+`booth-test-2` … (`TEST_PROJECT`), each with its own volumes and network, from images built once — and one runner with
+N workers: `playwright.config.ts` points worker k at stack k through its host ports (booth `TEST_PORT_BASE + 10·(k-1)`,
+gallery +1, camera +2, simulator +3, mail server +4; `compose.parallel.yaml` publishes the last two). Playwright hands
+each free worker the next spec file, so a file still runs in order on one stack, and the run gives one report as before.
+Every test carries an annotation `stack` naming its stack; `collect` writes that stack's logs to `test-results/stack-<k>/`
+(stack 1: `stack/`). A spec file that may spread its tests over stacks says so (`test.describe.configure({ mode:
+'parallel' })`, the wording walks); a test must then set up everything it needs itself. On the 8-CPU / 7 GB
+development VM use N = 2: N = 3 was faster (integration 25.5 instead of 31.4 min, serial 59 min) but the VM then
+swapped and five tests with tight real-time limits failed (2026-12-15). `down` removes every stack of the project.
 
 The runner writes the Playwright report, per-role videos, traces and screenshots, and per test the simulator state and CUPS `error_log`, to `test-results/` (artifacts under `artifacts/<suite>/`, so one suite's run keeps the other's; the JSON report as `results.json` and, copied by `run.sh`, `results-<suite>.json`); `collect` adds the stack logs and the booth's `data/` print files. `testing/tools/test_plan.py record test-results/results-<suite>.json <where>` sets `status`/`last_run`; for the unit tier `test_plan.py record-junit <report.xml> <where>` does the same from the JUnit reports CI uploads as `unit-results` (PHPUnit `--log-junit`, `testing/tools/unittest_junit.py` for Python) and fills an empty `file`; `test_plan.py coverage` prints the coverage. The setup's own checks (positive controls of the simulator, browser roles) are `T-17.1-*` and run in every integration and e2e run.
 
@@ -130,13 +146,17 @@ All workflows run in the fork. `[user]`
 
 | Workflow | Trigger | Does | Time |
 |---|---|---|---|
-| `ci.yml` | every push / PR to `booth` | upstream build and checks (cgl, lint, PHPStan, PHPUnit, ESLint), test plan coverage in the run summary, shellcheck of `testing/` scripts | ~3 min |
-| `e2e.yml` | every push to `booth`, by hand | build the virtual stack (above), run integration + e2e suites; upload Playwright report, videos, traces and logs as artifacts; failed tests listed in the run summary | ~15 min (assumed) |
+| `ci.yml` | every push / PR to `booth` except docs-only ones | upstream build and checks (cgl, lint, PHPStan, PHPUnit, ESLint), test plan coverage in the run summary, shellcheck of `testing/` scripts | ~3 min |
+| `e2e.yml` | every push to `booth` except docs-only ones, by hand | three jobs (integration shard 1 and 2, e2e), each building the virtual stack (above; the `cups-base` and Photobooth images through the Actions layer cache) and running its part on 2 stacks; upload Playwright report, videos, traces and logs as artifacts `e2e-evidence-integration-1`, `-integration-2`, `-e2e` (each with its own `results-<suite>.json` for `test_plan.py record`); failed tests listed in the run summary | see below |
 | `upstream-characterisation.yml` | by hand, inputs: refs (default upstream `dev` 49b09a94, `76d76e36^`, and `booth`), grep (optional test-title filter, e.g. `S4`) | run the FSD §17.5 suite against each ref; publish the L-Q answers as the run summary and an artifact | ~17 min for all of S1–S5; artifacts ~315 MB per ref |
 | `upstream-drift.yml` | weekly | merge upstream `dev` into a scratch branch, run `ci.yml` + `e2e.yml`; open an issue if anything breaks | |
 | `package.yml` (existing, adapted) | tag | prebuilt release package so the laptop needs no npm/gulp build | |
 | shellcheck | in photobooth-setup, on push | `native/*.sh` | |
 
+- Docs-only pushes start neither `ci.yml` nor `e2e.yml`: changes only under `docs/` or to `*.md` files, and for
+  `e2e.yml` also `testing/test-plan.yaml`. `docs/Functionality/fsd.md` is not docs-only: PHPUnit (`ScreenTextTest`), the
+  test plan coverage, the wording walks and `print-stack.spec.ts` read it. A push that mixes docs and code runs
+  everything; `workflow_dispatch` always runs.
 - Upstream workflows not needed by the fork (crowdin ×3, `publish_docs.yml`, `build-faq.yml`, `release.yml`, `installer.yaml`) are disabled.
 - photobooth-setup is checked out at the commit in `testing/setup-ref`; bumping that file is how the fork picks up a deployment change.
 - Access to the private photobooth-setup repo: a fine-grained token, read-only on that one repo, stored as the Actions secret `PHOTOBOOTH_SETUP_TOKEN`; `e2e.yml` fails with that message when it is missing. Secrets are not given to pull requests from other forks, so those runs skip `e2e.yml` and run `ci.yml` only. (R13)

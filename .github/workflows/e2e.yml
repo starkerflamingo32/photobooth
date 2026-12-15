@@ -17,9 +17,26 @@ on:
 
 jobs:
   virtual-stack:
+    # Jobs side by side, each on its own runner (4 CPUs) with 2 independent
+    # stacks (run.sh --parallel 2, one Playwright worker per stack). The
+    # integration suite is split in two Playwright shards (by spec file).
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: integration
+            shard: 1/2
+            name: integration-1
+          - suite: integration
+            shard: 2/2
+            name: integration-2
+          - suite: e2e
+            shard: 1/1
+            name: e2e
+    name: ${{ matrix.name }}
     runs-on: ubuntu-latest
-    # Integration ~1.1 h + e2e ~0.5 h since FSD v0.60 (e2e 49533221282 was cancelled at 90 min).
-    timeout-minutes: 120
+    # Serial (one stack, one job) the suites took ~63 + 24 min (run 49486510377).
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
         with:
@@ -43,17 +60,45 @@ jobs:
           token: ${{ secrets.PHOTOBOOTH_SETUP_TOKEN }}
           path: photobooth-setup
           persist-credentials: false
-      - name: Integration suite
+      # The two slow images through the GitHub Actions layer cache: apt and the
+      # npm / composer dependencies come from the cache unless their inputs
+      # changed. A separate builder (use: false), so compose keeps the default
+      # one, which sees the loaded cups-base for the cups image.
+      - uses: docker/setup-buildx-action@v3
+        id: buildx
+        with:
+          use: false
+      - name: Build cups-base (layer cache)
+        uses: docker/build-push-action@v6
+        with:
+          builder: ${{ steps.buildx.outputs.name }}
+          context: photobooth-setup/cups
+          tags: booth-test/cups-base
+          load: true
+          cache-from: type=gha,scope=cups-base
+          cache-to: ${{ matrix.name == 'integration-1' && 'type=gha,scope=cups-base,mode=max' || '' }}
+      - name: Build Photobooth (layer cache)
+        uses: docker/build-push-action@v6
+        with:
+          builder: ${{ steps.buildx.outputs.name }}
+          context: photobooth
+          file: photobooth/testing/stack/photobooth/Dockerfile
+          build-contexts: |
+            setup=photobooth-setup/photobooth
+            setup-native=photobooth-setup/native
+            sim=photobooth/testing/stack/cups-sim
+          tags: booth-test-photobooth
+          load: true
+          cache-from: type=gha,scope=photobooth
+          cache-to: ${{ matrix.name == 'integration-1' && 'type=gha,scope=photobooth,mode=max' || '' }}
+      - name: ${{ matrix.suite }} suite (shard ${{ matrix.shard }})
         working-directory: photobooth
         env:
           SETUP_DIR: ${{ github.workspace }}/photobooth-setup
-        run: testing/run.sh test integration
-      - name: E2E suite
-        if: always()
-        working-directory: photobooth
-        env:
-          SETUP_DIR: ${{ github.workspace }}/photobooth-setup
-        run: testing/run.sh test e2e
+          TEST_PREBUILT: cups-base photobooth
+          SUITE: ${{ matrix.suite }}
+          SHARD: ${{ matrix.shard }}
+        run: testing/run.sh test "$SUITE" --parallel 2 --shard="$SHARD"
       - name: Summary
         if: always()
         working-directory: photobooth
@@ -63,6 +108,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: e2e-evidence
+          name: e2e-evidence-${{ matrix.name }}
           path: photobooth/test-results/
           retention-days: 30

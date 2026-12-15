@@ -51,7 +51,7 @@ jobs:
         working-directory: photobooth
         env:
           SETUP_DIR: ${{ github.workspace }}/photobooth-setup
-        run: testing/run.sh test integration && testing/run.sh test e2e
+        run: testing/run.sh test integration --parallel 2 && testing/run.sh test e2e --parallel 2
       - name: Open an issue
         if: failure()
         env:
