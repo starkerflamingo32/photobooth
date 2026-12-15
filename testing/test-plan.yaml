@@ -3095,12 +3095,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-b
   verifies:
   - FR-8e.2
@@ -3108,12 +3108,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-c
   verifies:
   - FR-8e.2
@@ -3121,12 +3121,12 @@ tests:
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run ci 49426521907
+    evidence: phpunit.xml
 - id: T-8e-d
   verifies:
   - FR-8e.3
@@ -3134,12 +3134,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-e
   verifies:
   - FR-8e.4
@@ -3147,12 +3147,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-f
   verifies:
   - FR-8e.5
@@ -3160,12 +3160,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-g
   verifies:
   - FR-8e.5
@@ -3173,12 +3173,12 @@ tests:
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run ci 49426521907
+    evidence: phpunit.xml
 - id: T-8e-h
   verifies:
   - FR-8e.6
@@ -3186,12 +3186,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-i
   verifies:
   - FR-8e.6
@@ -3199,12 +3199,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-j
   verifies:
   - FR-8e.7
@@ -3212,12 +3212,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-k
   verifies:
   - FR-8e.7
@@ -3225,12 +3225,12 @@ tests:
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run ci 49426521907
+    evidence: phpunit.xml
 - id: T-8e-l
   verifies:
   - FR-8e.8
@@ -3238,12 +3238,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-m
   verifies:
   - FR-8e.8
@@ -3251,12 +3251,12 @@ tests:
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run ci 49426521907
+    evidence: phpunit.xml
 - id: T-8e-n
   verifies:
   - FR-8e.8
@@ -3277,12 +3277,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-p
   verifies:
   - FR-8e.10
@@ -3290,12 +3290,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-q
   verifies:
   - NFR-8e.11
@@ -3303,9 +3303,9 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 4d9dd6da
+    where: GitHub Actions run e2e 49426525261
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
