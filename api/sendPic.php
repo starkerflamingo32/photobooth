@@ -152,8 +152,11 @@ session_write_close();
 foreach ($recipients as $recipient) {
     // Create a new PHPMailer object for each recipient
     $mail = new PHPMailer();
-    // FR-8e.6: each wait for the mail server (connect, each reply) at most T_mail_send (Appendix A)
+    // FR-8e.6: each wait for the mail server (connect, each reply) at most T_mail_send (Appendix A).
+    // Timeout bounds the connect only; a reply is waited for up to SMTP::Timelimit (default 300 s,
+    // found by T-8e-j with a mail server that never answers). PHPMailer doubles it for the end of DATA.
     $mail->Timeout = 20;
+    $mail->getSMTPInstance()->Timelimit = 20;
     $mail->setLanguage($config['ui']['language'], '../vendor/PHPMailer/language/');
     $mail->isSMTP();
     $mail->Host = $config['mail']['host'];

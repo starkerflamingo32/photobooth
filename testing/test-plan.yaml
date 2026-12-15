@@ -3368,12 +3368,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-ah
   verifies:
   - FR-7.30
@@ -3381,12 +3381,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-ai
   verifies:
   - FR-7.30
@@ -3394,12 +3394,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: written
+  status: failing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    evidence: 'Test bug: the test stack''s admin panel is English, the test looked for the German label. Fixed after this run (label of either language shown, German label checked in resources/lang/de.json); not run again yet.'
 - id: T-7-aj
   verifies:
   - FR-7.31
@@ -3449,8 +3449,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: af61a789
-    where: GitHub Actions run e2e 49516454603
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-b
   verifies:
@@ -3462,8 +3462,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: af61a789
-    where: GitHub Actions run e2e 49516454603
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-c
   verifies:
@@ -3475,8 +3475,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: af61a789
-    where: GitHub Actions run e2e 49516454603
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-d
   verifies:
@@ -3488,8 +3488,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: af61a789
-    where: GitHub Actions run e2e 49516454603
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-e
   verifies:
@@ -3498,12 +3498,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-f
   verifies:
   - FR-8e.3
@@ -3514,8 +3514,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: af61a789
-    where: GitHub Actions run e2e 49516454603
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-g
   verifies:
@@ -3524,12 +3524,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-h
   verifies:
   - FR-8e.4
@@ -3537,12 +3537,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-i
   verifies:
   - FR-8e.5
@@ -3553,8 +3553,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: af61a789
-    where: GitHub Actions run e2e 49516454603
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-j
   verifies:
@@ -3563,12 +3563,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: failing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    evidence: 'Layer still shown ~29 s after the send: PHPMailer waits for a reply up to SMTP::Timelimit (300 s), Timeout bounds only the connect. Fixed after this run (Timelimit = 20 in api/sendPic.php); not run again yet.'
 - id: T-8e-k
   verifies:
   - FR-8e.7
@@ -3644,6 +3644,6 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: af61a789
-    where: GitHub Actions run e2e 49516454603
+    commit: 22411985
+    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
     evidence: test-results/ (Playwright report, videos, traces, stack logs)

@@ -5,7 +5,7 @@ import { test, expect } from '../../lib/fixtures';
 import { adminSet, stage } from '../../lib/booth';
 import { mailReady, mailSink } from '../../lib/mail';
 import {
-    GUEST, MAIL_TEXT, T_MAIL_DONE, T_MAIL_SEND, T_MAIL_WAIT, VIEW_DEFAULTS, countRequests, holdSendPic, mailDialog,
+    GUEST, MAIL_TEXT, T_MAIL_DONE, T_MAIL_SEND, expectAdminLabels, T_MAIL_WAIT, VIEW_DEFAULTS, countRequests, holdSendPic, mailDialog,
     mailLayer, mailMessage, mailTimes, openGalleryViewer, openMailDialog, photoView, recipient, resultButton, sendButton,
     watchMailDialog, withAdmin,
 } from '../../lib/photo-mail';
@@ -185,9 +185,10 @@ test('T-8e-n fresh config · admin mail section: "Nach dem Senden auf der Fotoan
     await expect(hide).toBeAttached();
     expect(await back.isChecked()).toBe(true);
     expect(await hide.isChecked()).toBe(false);
-    const page = await admin.content();
-    expect(page).toContain('Nach dem Senden auf der Fotoansicht bleiben');
-    expect(page).toContain('Drucken-Knopf nach dem Senden ausblenden');
+    await expectAdminLabels(admin, {
+        'mail:mail_back_to_photo': 'Nach dem Senden auf der Fotoansicht bleiben',
+        'mail:mail_hide_print_button': 'Drucken-Knopf nach dem Senden ausblenden',
+    });
 });
 
 test('T-8e-o mail.hide_print_button on · send; print key; a new photo → no print button, no print; the new photo has it (FR-8e.8)', async ({ booth, admin }) => {

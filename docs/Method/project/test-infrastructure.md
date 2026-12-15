@@ -22,6 +22,10 @@ The same test stack (one compose file in `testing/`) runs in two places. `[user]
 - From a Claude cloud session (no Docker, PHP 8.3): only phpunit runs locally; the suites run in GitHub Actions.
   The workflow artifacts cannot be downloaded there, and a job's log is readable only after the job ended, so the
   test plan is updated by hand from the log's `✓`/`✘` lines, naming the run (details in [handover.md](handover.md)).
+- The test stack's admin panel is in English (`ui.language`). Tests check German admin labels in
+  `/resources/lang/de.json`, never by looking for them on the page (`expectAdminLabels()`).
+- The full `e2e.yml` run takes ~1.6 h (integration then e2e); its job limit is 120 min. Keep that limit above the run time
+  when adding tests, or the job is cancelled during the e2e part and its results are lost (e2e 49533221282).
 
 ## Test plan
 

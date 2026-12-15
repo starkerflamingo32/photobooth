@@ -5,7 +5,9 @@ import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint, type BoothState } from '../../lib/booth-print';
 import { printFromResult, printScreen, stage } from '../../lib/booth';
-import { VIEW_DEFAULTS, countRequests, openGalleryViewer, photoView, resultButton, withAdmin } from '../../lib/photo-mail';
+import {
+    VIEW_DEFAULTS, countRequests, expectAdminLabels, openGalleryViewer, photoView, resultButton, withAdmin,
+} from '../../lib/photo-mail';
 
 const T_UI = 2_000;
 const SLACK = 300;
@@ -91,9 +93,10 @@ test('T-7-ai fresh config · admin print section: "Nach dem Druck zur Fotoansich
     await expect(hide).toBeAttached();
     expect(await back.isChecked()).toBe(false);
     expect(await hide.isChecked()).toBe(true);
-    const page = await admin.content();
-    expect(page).toContain('Nach dem Druck zur Fotoansicht zurückkehren');
-    expect(page).toContain('Drucken-Knopf nach dem Druck ausblenden');
+    await expectAdminLabels(admin, {
+        'print:print_back_to_photo': 'Nach dem Druck zur Fotoansicht zurückkehren',
+        'print:print_hide_button_after': 'Drucken-Knopf nach dem Druck ausblenden',
+    });
 });
 
 test('T-7-aj back on, hide default · back on the photo view: no print button, the print key prints nothing; a new photo has its print button (FR-7.31)', async ({ booth, admin }) => {

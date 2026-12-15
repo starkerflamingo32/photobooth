@@ -45,6 +45,22 @@ export async function withAdmin<T>(
     }
 }
 
+/**
+ * The admin panel shows each switch with its label in the panel's language (`ui.language`; English in the
+ * test stack). Checks that the German label (FSD Appendix C) is the German translation of the setting and
+ * that the panel shows the label of one of the two languages.
+ */
+export async function expectAdminLabels(admin: Page, labels: Record<string, string>) {
+    const de = await (await admin.request.get('/resources/lang/de.json')).json();
+    const en = await (await admin.request.get('/resources/lang/en.json')).json();
+    const html = await admin.content();
+    for (const [key, german] of Object.entries(labels)) {
+        expect(de[key], `German label of ${key}`).toBe(german);
+        expect(en[key], `English label of ${key}`).toBeTruthy();
+        expect(html.includes(de[key]) || html.includes(en[key]), `label of ${key} shown in the panel`).toBe(true);
+    }
+}
+
 export const mailDialog = (page: Page) => page.locator('.modal[data-type="mail"]');
 export const mailLayer = (page: Page) => page.locator('#booth-mail-layer');
 export const mailMessage = (page: Page) => page.locator('#send-mail-message');

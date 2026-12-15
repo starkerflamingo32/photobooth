@@ -20,6 +20,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 | a04885b | FSD v0.60 (proposed): guest mail dialog (§8e), photo view after a mail or a print (FR-7.30, 7.31) |
 | af61a78 | v0.60 code and tests |
 | 2241198 | fixes from e2e 49516454603 (print screen `[hidden]`, T-8e-e timing) |
+| (next commit) | fixes from e2e 49533221282 (mail server reply limit, admin label tests, e2e job 120 min); **not run yet** |
 
 ## What was built
 
@@ -70,6 +71,16 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
   upstream's `sendPic.php` kept it during SMTP; a silent mail server would block the page's state poll, print
   requests and a second tab of the same browser for up to PHPMailer's default 300 s. Now released before SMTP
   (FR-8e.6, T-8e-j).
+- **PHPMailer's `Timeout` does not limit waiting for a reply.** It covers the connect (and `stream_set_timeout`),
+  but each reply is read in `SMTP::get_lines` with `stream_select` bounded by `SMTP::Timelimit` (default 300 s,
+  doubled for the end of DATA). With a mail server that accepts the connection and then never answers, the guest
+  waited the whole T_mail_wait (30 s) and the PHP request ran on for minutes (found by T-8e-j). `sendPic.php` now
+  sets both: `$mail->Timeout = 20` and `$mail->getSMTPInstance()->Timelimit = 20` (T_mail_send).
+- **The test stack's admin panel is English** (`ui.language`), so tests must not look for German labels on the
+  page. `expectAdminLabels()` (`testing/e2e/lib/photo-mail.ts`) checks the German label in
+  `/resources/lang/de.json` and that the panel shows the label of either language (T-7-ai, T-8e-n).
+- **The full e2e workflow no longer fits in 90 min** (integration ~1.1 h + e2e ~0.5 h since v0.60): run
+  49533221282 was cancelled at the job's `timeout-minutes: 90` during the e2e part. Raised to 120.
 - **Upstream's mail limit** (`sendPic.php`): 10 per PHP session in a fixed 60 s window (reset by the first request
   more than 60 s after the window started), checked before the address. On the kiosk every guest shares one
   browser session, so it is **10 mails a minute for the whole booth**. Since v0.60 it counts each send that
@@ -106,7 +117,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
   pass/fail per test is in its `✓`/`✘` lines. The test plan is then updated by hand from that log, naming the run.
 - `ci.yml` and `e2e.yml` run on push to `booth` only; on other branches they are started with
   `workflow_dispatch` (`gh api -X POST …/actions/workflows/e2e.yml/dispatches -f ref=<branch>`), when allowed.
-- `e2e.yml` has no inputs: always the full run, ~1 h integration + ~25 min e2e. The new spec files run in serial
+- `e2e.yml` has no inputs: always the full run, ~1.1 h integration + ~25–30 min e2e (job limit 120 min). The new spec files run in serial
   mode, so after one failure the rest of that file is reported "did not run".
 
 ## Test results of this branch
@@ -117,10 +128,15 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 | e2e 49486510377 | 94c3aeb | green, 163 tests (v0.59 tests passing) |
 | ci 49516448151 | af61a78 | green |
 | e2e 49516454603 | af61a78 | 2 failed: T-8e-e (test measured 2.9 s through its polling; now timed in the page), T-7-ag (print screen stayed on the photo view: `[hidden]` bug above). 14 did not run (rest of `integration/mail-dialog.spec.ts` and `print-return.spec.ts`). All 7 e2e-tier mail dialog tests and every older test passed. |
-| ci 49533224697, e2e 49533221282 | 2241198 | running at the time of writing; results below |
+| ci 49533224697 | 2241198 | green |
+| e2e 49533221282 | 2241198 | **cancelled** at the job's 90 min limit (11:50–13:25 UTC), during the e2e part. Integration: 127 passed, 2 failed, 9 did not run. Passed: T-8e-e, T-8e-g, T-8e-h, T-7-ag, T-7-ah and every older integration test; the 7 e2e-tier mail dialog tests passed again before the cut. Failed: **T-8e-j** (layer still shown ~29 s after the send: `SMTP::Timelimit`, above), **T-7-ai** (test looked for the German label on the English admin page). Did not run (serial files): T-8e-k, T-8e-l, T-8e-m, T-8e-n, T-8e-o, T-7-af, T-7-aj, T-7-ak, T-7-al. |
+| — | next commit | fixes for T-8e-j and T-7-ai (also T-8e-n, same label check), e2e job limit 120 min. **Not run**: the owner tests locally first. |
 
 ## Next steps
 
-1. Read the result of e2e 49533221282 and ci 49533224697; fix what fails; push to this branch **without**
-   dispatching a run (owner tests locally); record results and fixes here and in `testing/test-plan.yaml`.
+1. The owner runs the integration and e2e suites locally. Record the result in `testing/test-plan.yaml` (by
+   hand, naming the run) and here. Still to see pass for the first time: T-8e-j, T-8e-k, T-8e-l, T-8e-m, T-8e-n,
+   T-8e-o, T-7-af, T-7-ai, T-7-aj, T-7-ak, T-7-al. Quick run of only the new files:
+   `npx playwright test tests/integration/mail-dialog.spec.ts tests/integration/print-return.spec.ts
+   tests/e2e/mail-dialog.spec.ts` (in `testing/e2e`, against the test stack).
 2. After the owner's local test and approval: FSD statuses to `approved` (owner), merge to `booth`, setup bump.

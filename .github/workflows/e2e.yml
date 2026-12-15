@@ -9,7 +9,8 @@ on:
 jobs:
   virtual-stack:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    # Integration ~1.1 h + e2e ~0.5 h since FSD v0.60 (e2e 49533221282 was cancelled at 90 min).
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v7
         with:

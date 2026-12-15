@@ -235,5 +235,8 @@ they led to are named.
   (upstream's `sendPic.php` on SMTP) blocks every other request of that browser until it ends or calls
   `session_write_close()` (FR-8e.6). Upstream's mail limit lives in that session: 10 sends per fixed 60 s window,
   and the kiosk is one browser, so it is a limit for the whole booth.
+- PHPMailer's `Timeout` limits only the connect; each SMTP reply is waited for up to `SMTP::Timelimit` (default
+  300 s, doubled for the end of DATA). A bound on the mail server's waits needs both
+  (`$mail->getSMTPInstance()->Timelimit`, `sendPic.php`, FR-8e.6).
 - The staff label "Für das Personal:" is CSS generated content (`.bp-hint::before`, `.bp-notice::before`), not
   element text: text walks (T-7-q) check it in the page's style rules.
