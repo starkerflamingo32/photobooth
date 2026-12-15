@@ -1356,7 +1356,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Low threshold (FR-8.18, FR-8.19) v0.59, approved 2026-12-15 | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 60) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 60 eingeben |
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, approved 2026-12-15 | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
-| Mail button switch (FR-8e.8) v0.63, proposed | E-Mail-Knopf nach dem Senden ausblenden |
+| Mail button switch (FR-8e.8) v0.63, approved v0.64 | E-Mail-Knopf nach dem Senden ausblenden |
 
 **Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
@@ -1374,7 +1374,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.63
+fsd_version: 0.64
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1600,6 +1600,8 @@ change_history:
   - 2026-12-15 v0.63: FR-8e.8 [user] 2026-12-15: after a sent mail the switch hides the photo view's mail button
       (`mail.hide_mail_button`, on by default; the owner's choice), not its print button; FR-8e.7 and FR-8e.8
       contract rows follow; Appendix C label "E-Mail-Knopf nach dem Senden ausblenden" proposed
+  - 2026-12-15 v0.64: Appendix C label "E-Mail-Knopf nach dem Senden ausblenden" approved [user] 2026-12-15;
+      nothing proposed left
 superseded_requirements:
   # v0.63
   - FR-8e.8 v0.60 (`mail.hide_print_button`, off: no print button after a mail) — FR-8e.8 v0.63

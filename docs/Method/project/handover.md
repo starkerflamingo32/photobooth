@@ -140,5 +140,5 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
    tests/e2e/mail-dialog.spec.ts` (in `testing/e2e`, against the test stack).
    Also run again (their texts changed in v0.61): T-8-y, T-12b-az, T-8e-h; and T-8e-k, T-8e-n, T-8e-o, T-8e-p (changed
    for FR-8e.8 v0.63).
-   Open: the owner confirms the label "E-Mail-Knopf nach dem Senden ausblenden" (Appendix C, v0.63, proposed).
+   The label "E-Mail-Knopf nach dem Senden ausblenden" was approved by the owner 2026-12-15 (FSD v0.64).
 2. After the owner's local test: merge to `booth`, setup bump.
