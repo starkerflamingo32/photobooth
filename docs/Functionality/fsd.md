@@ -675,22 +675,29 @@ A guest who asks for the photo by e-mail (upstream's mail dialog; upstream sends
 
 Storing addresses for later (`mail.send_all_later`) is unchanged: it sends no mail at once. The SMTP settings, subject and text are upstream's. `[user]` 2026-12-14
 
+Since v0.65 the mail carries smaller **mail copies** of both pictures, not the stored files: on the event laptop the second attachment made a send about three times as long (laptop upload ~350 KB/s, a test mail ~5.3 MB with both files as stored, framed 4650×3149). The stored photos, prints, gallery and QR downloads are not changed. `[user]` 2026-12-15
+
 ### 8d.2 Requirements
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
-| FR-8d.1 | Must | While `mail.attach_original` is on and the original `data/tmp/<f>` can be read, a photo mail for photo `<f>` shall carry two attachments: first the framed photo `data/images/<f>` named `<f>`, then the original named `<name>-original.<ext>` (`<f>` = `<name>.<ext>`, e.g. `20260101_120000-original.jpg`); both byte-identical to the stored files. `[user]` 2026-12-14 | approved |
+| FR-8d.1 | Must | While `mail.attach_original` is on and the original `data/tmp/<f>` can be read, a photo mail for photo `<f>` shall carry two attachments: first the framed photo `data/images/<f>` named `<f>`, then the original named `<name>-original.<ext>` (`<f>` = `<name>.<ext>`, e.g. `20260101_120000-original.jpg`); each as the mail copy of FR-8d.5 of the stored file. `[user]` 2026-12-14; mail copies `[user]` 2026-12-15 (v0.65; was: byte-identical to the stored files) | proposed |
 | FR-8d.2 | Must | While the original cannot be read (missing, e.g. `picture.keep_original` was off or the file was deleted), the photo mail shall be sent with the framed photo only, the guest shall get the same success answer as with both, and a warning naming the photo shall be written to upstream's main log (shown from `dev.loglevel` 1). `[user]` 2026-12-14 | approved |
 | FR-8d.3 | Must | The admin panel's mail section shall have a switch `mail.attach_original`, labelled "Original-Foto zusätzlich anhängen" (German UI), on by default; while it is off, the photo mail carries the framed photo only, as upstream, and logs no warning. `[user]` 2026-12-14 | approved |
 | FR-8d.4 | Must | A photo mail to several recipients (comma-separated, upstream sends one mail each) shall carry the attachments of FR-8d.1 / FR-8d.2 in every mail. `[derived]` FR-8d.1 | approved |
+| FR-8d.5 | Must | Each attachment of a photo mail (framed photo and original; from the photo view and from the gallery) shall be a **mail copy** made from the stored file when the mail is sent: a JPEG at quality MAIL_JPEG_QUALITY = **85**; while the picture's long side is more than MAIL_MAX_SIDE = **3000 px**, scaled down so that its long side is 3000 px, aspect ratio kept; a picture whose long side is 3000 px or less keeps its size (never enlarged) and is only saved at quality 85 (the camera's original at the default camera settings, 2976×1984). The stored files in `data/images/` and `data/tmp/` stay byte-identical, and no mail copy is left on disk after the send. `[user]` 2026-12-15 | proposed |
+| FR-8d.6 | Must | While a mail copy cannot be made (the picture cannot be read or decoded, not enough memory), that attachment shall be the stored file as it is, the mail is sent and the guest gets the same answer, and a warning naming the photo shall be written to upstream's main log (shown from `dev.loglevel` 1). `[derived]` FR-8d.2 (the guest still gets the photo) | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
-| FR-8d.1 | Mail set up with the test mail server, `mail.attach_original` default, photo `<f>` taken · send it to one guest address through `api/sendPic.php` | answer `success: true`; one mail with two attachments in this order: `<f>` with the SHA-256 of `data/images/<f>`, `<name>-original.jpg` with the SHA-256 of `data/tmp/<f>` | one attachment; both named alike; the original first; changed bytes | integration |
+| FR-8d.1 | Mail set up with the test mail server, `mail.attach_original` default, photo `<f>` taken · send it to one guest address through `api/sendPic.php` | answer `success: true`; one mail with two attachments in this order: `<f>` with the picture size of `data/images/<f>` after FR-8d.5, `<name>-original.jpg` with the picture size of `data/tmp/<f>` after FR-8d.5 | one attachment; both named alike; the original first | integration |
 | FR-8d.1 | Unit: image names `20260101_120000.jpg`, `a.b.jpeg`, `noext` | original names `20260101_120000-original.jpg`, `a.b-original.jpeg`, `noext-original` | a path in the name; the extension lost | unit |
 | FR-8d.2 | As FR-8d.1, `data/tmp/<f>` removed, `dev.loglevel` 1 · send | `success: true`; one mail with `<f>` only; a WARNING in `var/log/main.log` naming `<f>` | error to the guest; no mail; an empty second attachment | integration |
 | FR-8d.3 | Fresh config · open the admin panel's mail section; set the switch off, save · send | switch shown and on; with it off one mail with `<f>` only and no warning; on again → two attachments | switch missing or off by default; the original attached while off | integration |
 | FR-8d.4 | As FR-8d.1 · send to two addresses in one entry | two mails, each with both attachments in order | a mail without the original; one mail to both | integration |
+| FR-8d.5 | As FR-8d.1, the stored framed photo's long side over 3000 px (e.g. 4650×3149) and the original's under 3000 px (e.g. 2976×1984) · send | framed attachment 3000 px on its long side, aspect ratio within 1 px of the stored file's; original attachment the same size as `data/tmp/<f>`; both JPEG with quality 85 (estimated from the quantisation tables, ± 2); SHA-256 of `data/images/<f>` and `data/tmp/<f>` unchanged; no new file in `data/` after the send | an attachment larger than 3000 px; the original enlarged; a stored file changed; a mail copy left on disk | integration |
+| FR-8d.5 | Unit: sizes 4650×3149, 3149×4650, 3000×2000, 2976×1984, 3001×1 | 3000×2032, 2032×3000, 3000×2000, 2976×1984, 3000×1 | a long side over 3000 px; a picture enlarged; a side of 0 | unit |
+| FR-8d.6 | As FR-8d.1, `data/tmp/<f>` replaced by a file that is not a picture, `dev.loglevel` 1 · send | `success: true`; second attachment byte-identical to `data/tmp/<f>`; a WARNING in `var/log/main.log` naming `<f>` | error to the guest; no mail; the attachment left out | integration |
 
 
 ## 8e. Photo Mail Dialog
@@ -1374,7 +1381,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.64
+fsd_version: 0.65
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1602,7 +1609,12 @@ change_history:
       contract rows follow; Appendix C label "E-Mail-Knopf nach dem Senden ausblenden" proposed
   - 2026-12-15 v0.64: Appendix C label "E-Mail-Knopf nach dem Senden ausblenden" approved [user] 2026-12-15;
       nothing proposed left
+  - 2026-12-15 v0.65: photo mail sends mail copies (laptop test of v0.58: a send took about three times as long):
+      FR-8d.5 [user] 2026-12-15 (long side at most 3000 px, never enlarged, JPEG quality 85), FR-8d.6 fallback to
+      the stored file; FR-8d.1 amended (no longer byte-identical); §8d.1 purpose; all proposed
 superseded_requirements:
+  # v0.65
+  - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
   # v0.63
   - FR-8e.8 v0.60 (`mail.hide_print_button`, off: no print button after a mail) — FR-8e.8 v0.63
       (`mail.hide_mail_button`, on: no mail button after a mail)
