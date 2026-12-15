@@ -1241,7 +1241,7 @@ later, non-blocking `[user]` v0.48. T-6-j (bench) is accepted as covered by the 
 | S4 | `print.auto` on, `auto_delay` 2 s · take a photo, reload the result page during and after the delay; repeat with the queue stopped and with a print running | L-Q3 |
 | S5 | Limit 0 · 10 gallery reprints in quick succession; one request with 3 copies | L-Q4 |
 
-**Evidence per scenario:** browser videos and traces, the simulated SELPHY job log (jobs received, duplicates), CUPS `error_log`, and `printed.csv` / `print.count` / `print.lock` before and after each step.
+**Evidence per scenario:** browser traces and screenshots (browser video only on request, `BOOTH_VIDEO=on`; off by default since v0.67), the simulated SELPHY job log (jobs received, duplicates), CUPS `error_log`, and `printed.csv` / `print.count` / `print.lock` before and after each step.
 
 **Exit:** L-Q1…L-Q4 answered; results recorded in Appendix D (`related_test_baseline`). If L-Q1 shows the failure still on 49b09a94, the owner decides whether to report it upstream. L-Q2 must confirm the limit is inert before the next event (else FR-8.8 needs more than `print.limit` = 0). L-Q3 is input for whether auto-print is ever used.
 
@@ -1424,7 +1424,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.66
+fsd_version: 0.67
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1665,6 +1665,9 @@ change_history:
       FR-16b.1–16b.15, all proposed; approved the same day [user] with changes: FR-16b.7 (go2rtc only on
       the loopback address) dropped; FR-16b.13 the alert switch defaults to off in dev mode, switchable by hand;
       FR-16b.15 also copies the stored address list
+  - 2026-12-15 v0.67: §17 evidence per scenario: browser traces and screenshots; browser video off by default, also
+      in CI [user] 2026-12-15 (never used; recording starves the booth's timers on small machines). Wording only;
+      the run records of §17 (artifacts with videos) stay as they were
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
