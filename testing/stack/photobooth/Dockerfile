@@ -65,11 +65,29 @@ RUN chmod 755 /usr/local/bin/gphoto2 /opt/docker/provision/entrypoint.d/50-photo
     && echo 'SIM_QUERY_URL=http://cups:8631' >> /etc/environment
 
 WORKDIR /app
-COPY --chown=application:application . .
+# Dependencies first, from the manifests only: a source change then rebuilds
+# from `COPY . .` on with node_modules and vendor/ already in place (npm install
+# and composer install below find nothing to fetch). The caches live in BuildKit
+# cache mounts, not in the image.
+COPY --chown=application:application package.json package-lock.json composer.json composer.lock ./
+COPY --chown=application:application bin/composer bin/composer
+COPY --chown=application:application tools/php-cs-fixer/composer.json tools/php-cs-fixer/composer.lock tools/php-cs-fixer/
+COPY --chown=application:application tools/phplint/composer.json tools/phplint/composer.lock tools/phplint/
+COPY --chown=application:application tools/phpstan/composer.json tools/phpstan/composer.lock tools/phpstan/
+COPY --chown=application:application tools/phpunit/composer.json tools/phpunit/composer.lock tools/phpunit/
 USER application
+ENV COMPOSER_CACHE_DIR=/home/application/.cache/composer
+RUN --mount=type=cache,target=/home/application/.npm,uid=1000,gid=1000 \
+    --mount=type=cache,target=/home/application/.cache/composer,uid=1000,gid=1000 \
+    npm install \
+    && php bin/composer install --no-interaction --no-progress --no-autoloader
+
+COPY --chown=application:application . .
 # Same patch as photobooth-setup/photobooth/Dockerfile: RemoteStorageService
 # reads the removed colors.button_font key and the PHP warning corrupts JSON.
-RUN git config --global --add safe.directory /app \
+RUN --mount=type=cache,target=/home/application/.npm,uid=1000,gid=1000 \
+    --mount=type=cache,target=/home/application/.cache/composer,uid=1000,gid=1000 \
+    git config --global --add safe.directory /app \
     && sed -i "s/\$config\['colors'\]\['button_font'\]/\$config['fonts']['button_font_color'] ?? '#ffffff'/" src/Service/RemoteStorageService.php \
     && git submodule update --init --depth 1 \
     && npm install \
