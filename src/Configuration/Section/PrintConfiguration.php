@@ -15,6 +15,9 @@ final class PrintConfiguration
                 ->booleanNode('from_result')->defaultValue(false)->end()
                 ->booleanNode('from_gallery')->defaultValue(false)->end()
                 ->booleanNode('from_chromakeying')->defaultValue(false)->end()
+                // Booth (FSD §7, FR-7.30, FR-7.31): the photo view after a finished print
+                ->booleanNode('back_to_photo')->defaultValue(false)->end()
+                ->booleanNode('hide_button_after')->defaultValue(true)->end()
                 ->booleanNode('auto')->defaultValue(false)->end()
                 ->integerNode('auto_delay')
                     ->min(250)

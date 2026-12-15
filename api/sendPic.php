@@ -33,17 +33,7 @@ if (($_SESSION['sendpic']['count'] ?? 0) >= $maxPerWindow) {
     $data = [
         'success' => false,
         'error'   => 'Rate limit exceeded. Please wait a few minutes and try again.',
-    ];
-    $logger->info('message', $data);
-    echo json_encode($data);
-    exit();
-}
-
-// Validate email addresses (comma-separated)
-if (empty($_POST['recipient'])) {
-    $data = [
-        'success' => false,
-        'error' => 'E-Mail address is required',
+        'code'    => 'rate',
     ];
     $logger->info('message', $data);
     echo json_encode($data);
@@ -51,7 +41,20 @@ if (empty($_POST['recipient'])) {
 }
 
 // Split the comma-separated email addresses
-$recipients = array_filter(array_map('trim', explode(',', $_POST['recipient'])));
+$recipients = array_filter(array_map('trim', explode(',', (string) ($_POST['recipient'] ?? ''))));
+
+// Validate email addresses (comma-separated); only commas or blanks count as no address (FSD §8e, FR-8e.4)
+if (empty($recipients)) {
+    $data = [
+        'success' => false,
+        'error' => 'E-Mail address is required',
+        'code' => 'empty',
+    ];
+    $logger->info('message', $data);
+    echo json_encode($data);
+    exit();
+}
+
 // enforce reasonable recipient cap
 $recipients = array_slice($recipients, 0, 10);
 $invalidEmails = [];
@@ -67,6 +70,7 @@ if (!empty($invalidEmails)) {
     $data = [
         'success' => false,
         'error' => 'Invalid email addresses: ' . implode(', ', $invalidEmails),
+        'code' => 'invalid',
     ];
     $logger->info('message', $data);
     echo json_encode($data);
@@ -87,6 +91,7 @@ if (empty($_POST['image'])) {
     $data = [
         'success' => false,
         'error' => 'Image not defined',
+        'code' => 'image',
     ];
     $logger->debug('message', $data);
     echo json_encode($data);
@@ -98,6 +103,7 @@ if ($postImage === '' || !preg_match('/^[A-Za-z0-9._-]+$/', $postImage)) {
     $data = [
         'success' => false,
         'error'   => 'Invalid image name',
+        'code' => 'image',
     ];
     $logger->debug('message', $data);
     echo json_encode($data);
@@ -108,6 +114,7 @@ if (!$database->isInDB($postImage)) {
     $data = [
         'success' => false,
         'error' => 'Image not found in database',
+        'code' => 'image',
     ];
     $logger->info('message', $data);
     echo json_encode($data);
@@ -136,9 +143,17 @@ if ($attachments->originalMissing()) {
     $logger->warning('photo mail: original not readable, framed photo only', ['image' => $postImage]);
 }
 
+// Booth (FSD §8e, FR-8e.6): the send counts against the limit once it goes to the mail server,
+// refused or not, and the session is released first, so a slow or silent mail server does not
+// hold up the page's other requests (print state, print, a second page of this browser).
+$_SESSION['sendpic']['count'] = ($_SESSION['sendpic']['count'] ?? 0) + 1;
+session_write_close();
+
 foreach ($recipients as $recipient) {
     // Create a new PHPMailer object for each recipient
     $mail = new PHPMailer();
+    // FR-8e.6: each wait for the mail server (connect, each reply) at most T_mail_send (Appendix A)
+    $mail->Timeout = 20;
     $mail->setLanguage($config['ui']['language'], '../vendor/PHPMailer/language/');
     $mail->isSMTP();
     $mail->Host = $config['mail']['host'];
@@ -182,6 +197,7 @@ foreach ($recipients as $recipient) {
         $data = [
             'success' => false,
             'error' => 'File error: ' . $path . $postImage,
+            'code' => 'image',
         ];
         $logger->debug('message', $data);
         echo json_encode($data);
@@ -193,6 +209,7 @@ foreach ($recipients as $recipient) {
         $data = [
             'success' => false,
             'error' => 'Failed to send email to ' . $recipient . '. Error: ' . $mail->ErrorInfo,
+            'code' => 'send',
         ];
         $logger->debug('message', $data);
         echo json_encode($data);
@@ -200,7 +217,6 @@ foreach ($recipients as $recipient) {
     }
 }
 
-// If all emails are sent successfully
-$_SESSION['sendpic']['count']++;
+// If all emails are sent successfully (counted before sending, FR-8e.6)
 echo json_encode(['success' => true]);
 exit();

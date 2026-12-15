@@ -144,6 +144,29 @@ original images in tmp folder** on. Switch: admin panel → **E-Mail** → **Ori
 default); off sends the framed photo only, as before. Without an original (deleted, or kept-originals was off) only
 the framed photo goes out; the guest sees no error. At JPEG quality 85 a mail with both is about 3–4 MB.
 
+**Photo mail dialog** (FSD §8e, v0.60, proposed): after **Senden** a dark layer with a turning circle and
+**E-Mail wird gesendet …** covers the dialog; until the answer nothing in the dialog reacts (no second send, no
+close). A sent mail shows a check mark and **E-Mail gesendet** for 2 s, then the dialog closes by itself. A refused
+send keeps the address in the field and says why, in German: **Bitte E-Mail-Adresse eingeben**, **Ungültige
+E-Mail-Adresse – bitte prüfen**, **Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen** (upstream
+allows 10 sends per minute per browser) or **E-Mail konnte nicht gesendet werden – bitte später noch einmal
+versuchen** (the mail server refused, e.g. the provider's send limit, or did not answer within 30 s). The real
+reason is in upstream's main log.
+
+**After a mail or a print** (admin panel, v0.60, proposed):
+
+| Switch | Section | Default | On | Off |
+|---|---|---|---|---|
+| Nach dem Senden auf der Fotoansicht bleiben | E-Mail | on | the guest stays on the photo view | the booth goes to the start screen |
+| Drucken-Knopf nach dem Senden ausblenden | E-Mail | off | that photo view has no print button any more | the print button stays |
+| Nach dem Druck zur Fotoansicht zurückkehren | Drucken | off | after **Fertig** the booth shows the photo again | the start screen, as before |
+| Drucken-Knopf nach dem Druck ausblenden | Drucken | on | the photo view shown again has no print button (no double print by mistake) | the guest can print the photo again |
+
+The hidden print button comes back with the next photo; the print key does not print while it is hidden, and
+staff can still print from the gallery. A mail sent from the gallery leaves the gallery open, and a print from the
+gallery (or a print whose page was reloaded) still ends on the start screen. Upstream's return to the start screen
+(**Pictures → time to live**) counts again from the moment the photo view comes back.
+
 **Recipient**: printer page → **Empfänger ändern**, enter the address, **Speichern**. An empty field means the
 sender address again. A mistyped address is refused with **Ungültige E-Mail-Adresse**. The new recipient also gets
 the alerts still waiting to be sent. Guests never see this address: it is only on the printer page, behind the admin

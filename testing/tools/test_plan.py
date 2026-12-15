@@ -216,7 +216,7 @@ def fsd_requirements():
     """Must/Should requirement IDs from the FSD requirement tables."""
     reqs = {}
     for line in FSD.read_text(encoding="utf-8").splitlines():
-        m = re.match(r"^\| (N?FR-\d+[bc]?\.\d+) \| (Must|Should|May) \|", line)
+        m = re.match(r"^\| (N?FR-\d+[a-z]?\.\d+) \| (Must|Should|May) \|", line)
         if m:
             reqs[m.group(1)] = m.group(2)
     return reqs

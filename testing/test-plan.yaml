@@ -3353,9 +3353,9 @@ tests:
   - FR-7.24
   contract: Booth on the start screen, gallery open, the mail dialog open on a photo · save a setting in the admin panel → no reload while the gallery or the dialog is open; reload within T_ui + one poll after both closed on the start screen
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3366,9 +3366,9 @@ tests:
   - FR-7.30
   contract: '`print.back_to_photo` on · photo, Drucken from the photo view, the print ends `DONE`, "Fertig" closes; `picture.time_to_live` 12 s → the photo view of that photo within T_ui of the close; the start screen 12 s (± 2 s) after the return'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3379,9 +3379,9 @@ tests:
   - FR-7.30
   contract: '`print.back_to_photo` on · print the photo from the gallery; separately, reload the page during the print → start screen within T_ui of the close, both times'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3392,9 +3392,9 @@ tests:
   - FR-7.30
   contract: Fresh config · open the admin panel's print section → switch "Nach dem Druck zur Fotoansicht zurückkehren" shown and off; with it off a finished print goes to the start screen (FR-7.15)
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3405,9 +3405,9 @@ tests:
   - FR-7.31
   contract: '`print.back_to_photo` on, `print.hide_button_after` default · print, back on the photo view · press the print key (`print.key`); then take a new photo → no print button on the photo view and no print request from the key; the new photo''s view has its print button'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3418,9 +3418,9 @@ tests:
   - FR-7.31
   contract: '`print.back_to_photo` on, `print.hide_button_after` off · print, back on the photo view · press its print button → the print button shown; a second print request accepted by the Busy Gate'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3431,9 +3431,9 @@ tests:
   - FR-7.22
   contract: '`print.back_to_photo` on · the print ends, the photo view comes back · reload the page; separately, browser back → start screen both times'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3444,9 +3444,9 @@ tests:
   - FR-8e.1
   contract: Photo taken, mail dialog open from the photo view, a guest address entered, the answer of `api/sendPic.php` held 3 s · tap "Senden" → layer with the loading circle and "E-Mail wird gesendet …" over the whole dialog before the request is seen by the page's network, until the answer
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3455,11 +3455,11 @@ tests:
 - id: T-8e-b
   verifies:
   - FR-8e.1
-  contract: As above with the on-screen keyboard (`mail.virtualKeyboard` on) · press its Enter / a real keyboard's Enter → the same layer, one request each
+  contract: As above with the on-screen keyboard (`mail.virtualKeyboard` on) · type the address on it, press Enter on a real keyboard; while the layer is shown tap its letter keys → the same layer, one request; the on-screen keys add no letter while the layer is shown
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3470,9 +3470,9 @@ tests:
   - FR-8e.2
   contract: Layer shown, answer held 3 s · tap "Senden" 5 times, press Enter, tap the close button, type a letter, press the print key and the photo key → exactly one `api/sendPic.php` request; the dialog still open with the address unchanged; no print request, no countdown
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3483,9 +3483,9 @@ tests:
   - FR-8e.2
   contract: '`picture.time_to_live` 5 s · layer shown, answer held 8 s → no page reload while the layer is shown; the photo view stays after it'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3496,9 +3496,9 @@ tests:
   - FR-8e.3
   contract: Mail set up with the test mail server · send to one guest address from the photo view → check mark drawn and "E-Mail gesendet" in the layer; the dialog closes by itself T_mail_done (± 0.5 s) later; one mail at the test mail server
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3509,9 +3509,9 @@ tests:
   - FR-8e.3
   contract: '`mail.send_all_later` on · add an address → "E-Mail-Adresse gespeichert" with the check mark, then the dialog closes'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3522,9 +3522,9 @@ tests:
   - FR-8e.4
   contract: Mail set up · send with an empty field; with "nope"; with the test mail server failing (`fail`) → "Bitte E-Mail-Adresse eingeben"; "Ungültige E-Mail-Adresse – bitte prüfen" with "nope" still in the field; "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; the dialog usable again each time
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3535,9 +3535,9 @@ tests:
   - FR-8e.4
   contract: Test mail server failing · 11 sends within a minute from one browser → sends 1–10 "E-Mail konnte nicht gesendet werden …"; send 11 "Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen"
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3548,9 +3548,9 @@ tests:
   - FR-8e.5
   contract: Answer of `api/sendPic.php` held for good · send → the layer closes T_mail_wait (± 2 s) after the send with "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; a second send possible
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3561,9 +3561,9 @@ tests:
   - FR-8e.6
   contract: Test mail server not answering (`hang`) · send a photo mail from the photo view; while it waits, fetch `api/booth/state.php` from the page and open the booth page in a second tab of the same browser → the state answers and the second page's start screen loads within T_ui each; the mail request ends with "not sent" within T_mail_send + T_ui
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3574,9 +3574,9 @@ tests:
   - FR-8e.7
   contract: Mail set up, `mail.back_to_photo` default · send from the photo view → after the dialog closes, the photo view of that photo with its mail and print buttons; the start screen `picture.time_to_live` after the close
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3587,9 +3587,9 @@ tests:
   - FR-8e.7
   contract: '`mail.back_to_photo` off · send from the photo view; then browser back → the start screen within T_ui of the dialog''s close; back does not show the photo view'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3600,9 +3600,9 @@ tests:
   - FR-8e.7
   contract: Either switch value · send from the gallery → the dialog closes; the gallery stays open on that photo
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3613,9 +3613,9 @@ tests:
   - FR-8e.7
   contract: Fresh config · open the admin panel's mail section → switches "Nach dem Senden auf der Fotoansicht bleiben" shown and on, "Drucken-Knopf nach dem Senden ausblenden" shown and off
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3626,9 +3626,9 @@ tests:
   - FR-8e.8
   contract: '`mail.hide_print_button` on · send from the photo view; press the print key; then take a new photo → the photo view without its print button, the mail button still there; no print request; the new photo''s view has its print button'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3639,9 +3639,9 @@ tests:
   - FR-8e.9
   contract: Walk every layer and answer text (sending, sent, stored, each refusal, not sent, no answer) · collect the dialog's visible text → every string equals its Appendix B row
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null

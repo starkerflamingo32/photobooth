@@ -1955,6 +1955,19 @@ return [
             'name' => 'print[from_chromakeying]',
             'value' => $config['print']['from_chromakeying'],
         ],
+        // Booth (FSD §7, FR-7.30, FR-7.31)
+        'print_back_to_photo' => [
+            'view' => 'basic',
+            'type' => 'checkbox',
+            'name' => 'print[back_to_photo]',
+            'value' => $config['print']['back_to_photo'],
+        ],
+        'print_hide_button_after' => [
+            'view' => 'basic',
+            'type' => 'checkbox',
+            'name' => 'print[hide_button_after]',
+            'value' => $config['print']['hide_button_after'],
+        ],
         'print_auto' => [
             'view' => 'advanced',
             'type' => 'checkbox',
@@ -2386,6 +2399,19 @@ return [
             'type' => 'checkbox',
             'name' => 'mail[attach_original]',
             'value' => $config['mail']['attach_original'],
+        ],
+        // Booth (FSD §8e, FR-8e.7, FR-8e.8)
+        'mail_back_to_photo' => [
+            'view' => 'basic',
+            'type' => 'checkbox',
+            'name' => 'mail[back_to_photo]',
+            'value' => $config['mail']['back_to_photo'],
+        ],
+        'mail_hide_print_button' => [
+            'view' => 'basic',
+            'type' => 'checkbox',
+            'name' => 'mail[hide_print_button]',
+            'value' => $config['mail']['hide_print_button'],
         ],
         'mail_virtualKeyboard' => [
             'view' => 'basic',

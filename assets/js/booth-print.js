@@ -1,5 +1,5 @@
 /* eslint n/no-unsupported-features/node-builtins: "off" */
-/* globals photoBooth photoboothTools csrf */
+/* globals photoBooth photoboothTools csrf onStandaloneGalleryView */
 /* exported boothPrint */
 
 // Booth print screen (FSD §7) and print buttons (FR-6.9, FR-6.16, FR-6.17).
@@ -40,7 +40,13 @@ const boothPrint = (function () {
         polledAt: 0,
         // FR-7.24: the settings version this page was loaded with, and whether it changed since.
         configSeen: null,
-        configChanged: false
+        configChanged: false,
+        // FR-7.30: the request was started from the photo view of this page, and its screen
+        // reached "Fertig" (the check mark, FR-7.29).
+        fromPhotoView: false,
+        finished: false,
+        // FR-7.31, FR-8e.8: the photo view's print button is hidden until the photo view closes.
+        resultPrintHidden: false
     };
 
     // FR-7.25: background as upstream's full-screen overlay (assets/sass/components/_overlay.scss
@@ -61,6 +67,7 @@ const boothPrint = (function () {
 @media (prefers-reduced-motion: reduce) { #booth-print-screen .bp-spinner { animation-duration: 3s; } }
 #booth-print-screen [hidden] { display: none; }
 .booth-print-disabled { opacity: .4 !important; filter: grayscale(1); }
+.booth-print-hidden { display: none !important; }
 `;
 
     function ensureElement() {
@@ -101,6 +108,9 @@ const boothPrint = (function () {
             'fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     };
 
+    // The same circle and check mark for the guest mail dialog (booth-mail.js, FR-8e.1, FR-8e.3).
+    api.indicators = INDICATOR;
+
     function setIndicator(el, kind) {
         const node = el.querySelector('[data-bp="indicator"]');
         const want = INDICATOR[kind] ? kind : '';
@@ -128,6 +138,7 @@ const boothPrint = (function () {
         setField(el, 'text', screen.guest || screen.text);
         setField(el, 'copies', screen.copies);
         setIndicator(el, screen.indicator);
+        api.finished = screen.indicator === 'check';
         if (el.hidden) {
             el.hidden = false;
             // Close upstream's overlays and dialogs underneath (copies dialog, print overlay).
@@ -146,6 +157,52 @@ const boothPrint = (function () {
         }
     }
     BLOCKED.forEach((type) => window.addEventListener(type, block, { capture: true, passive: false }));
+
+    // The photo view after taking a photo (upstream's result view), with no gallery over it.
+    function photoViewShown() {
+        return (
+            typeof onStandaloneGalleryView === 'undefined' &&
+            Boolean(document.querySelector('.stage[data-stage="result"].stage--active')) &&
+            !document.querySelector('.gallery--open, .pswp--open')
+        );
+    }
+    api.photoViewShown = photoViewShown;
+
+    // FR-7.31, FR-8e.8: no print button on the photo view until it closes; core.js renders
+    // the next photo through renderPic, which shows it again (wrapped in api.start).
+    api.hideResultPrint = function () {
+        api.resultPrintHidden = true;
+        document
+            .querySelectorAll('.stage[data-stage="result"] [data-command="printbtn"]')
+            .forEach((b) => b.classList.add('booth-print-hidden'));
+    };
+    function showResultPrint() {
+        api.resultPrintHidden = false;
+        document
+            .querySelectorAll('.stage[data-stage="result"] [data-command="printbtn"]')
+            .forEach((b) => b.classList.remove('booth-print-hidden'));
+    }
+
+    // FR-7.30: back to the photo view the request was started from; upstream's automatic
+    // return to the start screen (picture.time_to_live) starts again from now, so a reload
+    // held back while the screen was open (FR-7.23) is dropped.
+    function backToPhotoView() {
+        api.shown = false;
+        api.finished = false;
+        api.fromPhotoView = false;
+        api.reloadHeld = false;
+        photoboothTools.isPrinting = false;
+        if (api.element) {
+            api.element.hidden = true;
+        }
+        if (config.print.hide_button_after) {
+            api.hideResultPrint();
+        }
+        if (typeof photoBooth !== 'undefined' && typeof photoBooth.resetTimeOut === 'function') {
+            photoBooth.resetTimeOut();
+        }
+        photoboothTools.console.log('booth print: back to the photo view (FR-7.30)');
+    }
 
     function goToStart() {
         // replace(): the result view is not in the history (FR-7.22).
@@ -180,8 +237,12 @@ const boothPrint = (function () {
             api.pending = false;
             render(answer.screen);
         } else if (api.shown && !api.pending) {
-            goToStart();
-            return;
+            if (config.print.back_to_photo && api.fromPhotoView && api.finished && photoViewShown()) {
+                backToPhotoView();
+            } else {
+                goToStart();
+                return;
+            }
         }
         markButtons();
         reloadForNewSettings();
@@ -200,7 +261,7 @@ const boothPrint = (function () {
         if (typeof photoBooth !== 'undefined' && photoBooth.takingPic) {
             return;
         }
-        if (document.querySelector('dialog[open]')) {
+        if (document.querySelector('dialog[open], .modal, .gallery--open, .pswp--open')) {
             return;
         }
         api.configChanged = false;
@@ -245,6 +306,14 @@ const boothPrint = (function () {
         if (api.pending || api.isOpen()) {
             return;
         }
+        // FR-7.31, FR-8e.8: no print from the photo view while its print button is hidden.
+        if (api.resultPrintHidden && photoViewShown()) {
+            photoboothTools.console.log('booth print: print button hidden on this photo view');
+            done();
+            return;
+        }
+        api.fromPhotoView = photoViewShown();
+        api.finished = false;
         const wasBusy = api.busy;
         if (!wasBusy) {
             // FR-7.21: the SENT text from the press on, during image preparation.
@@ -286,6 +355,7 @@ const boothPrint = (function () {
     };
 
     function closeOptimistic() {
+        api.fromPhotoView = false;
         if (api.pending) {
             api.pending = false;
             api.shown = false;
@@ -324,6 +394,25 @@ const boothPrint = (function () {
             const thrill = photoBooth.thrill;
             photoBooth.thrill = (...args) => (api.isOpen() ? undefined : thrill(...args));
         }
+        // FR-7.31, FR-8e.8: a new photo has its print button again.
+        if (typeof photoBooth !== 'undefined' && typeof photoBooth.renderPic === 'function') {
+            const renderPic = photoBooth.renderPic;
+            photoBooth.renderPic = (...args) => {
+                showResultPrint();
+                return renderPic(...args);
+            };
+        }
+        // The print key (print.key, core.js keyup on document) presses the hidden button.
+        window.addEventListener(
+            'keyup',
+            (ev) => {
+                const key = parseInt(config.print.key, 10);
+                if (api.resultPrintHidden && key && ev.keyCode === key && photoViewShown()) {
+                    ev.stopImmediatePropagation();
+                }
+            },
+            { capture: true }
+        );
         poll();
         setInterval(poll, POLL_MS);
     };
