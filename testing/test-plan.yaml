@@ -167,9 +167,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-5-b
   verifies:
@@ -193,9 +193,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-5-d
   verifies:
@@ -206,9 +206,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-5-e
   verifies:
@@ -219,9 +219,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-5-f
   verifies:
@@ -232,9 +232,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-5-g
   verifies:
@@ -245,9 +245,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-5-h
   verifies:
@@ -258,9 +258,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-5-i
   verifies:
@@ -310,9 +310,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-5-m
   verifies:
@@ -559,9 +559,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-6-o
   verifies:
@@ -572,9 +572,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-a
   verifies:
@@ -715,9 +715,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-l
   verifies:
@@ -728,9 +728,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-m
   verifies:
@@ -755,9 +755,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-o
   verifies:
@@ -768,9 +768,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-p
   verifies:
@@ -807,9 +807,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-s
   verifies:
@@ -846,9 +846,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8-a
   verifies:
@@ -976,9 +976,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8-k
   verifies:
@@ -1002,9 +1002,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8-m
   verifies:
@@ -1067,9 +1067,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8-r
   verifies:
@@ -1223,9 +1223,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-9-e
   verifies:
@@ -1275,9 +1275,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-9-i
   verifies:
@@ -1327,9 +1327,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-9-m
   verifies:
@@ -1340,9 +1340,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-9-n
   verifies:
@@ -1353,9 +1353,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-9-o
   verifies:
@@ -1366,9 +1366,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-9-p
   verifies:
@@ -1379,9 +1379,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-12b-a
   verifies:
@@ -1561,9 +1561,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-12b-o
   verifies:
@@ -1795,9 +1795,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-12b-ag
   verifies:
@@ -2291,9 +2291,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-v
   verifies:
@@ -2304,9 +2304,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-6-p
   verifies:
@@ -2434,9 +2434,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-15-g
   verifies:
@@ -2486,9 +2486,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-x
   verifies:
@@ -2512,9 +2512,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-6-t
   verifies:
@@ -2538,10 +2538,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-9-s
   verifies:
   - FR-9.16
@@ -2551,9 +2551,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-9-t
   verifies:
@@ -2616,9 +2616,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-ac
   verifies:
@@ -2629,9 +2629,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-7-ad
   verifies:
@@ -2681,9 +2681,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8c-c
   verifies:
@@ -2733,9 +2733,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8c-g
   verifies:
@@ -2759,9 +2759,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8c-i
   verifies:
@@ -2772,9 +2772,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8c-j
   verifies:
@@ -2837,9 +2837,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8c-o
   verifies:
@@ -2850,9 +2850,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8c-p
   verifies:
@@ -2954,9 +2954,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8c-x
   verifies:
@@ -2967,9 +2967,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8c-y
   verifies:
@@ -2993,9 +2993,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8c-aa
   verifies:
@@ -3019,9 +3019,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8d-a
   verifies:
@@ -3045,9 +3045,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run ci 49361081958
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
     evidence: phpunit.xml
 - id: T-8d-c
   verifies:
@@ -3095,12 +3095,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/SuppliesTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-8-w
   verifies:
   - FR-8.18
@@ -3121,12 +3121,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-8-y
   verifies:
   - FR-8.19
@@ -3147,12 +3147,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-8-aa
   verifies:
   - FR-8.21
@@ -3173,12 +3173,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-8c-ac
   verifies:
   - FR-8c.4
@@ -3186,12 +3186,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailAlertsTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-8c-ad
   verifies:
   - FR-8c.24
@@ -3212,12 +3212,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailAlertsTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-8c-af
   verifies:
   - FR-8c.25
@@ -3225,12 +3225,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-8c-ag
   verifies:
   - FR-8c.25
@@ -3251,12 +3251,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-8c-ai
   verifies:
   - FR-8c.27
@@ -3264,12 +3264,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailServiceTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: '4167600'
+    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    evidence: phpunit.xml
 - id: T-8c-aj
   verifies:
   - FR-8c.27
