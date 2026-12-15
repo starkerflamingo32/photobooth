@@ -59,7 +59,7 @@ final class SuppliesTest extends TestCase
         $this->assertSame(['paper' => null, 'prints' => null], Supplies::fromArray(null)->toArray());
     }
 
-    /** T-8-v, FR-8.18: the threshold is 3 until set; a set value of 5, 2 or 99 decides the levels. */
+    /** T-8-v, FR-8.18: the threshold is 3 until set; a set value of 5, 2 or 60 decides the levels. */
     public function testThreshold(): void
     {
         $this->assertSame(3, Supplies::thresholdOf(null));
@@ -69,14 +69,14 @@ final class SuppliesTest extends TestCase
         $this->assertSame(Supplies::LEVEL_OK, Supplies::level(6, 5));
         $this->assertSame(Supplies::LEVEL_LOW, Supplies::level(2, 2));
         $this->assertSame(Supplies::LEVEL_OK, Supplies::level(3, 2));
-        $this->assertSame(Supplies::LEVEL_LOW, Supplies::level(99, 99));
+        $this->assertSame(Supplies::LEVEL_LOW, Supplies::level(60, 60));
         $this->assertSame(Supplies::LEVEL_LOW, Supplies::level(1, 5), 'the page warns at 1 too (FR-8.2)');
         $this->assertSame(Supplies::LEVEL_LAST, Supplies::alertLevel(1, 5));
         $this->assertSame(Supplies::LEVEL_LOW, Supplies::alertLevel(2, 5));
-        foreach ([2, 3, 99] as $ok) {
+        foreach ([2, 3, 60] as $ok) {
             $this->assertTrue(Supplies::validThreshold($ok));
         }
-        foreach ([1, 0, 100, 2.5, 'x', '5', -3, null] as $bad) {
+        foreach ([1, 0, 61, 100, 2.5, 'x', '5', -3, null] as $bad) {
             $this->assertFalse(Supplies::validThreshold($bad), var_export($bad, true));
         }
     }

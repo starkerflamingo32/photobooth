@@ -3091,7 +3091,7 @@ tests:
 - id: T-8-v
   verifies:
   - FR-8.18
-  contract: Fresh install · read the threshold; set 5, 2, 99 → 3; then 5, 2, 99 each used for the levels (paper 5 low at 5, ok at 6)
+  contract: Fresh install · read the threshold; set 5, 2, 60 → 3; then 5, 2, 60 each used for the levels (paper 5 low at 5, ok at 6)
   tier: unit
   file: tests/Unit/Booth/Print/SuppliesTest.php
   scenario: null
@@ -3130,16 +3130,16 @@ tests:
 - id: T-8-y
   verifies:
   - FR-8.19
-  contract: Printer page, settings open · enter 1, save → "Ungültiger Wert – bitte 2 bis 99 eingeben", the shown value unchanged
+  contract: Printer page, settings open · enter 1, save → "Ungültiger Wert – bitte 2 bis 60 eingeben", the shown value unchanged
   tier: e2e
   file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: passing
+  status: written
   last_run:
     date: '2026-12-15'
     commit: 94c3aeb8
     where: GitHub Actions run e2e 49486510377
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    evidence: 'This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.'
 - id: T-8-z
   verifies:
   - FR-8.20
@@ -3316,12 +3316,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: passing
+  status: written
   last_run:
     date: '2026-12-15'
     commit: 94c3aeb8
     where: GitHub Actions run e2e 49486510377
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    evidence: 'This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.'
 - id: T-12b-ba
   verifies:
   - FR-12b.31
@@ -3533,16 +3533,16 @@ tests:
 - id: T-8e-h
   verifies:
   - FR-8e.4
-  contract: Test mail server failing · 11 sends within a minute from one browser → sends 1–10 "E-Mail konnte nicht gesendet werden …"; send 11 "Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen"
+  contract: Test mail server failing · 11 sends within a minute from one browser → sends 1–10 "E-Mail konnte nicht gesendet werden …"; send 11 "Zu viele E-Mails – bitte in einer Minute noch einmal versuchen"
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: passing
+  status: written
   last_run:
     date: '2026-12-15'
     commit: 22411985
     where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    evidence: 'This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.'
 - id: T-8e-i
   verifies:
   - FR-8e.5

@@ -19,7 +19,7 @@ const boothMail = (function () {
         saved: 'E-Mail-Adresse gespeichert',
         empty: 'Bitte E-Mail-Adresse eingeben',
         invalid: 'Ungültige E-Mail-Adresse – bitte prüfen',
-        rate: 'Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen',
+        rate: 'Zu viele E-Mails – bitte in einer Minute noch einmal versuchen',
         failed: 'E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen'
     };
 

@@ -148,7 +148,7 @@ the framed photo goes out; the guest sees no error. At JPEG quality 85 a mail wi
 **E-Mail wird gesendet …** covers the dialog; until the answer nothing in the dialog reacts (no second send, no
 close). A sent mail shows a check mark and **E-Mail gesendet** for 2 s, then the dialog closes by itself. A refused
 send keeps the address in the field and says why, in German: **Bitte E-Mail-Adresse eingeben**, **Ungültige
-E-Mail-Adresse – bitte prüfen**, **Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen** (upstream
+E-Mail-Adresse – bitte prüfen**, **Zu viele E-Mails – bitte in einer Minute noch einmal versuchen** (upstream
 allows 10 sends per minute per browser) or **E-Mail konnte nicht gesendet werden – bitte später noch einmal
 versuchen** (the mail server refused, e.g. the provider's send limit, or did not answer within 30 s). The real
 reason is in upstream's main log.
@@ -185,9 +185,9 @@ the printer's message. Decide on the printer page, not in the mail.
 **Settings section** (FSD v0.59, proposed): at the bottom of the printer page, **Einstellungen ▸** opens a section
 that is closed again on every page load:
 
-- **Warnung „fast leer“ ab n (Papier und Farbe)** — **Ändern**, enter a whole number from 2 to 99, **Speichern**
+- **Warnung „fast leer“ ab n (Papier und Farbe)** — **Ändern**, enter a whole number from 2 to 60, **Speichern**
   (3 until changed; one value for paper and ink). The warning on the printer page and the *fast leer* mail start at
-  that count. Anything else is refused with **Ungültiger Wert – bitte 2 bis 99 eingeben**.
+  that count. Anything else is refused with **Ungültiger Wert – bitte 2 bis 60 eingeben**.
 - **E-Mail bei fast leer: an / aus** — off: no *fast leer* mail. The warning on the printer page stays.
 - **E-Mail bei letztem Blatt / Druck: an / aus** — at a count of 1 the booth sends *Papier – nur noch 1 Blatt* /
   *Farbkassette – nur noch 1 Druck* (no *fast leer* mail at 1); off: none.

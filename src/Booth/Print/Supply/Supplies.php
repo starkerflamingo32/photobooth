@@ -28,7 +28,7 @@ final class Supplies
     public const LOW_THRESHOLD = 3;
     /** The range the operator may set it to (FR-8.18, FR-8.19). */
     public const THRESHOLD_MIN = 2;
-    public const THRESHOLD_MAX = 99;
+    public const THRESHOLD_MAX = 60;
 
     public const LEVEL_UNKNOWN = 'unknown';
     public const LEVEL_OK = 'ok';
@@ -97,7 +97,7 @@ final class Supplies
         return $count === 1 ? self::LEVEL_LAST : self::level($count, $threshold);
     }
 
-    /** A threshold the operator may set (FR-8.18, FR-8.19): a whole number from 2 to 99. */
+    /** A threshold the operator may set (FR-8.18, FR-8.19): a whole number from 2 to 60. */
     public static function validThreshold(mixed $value): bool
     {
         return is_int($value) && $value >= self::THRESHOLD_MIN && $value <= self::THRESHOLD_MAX;

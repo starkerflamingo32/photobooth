@@ -49,12 +49,10 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 
 ## Waiting for the owner
 
-1. **Approve FSD v0.59 and v0.60.** Points the assistant chose, to confirm or change:
-   - the threshold's upper bound **99** (the owner gave only "at least 2");
-   - the German texts marked "v0.59, proposed" / "v0.60, proposed" in Appendix B and C;
-   - `T_mail_wait` **30 s** (Appendix A; `T_mail_done` 2 s is the owner's);
-   - **"Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen"**: the limit's window is at most about
-     a minute, so "in einer Minute" would be truer. Offered to the owner, not answered yet.
+1. **Approve FSD v0.59 and v0.60.** Decided by the owner 2026-12-15 (FSD v0.61): threshold upper bound **60**,
+   `T_mail_wait` **30 s**, too-many-mails text **"… bitte in einer Minute noch einmal versuchen"**. Still open: the
+   Appendix B and C texts marked "v0.59, proposed" / "v0.60, proposed" (listed to the owner 2026-12-15); after
+   that the owner approves the requirements. T-8-y, T-12b-az and T-8e-h are back to `written` (their text changed).
 2. **Branch protection on `booth`**: the owner wants force pushes and deletion blocked (2026-12-15). A session
    cannot do it — the GitHub proxy refuses writes to repository settings (`POST …/rulesets` → 403). The owner
    creates the ruleset by hand: Settings → Rules → Rulesets → New branch ruleset, target the default branch,

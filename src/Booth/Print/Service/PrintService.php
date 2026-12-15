@@ -495,7 +495,7 @@ final class PrintService
 
     /**
      * FR-8.18–8.20, FR-8.22: the operator sets {{LOW_THRESHOLD}}, one value
-     * for paper and ink, a whole number from 2 to 99; anything else is
+     * for paper and ink, a whole number from 2 to 60; anything else is
      * refused and logged. Kept across a restart, logged with the old and new
      * value; queues no alert (a waiting one no longer current is dropped by
      * FR-8c.20 in runMail()).

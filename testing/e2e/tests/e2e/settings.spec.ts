@@ -14,7 +14,7 @@ const T_UI = 2_000;
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const finished = (s: BoothState) => s.request?.phase === 'finishing' || s.request?.phase === 'finished';
 const THRESHOLD = (n: number) => `Warnung „fast leer“ ab ${n} (Papier und Farbe)`;
-const INVALID = 'Ungültiger Wert – bitte 2 bis 99 eingeben';
+const INVALID = 'Ungültiger Wert – bitte 2 bis 60 eingeben';
 
 async function print(booth: Page) {
     await openBooth(booth);
@@ -84,7 +84,7 @@ test('T-8-w settings open · "Ändern", enter 5, save; paper 6 · one print reac
     await expect(bp(operator, 'supply-warnings')).toHaveText('Papier fast leer – noch 5 Blatt', { timeout: T_UI });
 });
 
-test('T-8-y settings open · enter 1, save → "Ungültiger Wert – bitte 2 bis 99 eingeben", the shown value unchanged (FR-8.19)', async ({ operator }) => {
+test('T-8-y settings open · enter 1, save → "Ungültiger Wert – bitte 2 bis 60 eingeben", the shown value unchanged (FR-8.19)', async ({ operator }) => {
     await openPrinterPage(operator);
     await openSettings(operator);
     await enterThreshold(operator, '1');
@@ -171,7 +171,7 @@ test('T-12b-az settings open, threshold entry open, an invalid entry refused →
     const texts = await shown();
     const findings = check(texts, catalog());
     expect(findings, 'texts not from Appendix B / C:\n' + findings.map((f) => `"${f.text}" (${f.unknown.join(', ')})`).join('\n')).toEqual([]);
-    for (const must of ['Einstellungen ▾', THRESHOLD(3), 'Warnung „fast leer“ ab (2 bis 99)', INVALID, 'E-Mail bei fast leer: aus', 'E-Mail bei letztem Blatt / Druck: an']) {
+    for (const must of ['Einstellungen ▾', THRESHOLD(3), 'Warnung „fast leer“ ab (2 bis 60)', INVALID, 'E-Mail bei fast leer: aus', 'E-Mail bei letztem Blatt / Druck: an']) {
         expect(texts.some((t) => t.includes(must)), 'walk showed "' + must + '"').toBe(true);
     }
 });

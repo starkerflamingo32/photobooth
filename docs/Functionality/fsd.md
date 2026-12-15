@@ -521,8 +521,8 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 | FR-8.15 | Must | "Ja" shall lower *paper left* by one, and *prints left* by one if `LAYER_1` (`Printing YELLOW`) was reported for that copy (the ink panels are then assumed used, A7). `[user]` (split from FR-8.10 v0.36) | approved |
 | FR-8.16 | Must | "Nein", or no answer before the request finishes, shall leave both counts unchanged. `[user]` (split from FR-8.10 v0.36) | approved |
 | FR-8.17 | Must | The resend of the copy (FR-5.12) shall not wait for the answer to "Blatt verbraucht?". `[user]` (split from FR-8.10 v0.36) | approved |
-| FR-8.18 | Must | In the settings section of the printer status page (FR-12b.44) the operator shall be able to set {{LOW_THRESHOLD}}, one whole number for both *paper left* and *prints left*, from 2 to 99; until it is set, it is 3 (Appendix A). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5); upper bound 99 (a typo guard) proposed | proposed |
-| FR-8.19 | Must | An entry that is not a whole number from 2 to 99 shall be refused with "Ungültiger Wert – bitte 2 bis 99 eingeben" (Appendix C) and the threshold left unchanged. `[derived]` FR-8.18 | proposed |
+| FR-8.18 | Must | In the settings section of the printer status page (FR-12b.44) the operator shall be able to set {{LOW_THRESHOLD}}, one whole number for both *paper left* and *prints left*, from 2 to 60; until it is set, it is 3 (Appendix A). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5); upper bound 60 `[user]` 2026-12-15 | proposed |
+| FR-8.19 | Must | An entry that is not a whole number from 2 to 60 shall be refused with "Ungültiger Wert – bitte 2 bis 60 eingeben" (Appendix C) and the threshold left unchanged. `[derived]` FR-8.18 | proposed |
 | FR-8.20 | Must | The threshold shall survive a booth restart; each change shall be logged with the old and new value and the browser, each refused entry with the browser (FR-14.1). `[derived]` as FR-8.12, FR-8c.23 | proposed |
 | FR-8.21 | Must | Every open printer status page shall show the warnings of FR-8.2 by a changed threshold, and the threshold itself, within {{T_ui}} of the change, without a reload. `[derived]` as FR-12b.39 | proposed |
 | FR-8.22 | Must | A change of the threshold shall queue no mail alert (as FR-8c.6); a waiting low alert whose count is no longer in the low level is dropped by FR-8c.20. `[derived]` FR-8c.6, FR-8c.20 | proposed |
@@ -550,10 +550,10 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 | FR-8.16 | "Foto fehlt" → Nein, or no answer until the request is done | counts unchanged | counts lowered | e2e |
 | FR-8.17 | "Foto fehlt" confirmed, question left open | copy resent within T_resume of the confirmation | resend waits for the answer | integration |
 | FR-8.9 | Paper 12, prints 40 · open the printer status page while idle, then during a print and in `ERROR` | both counts visible in every state without opening a menu, tab or dialog | counts hidden while idle; shown only after a print | integration |
-| FR-8.18 | Fresh install · read the threshold; set 5, 2, 99 | 3; then 5, 2, 99 each used for the levels (paper 5 low at 5, ok at 6) | another default; low only at 3 | unit |
+| FR-8.18 | Fresh install · read the threshold; set 5, 2, 60 | 3; then 5, 2, 60 each used for the levels (paper 5 low at 5, ok at 6) | another default; low only at 3 | unit |
 | FR-8.18 | Printer page, settings section open · "Ändern", enter 5, save; paper 6 · one print reaches `DONE` | "Warnung „fast leer“ ab 5" shown; "Papier fast leer – noch 5 Blatt" on the page | value not shown; warning only at 3 | e2e |
 | FR-8.19 | Enter 1, 0, 100, 2.5, "x", -3 · then 2 | each refused, threshold unchanged, `low-threshold-refused` logged; then 2 used | invalid value stored; refused entry not logged | unit |
-| FR-8.19 | Printer page, settings open · enter 1, save | "Ungültiger Wert – bitte 2 bis 99 eingeben", the shown value unchanged | value 1 shown or used | e2e |
+| FR-8.19 | Printer page, settings open · enter 1, save | "Ungültiger Wert – bitte 2 bis 60 eingeben", the shown value unchanged | value 1 shown or used | e2e |
 | FR-8.20 | Threshold set to 5 · restart booth-printd | still 5; log entry `low-threshold` with old 3, new 5 and the browser | back to 3; change not logged | unit |
 | FR-8.21 | Paper 4, two printer pages open · set the threshold to 5 on one | both pages show "Warnung „fast leer“ ab 5" and "Papier fast leer – noch 4 Blatt" within T_ui | the other page stale; warning only after a reload | e2e |
 | FR-8.22 | Mail on, paper 4 · set the threshold to 5, then 3; then paper 3 low alert waiting (server refusing) · set the threshold to 2 | no alert queued by the changes; the waiting alert dropped with cause `resolved` | a mail queued by a threshold change; the stale low alert sent | unit |
@@ -724,7 +724,7 @@ Storing addresses for later (`mail.send_all_later`) goes through the same dialog
 | FR-8e.3 | Mail set up with the test mail server · send to one guest address from the photo view | check mark drawn and "E-Mail gesendet" in the layer; the dialog closes by itself T_mail_done (± 0.5 s) later; one mail at the test mail server | dialog still open after T_mail_done + 1 s; English or upstream text; two mails | integration |
 | FR-8e.3 | `mail.send_all_later` on · add an address | "E-Mail-Adresse gespeichert" with the check mark, then the dialog closes | "E-Mail gesendet" for a stored address | e2e |
 | FR-8e.4 | Mail set up · send with an empty field; with "nope"; with the test mail server failing (`fail`) | "Bitte E-Mail-Adresse eingeben"; "Ungültige E-Mail-Adresse – bitte prüfen" with "nope" still in the field; "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; the dialog usable again each time | English server text ("Invalid email addresses", "Failed to send"); the field cleared after a refusal; the dialog closed | integration |
-| FR-8e.4 | Test mail server failing · 11 sends within a minute from one browser | sends 1–10 "E-Mail konnte nicht gesendet werden …"; send 11 "Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen" | "Rate limit exceeded" shown; more than 10 sends reach the mail server | integration |
+| FR-8e.4 | Test mail server failing · 11 sends within a minute from one browser | sends 1–10 "E-Mail konnte nicht gesendet werden …"; send 11 "Zu viele E-Mails – bitte in einer Minute noch einmal versuchen" | "Rate limit exceeded" shown; more than 10 sends reach the mail server | integration |
 | FR-8e.5 | Answer of `api/sendPic.php` held for good · send | the layer closes T_mail_wait (± 2 s) after the send with "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; a second send possible | layer stays; page reload; the dialog closed | e2e |
 | FR-8e.6 | Test mail server not answering (`hang`) · send a photo mail from the photo view; while it waits, fetch `api/booth/state.php` from the page and open the booth page in a second tab of the same browser | the state answers and the second page's start screen loads within T_ui each; the mail request ends with "not sent" within T_mail_send + T_ui | the state or the second page waiting for the mail; the mail request still open after T_mail_wait | integration |
 | FR-8e.7 | Mail set up, `mail.back_to_photo` default · send from the photo view | after the dialog closes, the photo view of that photo with its mail and print buttons; the start screen `picture.time_to_live` after the close | the start screen right after the send; the timeout counted from the photo | integration |
@@ -1245,9 +1245,9 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_ui` | max delay from event to screen (booth screen and operator web UI), and for print buttons to change state | **2 s** `[user]` |
 | `T_resume` | max delay from operator confirmation to queue enabled (incl. stopping a running printer query) | **5 s** `[user]` |
 | `T_busy_notice` | how long the busy notice stays on screen (FR-6.17) | **3 s** `[user]` (v0.36) |
-| `LOW_THRESHOLD` | supply count at which the low warning starts (not a timing value; FR-8.2); one operator setting for paper and ink (FR-8.18) | **3** until set `[user]`; settable 2 to 99 (at least 2 `[user]` 2026-12-15; 99 proposed) |
+| `LOW_THRESHOLD` | supply count at which the low warning starts (not a timing value; FR-8.2); one operator setting for paper and ink (FR-8.18) | **3** until set `[user]`; settable 2 to 60 `[user]` 2026-12-15 |
 | `T_mail_done` | how long the mail dialog shows the check mark and "E-Mail gesendet" before it closes (FR-8e.3) | **2 s** `[user]` 2026-12-15 ("about 2 s") |
-| `T_mail_wait` | how long the mail dialog waits for `api/sendPic.php` before it gives up (FR-8e.5) | **30 s** proposed |
+| `T_mail_wait` | how long the mail dialog waits for `api/sendPic.php` before it gives up (FR-8e.5) | **30 s** `[user]` 2026-12-15 |
 | `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10); for the photo mail, each wait for the mail server (FR-8e.6) | **20 s** `[user]` approved 2026-12-03 (v0.50 proposal 30 s) |
 | `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **30 s** `[user]` approved 2026-12-03 (v0.50 proposal 60 s) |
 | `T_mail_keep` | how long a mail alert may wait unsent before it is dropped (FR-8c.12) | **15 min** `[user]` approved 2026-12-03 (v0.50 proposal 2 h; a backstop since FR-8c.20) |
@@ -1313,7 +1313,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Address stored (FR-8e.3, `mail.send_all_later`) | E-Mail-Adresse gespeichert |
 | No address (FR-8e.4) | Bitte E-Mail-Adresse eingeben |
 | Invalid address (FR-8e.4) | Ungültige E-Mail-Adresse – bitte prüfen |
-| Too many mails (FR-8e.4; upstream's limit, 10 per minute per browser) | Zu viele E-Mails – bitte in ein paar Minuten noch einmal versuchen |
+| Too many mails (FR-8e.4; upstream's limit, 10 per minute per browser) | Zu viele E-Mails – bitte in einer Minute noch einmal versuchen |
 | Not sent (FR-8e.4, FR-8e.5) | E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen |
 
 ## Appendix C — Operator texts (German; wording approved `[user]` v0.24)
@@ -1353,7 +1353,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Mail status (FR-8c.18, FR-8c.19) v0.50, approved 2026-12-03 | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
 | Mail recipient (FR-8c.22) v0.55, approved 2026-12-05 | Empfänger ändern · E-Mail-Empfänger (leer: Absenderadresse) · Ungültige E-Mail-Adresse · Speichern · Abbrechen · E-Mail an *(address)* (Absenderadresse) |
 | Settings section (FR-12b.44) v0.59, proposed | Einstellungen ▸ *(closed)* · Einstellungen ▾ *(open)* |
-| Low threshold (FR-8.18, FR-8.19) v0.59, proposed | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 99) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 99 eingeben |
+| Low threshold (FR-8.18, FR-8.19) v0.59, proposed | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 60) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 60 eingeben |
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, proposed | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, proposed | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben · Drucken-Knopf nach dem Senden ausblenden |
 
@@ -1373,7 +1373,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.60
+fsd_version: 0.61
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1588,6 +1588,11 @@ change_history:
       view after a mail (photo view / start screen) and after a print (FR-7.30, FR-7.15 and FR-7.22 amended), and
       for hiding the print button after each (FR-7.31, FR-8e.8); FR-7.24 contract row for upstream's mail dialog
       (a div, not a <dialog>) and the gallery; §1.4 widened; Appendix A, B and C texts; all proposed
+  - 2026-12-15 v0.61: owner decisions [user] 2026-12-15: LOW_THRESHOLD upper bound 60 (was 99 proposed;
+      FR-8.18, FR-8.19, Appendix A, C); T_mail_wait 30 s approved (Appendix A); the too-many-mails text
+      "… bitte in einer Minute noch einmal versuchen" (was "in ein paar Minuten"; upstream's window is at most
+      60 s; Appendix B, FR-8e.4 contract). Requirements of v0.59 and v0.60 stay proposed until their Appendix B
+      and C texts are approved
 superseded_requirements:
   # v0.60
   - FR-7.15 v0.3 (always the start screen after "Fertig") — FR-7.15 v0.60 (unless FR-7.30)

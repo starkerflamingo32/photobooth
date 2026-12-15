@@ -1,7 +1,7 @@
 <?php
 
 // The low warning threshold (FSD FR-8.18, FR-8.19, FR-8.20): POST {value, browser, csrf}.
-// booth-printd checks the value (a whole number from 2 to 99) and logs a refused one.
+// booth-printd checks the value (a whole number from 2 to 60) and logs a refused one.
 
 require_once '../../lib/boot.php';
 
