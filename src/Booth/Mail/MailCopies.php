@@ -7,8 +7,9 @@ namespace Photobooth\Booth\Mail;
 /**
  * Mail copies of the guest photo mail's pictures, FSD §8d (FR-8d.5–8d.8).
  *
- * A picture whose long side is more than MAX_SIDE px is attached as a scaled
- * JPEG copy made by bin/booth-mail-copy; a smaller one as the stored file.
+ * Every picture is attached as a JPEG copy made by bin/booth-mail-copy (quality
+ * 85, long side at most MAX_SIDE px, never enlarged); the stored file only when
+ * the copy would not be smaller (an `.asis` mark) or cannot be made.
  * Copies are made in advance from the mail dialog's opening (bin/booth-mail-copies,
  * started by api/booth/mail-copy.php) and by the send itself when none was
  * started; a send waits for a run of the same photo instead of starting a second
@@ -52,15 +53,18 @@ final class MailCopies
     }
 
     /**
-     * Size of the mail copy for a picture of $width x $height, or null when the
-     * stored file is attached as it is (long side MAX_SIDE or less), FR-8d.5.
+     * Size of the mail copy for a picture of $width x $height: at most MAX_SIDE
+     * on the long side, never enlarged (FR-8d.5); null for an empty size.
      *
      * @return array{0: int, 1: int}|null
      */
     public static function scaledSize(int $width, int $height): ?array
     {
-        if ($width < 1 || $height < 1 || max($width, $height) <= self::MAX_SIDE) {
+        if ($width < 1 || $height < 1) {
             return null;
+        }
+        if (max($width, $height) <= self::MAX_SIDE) {
+            return [$width, $height];
         }
         if ($width >= $height) {
             return [self::MAX_SIDE, max(1, (int) round($height * self::MAX_SIDE / $width))];
@@ -74,17 +78,17 @@ final class MailCopies
         return $this->dir . DIRECTORY_SEPARATOR . basename($name);
     }
 
-    /**
-     * True when $file needs a mail copy: its long side is more than MAX_SIDE.
-     * False when it does not, null when its size cannot be read (FR-8d.6).
-     */
-    public static function needsCopy(string $file): ?bool
+    /** Mark: the copy of $name would not be smaller, the stored file is attached (FR-8d.5). */
+    private function asIsPath(string $name): string
+    {
+        return $this->copyPath($name) . '.asis';
+    }
+
+    /** True when $file is a picture whose size can be read; else the stored file goes (FR-8d.6). */
+    public static function readable(string $file): bool
     {
         $size = @getimagesize($file);
-        if ($size === false || $size[0] < 1 || $size[1] < 1) {
-            return null;
-        }
-        return self::scaledSize($size[0], $size[1]) !== null;
+        return $size !== false && $size[0] > 0 && $size[1] > 0;
     }
 
     /**
@@ -118,10 +122,12 @@ final class MailCopies
             foreach ($attachments as [$file, $name]) {
                 $copy = $this->copyPath($name);
                 clearstatcache(true, $copy);
-                if (is_file($copy) || self::needsCopy($file) !== true) {
+                if (is_file($copy) || is_file($this->asIsPath($name)) || !self::readable($file)) {
                     continue;
                 }
-                $this->run([...$this->copyCommand, $file, $copy]);
+                if ($this->run([...$this->copyCommand, $file, $copy]) === 3) {
+                    @touch($this->asIsPath($name));
+                }
             }
             return true;
         } finally {
@@ -133,9 +139,9 @@ final class MailCopies
     }
 
     /**
-     * The file to attach for [stored path, name]: the ready copy when the
-     * picture needs one, the stored file otherwise; the stored file with a
-     * warning when a needed copy is missing or the size cannot be read (FR-8d.6).
+     * The file to attach for [stored path, name]: the ready copy; the stored
+     * file when the copy would not be smaller; the stored file with a warning
+     * when the copy is missing or the picture cannot be read (FR-8d.6).
      *
      * @param array{0: string, 1: string} $attachment
      * @return array{0: string, 1: string}
@@ -143,16 +149,15 @@ final class MailCopies
     public function forMail(array $attachment): array
     {
         [$file, $name] = $attachment;
-        $needs = self::needsCopy($file);
-        if ($needs === false) {
-            return $attachment;
-        }
         $copy = $this->copyPath($name);
-        clearstatcache(true, $copy);
-        if ($needs === true && is_file($copy) && filesize($copy) > 0) {
+        clearstatcache();
+        if (is_file($copy) && filesize($copy) > 0) {
             return [$copy, $name];
         }
-        $this->warnings[] = $needs === null
+        if (is_file($this->asIsPath($name))) {
+            return $attachment;
+        }
+        $this->warnings[] = !self::readable($file)
             ? 'size of ' . $name . ' cannot be read, stored file attached'
             : 'mail copy of ' . $name . ' could not be made, stored file attached';
         return $attachment;
@@ -190,6 +195,7 @@ final class MailCopies
         $image = basename($image);
         foreach ([$image, PhotoAttachments::originalName($image)] as $name) {
             @unlink($this->copyPath($name));
+            @unlink($this->asIsPath($name));
         }
         @unlink($this->dir . '/.' . $image . '.lock');
     }
@@ -209,13 +215,17 @@ final class MailCopies
         exec('setsid sh -c ' . escapeshellarg($cmd) . ' > /dev/null 2>&1 < /dev/null &');
     }
 
-    /** @param list<string> $command */
-    private function run(array $command): void
+    /**
+     * Runs the copy program; returns its exit code (-1 when it cannot start).
+     *
+     * @param list<string> $command
+     */
+    private function run(array $command): int
     {
         $proc = @proc_open($command, [0 => ['file', '/dev/null', 'r'], 1 => ['file', '/dev/null', 'w'], 2 => ['pipe', 'w']], $pipes);
         if (!is_resource($proc)) {
             $this->warnings[] = 'mail copy program cannot be started';
-            return;
+            return -1;
         }
         $err = trim((string) stream_get_contents($pipes[2]));
         fclose($pipes[2]);
@@ -223,5 +233,6 @@ final class MailCopies
         if ($code !== 0 && $code !== 3) {
             $this->warnings[] = 'mail copy failed (' . $code . ($err !== '' ? ': ' . $err : '') . ')';
         }
+        return $code;
     }
 }

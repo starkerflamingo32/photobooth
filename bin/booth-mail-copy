@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Make the mail copy of one picture for the guest photo mail (FSD §8d, FR-8d.5).
 
-A picture whose long side is more than MAX_SIDE px is scaled down so that its
-long side is MAX_SIDE, aspect ratio kept, and saved as JPEG at QUALITY. A
-smaller picture gets no copy: the mail attaches the stored file (exit 3).
+Every picture is saved again as JPEG at QUALITY; one whose long side is more
+than MAX_SIDE px is first scaled down so that its long side is MAX_SIDE, aspect
+ratio kept; a smaller one keeps its size (never enlarged). When the copy is not
+smaller than the stored file, no copy is kept: the mail attaches the stored
+file (exit 3).
 EXIF and the embedded ICC profile are kept, so the copy shows like the stored
 file; the EXIF orientation is left as it is (the copy has the stored file's
 pixel layout).
@@ -13,7 +15,7 @@ Usage:
   booth-mail-copy --info <file>    width, height and estimated JPEG quality
 
 Exit 0 with one JSON line on stdout ({"width", "height"} of the copy, or of the
-file with --info); 3 when no copy is needed (long side <= MAX_SIDE); 1 with
+file with --info); 3 when the copy would not be smaller than the stored file; 1 with
 "unreadable: <reason>" on stderr when the picture cannot be read or decoded;
 2 for any other failure. Run at the lowest priority by MailCopies (FR-8d.8).
 """
@@ -36,10 +38,10 @@ STD_LUMA = [
 
 
 def scaled_size(width, height):
-    """(w, h) of the copy, or None when the picture needs none (FR-8d.5)."""
+    """(w, h) of the copy (FR-8d.5): at most MAX_SIDE on the long side, never enlarged."""
     long_side = max(width, height)
     if long_side <= MAX_SIDE:
-        return None
+        return width, height
     if width >= height:
         return MAX_SIDE, max(1, round(height * MAX_SIDE / width))
     return max(1, round(width * MAX_SIDE / height)), MAX_SIDE
@@ -91,8 +93,6 @@ def main(argv):
             size = scaled_size(*probe.size)
     except (OSError, ValueError, Image.DecompressionBombError) as e:
         unreadable(str(e).splitlines()[0] if str(e) else type(e).__name__)
-    if size is None:
-        return 3
     img = open_picture(src)
     extra = {}
     if img.info.get("icc_profile"):
@@ -101,10 +101,13 @@ def main(argv):
         extra["exif"] = img.info["exif"]
     if img.mode not in ("RGB", "L"):
         img = img.convert("RGB")
-    copy = img.resize(size, Image.LANCZOS, reducing_gap=3.0)
+    copy = img if size == img.size else img.resize(size, Image.LANCZOS, reducing_gap=3.0)
     tmp = out + ".part"
     try:
         copy.save(tmp, "JPEG", quality=QUALITY, optimize=True, **extra)
+        if os.path.getsize(tmp) >= os.path.getsize(src):
+            os.unlink(tmp)
+            return 3
         os.replace(tmp, out)
     except OSError as e:
         try:

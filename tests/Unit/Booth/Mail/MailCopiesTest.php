@@ -51,25 +51,36 @@ final class MailCopiesTest extends TestCase
     {
         $this->assertSame([3000, 2032], MailCopies::scaledSize(4650, 3149));
         $this->assertSame([2032, 3000], MailCopies::scaledSize(3149, 4650));
-        $this->assertNull(MailCopies::scaledSize(3000, 2000));
-        $this->assertNull(MailCopies::scaledSize(2976, 1984));
+        $this->assertSame([3000, 2000], MailCopies::scaledSize(3000, 2000));
+        $this->assertSame([2976, 1984], MailCopies::scaledSize(2976, 1984));
         $this->assertSame([3000, 1], MailCopies::scaledSize(3001, 1));
         $this->assertSame([1, 3000], MailCopies::scaledSize(1, 6000));
         $this->assertNull(MailCopies::scaledSize(0, 0));
     }
 
-    /** T-8d-g: small pictures go as stored, large ones as their copy (FR-8d.5). */
+    /** T-8d-g: every picture goes as its copy, small ones too (FR-8d.5). */
     public function testForMail(): void
     {
         $small = $this->png('small.png', 3000, 2);
         $large = $this->png('large.png', 3001, 2);
         $copies = $this->copies();
 
-        $this->assertSame([$small, 'small.jpg'], $copies->forMail([$small, 'small.jpg']));
         $this->assertTrue($copies->prepare('p.jpg', [[$small, 'small.jpg'], [$large, 'large.jpg']], false));
-        $this->assertFileDoesNotExist($copies->copyPath('small.jpg'), 'no copy of a small picture');
+        $this->assertSame([$copies->copyPath('small.jpg'), 'small.jpg'], $copies->forMail([$small, 'small.jpg']));
         $this->assertSame([$copies->copyPath('large.jpg'), 'large.jpg'], $copies->forMail([$large, 'large.jpg']));
         $this->assertSame([], $copies->warnings());
+    }
+
+    /** T-8d-g: a copy that would not be smaller → the stored file, no warning (FR-8d.5). */
+    public function testNotSmallerGoesAsStored(): void
+    {
+        $small = $this->png('small.png', 20, 2);
+        $copies = new MailCopies($this->dir . '/copies', ['sh', '-c', 'exit 3', 'booth-mail-copy']);
+        $this->assertTrue($copies->prepare('p.jpg', [[$small, 'small.jpg']], false));
+        $this->assertSame([$small, 'small.jpg'], $copies->forMail([$small, 'small.jpg']));
+        $this->assertSame([], $copies->warnings());
+        $copies->delete('small.jpg');
+        $this->assertSame([], glob($this->dir . '/copies/small*') ?: []);
     }
 
     /** T-8d-g: a needed copy missing or an unreadable size → the stored file and a warning (FR-8d.6). */

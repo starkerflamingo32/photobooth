@@ -24,7 +24,7 @@ test('T-15-h the web server hands out no config, source, git checkout, booth sta
     const base = process.env.BOOTH_URL ?? 'http://host.docker.internal:18080';
     const status = async (path: string) => (await fetch(base + '/' + path, { redirect: 'manual' })).status;
     for (const path of ['config/my.config.inc.php', 'config/', 'src/Helper.php', 'lib/boot.php', 'bin/booth-printd',
-        'resources/template/', 'vendor/autoload.php', 'data/booth-print/state.json', 'data/', 'data/images/', '.htaccess', 'config/.htaccess']) {
+        'resources/template/', 'vendor/autoload.php', 'data/booth-print/state.json', 'data/booth-print/mail-copy/', 'var/log/main.log', 'var/', 'data/', 'data/images/', '.htaccess', 'config/.htaccess']) {
         expect([403, 404], `/${path}`).toContain(await status(path));
     }
     for (const path of ['', 'node_modules/normalize.css/normalize.css', 'vendor/Seriously/seriously.js', 'api/booth/state.php']) {

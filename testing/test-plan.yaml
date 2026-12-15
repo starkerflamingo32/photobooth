@@ -2454,11 +2454,11 @@ tests:
 - id: T-15-h
   verifies:
   - NFR-15.8
-  contract: Test stack with photobooth-setup's web server rules · request config, source, `.git`, hidden files, `data/booth-print/state.json`, folder URLs; then the start page and files pages load → 403 or 404 for every private path (incl. `vendor/autoload.php`); 200 for the start page, `node_modules`, `vendor/Seriously`, the state API
+  contract: Test stack with photobooth-setup's web server rules · request config, source, `.git`, hidden files, `data/booth-print/state.json`, `var/log/main.log`, folder URLs; then the start page and files pages load → 403 or 404 for every private path (incl. `vendor/autoload.php`); 200 for the start page, `node_modules`, `vendor/Seriously`, the state API
   tier: integration
   file: testing/e2e/tests/integration/deployment.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
     date: '2026-12-14'
     commit: 71a1f480
@@ -2467,11 +2467,11 @@ tests:
 - id: T-15-i
   verifies:
   - NFR-15.8
-  contract: Laptop after `install-booth.sh` · `install-booth.sh --check`; from the phone on the booth Wi-Fi request `/config/`, a config backup name, `/.git/HEAD`, `/data/` → check `ok`; 403/404 from the phone; no `*.bak*` in `config/`; backups only in `/var/backups/photobooth-config` (0700)
+  contract: Laptop after `install-booth.sh` · `install-booth.sh --check`; from the phone on the booth Wi-Fi request `/config/`, a config backup name, `/.git/HEAD`, `/data/`, `/var/log/main.log` → check `ok`; 403/404 from the phone; no `*.bak*` in `config/`; backups only in `/var/backups/photobooth-config` (0700)
   tier: bench
   file: null
   scenario: null
-  status: passing
+  status: planned
   last_run:
     date: '2026-12-01'
     commit: a4f01a21
@@ -3026,11 +3026,11 @@ tests:
 - id: T-8d-a
   verifies:
   - FR-8d.1
-  contract: 'Mail set up with the test mail server, `mail.attach_original` default, photo `<f>` taken · send it to one guest address through `api/sendPic.php` → answer `success: true`; one mail with two attachments in this order: `<f>` with the SHA-256 of `data/images/<f>`, `<name>-original.jpg` with the SHA-256 of `data/tmp/<f>`'
+  contract: 'Mail set up with the test mail server, `mail.attach_original` default, photo `<f>` taken · send it to one guest address through `api/sendPic.php` → answer `success: true`; one mail with two attachments in this order: `<f>` with the picture size of `data/images/<f>` after FR-8d.5, `<name>-original.jpg` with the picture size of `data/tmp/<f>` after FR-8d.5'
   tier: integration
   file: testing/e2e/tests/integration/photo-mail.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
     date: '2026-12-14'
     commit: 71a1f480
@@ -3098,7 +3098,7 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: '1b65aed'
+    commit: 1b65aed
     where: local phpunit (PHP 8.3) at 1b65aedf, 166 tests OK
     evidence: phpunit.xml
 - id: T-8-w
@@ -3139,7 +3139,7 @@ tests:
     date: '2026-12-15'
     commit: 94c3aeb8
     where: GitHub Actions run e2e 49486510377
-    evidence: 'This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.'
+    evidence: This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.
 - id: T-8-z
   verifies:
   - FR-8.20
@@ -3321,7 +3321,7 @@ tests:
     date: '2026-12-15'
     commit: 94c3aeb8
     where: GitHub Actions run e2e 49486510377
-    evidence: 'This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.'
+    evidence: This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.
 - id: T-12b-ba
   verifies:
   - FR-12b.31
@@ -3542,7 +3542,7 @@ tests:
     date: '2026-12-15'
     commit: 22411985
     where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: 'This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.'
+    evidence: This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.
 - id: T-8e-i
   verifies:
   - FR-8e.5
@@ -3646,4 +3646,69 @@ tests:
     date: '2026-12-15'
     commit: 22411985
     where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: 'This run was before FSD v0.63; the test now turns mail.hide_mail_button off for its last answer. Run again.'
+    evidence: This run was before FSD v0.63; the test now turns mail.hide_mail_button off for its last answer. Run again.
+- id: T-8d-f
+  verifies:
+  - FR-8d.5
+  contract: As FR-8d.1, the stored framed photo's long side over 3000 px (e.g. 4650×3149) and the original's under 3000 px (e.g. 2976×1984, saved at quality 95) · send → framed attachment 3000 px on its long side, aspect ratio within 1 px of the stored file's; original attachment the stored original's size; both JPEG quality 85 (estimated from the quantisation tables, ± 2) and smaller than the stored files; SHA-256 of `data/images/<f>` and `data/tmp/<f>` unchanged; no new file in `data/`
+  tier: integration
+  file: testing/e2e/tests/integration/photo-mail.spec.ts
+  scenario: null
+  status: written
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8d-g
+  verifies:
+  - FR-8d.5
+  contract: 'Unit: sizes 4650×3149, 3149×4650, 3000×2000, 2976×1984, 3001×1; a copy not smaller than the stored file → 3000×2032, 2032×3000, 3000×2000, 2976×1984, 3000×1; the stored file attached without a warning'
+  tier: unit
+  file: tests/Unit/Booth/Mail/MailCopiesTest.php
+  scenario: null
+  status: written
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8d-h
+  verifies:
+  - FR-8d.6
+  contract: 'As FR-8d.1, `data/tmp/<f>` replaced by a file that is not a picture, `dev.loglevel` 1 · send → `success: true`; second attachment byte-identical to `data/tmp/<f>`; a WARNING in `var/log/main.log` naming `<f>`'
+  tier: integration
+  file: testing/e2e/tests/integration/photo-mail.spec.ts
+  scenario: null
+  status: written
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8d-i
+  verifies:
+  - FR-8d.7
+  contract: 'As FR-8d.5 · open the mail dialog for `<f>`, wait until the copy is ready, then send; second case: send within 0.2 s of opening → ready copy before the send; first case: the send takes no longer than a send of the same file sizes without copying + 0.5 s; second case: one run only (one copy made), mail as FR-8d.5; after MAIL_COPY_KEEP (test hook ages it) and after deleting the photo the copy is gone; the copy not reachable by URL'
+  tier: integration
+  file: testing/e2e/tests/integration/photo-mail.spec.ts
+  scenario: null
+  status: written
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8d-j
+  verifies:
+  - FR-8d.8
+  contract: As FR-8d.5, a 6000×4000 framed test photo · open the mail dialog, and while its copy is made poll `api/booth/state.php` and type into the address field → the copy process runs at nice 19 in the idle I/O class (read from `/proc`); every state poll answers within T_ui; typed characters appear within T_ui
+  tier: integration
+  file: testing/e2e/tests/integration/photo-mail.spec.ts
+  scenario: null
+  status: written
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
