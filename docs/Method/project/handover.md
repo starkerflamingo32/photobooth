@@ -20,7 +20,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 | a04885b | FSD v0.60 (proposed): guest mail dialog (§8e), photo view after a mail or a print (FR-7.30, 7.31) |
 | af61a78 | v0.60 code and tests |
 | 2241198 | fixes from e2e 49516454603 (print screen `[hidden]`, T-8e-e timing) |
-| (next commit) | fixes from e2e 49533221282 (mail server reply limit, admin label tests, e2e job 120 min); **not run yet** |
+| e004496 | fixes from e2e 49533221282 (mail server reply limit, admin label tests, e2e job 120 min); **not run yet** |
 
 ## What was built
 
@@ -130,7 +130,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 | e2e 49516454603 | af61a78 | 2 failed: T-8e-e (test measured 2.9 s through its polling; now timed in the page), T-7-ag (print screen stayed on the photo view: `[hidden]` bug above). 14 did not run (rest of `integration/mail-dialog.spec.ts` and `print-return.spec.ts`). All 7 e2e-tier mail dialog tests and every older test passed. |
 | ci 49533224697 | 2241198 | green |
 | e2e 49533221282 | 2241198 | **cancelled** at the job's 90 min limit (11:50–13:25 UTC), during the e2e part. Integration: 127 passed, 2 failed, 9 did not run. Passed: T-8e-e, T-8e-g, T-8e-h, T-7-ag, T-7-ah and every older integration test; the 7 e2e-tier mail dialog tests passed again before the cut. Failed: **T-8e-j** (layer still shown ~29 s after the send: `SMTP::Timelimit`, above), **T-7-ai** (test looked for the German label on the English admin page). Did not run (serial files): T-8e-k, T-8e-l, T-8e-m, T-8e-n, T-8e-o, T-7-af, T-7-aj, T-7-ak, T-7-al. |
-| — | next commit | fixes for T-8e-j and T-7-ai (also T-8e-n, same label check), e2e job limit 120 min. **Not run**: the owner tests locally first. |
+| — | e004496 | fixes for T-8e-j and T-7-ai (also T-8e-n, same label check), e2e job limit 120 min. **Not run**: the owner tests locally first. |
 
 ## Next steps
 
