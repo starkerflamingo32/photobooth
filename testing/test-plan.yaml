@@ -63,9 +63,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-f
   verifies:
@@ -141,9 +141,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-17.1-l
   verifies:
@@ -154,9 +154,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-5-a
   verifies:
@@ -468,9 +468,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-6-h
   verifies:
@@ -650,9 +650,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-g
   verifies:
@@ -663,9 +663,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-h
   verifies:
@@ -794,9 +794,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-r
   verifies:
@@ -820,9 +820,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-t
   verifies:
@@ -833,9 +833,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-u
   verifies:
@@ -885,9 +885,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-d
   verifies:
@@ -898,9 +898,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-e
   verifies:
@@ -911,9 +911,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-f
   verifies:
@@ -937,9 +937,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-h
   verifies:
@@ -950,9 +950,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-i
   verifies:
@@ -1041,9 +1041,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-p
   verifies:
@@ -1054,9 +1054,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-q
   verifies:
@@ -1080,9 +1080,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-s
   verifies:
@@ -1665,9 +1665,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-w
   verifies:
@@ -1808,9 +1808,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ah
   verifies:
@@ -1834,9 +1834,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-aj
   verifies:
@@ -1847,9 +1847,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ak
   verifies:
@@ -1860,9 +1860,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-al
   verifies:
@@ -1899,9 +1899,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ao
   verifies:
@@ -2458,11 +2458,11 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/deployment.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-15-i
   verifies:
@@ -2889,9 +2889,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8c-s
   verifies:
@@ -2915,9 +2915,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8c-u
   verifies:
@@ -2928,9 +2928,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8c-v
   verifies:
@@ -3006,9 +3006,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8c-ab
   verifies:
@@ -3030,11 +3030,11 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/photo-mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8d-b
   verifies:
@@ -3058,9 +3058,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8d-d
   verifies:
@@ -3071,9 +3071,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8d-e
   verifies:
@@ -3084,9 +3084,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-v
   verifies:
@@ -3111,8 +3111,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-x
   verifies:
@@ -3134,12 +3134,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
-    evidence: This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-z
   verifies:
   - FR-8.20
@@ -3163,8 +3163,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8-ab
   verifies:
@@ -3241,8 +3241,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8c-ah
   verifies:
@@ -3280,8 +3280,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ax
   verifies:
@@ -3293,8 +3293,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ay
   verifies:
@@ -3306,8 +3306,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-az
   verifies:
@@ -3316,12 +3316,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
-    evidence: This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-ba
   verifies:
   - FR-12b.31
@@ -3332,8 +3332,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-12b-bb
   verifies:
@@ -3345,8 +3345,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-7-af
   verifies:
@@ -3449,8 +3449,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-b
   verifies:
@@ -3462,8 +3462,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    commit: b5da0979
+    where: local run at b5da0979 (dev VM), e2e 41 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-c
   verifies:
@@ -3475,8 +3475,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted e2e T-8e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-d
   verifies:
@@ -3488,8 +3488,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted e2e T-8e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-e
   verifies:
@@ -3501,8 +3501,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-f
   verifies:
@@ -3514,8 +3514,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted e2e T-8e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-g
   verifies:
@@ -3527,8 +3527,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-h
   verifies:
@@ -3537,12 +3537,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: This run had the old text; FSD v0.61 changed it (2 bis 60 / in einer Minute). Run again.
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-i
   verifies:
   - FR-8e.5
@@ -3553,8 +3553,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted e2e T-8e
     evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-j
   verifies:
@@ -3563,12 +3563,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: failing
+  status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: 'Layer still shown ~29 s after the send: PHPMailer waits for a reply up to SMTP::Timelimit (300 s), Timeout bounds only the connect. Fixed after this run (Timelimit = 20 in api/sendPic.php); not run again yet.'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-k
   verifies:
   - FR-8e.7
@@ -3576,12 +3576,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-l
   verifies:
   - FR-8e.7
@@ -3589,12 +3589,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-m
   verifies:
   - FR-8e.7
@@ -3602,12 +3602,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-n
   verifies:
   - FR-8e.7
@@ -3615,12 +3615,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-o
   verifies:
   - FR-8e.8
@@ -3628,12 +3628,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-p
   verifies:
   - FR-8e.9
@@ -3641,12 +3641,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
     date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: This run was before FSD v0.63; the test now turns mail.hide_mail_button off for its last answer. Run again.
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted e2e T-8e
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8d-f
   verifies:
   - FR-8d.5
@@ -3654,12 +3654,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/photo-mail.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8d-g
   verifies:
   - FR-8d.5
@@ -3680,12 +3680,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/photo-mail.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8d-i
   verifies:
   - FR-8d.7
@@ -3693,12 +3693,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/photo-mail.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8d-j
   verifies:
   - FR-8d.8
@@ -3706,12 +3706,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/photo-mail.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-16b-a
   verifies:
   - FR-16b.1
@@ -3758,12 +3758,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/laptop-mode.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-16b-e
   verifies:
   - FR-16b.4–16b.6, 16b.8–16b.11
@@ -3784,12 +3784,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/laptop-mode.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-16b-g
   verifies:
   - FR-16b.13
@@ -3797,12 +3797,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/laptop-mode.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: 73899f30
+    where: local run at 73899f30 (dev VM), targeted integration 24 passed
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-16b-h
   verifies:
   - FR-16b.14
