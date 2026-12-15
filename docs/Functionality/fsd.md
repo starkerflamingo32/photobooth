@@ -688,7 +688,7 @@ Since v0.65 the mail carries a smaller **mail copy** of each picture larger than
 | FR-8d.5 | Must | Each attachment of a photo mail (framed photo and original; from the photo view and from the gallery) whose stored picture has a long side of more than MAIL_MAX_SIDE = **3000 px** shall be a **mail copy**: scaled down so that its long side is 3000 px, aspect ratio kept, saved as JPEG at quality MAIL_JPEG_QUALITY = **85**. A picture whose long side is 3000 px or less (the camera's original at the default camera settings, 2976×1984) shall be attached as the stored file, byte-identical: not enlarged and not saved again. The stored files in `data/images/` and `data/tmp/` stay byte-identical. `[user]` 2026-12-15 (v0.65; no re-save of small pictures: owner, it saves almost nothing) | approved |
 | FR-8d.6 | Must | While a mail copy cannot be made (the picture's size cannot be read, it cannot be decoded, not enough memory), that attachment shall be the stored file as it is, the mail is sent and the guest gets the same answer, and a warning naming the photo shall be written to upstream's main log (shown from `dev.loglevel` 1). `[derived]` FR-8d.2 (the guest still gets the photo) | approved |
 | FR-8d.7 | Must | The mail copies of a photo shall be made in advance: making them starts as soon as the mail dialog opens for that photo (photo view or gallery), so that a send finds them ready. A send whose copies are still being made waits for that one run (no second run for the same photo); a send with no run started makes them itself. Ready copies are kept outside the web server's folders, reused by further sends of the same photo, and deleted MAIL_COPY_KEEP = **15 min** after they were made, and with the photo when it is deleted. `[user]` 2026-12-15 (start at dialog open; keep time and reuse approved the same day) | approved |
-| FR-8d.8 | Must | Making mail copies shall not slow the booth's screens: it runs at the lowest CPU and disk priority of the laptop (`nice` 19, idle I/O class), one photo at a time; while it runs, the booth page, the mail dialog (typing, the on-screen keyboard), the gallery and the printer page shall answer as without it (state poll within {{T_ui}}). `[user]` 2026-12-15 ("the UI still needs to be very responsive"); values proposed | proposed |
+| FR-8d.8 | Must | Making mail copies shall not slow the booth's screens: it runs at the lowest CPU and disk priority of the laptop (`nice` 19, idle I/O class), one photo at a time; while it runs, the booth page, the mail dialog (typing, the on-screen keyboard), the gallery and the printer page shall answer as without it (state poll within {{T_ui}}). `[user]` 2026-12-15 ("the UI still needs to be very responsive"); lowest priority approved the same day | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1619,7 +1619,8 @@ change_history:
       Same day, owner review [user] 2026-12-15: FR-8d.1, 8d.5, 8d.6 approved with the change that a picture of
       3000 px or less is attached as stored (not saved again at quality 85: it saves almost nothing); new FR-8d.7
       (copies made in advance, from the mail dialog's opening) and FR-8d.8 (lowest priority, UI responsive):
-      owner's wish; FR-8d.7 with keep time 15 min and reuse approved [user] 2026-12-15; FR-8d.8 priorities proposed
+      owner's wish; FR-8d.7 with keep time 15 min and reuse approved [user] 2026-12-15; FR-8d.8 lowest priority approved [user] 2026-12-15;
+      nothing proposed left
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
