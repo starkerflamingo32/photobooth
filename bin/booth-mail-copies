@@ -1,0 +1,46 @@
+#!/usr/bin/env php
+<?php
+
+// booth-mail-copies: makes the mail copies of one photo in advance (FSD §8d,
+// FR-8d.7), or deletes copies older than their keep time. Started in the
+// background at the lowest priority (MailCopies::startBackground, FR-8d.8):
+//   booth-mail-copies prepare <image>   from the mail dialog's opening
+//   booth-mail-copies sweep             KEEP seconds after copies were made
+// Exit 0 done; 1 bad arguments; 2 photo not found. Never sends a mail.
+
+declare(strict_types=1);
+
+$root = dirname(__DIR__);
+require $root . '/vendor/autoload.php';
+
+use Photobooth\Booth\Mail\MailCopies;
+use Photobooth\Booth\Mail\PhotoAttachments;
+use Photobooth\Service\ConfigurationService;
+
+$copies = MailCopies::create($root);
+$mode = $argv[1] ?? '';
+
+if ($mode === 'sweep') {
+    $copies->sweep();
+    exit(0);
+}
+$image = basename((string) ($argv[2] ?? ''));
+if ($mode !== 'prepare' || $image === '' || !preg_match('/^[A-Za-z0-9._-]+$/', $image)) {
+    fwrite(STDERR, "usage: booth-mail-copies prepare <image> | sweep\n");
+    exit(1);
+}
+if (!is_file($root . '/data/images/' . $image)) {
+    exit(2);
+}
+$config = (new ConfigurationService())->getConfiguration();
+$attachments = new PhotoAttachments(
+    $image,
+    $root . '/data/images',
+    $root . '/data/tmp',
+    (bool) ($config['mail']['attach_original'] ?? true),
+);
+$copies->sweep();
+if ($copies->prepare($image, $attachments->list(), false)) {
+    MailCopies::startBackground($root, 'sweep');
+}
+exit(0);

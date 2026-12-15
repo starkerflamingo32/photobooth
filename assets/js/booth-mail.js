@@ -229,6 +229,22 @@ const boothMail = (function () {
             });
     }
 
+    // FSD §8d, FR-8d.7: the photo's mail copies are made in the background from the
+    // dialog's opening, so the send finds them ready. The answer is not waited for.
+    function prepareCopies(image) {
+        if (config.mail.send_all_later) {
+            return;
+        }
+        const fd = new FormData();
+        fd.append('image', image);
+        if (typeof csrf !== 'undefined') {
+            fd.append(csrf.key, csrf.token);
+        }
+        fetch(environment.publicFolders.api + '/booth/mail-copy.php', { method: 'post', body: fd }).catch((e) => {
+            photoboothTools.console.log('mail copy not started: ' + e);
+        });
+    }
+
     // Upstream's dialog (core.js showMailForm), built the same way, with the booth's send.
     api.show = function (image) {
         // FR-8e.7: where the dialog was opened decides the view after the mail.
@@ -237,6 +253,7 @@ const boothMail = (function () {
             return;
         }
         photoboothTools.modal.open('mail');
+        prepareCopies(image);
         const modal = photoboothTools.modal.element;
         const body = modal.querySelector('.modal-body');
         const buttonbar = modal.querySelector('.modal-buttonbar');

@@ -4,6 +4,7 @@
 
 require_once '../lib/boot.php';
 
+use Photobooth\Booth\Mail\MailCopies;
 use Photobooth\Enum\FolderEnum;
 use Photobooth\FileDelete;
 use Photobooth\Service\DatabaseManagerService;
@@ -85,6 +86,9 @@ foreach ($filesToDelete as $fileName) {
         $remoteStorage->delete($remoteStorage->getStorageFolder() . '/thumbs/' . $fileName);
     }
 }
+
+// Booth (FSD §8d, FR-8d.7): the photo's mail copies go with it.
+MailCopies::create(dirname(__DIR__))->delete($file);
 
 if (!$logData['success'] || $config['dev']['loglevel'] > 1) {
     $logger->debug('data', $logData);

@@ -11,6 +11,10 @@
 // ?op=packages returns the installed versions and hold state of the CUPS client packages (NFR-13.5).
 // ?op=photo-file&dir=images|tmp&name=F returns size and SHA-256 of a photo file, ?op=photo-original-remove&name=F
 // deletes its original in data/tmp/, ?op=main-log&n=50 returns the last lines of upstream's main log (FSD §8d tests).
+// ?op=photo-fixture&dir=images|tmp&name=F&w=6000&h=4000 replaces a stored photo file with a JPEG of that size
+// (a non-picture with &w=0); ?op=mail-copies lists the mail copies (size, SHA-256, width, height, estimated
+// quality, age); ?op=mail-copy-age&s=900 makes them s seconds older and sweeps; ?op=mail-copy-procs lists the
+// running copy processes with their nice value and I/O class (FSD §8d, FR-8d.5–8d.8).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -39,6 +43,10 @@ $ops = [
     'photo-file' => ['op' => 'test-set'],
     'photo-original-remove' => ['op' => 'test-set'],
     'main-log' => ['op' => 'test-set'],
+    'photo-fixture' => ['op' => 'test-set'],
+    'mail-copies' => ['op' => 'test-set'],
+    'mail-copy-age' => ['op' => 'test-set'],
+    'mail-copy-procs' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -112,6 +120,62 @@ if (in_array($op, ['photo-file', 'photo-original-remove', 'main-log'], true) && 
         $f = __DIR__ . '/../../' . ($dirs[(string) ($_GET['dir'] ?? '')] ?? 'none') . '/' . $name;
         $r = is_file($f) ? ['ok' => true, 'size' => filesize($f), 'sha256' => hash_file('sha256', $f)] : ['ok' => false, 'error' => 'no file'];
     }
+}
+if ($op === 'photo-fixture' && ($r['ok'] ?? false)) {
+    $name = basename((string) ($_GET['name'] ?? ''));
+    $dir = ['images' => 'data/images', 'tmp' => 'data/tmp'][(string) ($_GET['dir'] ?? '')] ?? null;
+    $w = max(0, min(8000, (int) ($_GET['w'] ?? 0)));
+    $h = max(1, min(8000, (int) ($_GET['h'] ?? 1)));
+    if ($dir === null || !preg_match('/^[A-Za-z0-9._-]+$/', $name)) {
+        $r = ['ok' => false, 'error' => 'bad name'];
+    } else {
+        $f = __DIR__ . '/../../' . $dir . '/' . $name;
+        if ($w === 0) {
+            $ok = file_put_contents($f, "not a picture\n") !== false;
+        } else {
+            // A busy picture (noise on a gradient), so the JPEG has a realistic size.
+            $py = 'import sys,os;from PIL import Image;w,h=int(sys.argv[2]),int(sys.argv[3]);'
+                . 'g=Image.linear_gradient("L").resize((w,h));n=Image.frombytes("L",(w,h),os.urandom(w*h));'
+                . 'Image.merge("RGB",(g,n,Image.blend(g,n,0.5))).save(sys.argv[1],"JPEG",quality=95)';
+            exec('python3 -c ' . escapeshellarg($py) . ' ' . escapeshellarg($f) . ' ' . $w . ' ' . $h . ' 2>&1', $out, $code);
+            $ok = $code === 0;
+        }
+        $r = $ok ? ['ok' => true, 'size' => filesize($f), 'sha256' => hash_file('sha256', $f)] : ['ok' => false, 'error' => 'fixture failed'];
+    }
+}
+if (in_array($op, ['mail-copies', 'mail-copy-age'], true) && ($r['ok'] ?? false)) {
+    $copies = \Photobooth\Booth\Mail\MailCopies::create(dirname(__DIR__, 2));
+    if ($op === 'mail-copy-age') {
+        $s = max(0, min(86400, (int) ($_GET['s'] ?? 0)));
+        foreach (glob($copies->dir() . '/*') ?: [] as $f) {
+            $m = filemtime($f);
+            if ($m !== false) {
+                touch($f, $m - $s);
+            }
+        }
+        $r = ['ok' => true, 'deleted' => $copies->sweep()];
+    } else {
+        $list = [];
+        foreach (glob($copies->dir() . '/*') ?: [] as $f) {
+            $info = json_decode((string) shell_exec('python3 ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/booth-mail-copy') . ' --info ' . escapeshellarg($f) . ' 2>/dev/null'), true);
+            $list[] = ['name' => basename($f), 'size' => filesize($f), 'sha256' => hash_file('sha256', $f), 'age' => time() - (int) filemtime($f)] + (is_array($info) ? $info : []);
+        }
+        $r = ['ok' => true, 'dir' => $copies->dir(), 'copies' => $list];
+    }
+}
+if ($op === 'mail-copy-procs' && ($r['ok'] ?? false)) {
+    $procs = [];
+    foreach (glob('/proc/[0-9]*/cmdline') ?: [] as $c) {
+        $cmd = str_replace("\0", ' ', trim((string) @file_get_contents($c), "\0"));
+        if (!str_contains($cmd, 'booth-mail-copy') || str_starts_with($cmd, 'sh ') || str_starts_with($cmd, 'nice ') || str_starts_with($cmd, 'ionice ')) {
+            continue;
+        }
+        $pid = (int) basename(dirname($c));
+        $stat = (string) @file_get_contents("/proc/$pid/stat");
+        $fields = explode(' ', substr($stat, (int) strrpos($stat, ')') + 2));
+        $procs[] = ['pid' => $pid, 'cmd' => $cmd, 'nice' => (int) ($fields[16] ?? 0), 'io' => trim((string) shell_exec('ionice -p ' . $pid . ' 2>/dev/null'))];
+    }
+    $r = ['ok' => true, 'procs' => $procs];
 }
 http_response_code(($r['ok'] ?? false) ? 200 : 404);
 echo json_encode($r);

@@ -4,6 +4,7 @@
 
 require_once '../lib/boot.php';
 
+use Photobooth\Booth\Mail\MailCopies;
 use Photobooth\Booth\Mail\PhotoAttachments;
 use Photobooth\Enum\FolderEnum;
 use Photobooth\Service\DatabaseManagerService;
@@ -149,6 +150,19 @@ if ($attachments->originalMissing()) {
 $_SESSION['sendpic']['count'] = ($_SESSION['sendpic']['count'] ?? 0) + 1;
 session_write_close();
 
+// Booth (FSD §8d, FR-8d.5–8d.8): pictures over 3000 px go as mail copies, made in advance
+// from the dialog's opening; a run still going is waited for, a missing copy made now.
+$root = dirname(__DIR__);
+$copies = MailCopies::create($root);
+$copies->prepare($postImage, $attachments->list(), true);
+$mailFiles = array_map(fn (array $a): array => $copies->forMail($a), $attachments->list());
+foreach ($copies->warnings() as $warning) {
+    $logger->warning('photo mail: ' . $warning, ['image' => $postImage]);
+}
+if (glob($copies->dir() . '/*') !== []) {
+    MailCopies::startBackground($root, 'sweep');
+}
+
 foreach ($recipients as $recipient) {
     // Create a new PHPMailer object for each recipient
     $mail = new PHPMailer();
@@ -188,7 +202,7 @@ foreach ($recipients as $recipient) {
     }
 
     // Add attachments: the framed photo (as upstream), then the original (FSD §8d)
-    foreach ($attachments->list() as $i => [$file, $name]) {
+    foreach ($mailFiles as $i => [$file, $name]) {
         if ($mail->addAttachment($file, $name)) {
             continue;
         }

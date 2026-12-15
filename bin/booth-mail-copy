@@ -1,0 +1,121 @@
+#!/usr/bin/env python3
+"""Make the mail copy of one picture for the guest photo mail (FSD §8d, FR-8d.5).
+
+A picture whose long side is more than MAX_SIDE px is scaled down so that its
+long side is MAX_SIDE, aspect ratio kept, and saved as JPEG at QUALITY. A
+smaller picture gets no copy: the mail attaches the stored file (exit 3).
+EXIF and the embedded ICC profile are kept, so the copy shows like the stored
+file; the EXIF orientation is left as it is (the copy has the stored file's
+pixel layout).
+
+Usage:
+  booth-mail-copy <in> <out.jpg>   make the copy (written to <out.jpg>)
+  booth-mail-copy --info <file>    width, height and estimated JPEG quality
+
+Exit 0 with one JSON line on stdout ({"width", "height"} of the copy, or of the
+file with --info); 3 when no copy is needed (long side <= MAX_SIDE); 1 with
+"unreadable: <reason>" on stderr when the picture cannot be read or decoded;
+2 for any other failure. Run at the lowest priority by MailCopies (FR-8d.8).
+"""
+import json
+import os
+import sys
+
+from PIL import Image
+
+MAX_SIDE = 3000
+QUALITY = 85
+
+# Standard JPEG luminance table (ITU T.81 K.1), for the quality estimate.
+STD_LUMA = [
+    16, 11, 10, 16, 24, 40, 51, 61, 12, 12, 14, 19, 26, 58, 60, 55,
+    14, 13, 16, 24, 40, 57, 69, 56, 14, 17, 22, 29, 51, 87, 80, 62,
+    18, 22, 37, 56, 68, 109, 103, 77, 24, 35, 55, 64, 81, 104, 113, 92,
+    49, 64, 78, 87, 103, 121, 120, 101, 72, 92, 95, 98, 112, 100, 103, 99,
+]
+
+
+def scaled_size(width, height):
+    """(w, h) of the copy, or None when the picture needs none (FR-8d.5)."""
+    long_side = max(width, height)
+    if long_side <= MAX_SIDE:
+        return None
+    if width >= height:
+        return MAX_SIDE, max(1, round(height * MAX_SIDE / width))
+    return max(1, round(width * MAX_SIDE / height)), MAX_SIDE
+
+
+def estimate_quality(img):
+    """libjpeg quality whose scaled standard luminance table is closest to the file's."""
+    tables = getattr(img, "quantization", None) or {}
+    if 0 not in tables:
+        return None
+    table = list(tables[0])
+    best, best_err = None, None
+    for q in range(1, 101):
+        scale = 5000 / q if q < 50 else 200 - 2 * q
+        std = [min(255, max(1, (v * scale + 50) // 100)) for v in STD_LUMA]
+        # Pillow returns the table in zigzag order like the file; compare sorted values,
+        # which is order independent and enough to tell the quality apart.
+        err = sum(abs(a - b) for a, b in zip(sorted(table), sorted(std)))
+        if best_err is None or err < best_err:
+            best, best_err = q, err
+    return best
+
+
+def unreadable(reason):
+    print("unreadable: " + reason, file=sys.stderr)
+    sys.exit(1)
+
+
+def open_picture(path):
+    try:
+        img = Image.open(path)
+        img.load()
+        return img
+    except (OSError, ValueError, Image.DecompressionBombError) as e:
+        unreadable(str(e).splitlines()[0] if str(e) else type(e).__name__)
+
+
+def main(argv):
+    if len(argv) == 3 and argv[1] == "--info":
+        img = open_picture(argv[2])
+        print(json.dumps({"width": img.width, "height": img.height, "quality": estimate_quality(img)}))
+        return 0
+    if len(argv) != 3:
+        print(__doc__, file=sys.stderr)
+        return 2
+    src, out = argv[1], argv[2]
+    try:
+        with Image.open(src) as probe:
+            size = scaled_size(*probe.size)
+    except (OSError, ValueError, Image.DecompressionBombError) as e:
+        unreadable(str(e).splitlines()[0] if str(e) else type(e).__name__)
+    if size is None:
+        return 3
+    img = open_picture(src)
+    extra = {}
+    if img.info.get("icc_profile"):
+        extra["icc_profile"] = img.info["icc_profile"]
+    if img.info.get("exif"):
+        extra["exif"] = img.info["exif"]
+    if img.mode not in ("RGB", "L"):
+        img = img.convert("RGB")
+    copy = img.resize(size, Image.LANCZOS, reducing_gap=3.0)
+    tmp = out + ".part"
+    try:
+        copy.save(tmp, "JPEG", quality=QUALITY, optimize=True, **extra)
+        os.replace(tmp, out)
+    except OSError as e:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        print("write failed: " + str(e), file=sys.stderr)
+        return 2
+    print(json.dumps({"width": size[0], "height": size[1]}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv))
