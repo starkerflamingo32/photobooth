@@ -41,8 +41,13 @@ services:
       - cups-files:/run/booth-cups
     healthcheck:
       test: ["CMD", "test", "-f", "/run/sim-ready"]
-      interval: 2s
-      retries: 60
+      # Checked every 2 s while starting, then every 60 s: each check is a
+      # process started in the container, and with several stacks (run.sh
+      # --parallel) frequent checks cost noticeable CPU during the tests.
+      start_period: 120s
+      start_interval: 2s
+      interval: 60s
+      retries: 3
 
   dummy-dslr:
     image: ${TEST_IMAGE_PREFIX:-booth-test}-dummy-dslr
@@ -71,8 +76,11 @@ services:
       - mail-ca:/run/mail-ca
     healthcheck:
       test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8025/health')"]
-      interval: 2s
-      retries: 30
+      # As above: every 2 s while starting, then every 60 s.
+      start_period: 60s
+      start_interval: 2s
+      interval: 60s
+      retries: 3
 
   photobooth:
     image: ${TEST_IMAGE_PREFIX:-booth-test}-photobooth
@@ -121,8 +129,11 @@ services:
       - mail-ca:/run/mail-ca:ro
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/"]
-      interval: 3s
-      retries: 60
+      # As above: every 2 s while starting, then every 60 s.
+      start_period: 180s
+      start_interval: 2s
+      interval: 60s
+      retries: 3
 
   # Playwright runner: integration and e2e suites (testing/e2e).
   runner:
