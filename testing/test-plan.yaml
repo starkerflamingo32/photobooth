@@ -3446,12 +3446,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: af61a789
+    where: GitHub Actions run e2e 49516454603
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-b
   verifies:
   - FR-8e.1
@@ -3459,12 +3459,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: af61a789
+    where: GitHub Actions run e2e 49516454603
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-c
   verifies:
   - FR-8e.2
@@ -3472,12 +3472,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: af61a789
+    where: GitHub Actions run e2e 49516454603
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-d
   verifies:
   - FR-8e.2
@@ -3485,12 +3485,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: af61a789
+    where: GitHub Actions run e2e 49516454603
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-e
   verifies:
   - FR-8e.3
@@ -3511,12 +3511,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: af61a789
+    where: GitHub Actions run e2e 49516454603
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-g
   verifies:
   - FR-8e.4
@@ -3550,12 +3550,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: af61a789
+    where: GitHub Actions run e2e 49516454603
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)
 - id: T-8e-j
   verifies:
   - FR-8e.6
@@ -3641,9 +3641,9 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-15'
+    commit: af61a789
+    where: GitHub Actions run e2e 49516454603
+    evidence: test-results/ (Playwright report, videos, traces, stack logs)

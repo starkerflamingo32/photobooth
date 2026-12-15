@@ -6,7 +6,8 @@ import { adminSet, stage } from '../../lib/booth';
 import { mailReady, mailSink } from '../../lib/mail';
 import {
     GUEST, MAIL_TEXT, T_MAIL_DONE, T_MAIL_SEND, T_MAIL_WAIT, VIEW_DEFAULTS, countRequests, holdSendPic, mailDialog,
-    mailLayer, mailMessage, openGalleryViewer, openMailDialog, photoView, recipient, resultButton, sendButton, withAdmin,
+    mailLayer, mailMessage, mailTimes, openGalleryViewer, openMailDialog, photoView, recipient, resultButton, sendButton,
+    watchMailDialog, withAdmin,
 } from '../../lib/photo-mail';
 
 const T_UI = 2_000;
@@ -35,13 +36,16 @@ async function send(booth: import('@playwright/test').Page, address: string): Pr
 test('T-8e-e send from the photo view → check mark and "E-Mail gesendet"; the dialog closes T_mail_done later; one mail (FR-8e.3)', async ({ booth }) => {
     await photoView(booth);
     await openMailDialog(booth);
+    await watchMailDialog(booth, MAIL_TEXT.sent);
     expect((await send(booth, GUEST)).success).toBe(true);
     await expect(mailLayer(booth).locator('.bp-check')).toBeVisible();
     await expect(mailLayer(booth)).toHaveText(MAIL_TEXT.sent);
-    const checkAt = Date.now();
     await expect(mailLayer(booth).locator('.bp-check.bp-go'), 'the check mark is drawn').toBeAttached();
-    await expect(mailDialog(booth)).toBeHidden({ timeout: T_MAIL_DONE + 1_000 });
-    const closedAfter = Date.now() - checkAt;
+    await expect(mailDialog(booth)).toBeHidden({ timeout: T_MAIL_DONE + 2_000 });
+    // Measured in the page: the test's own polling would add up to a second.
+    const times = await mailTimes(booth);
+    expect(times.shown && times.closed, JSON.stringify(times)).toBeTruthy();
+    const closedAfter = times.closed! - times.shown!;
     expect(closedAfter).toBeGreaterThanOrEqual(T_MAIL_DONE - 500);
     expect(closedAfter).toBeLessThanOrEqual(T_MAIL_DONE + 500);
     const [m] = await mailSink.waitFor(1, 'the photo mail');

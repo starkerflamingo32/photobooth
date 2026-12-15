@@ -66,6 +66,8 @@ const boothPrint = (function () {
 @keyframes bp-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { #booth-print-screen .bp-spinner { animation-duration: 3s; } }
 #booth-print-screen [hidden] { display: none; }
+/* FR-7.30: the screen itself closes without a page load; its display: flex would beat [hidden]. */
+#booth-print-screen[hidden] { display: none; }
 .booth-print-disabled { opacity: .4 !important; filter: grayscale(1); }
 .booth-print-hidden { display: none !important; }
 `;

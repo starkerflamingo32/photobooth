@@ -66,6 +66,31 @@ export async function openMailDialog(booth: Page) {
     await expect(recipient(booth)).toBeVisible();
 }
 
+/**
+ * Record, in the page, when the layer first shows `text` and when the mail dialog is gone
+ * (Date.now() values), so the time between them is not blurred by the test's polling.
+ */
+export async function watchMailDialog(page: Page, text: string) {
+    await page.evaluate((text) => {
+        const w = window as unknown as { __mailTimes: { shown?: number; closed?: number } };
+        w.__mailTimes = {};
+        const obs = new MutationObserver(() => {
+            const layer = document.getElementById('booth-mail-layer');
+            if (!w.__mailTimes.shown && layer && layer.textContent === text) w.__mailTimes.shown = Date.now();
+            if (w.__mailTimes.shown && !w.__mailTimes.closed && !document.querySelector('.modal[data-type="mail"]')) {
+                w.__mailTimes.closed = Date.now();
+                obs.disconnect();
+            }
+        });
+        obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    }, text);
+}
+
+/** The times recorded by watchMailDialog. */
+export async function mailTimes(page: Page): Promise<{ shown?: number; closed?: number }> {
+    return (await page.evaluate('window.__mailTimes')) as { shown?: number; closed?: number };
+}
+
 export type HeldRequest = { layerShown: boolean; at: number };
 
 /**
