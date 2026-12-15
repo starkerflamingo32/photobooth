@@ -1,0 +1,152 @@
+// WebDAV upload (FSD §8e): the test WebDAV server (testing/stack/webdav), the
+// booth's photo files and the admin settings the WebDAV tests use.
+import { createHash } from 'node:crypto';
+import { expect, type Page } from '@playwright/test';
+import jsQR from 'jsqr';
+import { PNG } from 'pngjs';
+import { adminSet } from './booth';
+
+const BASE = process.env.BOOTH_URL ?? 'http://host.docker.internal:18080';
+export const WEBDAV = process.env.WEBDAV_URL ?? 'http://webdav';
+export const WEBDAV_USER = process.env.WEBDAV_USER ?? 'booth';
+export const WEBDAV_PASSWORD = process.env.WEBDAV_PASSWORD ?? 'test-only-webdav';
+/** The WebDAV endpoint the booth uploads to (FR-8e.2). */
+export const DAV_ENDPOINT = `${WEBDAV}/dav/`;
+/** Base folder of every WebDAV test, below the endpoint. */
+export const BASE_FOLDER = 'booth-tests';
+
+const auth = (user: string, password: string) => 'Basic ' + Buffer.from(`${user}:${password}`).toString('base64');
+export const sha256 = (b: Buffer | Uint8Array) => createHash('sha256').update(b).digest('hex');
+
+export type Got = { status: number; sha256: string | null; text: string; etag: string | null };
+
+async function get(url: string, headers: Record<string, string> = {}): Promise<Got> {
+    const r = await fetch(url, { headers });
+    const body = Buffer.from(await r.arrayBuffer());
+    return {
+        status: r.status,
+        sha256: r.ok ? sha256(body) : null,
+        text: r.ok ? body.toString('utf8') : '',
+        // Apache marks an ETag weak (W/) while the file is younger than a second; the value is the same.
+        etag: r.headers.get('etag')?.replace(/^W\//, '') ?? null,
+    };
+}
+
+/** A file as stored on the WebDAV server (through WebDAV, with the login; PHP not run). */
+export const davGet = (path: string) => get(DAV_ENDPOINT + encodePath(path), { Authorization: auth(WEBDAV_USER, WEBDAV_PASSWORD) });
+
+/** A URL on the test WebDAV server's public website (no login, PHP runs), as a guest's phone opens it. */
+export const publicGet = (url: string) => get(url);
+
+/** web-ftp's photo website (upstream FTP upload), with its gallery login. */
+export const ftpGet = (path: string) =>
+    get(`${process.env.GALLERY_URL ?? 'http://web-ftp'}/${path}`, {
+        Authorization: auth(process.env.GALLERY_USER ?? 'guest', process.env.GALLERY_PASSWORD ?? 'test-only-gallery'),
+    });
+
+const encodePath = (path: string) => path.split('/').map(encodeURIComponent).join('/');
+
+/** A folder name no earlier test used, so every test starts on an empty storage folder. */
+export const fresh = (prefix: string) => `${prefix}-${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`;
+
+/** Storage folder below the endpoint: base folder / folder / title (upstream's slugs; tests use slug-safe names). */
+export const storage = (folder: string, title: string) => `${BASE_FOLDER}/${folder}/${title}`;
+
+/** Admin settings of the WebDAV section, fields not given at their defaults (FR-8e.1). */
+export function webdavSettings(values: Record<string, string | boolean> = {}): Record<string, string | boolean> {
+    const all: Record<string, string | boolean> = {
+        enabled: false,
+        url: '',
+        username: '',
+        password: '',
+        baseFolder: '',
+        folder: '',
+        title: '',
+        useForQr: false,
+        website: '',
+        urlTemplate: '%website%/%folder%/%title%',
+        create_webpage: false,
+        template_location: 'resources/template/index.php',
+        delete: false,
+        ...values,
+    };
+    return Object.fromEntries(Object.entries(all).map(([k, v]) => [`webdav[${k}]`, v]));
+}
+
+/** WebDAV on, uploading to the test server into a fresh folder; returns the storage folder. */
+export async function webdavOn(admin: Page, values: Record<string, string | boolean> = {}, extra: Record<string, string | number | boolean> = {}) {
+    const folder = (values.folder as string) ?? fresh('f');
+    const title = (values.title as string) ?? 'event';
+    await adminSet(admin, {
+        ...webdavSettings({
+            enabled: true,
+            url: DAV_ENDPOINT,
+            username: WEBDAV_USER,
+            password: WEBDAV_PASSWORD,
+            baseFolder: BASE_FOLDER,
+            folder,
+            title,
+            ...values,
+        }),
+        ...extra,
+    });
+    return storage(folder, title);
+}
+
+/**
+ * Back to the stack's own settings after a WebDAV spec: WebDAV section at its
+ * defaults, FTP upload and FTP QR on (photobooth-setup's apply-config), log
+ * level at upstream's default.
+ */
+export async function restoreUploads(admin: Page) {
+    await adminSet(admin, { ...webdavSettings(), 'ftp[enabled]': true, 'ftp[useForQr]': true, 'dev[loglevel]': 1 });
+}
+
+/** SHA-256 of the booth's photo or thumbnail, as the booth serves it. */
+export async function boothFile(page: Page, kind: 'images' | 'thumbs', name: string): Promise<string> {
+    const folder = (await page.evaluate(`environment.publicFolders.${kind}`)) as string;
+    const r = await get(new URL(`${folder}/${name}`, BASE).toString());
+    expect(r.status, `booth ${kind}/${name}`).toBe(200);
+    return r.sha256!;
+}
+
+/** Last lines of upstream's main log (booth-printd test hook, as in the §8d tests). */
+export async function mainLog(n = 300): Promise<string[]> {
+    const r = await fetch(`${BASE}/api/booth/test.php?op=main-log&n=${n}`, { method: 'POST' });
+    const body = await r.json();
+    expect(r.status, 'main log: ' + JSON.stringify(body)).toBe(200);
+    return body.lines;
+}
+
+/** The text a PNG QR code encodes. */
+export function decodeQr(png: Buffer): string {
+    const img = PNG.sync.read(png);
+    const code = jsQR(new Uint8ClampedArray(img.data.buffer, img.data.byteOffset, img.data.length), img.width, img.height);
+    expect(code, 'a readable QR code').not.toBeNull();
+    return code!.data;
+}
+
+/** The QR code on the result screen, decoded (FR-8e.7). */
+export async function resultQr(booth: Page): Promise<string> {
+    const img = booth.locator('#resultQR img');
+    await expect(img).toBeVisible({ timeout: 15_000 });
+    const src = (await img.getAttribute('src'))!;
+    const r = await booth.request.get(new URL(src, booth.url()).toString());
+    expect(r.status(), 'QR image').toBe(200);
+    return decodeQr(Buffer.from(await r.body()));
+}
+
+/** Delete a photo the way the booth's delete button does (api/deletePhoto.php, with the page's CSRF token). */
+export async function deletePhoto(page: Page, file: string) {
+    const r = (await page.evaluate(
+        `(async () => {
+            const fd = new FormData();
+            fd.append('file', ${JSON.stringify(file)});
+            if (typeof csrf !== 'undefined') fd.append(csrf.key, csrf.token);
+            const res = await fetch(environment.publicFolders.api + '/deletePhoto.php', { method: 'POST', body: fd });
+            return { status: res.status, body: await res.text() };
+        })()`,
+    )) as { status: number; body: string };
+    expect(r.status, r.body).toBe(200);
+    return JSON.parse(r.body);
+}

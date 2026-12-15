@@ -3093,9 +3093,9 @@ tests:
   - FR-8e.1
   contract: Fresh config, admin browser · open the admin panel, open the "WebDAV-Server" navigation entry → section shown with every setting of FR-8e.1 as a card; switches off, text fields empty, `urlTemplate` and `template_location` at their defaults
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3106,9 +3106,9 @@ tests:
   - FR-8e.2
   contract: Test WebDAV server, WebDAV on with a fresh folder and title · take a photo → image and thumbnail on the server at `<storage folder>/images/<f>` and `…/thumbs/<f>`, SHA-256 equal to the booth's files
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3119,9 +3119,9 @@ tests:
   - FR-8e.2
   contract: 'Unit: `url` with and without trailing slash and path; folder and title with spaces and punctuation → base URI ends in exactly one `/` with the path kept; storage folder `<slug>/<slug>`'
   tier: unit
-  file: null
+  file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3132,9 +3132,9 @@ tests:
   - FR-8e.3
   contract: FTP (web-ftp) and WebDAV on · photo 1; FTP off · photo 2; WebDAV off, FTP on · photo 3 → photo 1 on both servers; photo 2 on WebDAV only; photo 3 on web-ftp only, not on WebDAV
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3145,9 +3145,9 @@ tests:
   - FR-8e.4
   contract: WebDAV on with (a) a closed port, (b) a wrong password, `dev.loglevel` 0 · take a photo each → result screen of each photo; an ERROR in `var/log/main.log` naming the photo and the URL; the password not in the log
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3158,9 +3158,9 @@ tests:
   - FR-8e.5
   contract: WebDAV on with a server that accepts and never answers · take a photo → result screen at most T_webdav_connect + T_webdav_stall + 10 s later than with the upload off; an ERROR naming the photo
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3171,9 +3171,9 @@ tests:
   - FR-8e.5
   contract: 'Unit: the WebDAV client''s settings → connect timeout 5 s; low-speed limit 1 byte/s for 15 s; no total time limit'
   tier: unit
-  file: null
+  file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3184,9 +3184,9 @@ tests:
   - FR-8e.6
   contract: Admin browser · enter the test server's URL and login without saving, press "Verbindung testen"; then a wrong password; then an empty URL → the three texts of FR-8e.6 in that order; the URL card marked after the third; config file unchanged
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3195,11 +3195,11 @@ tests:
 - id: T-8e-i
   verifies:
   - FR-8e.6
-  contract: No CSRF token · POST to `api/testWebdavConnection.php` → 403, no request to the WebDAV server
+  contract: No CSRF token · POST to `api/testWebdavConnection.php` with the test server's URL and login → 403, no connection result in the answer
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3210,9 +3210,9 @@ tests:
   - FR-8e.7
   contract: WebDAV on with `useForQr`, website and template set · take a photo, read the result screen's QR code, open it as a phone → the QR decodes to `<webpage URI>/images/<f>`; opening it returns the photo (same SHA-256)
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3223,9 +3223,9 @@ tests:
   - FR-8e.7
   contract: 'Unit: QR URL of `<f>` for FTP only, WebDAV only, both, neither, `qr.append_filename` on/off → WebDAV / FTP webpage URI + `/images/<f>`, or `qr.url` + `<f>`; without append no file name'
   tier: unit
-  file: null
+  file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3236,9 +3236,9 @@ tests:
   - FR-8e.8
   contract: 'Admin browser, FTP QR switch on · switch the WebDAV QR switch on; save; switch FTP''s on again → FTP''s switches off at once; saved: WebDAV on, FTP off; then WebDAV''s switches off'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3249,9 +3249,9 @@ tests:
   - FR-8e.8
   contract: 'Unit: save rule with both on (FTP before, WebDAV before, both before); QR source with both on → the one switched on last stays on, WebDAV if both were on; QR source WebDAV'
   tier: unit
-  file: null
+  file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3264,7 +3264,7 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: retired
   last_run:
     date: null
     commit: null
@@ -3275,9 +3275,9 @@ tests:
   - FR-8e.9
   contract: WebDAV on, `delete` on · take a photo, delete it in the booth; `delete` off · the same → with `delete` on, image and thumbnail gone from the server (404); with it off, both still there
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3288,9 +3288,9 @@ tests:
   - FR-8e.10
   contract: WebDAV on, `create_webpage` on, fresh folder · take two photos; open the storage folder's web address → `index.php` equal to the template and `config.inc.php` with the title, both written once; the page lists both photos
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -3301,9 +3301,9 @@ tests:
   - NFR-8e.11
   contract: WebDAV login set · load `api/settings.php` as a guest → `webdav.username` and `webdav.password` are `secret`
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null

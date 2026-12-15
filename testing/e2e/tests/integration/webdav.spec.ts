@@ -1,0 +1,173 @@
+// WebDAV photo upload (FSD §8e) against the test WebDAV server
+// (testing/stack/webdav). Test IDs are the test plan's.
+import { readFileSync } from 'node:fs';
+import type { Page } from '@playwright/test';
+import { test, expect } from '../../lib/fixtures';
+import { adminSet, openBooth, resultPhoto, stage, takePhoto } from '../../lib/booth';
+import {
+    BASE_FOLDER,
+    DAV_ENDPOINT,
+    WEBDAV,
+    WEBDAV_PASSWORD,
+    boothFile,
+    davGet,
+    deletePhoto,
+    fresh,
+    ftpGet,
+    mainLog,
+    publicGet,
+    restoreUploads,
+    sha256,
+    webdavOn,
+    webdavSettings,
+} from '../../lib/webdav';
+
+const BASE = process.env.BOOTH_URL ?? 'http://host.docker.internal:18080';
+
+test.describe.configure({ mode: 'serial' });
+
+// Every spec leaves the stack as it found it: WebDAV off, FTP upload and FTP QR on.
+test.afterAll(async ({ browser }) => {
+    const page = await browser.newPage({ baseURL: BASE });
+    await restoreUploads(page);
+    await page.close();
+});
+
+async function photo(booth: Page): Promise<string> {
+    await openBooth(booth);
+    await takePhoto(booth);
+    return resultPhoto(booth);
+}
+
+/** Image and thumbnail of photo `name` on the WebDAV server, as SHA-256 (null: missing). */
+async function onWebdav(folder: string, name: string) {
+    const [image, thumb] = await Promise.all([davGet(`${folder}/images/${name}`), davGet(`${folder}/thumbs/${name}`)]);
+    return { image: image.sha256, thumb: thumb.sha256, status: [image.status, thumb.status] };
+}
+
+test('T-8e-b WebDAV on, fresh folder · photo and thumbnail on the server, byte-identical, before the result screen (FR-8e.2)', async ({ booth, admin }) => {
+    const folder = await webdavOn(admin);
+    const name = await photo(booth);
+    // Checked as soon as the result screen shows: the upload happens before it.
+    const remote = await onWebdav(folder, name);
+    expect(remote.status, 'image and thumbnail uploaded').toEqual([200, 200]);
+    expect(remote.image).toBe(await boothFile(booth, 'images', name));
+    expect(remote.thumb).toBe(await boothFile(booth, 'thumbs', name));
+});
+
+test('T-8e-d FTP and WebDAV on · both; FTP off · WebDAV only; WebDAV off · FTP only (FR-8e.3)', async ({ booth, admin }) => {
+    const folder = await webdavOn(admin, {}, { 'ftp[enabled]': true });
+    const both = await photo(booth);
+    const image = await boothFile(booth, 'images', both);
+    expect((await onWebdav(folder, both)).image, 'photo 1 on WebDAV').toBe(image);
+    expect((await ftpGet(`booth/event/images/${both}`)).sha256, 'photo 1 on web-ftp').toBe(image);
+
+    await adminSet(admin, { 'ftp[enabled]': false });
+    const webdavOnly = await photo(booth);
+    expect((await onWebdav(folder, webdavOnly)).image, 'photo 2 on WebDAV').toBe(await boothFile(booth, 'images', webdavOnly));
+    expect((await ftpGet(`booth/event/images/${webdavOnly}`)).status, 'photo 2 not on web-ftp').toBe(404);
+
+    await adminSet(admin, { 'ftp[enabled]': true, 'webdav[enabled]': false });
+    const ftpOnly = await photo(booth);
+    expect((await ftpGet(`booth/event/images/${ftpOnly}`)).sha256, 'photo 3 on web-ftp').toBe(await boothFile(booth, 'images', ftpOnly));
+    expect((await onWebdav(folder, ftpOnly)).status, 'photo 3 not on WebDAV').toEqual([404, 404]);
+});
+
+const failing: [string, Record<string, string>, string][] = [
+    ['closed port', { url: `${WEBDAV}:81/dav/` }, `${WEBDAV}:81/dav/`],
+    ['wrong password', { password: 'wrong-password' }, DAV_ENDPOINT],
+];
+for (const [label, values, url] of failing) {
+    test(`T-8e-e WebDAV failing (${label}), loglevel 0 · result screen, ERROR naming photo and URL, no password (FR-8e.4)`, async ({ booth, admin }) => {
+        await webdavOn(admin, values, { 'dev[loglevel]': 0 });
+        const before = await mainLog();
+        const name = await photo(booth);
+        await expect(stage(booth, 'result')).toHaveClass(/stage--active/);
+        expect(await boothFile(booth, 'images', name), 'photo kept on the booth').toMatch(/^[0-9a-f]{64}$/);
+        const added = (await mainLog()).filter((l) => !before.includes(l));
+        const error = added.find((l) => l.includes('[ERROR]') && l.includes('WebDAV upload failed') && l.includes(name));
+        expect(error, added.join('\n')).toBeTruthy();
+        expect(error, 'the WebDAV URL in the log line').toContain(url);
+        for (const secret of [WEBDAV_PASSWORD, 'wrong-password']) {
+            expect(added.join('\n'), 'password not logged').not.toContain(secret);
+        }
+    });
+}
+
+test('T-8e-f WebDAV server that never answers · result screen at most 5 + 15 + 10 s later than without upload, ERROR logged (FR-8e.5)', async ({ booth, admin }) => {
+    test.setTimeout(240_000);
+    const timed = async () => {
+        await openBooth(booth);
+        const t0 = Date.now();
+        await takePhoto(booth);
+        return { ms: Date.now() - t0, name: await resultPhoto(booth) };
+    };
+    await adminSet(admin, webdavSettings());
+    const baseline = await timed();
+
+    await webdavOn(admin, { url: `${WEBDAV}:8099/` }, { 'dev[loglevel]': 0 });
+    const before = await mainLog();
+    const stalled = await timed();
+    console.log(`result screen after ${baseline.ms} ms without upload, ${stalled.ms} ms with the silent server`);
+    expect(stalled.ms - baseline.ms).toBeLessThanOrEqual((5 + 15 + 10) * 1000);
+    const added = (await mainLog()).filter((l) => !before.includes(l));
+    expect(added.some((l) => l.includes('[ERROR]') && l.includes('WebDAV upload failed') && l.includes(stalled.name)), added.join('\n')).toBe(true);
+});
+
+test('T-8e-i no CSRF token · api/testWebdavConnection.php answers 403, no connection result (FR-8e.6)', async () => {
+    const body = new URLSearchParams({ 'webdav[url]': DAV_ENDPOINT, 'webdav[username]': 'booth', 'webdav[password]': WEBDAV_PASSWORD });
+    const r = await fetch(`${BASE}/api/testWebdavConnection.php`, { method: 'POST', body });
+    const text = await r.text();
+    expect(r.status, text).toBe(403);
+    expect(text).not.toContain('webdav:');
+});
+
+test('T-8e-o delete on · photo and thumbnail gone from the server; delete off · both kept (FR-8e.9)', async ({ booth, admin }) => {
+    const folder = await webdavOn(admin, { delete: true });
+    const gone = await photo(booth);
+    expect((await onWebdav(folder, gone)).status).toEqual([200, 200]);
+    const answer = await deletePhoto(booth, gone);
+    expect(answer.success, JSON.stringify(answer)).toBe(true);
+    expect((await onWebdav(folder, gone)).status, 'deleted on the server').toEqual([404, 404]);
+
+    await adminSet(admin, { 'webdav[delete]': false });
+    const kept = await photo(booth);
+    expect((await deletePhoto(booth, kept)).success).toBe(true);
+    expect((await onWebdav(folder, kept)).status, 'kept on the server').toEqual([200, 200]);
+});
+
+test('T-8e-p create_webpage on · index.php = template and config.inc.php written once; page lists both photos (FR-8e.10)', async ({ booth, admin }) => {
+    const folder = fresh('web');
+    const title = 'Gallery Test';
+    await webdavOn(admin, { folder, title, create_webpage: true });
+    // Upstream's slug rule (SlugUtility): the title's storage folder.
+    const slugFolder = `${BASE_FOLDER}/${folder}/gallery-test`;
+    const first = await photo(booth);
+    const index1 = await davGet(`${slugFolder}/index.php`);
+    const config1 = await davGet(`${slugFolder}/config.inc.php`);
+    expect(index1.status, 'index.php uploaded').toBe(200);
+    expect(index1.sha256, 'index.php is the template').toBe(sha256(readFileSync('/work/template-index.php')));
+    expect(config1.status, 'config.inc.php uploaded').toBe(200);
+    expect(config1.text).toContain("'title' => 'Gallery Test'");
+
+    const second = await photo(booth);
+    const index2 = await davGet(`${slugFolder}/index.php`);
+    const config2 = await davGet(`${slugFolder}/config.inc.php`);
+    expect(index2.etag, 'index.php not written again').toBe(index1.etag);
+    expect(config2.etag, 'config.inc.php not written again').toBe(config1.etag);
+
+    const page = await publicGet(`${WEBDAV}/${slugFolder}/`);
+    expect(page.status, 'gallery page runs on the server').toBe(200);
+    expect(page.text).toContain('Gallery Test');
+    for (const name of [first, second]) expect(page.text, `page lists ${name}`).toContain(name);
+});
+
+test('T-8e-q WebDAV login set · api/settings.php carries "secret" for username and password (NFR-8e.11)', async ({ admin }) => {
+    await webdavOn(admin);
+    const r = await fetch(`${BASE}/api/settings.php`);
+    const js = await r.text();
+    const config = JSON.parse(js.match(/const config = (\{.*?\});const environment/s)![1]);
+    expect(config.webdav.username).toBe('secret');
+    expect(config.webdav.password).toBe('secret');
+    expect(js).not.toContain(WEBDAV_PASSWORD);
+});

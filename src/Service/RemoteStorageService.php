@@ -126,7 +126,9 @@ class RemoteStorageService
 
     public function createWebpage(): void
     {
-        if ($this->fileExists($this->getStorageFolder() . '/index.php') && $this->fileExists($this->getStorageFolder() . '/config.php')) {
+        // The page is written once (FSD FR-8e.10). Upstream checked for config.php,
+        // which is never written, and so uploaded the page again with every photo.
+        if ($this->fileExists($this->getStorageFolder() . '/index.php') && $this->fileExists($this->getStorageFolder() . '/config.inc.php')) {
             return;
         }
 
