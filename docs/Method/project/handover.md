@@ -24,7 +24,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
 | e004496 | fixes from e2e 49533221282 (mail server reply limit, admin label tests, e2e job 120 min); **not run yet** |
 | 1b65aed, c3c8237 | FSD v0.61: threshold 2 to 60, `T_mail_wait` 30 s, rate-limit text "in einer Minute" (owner) |
 | d2e5e7b | FSD v0.62: v0.59–v0.61 texts and requirements approved (owner) |
-| (this commit) | FSD v0.63: the mail switch hides the mail button after a mail (`mail.hide_mail_button`, on), not the print button |
+| 8c5a033 | FSD v0.63: the mail switch hides the mail button after a mail (`mail.hide_mail_button`, on), not the print button |
 
 ## What was built
 
