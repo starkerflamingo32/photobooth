@@ -15,6 +15,7 @@ use Photobooth\Service\LoggerService;
 use Photobooth\Service\MailService;
 use Photobooth\Service\PrintManagerService;
 use Photobooth\Service\ProcessService;
+use Photobooth\Service\RemoteStorageService;
 use Photobooth\Utility\ArrayUtility;
 use Photobooth\Utility\AdminKeypad;
 use Photobooth\Utility\PathUtility;
@@ -124,6 +125,10 @@ if ($action === 'reset') {
 } elseif ($action === 'config') {
     $logger->debug('Saving Photobooth configuration...');
     $newConfig = ArrayUtility::mergeRecursive($defaultConfig, $data);
+
+    // The QR code points to either the FTP or the WebDAV upload (booth FSD
+    // FR-8f.8): with both switched on, the one switched on now stays on.
+    $newConfig = RemoteStorageService::exclusiveQrSource($newConfig, $config);
 
     $rootPath = PathUtility::getRootPath();
 

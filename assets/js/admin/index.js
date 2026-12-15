@@ -20,7 +20,36 @@ $(function () {
         }
     });
     initCollageLayoutOptions();
+    initQrSourceExclusive();
 });
+
+// The QR code points to either the FTP or the WebDAV upload (booth FSD
+// FR-8f.8): switching one source on switches the other off.
+function initQrSourceExclusive() {
+    const names = ['ftp[useForQr]', 'webdav[useForQr]'];
+    const boxes = names.map((name) => document.querySelector('input[type="checkbox"][name="' + name + '"]'));
+    if (boxes.some((box) => !box)) {
+        return;
+    }
+    const showState = (box) => {
+        const wrapper = box.closest('.adminCheckbox');
+        if (!wrapper) {
+            return;
+        }
+        wrapper.querySelector('.adminCheckbox-true')?.classList.toggle('hidden', !box.checked);
+        wrapper.querySelector('.adminCheckbox-false')?.classList.toggle('hidden', box.checked);
+    };
+    boxes.forEach((box, i) => {
+        box.addEventListener('change', () => {
+            const other = boxes[1 - i];
+            if (box.checked && other.checked) {
+                other.checked = false;
+                showState(other);
+                other.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+        });
+    });
+}
 
 function initStartpageTextPositionConstraint() {
     const $logoEnabled = $('input[type="checkbox"][name="logo[enabled]"]');

@@ -15,6 +15,8 @@ $config['login']['password'] = 'secret';
 $config['login']['pin'] = 'secret';
 $config['ftp']['username'] = 'secret';
 $config['ftp']['password'] = 'secret';
+$config['webdav']['username'] = 'secret';
+$config['webdav']['password'] = 'secret';
 
 if (!empty($config['logo']['path'])) {
     $config['logo']['path'] = PathUtility::getPublicPath($config['logo']['path']);

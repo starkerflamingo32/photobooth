@@ -82,6 +82,22 @@ services:
       interval: 60s
       retries: 3
 
+  # Test WebDAV server for the WebDAV upload (FSD §8f): WebDAV with login on
+  # /dav/, the same files as the public website on /, a never-answering port
+  # 8099 (testing/stack/webdav).
+  webdav:
+    image: ${TEST_IMAGE_PREFIX:-booth-test}-webdav
+    build: ./stack/webdav
+    environment:
+      WEBDAV_USER: booth
+      WEBDAV_PASSWORD: test-only-webdav
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "-u", "booth:test-only-webdav", "-X", "PROPFIND", "-H", "Depth: 0", "http://localhost/dav/"]
+      start_period: 60s
+      start_interval: 2s
+      interval: 60s
+      retries: 30
+
   photobooth:
     image: ${TEST_IMAGE_PREFIX:-booth-test}-photobooth
     build:
@@ -101,6 +117,8 @@ services:
       web-ftp:
         condition: service_started
       mail-sink:
+        condition: service_healthy
+      webdav:
         condition: service_healthy
     ports:
       - "${TEST_PHOTOBOOTH_PORT:-18080}:80"
@@ -149,6 +167,14 @@ services:
       BOOTH_URL: http://host.docker.internal:${TEST_PHOTOBOOTH_PORT:-18080}
       SIM_URL: http://cups:8631
       MAIL_URL: http://mail-sink:8025
+      # Test WebDAV server (§8f): the booth and the runner reach it by this name.
+      WEBDAV_URL: http://webdav
+      WEBDAV_USER: booth
+      WEBDAV_PASSWORD: test-only-webdav
+      # web-ftp's photo website, to check the FTP upload next to WebDAV (FR-8f.3).
+      GALLERY_URL: http://web-ftp
+      GALLERY_USER: guest
+      GALLERY_PASSWORD: test-only-gallery
       HOME: /tmp
       SIM_TIME_SCALE: ${SIM_TIME_SCALE:-0.1}
       CI: ${CI:-}
@@ -167,6 +193,8 @@ services:
       - ./scenarios:/work/scenarios:ro
       # Appendix B / C texts for the wording walks (lib/wording.ts).
       - ../docs/Functionality/fsd.md:/work/fsd.md:ro
+      # Upstream's gallery page, to compare with the WebDAV upload's copy (FR-8f.10).
+      - ../resources/template/index.php:/work/template-index.php:ro
       - ../test-results:/work/test-results
 
 volumes:

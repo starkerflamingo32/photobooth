@@ -47,6 +47,7 @@ use Photobooth\Configuration\Section\ThemeConfiguration;
 use Photobooth\Configuration\Section\UiConfiguration;
 use Photobooth\Configuration\Section\VideoConfiguration;
 use Photobooth\Configuration\Section\WebserverConfiguration;
+use Photobooth\Configuration\Section\WebdavConfiguration;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
 
@@ -84,6 +85,7 @@ class PhotoboothConfiguration implements ConfigurationInterface
                 ->append(QualityConfiguration::getNode())
                 ->append(LoginConfiguration::getNode())
                 ->append(FtpConfiguration::getNode())
+                ->append(WebdavConfiguration::getNode())
                 ->append(PhotoSwipeConfiguration::getNode())
                 ->append(VideoConfiguration::getNode())
                 ->append(GalleryConfiguration::getNode())

@@ -66,7 +66,7 @@ prebuilt() { [[ " ${TEST_PREBUILT:-} " == *" $1 "* ]]; }
 build() {
     prebuilt cups-base || compose --profile base build cups-base
     local services=() s
-    for s in cups dummy-dslr web-ftp mail-sink photobooth; do
+    for s in cups dummy-dslr web-ftp mail-sink webdav photobooth; do
         prebuilt "$s" || services+=("$s")
     done
     [ ${#services[@]} -eq 0 ] || compose build "${services[@]}"
@@ -78,7 +78,7 @@ up() {
     # builds its own. Started side by side; each waits for its health checks.
     local k pids=() rc=0
     for k in $(seq 1 "$stacks"); do
-        compose_k "$k" up -d --wait --no-build cups dummy-dslr web-ftp mail-sink photobooth &
+        compose_k "$k" up -d --wait --no-build cups dummy-dslr web-ftp mail-sink webdav photobooth &
         pids+=($!)
     done
     for k in "${pids[@]}"; do wait "$k" || rc=1; done
@@ -105,6 +105,8 @@ collect_k() {
     c cp photobooth:/app/data/booth-print/state.json "$out/booth-print-state.json" 2>/dev/null || true
     c cp photobooth:/app/data/booth-print/mail-outbox.json "$out/booth-print-mail-outbox.json" 2>/dev/null || true
     c exec -T photobooth cat /app/config/my.config.inc.php > "$out/my.config.inc.php" 2>/dev/null || true
+    # What the booth uploaded to the test WebDAV server (FSD §8f).
+    c exec -T webdav find /var/www/dav -printf '%TY-%Tm-%Td %TT %s %p\n' > "$out/webdav-files.txt" 2>/dev/null || true
     # Test data only: no secrets beyond the fixed test passwords in compose.yaml.
     echo "evidence in $out"
 }

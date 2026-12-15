@@ -16,18 +16,8 @@ if ($filename) {
         echo 'Invalid filename.';
         exit();
     }
-    $url = $config['qr']['url'];
-    if ($config['ftp']['enabled'] && $config['ftp']['useForQr']) {
-        $remoteStorageService = RemoteStorageService::getInstance();
-        $url = $remoteStorageService->getWebpageUri();
-        if ($config['qr']['append_filename']) {
-            $url .= '/images/';
-        }
-    }
-    if ($config['qr']['append_filename']) {
-        $url .= $filename;
-    }
-    $url = PathUtility::getPublicPath($url, true);
+    // qr.url, or the FTP or WebDAV upload's webpage (booth FSD FR-8f.7/8f.8).
+    $url = PathUtility::getPublicPath(RemoteStorageService::getQrUrl($config, $filename), true);
     try {
         $result = QrCodeUtility::create($url);
         header('Content-Type: ' . $result->getMimeType());

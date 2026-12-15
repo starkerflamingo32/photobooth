@@ -104,6 +104,27 @@ grep FAST_RETURN /etc/cups/cups-files.conf    # expect: SetEnv FAST_RETURN 0
 
 Without the phone or Wi-Fi, the same printer page opens on the booth laptop: admin login → menu → **Drucker**.
 
+### Photo upload to a WebDAV server (FSD §8f, proposed v0.59)
+
+Besides the FTP upload, every new photo and its thumbnail can go to a WebDAV server (Nextcloud, ownCloud, a NAS).
+Admin panel in the **advanced** view → **WebDAV-Server**:
+
+- **Server-URL**: the full WebDAV address with its path, e.g. `https://cloud.example.com/remote.php/dav/files/booth/`
+  (Nextcloud: *Files → Settings → WebDAV*). Username and password as for that account (for Nextcloud an app
+  password).
+- **Verbindung testen** checks the address and login as entered, before saving.
+- **Basisordner / Ordner / Titel**: where the photos go: `<Basisordner>/<Ordner>/<Titel>/images/` and `…/thumbs/`
+  below the address; missing folders are created.
+- **WebDAV-Upload für den QR-Code verwenden**: the QR code then points to the photo on **Webseite** (the public
+  address of those folders, e.g. a public share), built from the **URL-Vorlage** exactly as for FTP. Only one of FTP
+  and WebDAV can feed the QR code: switching one on switches the other off.
+- **Bild auf dem WebDAV-Server löschen…** and **Eine Webseite im WebDAV-Ordner erstellen** work as for FTP (the
+  webpage needs a server that runs PHP).
+
+FTP and WebDAV are independent; with both on, each photo goes to both. If the WebDAV server is unreachable or refuses
+the login, guests still get their photo: the booth waits at most about 30 seconds and writes an error naming the photo
+to the main log (admin panel → debug → log).
+
 ## 5. Printer errors
 
 For every printer error the phone (and the printer page on the laptop) shows a staff hint saying what to do, with

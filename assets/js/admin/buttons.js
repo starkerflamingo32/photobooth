@@ -97,16 +97,16 @@ $(function () {
         return false;
     });
 
-    $('#test-connection').on('click', function (e) {
-        e.preventDefault();
-        const elem = $(this);
-
+    // Test connection of the FTP and the WebDAV upload (booth FSD FR-8f.6),
+    // with the values in the form.
+    const testConnection = function (elem, url, section) {
         // show loader
         $('.pageLoader').addClass('isActive');
         $('.pageLoader').find('label').html(photoboothTools.getTranslation('checking'));
+        $('[id^="' + section + ':"]').removeClass('required');
 
         $.ajax({
-            url: '../api/testFtpConnection.php',
+            url: url,
             dataType: 'json',
             data: (function () {
                 const formData = $('form').serializeArray();
@@ -121,20 +121,20 @@ $(function () {
 
                 resp.missing.forEach((el) => {
                     photoboothTools.console.log(el);
-                    $('#ftp\\:' + el).addClass('required');
+                    $('#' + section + '\\:' + el).addClass('required');
                 });
                 alert(photoboothTools.getTranslation(resp.message));
             },
 
             error: (jqXHR) => {
-                photoboothTools.console.log('Error checking FTP connection: ', jqXHR.responseText);
+                photoboothTools.console.log('Error checking ' + section + ' connection: ', jqXHR.responseText);
             },
 
             complete: (jqXHR, textStatus) => {
                 const status = jqXHR.status;
                 let classes = 'isActive isSuccess';
                 let findClasses = '.success span';
-                if (status != 200 || jqXHR.responseJSON.response != 'success' || textStatus != 'success') {
+                if (status != 200 || jqXHR.responseJSON?.response != 'success' || textStatus != 'success') {
                     classes = 'isActive isError';
                     findClasses = '.error span';
                 }
@@ -149,6 +149,16 @@ $(function () {
                 }, 2000);
             }
         });
+    };
+
+    $('#test-connection').on('click', function (e) {
+        e.preventDefault();
+        testConnection($(this), '../api/testFtpConnection.php', 'ftp');
+    });
+
+    $('#test-webdav-connection').on('click', function (e) {
+        e.preventDefault();
+        testConnection($(this), '../api/testWebdavConnection.php', 'webdav');
     });
 
     $('#diskusage-btn').on('click', function (e) {
