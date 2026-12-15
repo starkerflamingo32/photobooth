@@ -1,11 +1,24 @@
 # Booth fork: lint and unit tier on every push / PR to booth (FSD §17.2).
 name: ci
 
+# Docs-only changes run nothing (docs/**, *.md), except the FSD: the PHPUnit
+# tests and the test plan coverage read it. testing/test-plan.yaml runs this
+# workflow (coverage), not e2e.yml. By hand (workflow_dispatch) it always runs.
 on:
   push:
     branches: [booth]
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!**/*.md'
+      - 'docs/Functionality/fsd.md'
   pull_request:
     branches: [booth]
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!**/*.md'
+      - 'docs/Functionality/fsd.md'
   workflow_dispatch:
 
 jobs:

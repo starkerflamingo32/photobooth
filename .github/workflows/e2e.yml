@@ -1,9 +1,18 @@
 # Virtual test setup: integration and e2e suites (FSD §17.1, §17.2).
 name: e2e
 
+# Docs-only pushes run no suites (docs/**, *.md, testing/test-plan.yaml), except
+# the FSD: the wording walks and print-stack.spec.ts read it (Appendix B/C,
+# package versions). By hand (workflow_dispatch) it always runs.
 on:
   push:
     branches: [booth]
+    paths:
+      - '**'
+      - '!docs/**'
+      - '!**/*.md'
+      - '!testing/test-plan.yaml'
+      - 'docs/Functionality/fsd.md'
   workflow_dispatch:
 
 jobs:
