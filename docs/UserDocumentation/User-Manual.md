@@ -159,6 +159,19 @@ counter (*Papier fast leer – noch 3 Blatt*, *Papier laut Zähler leer – bitt
 count, not from the printer, and ask you to enter the new count after refilling; a mail about a printer error quotes
 the printer's message. Decide on the printer page, not in the mail.
 
+**Settings section** (FSD v0.59, proposed): at the bottom of the printer page, **Einstellungen ▸** opens a section
+that is closed again on every page load:
+
+- **Warnung „fast leer“ ab n (Papier und Farbe)** — **Ändern**, enter a whole number from 2 to 99, **Speichern**
+  (3 until changed; one value for paper and ink). The warning on the printer page and the *fast leer* mail start at
+  that count. Anything else is refused with **Ungültiger Wert – bitte 2 bis 99 eingeben**.
+- **E-Mail bei fast leer: an / aus** — off: no *fast leer* mail. The warning on the printer page stays.
+- **E-Mail bei letztem Blatt / Druck: an / aus** — at a count of 1 the booth sends *Papier – nur noch 1 Blatt* /
+  *Farbkassette – nur noch 1 Druck* (no *fast leer* mail at 1); off: none.
+
+The *laut Zähler leer* mail at 0 does not depend on these switches; **E-Mail bei Druckerproblemen: aus** still turns
+every mail off. Settings are kept across a restart.
+
 **Only current mails**: one mail per problem, none while it lasts and none when it is over. Without internet the
 alerts wait and are tried again every 30 seconds. A waiting alert is dropped as soon as its problem is over (the copy
 decided, the queue released, the count refilled), after 15 minutes at the latest; at most 10 wait. A mail that goes

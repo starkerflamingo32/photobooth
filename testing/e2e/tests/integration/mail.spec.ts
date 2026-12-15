@@ -115,6 +115,19 @@ test('T-8c-g paper 1 · one print reaches DONE → one mail "Papier laut Zähler
     expect((await mailSink.messages()).map((x) => x.subject)).toEqual(['Photobooth: Papier laut Zähler leer – bitte nachfüllen']);
 });
 
+test('T-8c-ad paper 2, prints 10 · one print reaches DONE → one mail "Photobooth: Papier – nur noch 1 Blatt" with time, counts and the refill line, no low mail, none for the ink (FR-8c.24)', async ({ booth, operator, admin }) => {
+    await mailReady(admin);
+    await sim.scenario('normal');
+    await setSupplies(operator, 2, 10);
+    await print(booth);
+    await boothPrint.waitFor((s) => copyOf(s)?.stage === 'DONE', 'DONE');
+    const [m] = await mailSink.waitFor(1, 'last mail');
+    expect(m.subject).toBe('Photobooth: Papier – nur noch 1 Blatt');
+    expect(m.body).toMatch(/^Papier – nur noch 1 Blatt\nZeit: \d\d\.\d\d\.\d{4} \d\d:\d\d:\d\d\nPapier: 1 Blatt\nFarbkassette: 9 Drucke\nNach dem Nachfüllen die Anzahl auf der Druckerseite eingeben\.\n/);
+    await sleep(3_000);
+    expect((await mailSink.messages()).map((x) => x.subject)).toEqual(['Photobooth: Papier – nur noch 1 Blatt']);
+});
+
 test('T-8c-k mail server never answers · a print runs every stage on time while the attempt hangs (FR-8c.9)', async ({ booth, operator, admin }) => {
     test.setTimeout(120_000);
     await mailReady(admin);

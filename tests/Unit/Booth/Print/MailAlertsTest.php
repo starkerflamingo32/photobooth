@@ -106,12 +106,45 @@ final class MailAlertsTest extends TestCase
         $this->assertSame([MailAlerts::KIND_LOW, 'Photobooth: Papier fast leer – noch 3 Blatt'], [$low['kind'] ?? null, $low['subject'] ?? null]);
         $empty = MailAlerts::lowered('paper', 1, 0, ['paper' => 0, 'prints' => 10], 1000.0);
         $this->assertSame([MailAlerts::KIND_EMPTY, 'Photobooth: Papier laut Zähler leer – bitte nachfüllen'], [$empty['kind'] ?? null, $empty['subject'] ?? null]);
-        $ink = MailAlerts::lowered('prints', 2, 1, ['paper' => 5, 'prints' => 1], 1000.0);
-        $this->assertNull($ink, 'ink already low');
-        $ink = MailAlerts::lowered('prints', 4, 1, ['paper' => 5, 'prints' => 1], 1000.0);
-        $this->assertSame('Photobooth: Farbkassette fast leer – noch 1 Druck', $ink['subject'] ?? null);
+        $this->assertNull(MailAlerts::lowered('prints', 3, 2, ['paper' => 5, 'prints' => 2], 1000.0), 'ink already low');
+        $ink = MailAlerts::lowered('prints', 4, 3, ['paper' => 5, 'prints' => 3], 1000.0);
+        $this->assertSame('Photobooth: Farbkassette fast leer – noch 3 Drucke', $ink['subject'] ?? null);
         $this->assertNotNull($ink);
         $this->assertStringContainsString('Nach dem Nachfüllen die Anzahl auf der Druckerseite eingeben.', $ink['body']);
+    }
+
+    /** T-8c-ac, FR-8c.4: threshold 3, paper 3 → 2 → 1: no low alert at 2 (already low) or at 1 (the last level). */
+    public function testNoLowAlertAtOne(): void
+    {
+        $this->assertNull(MailAlerts::lowered('paper', 3, 2, ['paper' => 2, 'low_threshold' => 3], 1000.0));
+        $one = MailAlerts::lowered('paper', 2, 1, ['paper' => 1, 'low_threshold' => 3], 1000.0);
+        $this->assertNotSame(MailAlerts::KIND_LOW, $one['kind'] ?? null);
+        $this->assertStringNotContainsString('fast leer', (string) ($one['subject'] ?? ''));
+    }
+
+    /**
+     * T-8c-ae, FR-8c.24, FR-8c.20: paper 2 → 1 → 0 and prints 2 → 1: one last
+     * alert per count at 1, the empty alert at 0, a waiting last alert no longer
+     * current at 0; no last alert at 2 or 0, none for a count that stays at 1.
+     */
+    public function testLastAlert(): void
+    {
+        $paper = MailAlerts::lowered('paper', 2, 1, ['paper' => 1, 'prints' => 10], 1000.0);
+        $this->assertSame([MailAlerts::KIND_LAST, 'Photobooth: Papier – nur noch 1 Blatt'], [$paper['kind'] ?? null, $paper['subject'] ?? null]);
+        $this->assertSame('supply:paper:last', $paper['ref'] ?? null);
+        $this->assertSame(
+            "Papier – nur noch 1 Blatt\nZeit: " . date('d.m.Y H:i:s', 1000) . "\nPapier: 1 Blatt\nFarbkassette: 10 Drucke\nNach dem Nachfüllen die Anzahl auf der Druckerseite eingeben.\n",
+            $paper['body'] ?? null,
+        );
+        $ink = MailAlerts::lowered('prints', 2, 1, ['paper' => 1, 'prints' => 1], 1000.0);
+        $this->assertSame([MailAlerts::KIND_LAST, 'Photobooth: Farbkassette – nur noch 1 Druck'], [$ink['kind'] ?? null, $ink['subject'] ?? null]);
+        $this->assertNull(MailAlerts::lowered('paper', 1, 1, ['paper' => 1], 1000.0), 'stays at 1');
+        $this->assertSame(MailAlerts::KIND_LOW, MailAlerts::lowered('paper', 4, 3, ['paper' => 3], 1000.0)['kind'] ?? null);
+        $this->assertSame(MailAlerts::KIND_EMPTY, MailAlerts::lowered('paper', 1, 0, ['paper' => 0], 1000.0)['kind'] ?? null);
+        $a = new MailAlerts();
+        $this->assertTrue($a->current($paper['ref'], ['supplies' => ['paper' => 1]]));
+        $this->assertFalse($a->current($paper['ref'], ['supplies' => ['paper' => 0]]), 'now empty: dropped as resolved');
+        $this->assertFalse($a->current($paper['ref'], ['supplies' => ['paper' => 18]]), 'refilled');
     }
 
     /** T-8c-w, FR-8c.20: an alert stays current only while its problem lasts. */

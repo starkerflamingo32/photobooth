@@ -249,6 +249,132 @@ final class MailServiceTest extends TestCase
         $this->assertFalse($s->state($t)['mail']['configured']);
     }
 
+    /**
+     * One photo printed: a printer error, then "Foto ist da" (DONE lowers both
+     * counts, FR-8.1), the queue enabled again and the request finished.
+     */
+    private function printOne(PrintService $s, float $t): float
+    {
+        $s->handle(['op' => 'print', 'file' => $this->dir . '/photo.jpg', 'photo' => 'photo.jpg', 'copies' => 1], $t);
+        $t = $this->steps($s, 2, $t);
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 2, $t);
+        $id = $s->state($t)['request']['id'];
+        $this->assertTrue($s->handle(['op' => 'decide', 'decision' => 'foto-da', 'request' => $id, 'copy' => 1], $t)['ok']);
+        $this->cups->enable();
+        return $this->steps($s, 10, $t);
+    }
+
+    /** @return list<string> kinds of the supply alerts queued (low, last, empty) */
+    private function supplyQueued(): array
+    {
+        return array_values(array_filter(array_column($this->log('mail-queued'), 'kind'), fn ($k) => in_array($k, ['low', 'last', 'empty'], true)));
+    }
+
+    /** T-8-x, FR-8.19: 1, 0, 100, 2.5, "x", -3 refused, logged, threshold unchanged; then 2 used. */
+    public function testThresholdRefused(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        foreach ([1, 0, 100, 2.5, 'x', -3] as $bad) {
+            $r = $s->handle(['op' => 'set-low-threshold', 'value' => $bad, 'browser' => 'A'], $t);
+            $this->assertSame(['ok' => false, 'error' => 'invalid'], $r, var_export($bad, true));
+            $this->assertSame(3, $s->state($t)['supplies']['low_threshold']);
+        }
+        $refused = $this->log('low-threshold-refused');
+        $this->assertCount(6, $refused);
+        $this->assertSame('A', $refused[0]['browser'] ?? null);
+        $this->assertSame([], $this->log('low-threshold'));
+        $this->assertTrue($s->handle(['op' => 'set-low-threshold', 'value' => 2], $t)['ok']);
+        $this->assertSame(2, $s->state($t)['supplies']['low_threshold']);
+    }
+
+    /** T-8-z, FR-8.20: the threshold kept across a restart; the change logged with old, new and browser. */
+    public function testThresholdKeptAndLogged(): void
+    {
+        $s = $this->service();
+        $this->assertSame(3, $s->state(1000.0)['supplies']['low_threshold'], 'until set');
+        $s->handle(['op' => 'set-low-threshold', 'value' => 5, 'browser' => 'phone-a'], 1000.0);
+        $this->assertSame(5, $this->service()->state(1001.0)['supplies']['low_threshold']);
+        $change = $this->log('low-threshold');
+        $this->assertSame([5, 3, 'phone-a'], [$change[0]['value'] ?? null, $change[0]['old'] ?? null, $change[0]['browser'] ?? null]);
+        $this->assertArrayHasKey('t', $change[0]);
+    }
+
+    /**
+     * T-8-ab, FR-8.22, FR-8c.20: threshold changes queue no alert; a waiting low
+     * alert whose count is no longer low after a change is dropped (resolved).
+     */
+    public function testThresholdChangeQueuesNothingAndDropsStale(): void
+    {
+        $s = $this->service(30.0);
+        $t = 1000.0;
+        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 4], $t);
+        $s->handle(['op' => 'set-low-threshold', 'value' => 5], $t);
+        $s->handle(['op' => 'set-low-threshold', 'value' => 3], $t);
+        $t = $this->steps($s, 3, $t);
+        $this->assertSame([], $this->log('mail-queued'));
+        $this->mail->result = ['ok' => false, 'error' => '421 down'];
+        $t = $this->printOne($s, $t);
+        $this->assertSame(['low'], $this->supplyQueued(), 'paper 4 → 3');
+        $this->assertSame(3, $s->state($t)['supplies']['paper']);
+        $s->handle(['op' => 'set-low-threshold', 'value' => 2], $t);
+        $t = $this->steps($s, 2, $t);
+        $dropped = array_values(array_filter($this->log('mail-dropped'), fn ($d) => ($d['kind'] ?? '') === 'low'));
+        $this->assertSame('resolved', $dropped[0]['reason'] ?? null);
+        $this->assertSame(['low'], $this->supplyQueued(), 'no alert queued by the change');
+    }
+
+    /** T-8c-af, FR-8c.25: low switch off · paper 4 → 0: no low alert (skipped low-off); last at 1, empty at 0. */
+    public function testLowSwitchOff(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 4], $t);
+        $s->handle(['op' => 'set-mail-low', 'on' => false, 'browser' => 'A'], $t);
+        for ($i = 0; $i < 4; $i++) {
+            $t = $this->printOne($s, $t);
+        }
+        $this->assertSame(0, $s->state($t)['supplies']['paper']);
+        $this->assertSame(['last', 'empty'], $this->supplyQueued());
+        $skipped = array_values(array_filter($this->log('mail-skipped'), fn ($e) => ($e['kind'] ?? '') === 'low'));
+        $this->assertCount(1, $skipped);
+        $this->assertSame('low-off', $skipped[0]['reason'] ?? null);
+        $this->assertSame('Photobooth: Papier fast leer – noch 3 Blatt', $skipped[0]['subject'] ?? null);
+        $this->assertContains('Photobooth: Papier – nur noch 1 Blatt', array_column($this->mail->started, 'subject'));
+    }
+
+    /** T-8c-ah, FR-8c.26: last switch off · paper 4 → 0: low at 3, no last alert (skipped last-off), empty at 0. */
+    public function testLastSwitchOff(): void
+    {
+        $s = $this->service();
+        $t = 1000.0;
+        $s->handle(['op' => 'set-supply', 'kind' => 'paper', 'value' => 4], $t);
+        $s->handle(['op' => 'set-mail-last', 'on' => false], $t);
+        for ($i = 0; $i < 4; $i++) {
+            $t = $this->printOne($s, $t);
+        }
+        $this->assertSame(['low', 'empty'], $this->supplyQueued());
+        $skipped = array_values(array_filter($this->log('mail-skipped'), fn ($e) => ($e['kind'] ?? '') === 'last'));
+        $this->assertSame(['last-off'], array_column($skipped, 'reason'));
+    }
+
+    /** T-8c-ai, FR-8c.27: both switches off · restart → still off; each change logged with time and browser. */
+    public function testSupplySwitchesKept(): void
+    {
+        $s = $this->service();
+        $this->assertSame([true, true], [$s->state(1000.0)['mail']['low'], $s->state(1000.0)['mail']['last']], 'on by default');
+        $s->handle(['op' => 'set-mail-low', 'on' => false, 'browser' => 'A'], 1000.0);
+        $s->handle(['op' => 'set-mail-last', 'on' => false, 'browser' => 'B'], 1001.0);
+        $m = $this->service()->state(1002.0)['mail'];
+        $this->assertSame([false, false], [$m['low'], $m['last']]);
+        $low = $this->log('mail-low');
+        $last = $this->log('mail-last');
+        $this->assertSame([false, 'A'], [$low[0]['on'] ?? null, $low[0]['browser'] ?? null]);
+        $this->assertSame([false, 'B'], [$last[0]['on'] ?? null, $last[0]['browser'] ?? null]);
+        $this->assertArrayHasKey('t', $low[0]);
+    }
+
     /** FR-8c.14: an alert waiting when booth-printd stops is sent by the next one. */
     public function testOutboxSurvivesRestart(): void
     {

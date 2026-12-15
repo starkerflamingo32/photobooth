@@ -65,6 +65,10 @@
         releaseConfirm: false,
         // The mail recipient entry is open (FR-8c.22).
         mailToEntry: false,
+        // The settings section is open (FR-12b.44); closed on every load (FR-12b.45).
+        settings: false,
+        // The threshold entry is open (FR-8.18).
+        thresholdEntry: false,
         notices: []
     };
 
@@ -437,6 +441,35 @@
         renderMail(s.mail);
         renderSupplies(s);
         renderHistory(s.history || []);
+        renderSettings(s);
+    }
+
+    // Settings section (FR-12b.44, FR-12b.45): threshold (FR-8.18) and the
+    // supply mail switches (FR-8c.25, FR-8c.26); Appendix C.
+    function renderSettings(s) {
+        const toggle = $('settings-toggle');
+        toggle.setAttribute('aria-expanded', page.settings ? 'true' : 'false');
+        toggle.textContent = page.settings ? 'Einstellungen ▾' : 'Einstellungen ▸';
+        $('settings').hidden = !page.settings;
+        const sup = s.supplies || {};
+        if (Number.isInteger(sup.low_threshold)) {
+            $('threshold').textContent = 'Warnung „fast leer“ ab ' + sup.low_threshold + ' (Papier und Farbe)';
+        }
+        $('threshold-buttons').hidden = page.thresholdEntry;
+        $('threshold-change').disabled = !page.connected;
+        $('threshold-entry').hidden = !page.thresholdEntry;
+        $('threshold-save').disabled = !page.connected || page.sending;
+        const m = s.mail || {};
+        [
+            ['mail-low', 'E-Mail bei fast leer: ', m.low],
+            ['mail-last', 'E-Mail bei letztem Blatt / Druck: ', m.last]
+        ].forEach(([name, label, on]) => {
+            const sw = $(name);
+            sw.hidden = m.available === false;
+            sw.setAttribute('aria-pressed', on === false ? 'false' : 'true');
+            sw.textContent = label + (on === false ? 'aus' : 'an');
+            sw.disabled = !page.connected;
+        });
     }
 
     // Mail alerts (FSD §8c): switch and status (FR-8c.16, FR-8c.18, FR-8c.19; Appendix C).
@@ -623,6 +656,57 @@
         $('mail-alerts').disabled = true;
         await post('mail-alerts.php', { on: !page.state.mail.on });
         await poll();
+    });
+    $('settings-toggle').addEventListener('click', () => {
+        page.settings = !page.settings;
+        if (!page.settings) {
+            page.thresholdEntry = false;
+        }
+        render();
+    });
+    $('threshold-change').addEventListener('click', () => {
+        const sup = (page.state && page.state.supplies) || {};
+        page.thresholdEntry = true;
+        $('threshold-value').value = Number.isInteger(sup.low_threshold) ? String(sup.low_threshold) : '';
+        $('threshold-invalid').hidden = true;
+        render();
+        $('threshold-value').focus();
+    });
+    $('threshold-cancel').addEventListener('click', () => {
+        page.thresholdEntry = false;
+        $('threshold-invalid').hidden = true;
+        render();
+    });
+    $('threshold-entry').addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        if (page.sending) {
+            return;
+        }
+        // FR-8.19: booth-printd decides; the typed text goes as a number, or null when it is none.
+        const typed = $('threshold-value').value.trim();
+        const value = typed === '' || Number.isNaN(Number(typed)) ? null : Number(typed);
+        page.sending = true;
+        render();
+        try {
+            const r = await post('low-threshold.php', { value });
+            $('threshold-invalid').hidden = r.error !== 'invalid';
+            if (r.ok) {
+                page.thresholdEntry = false;
+            }
+        } finally {
+            page.sending = false;
+            await poll();
+        }
+    });
+    ['low', 'last'].forEach((which) => {
+        $('mail-' + which).addEventListener('click', async () => {
+            if (!page.state || !page.state.mail) {
+                return;
+            }
+            $('mail-' + which).disabled = true;
+            await post('supply-mails.php', { which, on: page.state.mail[which] === false });
+            await poll();
+        });
     });
     $('auto-resume').addEventListener('click', async () => {
         if (!page.state) {

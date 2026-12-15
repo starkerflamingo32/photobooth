@@ -254,6 +254,18 @@ body {
   display: none !important;
 }
 
+// Settings section (FR-12b.44): closed on every page load (FR-12b.45).
+.bp-settings {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bp-settings .bp-entry {
+  margin-top: 0;
+}
+
 // Mail alert status (FR-8c.18, FR-8c.19).
 .bp-line--warn {
   color: var(--bp-warn);

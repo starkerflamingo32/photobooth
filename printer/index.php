@@ -134,6 +134,27 @@ $boothPrinter = [
         <h2>Aufträge seit dem Start</h2>
         <ol class="bp-list" data-bp="history"></ol>
     </section>
+
+    <section class="bp-card" data-bp="settings-card">
+        <button type="button" class="bp-btn" data-bp="settings-toggle" aria-expanded="false" aria-controls="bp-settings">Einstellungen ▸</button>
+        <div class="bp-settings" id="bp-settings" data-bp="settings" hidden>
+            <div class="bp-line" data-bp="threshold">Warnung „fast leer“ ab 3 (Papier und Farbe)</div>
+            <div class="bp-actions" data-bp="threshold-buttons">
+                <button type="button" class="bp-btn" data-bp="threshold-change">Ändern</button>
+            </div>
+            <form class="bp-entry" data-bp="threshold-entry" novalidate hidden>
+                <label for="bp-threshold-value">Warnung „fast leer“ ab (2 bis 99)</label>
+                <input id="bp-threshold-value" data-bp="threshold-value" type="number" inputmode="numeric" min="2" max="99" step="1">
+                <div class="bp-line bp-line--warn" data-bp="threshold-invalid" hidden>Ungültiger Wert – bitte 2 bis 99 eingeben</div>
+                <div class="bp-actions">
+                    <button type="submit" class="bp-btn bp-btn--ok" data-bp="threshold-save">Speichern</button>
+                    <button type="button" class="bp-btn" data-bp="threshold-cancel">Abbrechen</button>
+                </div>
+            </form>
+            <button type="button" class="bp-switch" data-bp="mail-low" aria-pressed="true">E-Mail bei fast leer: an</button>
+            <button type="button" class="bp-switch" data-bp="mail-last" aria-pressed="true">E-Mail bei letztem Blatt / Druck: an</button>
+        </div>
+    </section>
 </main>
 <script>
     const boothPrinterConfig = <?=json_encode($boothPrinter, JSON_UNESCAPED_SLASHES)?>;

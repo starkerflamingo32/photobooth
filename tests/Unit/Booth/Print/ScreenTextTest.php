@@ -275,4 +275,12 @@ final class ScreenTextTest extends TestCase
         $this->assertNull($ind(self::state(['stage' => 'DONE'], 2, 'between')));
         $this->assertNull($ind(self::state(['stage' => 'CANCELLED'], 1, 'finishing')));
     }
+
+    /** FR-8.18, FR-8.21: the page warnings follow the threshold booth-printd reports. */
+    public function testSupplyNoticesFollowThreshold(): void
+    {
+        $this->assertSame(['Papier fast leer – noch 5 Blatt'], ScreenText::supplyNotices(['paper' => 5, 'prints' => 6, 'low_threshold' => 5]));
+        $this->assertSame([], ScreenText::supplyNotices(['paper' => 3, 'prints' => 4, 'low_threshold' => 2]));
+        $this->assertSame(['Papier fast leer – noch 1 Blatt'], ScreenText::supplyNotices(['paper' => 1, 'prints' => 4, 'low_threshold' => 2]), 'the page warns at 1 as before');
+    }
 }

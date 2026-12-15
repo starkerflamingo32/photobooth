@@ -24,12 +24,17 @@ final class Supplies
     /** Upper bound for an entered count (a typo guard, not a limit). */
     public const MAX = 999;
 
-    /** {{LOW_THRESHOLD}} (Appendix A, FR-8.2). */
+    /** {{LOW_THRESHOLD}} until the operator sets it (Appendix A, FR-8.2, FR-8.18). */
     public const LOW_THRESHOLD = 3;
+    /** The range the operator may set it to (FR-8.18, FR-8.19). */
+    public const THRESHOLD_MIN = 2;
+    public const THRESHOLD_MAX = 99;
 
     public const LEVEL_UNKNOWN = 'unknown';
     public const LEVEL_OK = 'ok';
     public const LEVEL_LOW = 'low';
+    /** Alert level only (FR-8c.24): a count of 1; the page shows it as low (FR-8.2). */
+    public const LEVEL_LAST = 'last';
     public const LEVEL_EMPTY = 'empty';
 
     public function __construct(
@@ -72,14 +77,41 @@ final class Supplies
         return $kind === self::PAPER ? $this->paper : $this->prints;
     }
 
-    public static function level(?int $count): string
+    /** The level the printer status page warns by (FR-8.2, FR-8.4): low from 1 to the threshold. */
+    public static function level(?int $count, int $threshold = self::LOW_THRESHOLD): string
     {
         return match (true) {
             $count === null => self::LEVEL_UNKNOWN,
             $count <= 0 => self::LEVEL_EMPTY,
-            $count <= self::LOW_THRESHOLD => self::LEVEL_LOW,
+            $count <= $threshold => self::LEVEL_LOW,
             default => self::LEVEL_OK,
         };
+    }
+
+    /**
+     * The level the mail alerts go by (§8c.1): low from 2 to the threshold
+     * (FR-8c.4), last at 1 (FR-8c.24), empty at 0 (FR-8c.5).
+     */
+    public static function alertLevel(?int $count, int $threshold = self::LOW_THRESHOLD): string
+    {
+        return $count === 1 ? self::LEVEL_LAST : self::level($count, $threshold);
+    }
+
+    /** A threshold the operator may set (FR-8.18, FR-8.19): a whole number from 2 to 99. */
+    public static function validThreshold(mixed $value): bool
+    {
+        return is_int($value) && $value >= self::THRESHOLD_MIN && $value <= self::THRESHOLD_MAX;
+    }
+
+    /**
+     * The threshold in booth-printd's state or settings; 3 while unset or not valid.
+     *
+     * @param array<string, mixed>|null $a
+     */
+    public static function thresholdOf(?array $a): int
+    {
+        $t = $a['low_threshold'] ?? null;
+        return self::validThreshold($t) ? (int) $t : self::LOW_THRESHOLD;
     }
 
     /** @return array{paper: ?int, prints: ?int} */

@@ -25,6 +25,7 @@ final class MailAlerts
     public const KIND_WAITING = 'await-operator';
     public const KIND_QUEUE = 'queue-stopped';
     public const KIND_LOW = 'low';
+    public const KIND_LAST = 'last';
     public const KIND_EMPTY = 'empty';
 
     public const SUBJECT_PREFIX = 'Photobooth: ';
@@ -118,7 +119,8 @@ final class MailAlerts
         if (preg_match('/^supply:(\w+):(\w+)$/', $ref, $m) === 1) {
             $supplies = is_array($state['supplies'] ?? null) ? $state['supplies'] : [];
             $n = $supplies[$m[1]] ?? null;
-            return is_int($n) && Supplies::level($n) === $m[2];
+            // FR-8.22: by the threshold in force now.
+            return is_int($n) && Supplies::alertLevel($n, Supplies::thresholdOf($supplies)) === $m[2];
         }
         return true;
     }
@@ -142,10 +144,10 @@ final class MailAlerts
 
     /**
      * The booth lowered a count (FR-8.1, FR-8.15): an alert when it entered
-     * the low or the empty level (FR-8c.4, FR-8c.5). Operator entries never
-     * come here (FR-8c.6).
+     * the low, the last or the empty level (FR-8c.4, FR-8c.24, FR-8c.5).
+     * Operator entries and threshold changes never come here (FR-8c.6, FR-8.22).
      *
-     * @param array<string, mixed> $supplies counts after the change
+     * @param array<string, mixed> $supplies counts after the change, with `low_threshold`
      * @return array{kind: string, subject: string, body: string, t: float, ref: string}|null
      */
     public static function lowered(string $kind, ?int $before, ?int $after, array $supplies, float $now): ?array
@@ -153,13 +155,18 @@ final class MailAlerts
         if ($after === null || $before === null) {
             return null;
         }
-        $level = Supplies::level($after);
-        if ($level === Supplies::level($before) || !in_array($level, [Supplies::LEVEL_LOW, Supplies::LEVEL_EMPTY], true)) {
+        $threshold = Supplies::thresholdOf($supplies);
+        $level = Supplies::alertLevel($after, $threshold);
+        if ($level === Supplies::alertLevel($before, $threshold) || !in_array($level, [Supplies::LEVEL_LOW, Supplies::LEVEL_LAST, Supplies::LEVEL_EMPTY], true)) {
             return null;
         }
-        $text = (string) ScreenText::supplyNotice($kind, $after);
+        $text = $level === Supplies::LEVEL_LAST ? ScreenText::lastNotice($kind) : (string) ScreenText::supplyNotice($kind, $after, $threshold);
         return [
-            'kind' => $level === Supplies::LEVEL_EMPTY ? self::KIND_EMPTY : self::KIND_LOW,
+            'kind' => match ($level) {
+                Supplies::LEVEL_EMPTY => self::KIND_EMPTY,
+                Supplies::LEVEL_LAST => self::KIND_LAST,
+                default => self::KIND_LOW,
+            },
             'subject' => self::SUBJECT_PREFIX . $text,
             'body' => self::body([$text, self::timeLine($now), ...self::countLines($supplies), self::REFILL]),
             't' => $now,

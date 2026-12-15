@@ -26,6 +26,8 @@ export type Supplies = {
     prints: number | null;
     paper_level: string;
     prints_level: string;
+    /** FR-8.18: the operator's threshold (3 until set). */
+    low_threshold: number;
     sheet_question: null | { request: string; k: number; n: number; t: number };
 };
 export type LogEntry = { t: number; source: string; event: string; [key: string]: unknown };
@@ -35,6 +37,9 @@ export type BoothState = {
     mail?: {
         available: boolean;
         on: boolean;
+        /** FR-8c.25, FR-8c.26: the low and the last alert switches. */
+        low: boolean;
+        last: boolean;
         configured: boolean;
         to: string | null;
         from: string | null;

@@ -87,6 +87,11 @@ final class PrintService
     private ?array $mailSettings = null;
     /** FR-8c.22: the recipient entered on the printer status page; null = the sender address. */
     private ?string $mailTo = null;
+    /** FR-8.18: {{LOW_THRESHOLD}} as the operator set it, one value for paper and ink. */
+    private int $lowThreshold = Supplies::LOW_THRESHOLD;
+    /** FR-8c.25, FR-8c.26: the switches for the low and the last alert (mail only). */
+    private bool $mailLow = true;
+    private bool $mailLast = true;
     /** The recipient of the attempt running now (logged with mail-sent). */
     private ?string $mailSendingTo = null;
     /** Test stack only: {{T_mail_keep}} for the next alerts (T-8c-n runs it at unit level; integration uses it for speed). */
@@ -119,6 +124,10 @@ final class PrintService
         $this->supplies = Supplies::fromArray(is_array($settings['supplies'] ?? null) ? $settings['supplies'] : null);
         // On by default (FR-8c.16), kept across restarts (FR-8c.17); waiting alerts too (FR-8c.14).
         $this->mailOn = (bool) ($settings['mail_alerts'] ?? true);
+        // FR-8.20, FR-8c.27: kept across restarts; 3 and on until set.
+        $this->lowThreshold = Supplies::thresholdOf($settings);
+        $this->mailLow = (bool) ($settings['mail_low'] ?? true);
+        $this->mailLast = (bool) ($settings['mail_last'] ?? true);
         $savedTo = is_string($settings['mail_to'] ?? null) ? $settings['mail_to'] : '';
         $this->mailTo = MailSettings::validRecipient($savedTo) ? $savedTo : null;
         $saved = $store->readOutbox();
@@ -197,7 +206,7 @@ final class PrintService
             $this->fastReturn = $check['result'];
             $this->note($now, 'fast-return-check', $check + ($check['result'] !== FastReturnCheck::OK ? ['level' => 'warning'] : []));
         }
-        $this->note($now, 'service-start', ['auto_resume' => $this->autoResume, 'mail_alerts' => $this->mailOn, 'mail_to' => $this->mailTo, 'mail_waiting' => $this->outbox->count()]);
+        $this->note($now, 'service-start', ['auto_resume' => $this->autoResume, 'mail_alerts' => $this->mailOn, 'mail_to' => $this->mailTo, 'mail_waiting' => $this->outbox->count(), 'low_threshold' => $this->lowThreshold, 'mail_low' => $this->mailLow, 'mail_last' => $this->mailLast]);
         $this->flush($now);
     }
 
@@ -267,6 +276,9 @@ final class PrintService
             'set-auto-resume' => $this->opAutoResume($req, $now),
             'set-mail-alerts' => $this->opMailAlerts($req, $now),
             'set-mail-to' => $this->opMailTo($req, $now),
+            'set-low-threshold' => $this->opLowThreshold($req, $now),
+            'set-mail-low' => $this->opSupplyMail('low', $req, $now),
+            'set-mail-last' => $this->opSupplyMail('last', $req, $now),
             'release-queue' => $this->opReleaseQueue($req, $now),
             'set-supply' => $this->opSetSupply($req, $now),
             'sheet' => $this->opSheet($req, $now),
@@ -481,6 +493,52 @@ final class PrintService
         return ['ok' => true, 'mail_to' => $this->mailTo];
     }
 
+    /**
+     * FR-8.18–8.20, FR-8.22: the operator sets {{LOW_THRESHOLD}}, one value
+     * for paper and ink, a whole number from 2 to 99; anything else is
+     * refused and logged. Kept across a restart, logged with the old and new
+     * value; queues no alert (a waiting one no longer current is dropped by
+     * FR-8c.20 in runMail()).
+     *
+     * @param array<string, mixed> $req
+     * @return array<string, mixed>
+     */
+    private function opLowThreshold(array $req, float $now): array
+    {
+        $value = $req['value'] ?? null;
+        if (!Supplies::validThreshold($value)) {
+            $this->note($now, 'low-threshold-refused', ['value' => is_scalar($value) ? mb_substr((string) $value, 0, 20) : null, 'browser' => $req['browser'] ?? null]);
+            return ['ok' => false, 'error' => 'invalid'];
+        }
+        $old = $this->lowThreshold;
+        $this->lowThreshold = (int) $value;
+        $this->store->writeSettings(['low_threshold' => $this->lowThreshold] + $this->store->readSettings());
+        $this->note($now, 'low-threshold', ['value' => $this->lowThreshold, 'old' => $old, 'browser' => $req['browser'] ?? null]);
+        $this->dirty = true;
+        return ['ok' => true, 'low_threshold' => $this->lowThreshold];
+    }
+
+    /**
+     * FR-8c.25–8c.27: the switches "E-Mail bei fast leer" (low) and "E-Mail
+     * bei letztem Blatt / Druck" (last); kept across a restart, logged.
+     *
+     * @param array<string, mixed> $req
+     * @return array<string, mixed>
+     */
+    private function opSupplyMail(string $which, array $req, float $now): array
+    {
+        $on = (bool) ($req['on'] ?? true);
+        if ($which === 'low') {
+            $this->mailLow = $on;
+        } else {
+            $this->mailLast = $on;
+        }
+        $this->store->writeSettings(['mail_' . $which => $on] + $this->store->readSettings());
+        $this->note($now, 'mail-' . $which, ['on' => $on, 'browser' => $req['browser'] ?? null]);
+        $this->dirty = true;
+        return ['ok' => true, 'mail_' . $which => $on];
+    }
+
     /** FR-8c.8, FR-8c.22: where alerts go: the entered recipient, else the sender address. */
     private function mailRecipient(): ?string
     {
@@ -545,13 +603,14 @@ final class PrintService
     }
 
     /**
-     * FR-8c.4, FR-8c.5: a count the booth lowered entered the low or the empty level.
+     * FR-8c.4, FR-8c.24, FR-8c.5: a count the booth lowered entered the low,
+     * the last or the empty level.
      *
      * @param array{paper: ?int, prints: ?int} $before
      */
     private function suppliesAlerts(array $before, float $now): void
     {
-        $after = $this->supplies->toArray();
+        $after = $this->supplies->toArray() + ['low_threshold' => $this->lowThreshold];
         foreach ([Supplies::PAPER, Supplies::PRINTS] as $kind) {
             $alert = MailAlerts::lowered($kind, $before[$kind], $after[$kind], $after, $now);
             if ($alert !== null) {
@@ -570,7 +629,14 @@ final class PrintService
         if ($this->mail === null) {
             return;
         }
-        $why = !$this->mailOn ? 'off' : (!$this->mailSettings()['configured'] ? 'not-set-up' : null);
+        $why = match (true) {
+            !$this->mailOn => 'off',
+            !$this->mailSettings()['configured'] => 'not-set-up',
+            // FR-8c.25, FR-8c.26: the mail only; the page warnings stay.
+            $alert['kind'] === MailAlerts::KIND_LOW && !$this->mailLow => 'low-off',
+            $alert['kind'] === MailAlerts::KIND_LAST && !$this->mailLast => 'last-off',
+            default => null,
+        };
         if ($why !== null) {
             $this->note($now, 'mail-skipped', ['kind' => $alert['kind'], 'subject' => $alert['subject'], 'reason' => $why]);
             return;
@@ -695,6 +761,9 @@ final class PrintService
         $this->mailSending = null;
         $this->mailOn = true;
         $this->mailTo = null;
+        $this->lowThreshold = Supplies::LOW_THRESHOLD;
+        $this->mailLow = true;
+        $this->mailLast = true;
         $this->alerts = new MailAlerts();
         $this->outbox = new Outbox();
         $this->testMailKeep = null;
@@ -1190,9 +1259,11 @@ final class PrintService
             }
         }
         return $this->supplies->toArray() + [
-            'paper_level' => Supplies::level($this->supplies->paper),
-            'prints_level' => Supplies::level($this->supplies->prints),
-            'low_threshold' => Supplies::LOW_THRESHOLD,
+            'paper_level' => Supplies::level($this->supplies->paper, $this->lowThreshold),
+            'prints_level' => Supplies::level($this->supplies->prints, $this->lowThreshold),
+            // FR-8.18, FR-8.21: shown in the settings section, used for the page warnings.
+            'low_threshold' => $this->lowThreshold,
+            'threshold_range' => [Supplies::THRESHOLD_MIN, Supplies::THRESHOLD_MAX],
             'defaults' => Supplies::DEFAULTS,
             'sheet_question' => $question,
         ];
@@ -1209,6 +1280,9 @@ final class PrintService
         return [
             'available' => $this->mail !== null,
             'on' => $this->mailOn,
+            // FR-8c.25–8c.27: the low and the last alert switches.
+            'low' => $this->mailLow,
+            'last' => $this->mailLast,
             'configured' => $settings['configured'],
             // FR-8c.19, FR-8c.22: where alerts go, the sender address, and whether a recipient was entered.
             'to' => $this->mailTo ?? $settings['to'],

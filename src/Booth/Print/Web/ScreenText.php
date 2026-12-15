@@ -78,22 +78,30 @@ final class ScreenText
     public static function supplyNotices(?array $supplies): array
     {
         $out = [];
+        // FR-8.18, FR-8.21: the operator's threshold, as booth-printd reports it.
+        $threshold = Supplies::thresholdOf($supplies);
         foreach ([Supplies::PAPER, Supplies::PRINTS] as $kind) {
             $n = $supplies[$kind] ?? null;
             // unknown: no warning (FR-8.7)
-            $out[] = is_int($n) ? self::supplyNotice($kind, $n) : null;
+            $out[] = is_int($n) ? self::supplyNotice($kind, $n, $threshold) : null;
         }
         return array_values(array_filter($out));
     }
 
     /** The counter warning for one count (FR-8.2, FR-8.4), or null while it is not low. */
-    public static function supplyNotice(string $kind, int $n): ?string
+    public static function supplyNotice(string $kind, int $n, int $threshold = Supplies::LOW_THRESHOLD): ?string
     {
-        return match (Supplies::level($n)) {
+        return match (Supplies::level($n, $threshold)) {
             Supplies::LEVEL_EMPTY => $kind === Supplies::PAPER ? 'Papier laut Zähler leer – bitte nachfüllen' : 'Farbkassette laut Zähler leer – bitte nachfüllen',
             Supplies::LEVEL_LOW => $kind === Supplies::PAPER ? 'Papier fast leer – noch ' . $n . ' Blatt' : 'Farbkassette fast leer – noch ' . $n . ($n === 1 ? ' Druck' : ' Drucke'),
             default => null,
         };
+    }
+
+    /** The last alert's text (FR-8c.24, Appendix C). */
+    public static function lastNotice(string $kind): string
+    {
+        return $kind === Supplies::PAPER ? 'Papier – nur noch 1 Blatt' : 'Farbkassette – nur noch 1 Druck';
     }
 
     /** "n Blatt" / "n Drucke" / "unbekannt", as the counter section shows a count (Appendix C). */
