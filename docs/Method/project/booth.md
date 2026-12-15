@@ -90,6 +90,9 @@ while busy, and loads the start page with `location.replace` when the request is
 - **Python unit tests** for the preparation: `testing/unit/` (`python3 -m unittest discover -s testing/unit`, needs
   Pillow; CI `unit` job), comparing `bin/booth-print-image` with the B-1 reference `testing/bench/prescale-for-selphy.py`.
 
+Work in progress on a branch, and what a session found there, is in [handover.md](handover.md) until the branch
+is merged.
+
 ## Commands
 
 Run before every commit (as upstream's `build.yml` does):
@@ -220,5 +223,17 @@ they led to are named.
 - The `Paper Feed (02)` text ("Papier leer" / "Papiereinzug gestört", FR-8.6) comes from the paper count kept
   with the copy when it entered ERROR (`at_error`), not the current count: the operator enters the refill
   during the error (F-A1-4).
+- Since v0.60 the print screen can close without a page load (back to the photo view, FR-7.30): it is hidden
+  with the `hidden` attribute, which needs its own rule `#booth-print-screen[hidden] { display: none }` because
+  the screen's `display: flex` beats the browser's `[hidden]` style (e2e 49516454603, T-7-ag).
+- Upstream's mail dialog (`photoboothTools.modal`) is a `div.modal`, not a `<dialog>`: checks for an open dialog
+  must look for `.modal` too (FR-7.24, v0.60). `booth-mail.js` replaces `photoBooth.showMailForm` (core.js and
+  photoswipe.js call it through that object), as `booth-print.js` replaces `printImage` and `reloadPage`; both
+  wrap `photoboothTools.reloadPage` and `photoBooth.thrill`, `booth-mail.js` last (loaded after `booth-print.js`
+  on `index.php`, `gallery/` and `chroma/`).
+- `lib/boot.php` starts the PHP session (a file lock) on every request: a request that waits on something slow
+  (upstream's `sendPic.php` on SMTP) blocks every other request of that browser until it ends or calls
+  `session_write_close()` (FR-8e.6). Upstream's mail limit lives in that session: 10 sends per fixed 60 s window,
+  and the kiosk is one browser, so it is a limit for the whole booth.
 - The staff label "Für das Personal:" is CSS generated content (`.bp-hint::before`, `.bp-notice::before`), not
   element text: text walks (T-7-q) check it in the page's style rules.

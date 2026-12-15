@@ -649,7 +649,8 @@ Event date and times are not recorded here.
   limit (owner) until the booth was shut down; 22 more refused sends were most likely empty or mistyped addresses,
   several tapped 7–9 times within seconds (no feedback while sending). The account had sent ~58 mails that day,
   booth alerts included (33). Plans: photobooth-setup `event-1-findings.md` §1 (failover accounts); spinner while
-  sending (owner wish).
+  sending (owner wish). Spinner built 2026-12-15 on branch `claude/wonderful-ritchie-8s7wht` (FSD v0.60 §8e,
+  proposed), with event-1 findings §4 and §5 (v0.59, proposed); see [handover.md](handover.md).
 - **F-E1-3 — no internet for the first minutes:** the router came up after the laptop; the first alert failed on DNS
   and was dropped once its error was over (FR-8c.20). Switch the router on first.
 - Alerts: 32 sent, 1 dropped (F-E1-3); the operator switched alerts off for ~10 minutes once.
