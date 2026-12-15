@@ -15,6 +15,8 @@
 // (a non-picture with &w=0); ?op=mail-copies lists the mail copies (size, SHA-256, width, height, estimated
 // quality, age); ?op=mail-copy-age&s=900 makes them s seconds older and sweeps; ?op=mail-copy-procs lists the
 // running copy processes with their nice value and I/O class (FSD §8d, FR-8d.5–8d.8).
+// ?op=mode&m=event|dev|none writes the laptop mode file as booth-mode would; with &app=1 it also runs
+// bin/booth-mode-app for that mode (FSD §16b tests; the test image makes the mode folder writable).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -47,6 +49,7 @@ $ops = [
     'mail-copies' => ['op' => 'test-set'],
     'mail-copy-age' => ['op' => 'test-set'],
     'mail-copy-procs' => ['op' => 'test-set'],
+    'mode' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -176,6 +179,21 @@ if ($op === 'mail-copy-procs' && ($r['ok'] ?? false)) {
         $procs[] = ['pid' => $pid, 'cmd' => $cmd, 'nice' => (int) ($fields[16] ?? 0), 'io' => trim((string) shell_exec('ionice -p ' . $pid . ' 2>/dev/null'))];
     }
     $r = ['ok' => true, 'procs' => $procs];
+}
+if ($op === 'mode' && ($r['ok'] ?? false)) {
+    $m = (string) ($_GET['m'] ?? '');
+    $file = \Photobooth\Booth\Mode\LaptopMode::FILE;
+    if (!in_array($m, ['event', 'dev', 'none'], true)) {
+        $r = ['ok' => false, 'error' => 'bad mode'];
+    } else {
+        $ok = $m === 'none' ? (!is_file($file) || unlink($file)) : file_put_contents($file, $m . "\n") !== false;
+        $r = ['ok' => $ok, 'mode' => \Photobooth\Booth\Mode\LaptopMode::current()];
+        if ($ok && $m !== 'none' && ($_GET['app'] ?? '') === '1') {
+            exec('php ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/booth-mode-app') . ' ' . $m . ' 2>&1', $out, $code);
+            $r['app'] = ['exit' => $code, 'out' => $out];
+            $r['ok'] = $code === 0;
+        }
+    }
 }
 http_response_code(($r['ok'] ?? false) ? 200 : 404);
 echo json_encode($r);

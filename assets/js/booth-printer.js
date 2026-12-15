@@ -568,6 +568,11 @@
                 page.screen = data.screen;
                 page.notices = data.supply_notices || [];
             }
+            // FSD §16b, FR-16b.3: the laptop's mode next to the title.
+            const mode = $('mode');
+            const label = { event: 'Event-Modus', dev: 'Dev-Modus' }[data.mode] || '';
+            mode.textContent = label;
+            mode.hidden = label === '';
         } catch {
             page.connected = false;
         } finally {

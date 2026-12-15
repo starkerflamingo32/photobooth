@@ -83,3 +83,6 @@ USER root
 RUN if [ -f /app/resources/booth-print/supervisor.conf ]; then \
         cp /app/resources/booth-print/supervisor.conf /opt/docker/etc/supervisor.d/booth-printd.conf; \
     fi
+# The laptop mode file (FSD §16b): written by photobooth-setup's booth-mode as
+# root on the laptop; here the test hook api/booth/test.php?op=mode writes it.
+RUN mkdir -p /var/lib/photobooth-mode && chown application:application /var/lib/photobooth-mode

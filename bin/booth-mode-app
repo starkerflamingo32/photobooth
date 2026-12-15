@@ -1,0 +1,82 @@
+#!/usr/bin/env php
+<?php
+
+// booth-mode-app: the app's part of photobooth-setup's `booth-mode` (FSD §16b).
+// Run as the web server user (sudo -u www-data) after the mode file is written:
+//   booth-mode-app event   dev.loglevel 1 (FR-16b.12); "E-Mail bei Druckerproblemen"
+//                          back to its value before the last switch to dev (FR-16b.13)
+//   booth-mode-app dev     dev.loglevel 2; that switch off, its value kept for event
+//   booth-mode-app status  one JSON line: loglevel, mail_alerts
+// Exit 0 done (one JSON line); 1 bad arguments; 2 booth-printd not reachable
+// (loglevel still set); 3 config not saved.
+
+declare(strict_types=1);
+
+$root = dirname(__DIR__);
+chdir($root);
+require $root . '/vendor/autoload.php';
+
+use Photobooth\Booth\Print\Web\ServiceClient;
+use Photobooth\Booth\Print\Web\ServiceUnavailable;
+use Photobooth\Service\ConfigurationService;
+
+$mode = $argv[1] ?? '';
+if (!in_array($mode, ['event', 'dev', 'status'], true)) {
+    fwrite(STDERR, "usage: booth-mode-app event|dev|status\n");
+    exit(1);
+}
+$userFile = $root . '/config/my.config.inc.php';
+$saved = $root . '/data/booth-print/mode-mail-alerts.json';
+
+$alerts = function (?bool $set = null): ?bool {
+    try {
+        $client = ServiceClient::create();
+        if ($set !== null) {
+            $r = $client->call(['op' => 'set-mail-alerts', 'on' => $set, 'browser' => 'booth-mode']);
+            return ($r['ok'] ?? false) ? (bool) $r['mail_alerts'] : null;
+        }
+        $state = $client->readState();
+        return is_array($state) && isset($state['mail']['on']) ? (bool) $state['mail']['on'] : null;
+    } catch (ServiceUnavailable) {
+        return null;
+    }
+};
+
+$user = is_file($userFile) ? (include $userFile) : [];
+$user = is_array($user) ? $user : [];
+if ($mode === 'status') {
+    echo json_encode(['loglevel' => (int) ($user['dev']['loglevel'] ?? 0), 'mail_alerts' => $alerts()]) . "\n";
+    exit(0);
+}
+
+// FR-16b.12: event 1, dev 2.
+$user['dev']['loglevel'] = $mode === 'event' ? 1 : 2;
+try {
+    (new ConfigurationService())->update($user);
+} catch (\Throwable $e) {
+    fwrite(STDERR, 'config not saved: ' . $e->getMessage() . "\n");
+    exit(3);
+}
+
+// FR-16b.13: off in dev mode (by hand switchable), back to the old value in event mode.
+if ($mode === 'dev') {
+    $before = $alerts();
+    if ($before === null) {
+        fwrite(STDERR, "booth-printd not reachable\n");
+        exit(2);
+    }
+    if (!is_file($saved)) {
+        file_put_contents($saved, json_encode(['mail_alerts' => $before]));
+    }
+    $now = $alerts(false);
+} else {
+    $old = is_file($saved) ? json_decode((string) file_get_contents($saved), true) : null;
+    $now = is_array($old) ? $alerts((bool) ($old['mail_alerts'] ?? true)) : $alerts();
+    if ($now === null) {
+        fwrite(STDERR, "booth-printd not reachable\n");
+        exit(2);
+    }
+    @unlink($saved);
+}
+echo json_encode(['mode' => $mode, 'loglevel' => $user['dev']['loglevel'], 'mail_alerts' => $now]) . "\n";
+exit(0);

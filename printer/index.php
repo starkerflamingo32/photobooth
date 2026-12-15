@@ -30,6 +30,7 @@ $boothPrinter = [
 <main class="bp">
     <header class="bp-head">
         <h1>Drucker</h1>
+        <span class="bp-mode" data-bp="mode" hidden></span>
         <a class="bp-btn bp-btn--small" href="<?=htmlspecialchars($boothPrinter['menu'])?>" data-bp="menu">Menü</a>
     </header>
 

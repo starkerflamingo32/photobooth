@@ -5,6 +5,7 @@
 require_once '../lib/boot.php';
 
 use Photobooth\Booth\Mail\MailCopies;
+use Photobooth\Booth\Mode\LaptopMode;
 use Photobooth\Booth\Mail\PhotoAttachments;
 use Photobooth\Enum\FolderEnum;
 use Photobooth\Service\DatabaseManagerService;
@@ -36,7 +37,7 @@ if (($_SESSION['sendpic']['count'] ?? 0) >= $maxPerWindow) {
         'error'   => 'Rate limit exceeded. Please wait a few minutes and try again.',
         'code'    => 'rate',
     ];
-    $logger->info('message', $data);
+    $logger->info('message', LaptopMode::forLog($data));
     echo json_encode($data);
     exit();
 }
@@ -51,7 +52,7 @@ if (empty($recipients)) {
         'error' => 'E-Mail address is required',
         'code' => 'empty',
     ];
-    $logger->info('message', $data);
+    $logger->info('message', LaptopMode::forLog($data));
     echo json_encode($data);
     exit();
 }
@@ -73,7 +74,7 @@ if (!empty($invalidEmails)) {
         'error' => 'Invalid email addresses: ' . implode(', ', $invalidEmails),
         'code' => 'invalid',
     ];
-    $logger->info('message', $data);
+    $logger->info('message', LaptopMode::forLog($data));
     echo json_encode($data);
     exit();
 }
@@ -94,7 +95,7 @@ if (empty($_POST['image'])) {
         'error' => 'Image not defined',
         'code' => 'image',
     ];
-    $logger->debug('message', $data);
+    $logger->debug('message', LaptopMode::forLog($data));
     echo json_encode($data);
     exit();
 }
@@ -106,7 +107,7 @@ if ($postImage === '' || !preg_match('/^[A-Za-z0-9._-]+$/', $postImage)) {
         'error'   => 'Invalid image name',
         'code' => 'image',
     ];
-    $logger->debug('message', $data);
+    $logger->debug('message', LaptopMode::forLog($data));
     echo json_encode($data);
     exit();
 }
@@ -117,7 +118,7 @@ if (!$database->isInDB($postImage)) {
         'error' => 'Image not found in database',
         'code' => 'image',
     ];
-    $logger->info('message', $data);
+    $logger->info('message', LaptopMode::forLog($data));
     echo json_encode($data);
     exit();
 }
@@ -216,7 +217,7 @@ foreach ($recipients as $recipient) {
             'error' => 'File error: ' . $path . $postImage,
             'code' => 'image',
         ];
-        $logger->debug('message', $data);
+        $logger->debug('message', LaptopMode::forLog($data));
         echo json_encode($data);
         exit();
     }
@@ -228,7 +229,7 @@ foreach ($recipients as $recipient) {
             'error' => 'Failed to send email to ' . $recipient . '. Error: ' . $mail->ErrorInfo,
             'code' => 'send',
         ];
-        $logger->debug('message', $data);
+        $logger->debug('message', LaptopMode::forLog($data));
         echo json_encode($data);
         exit();
     }

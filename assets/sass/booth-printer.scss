@@ -48,6 +48,16 @@ body {
   font-size: 22px;
 }
 
+/* FSD §16b, FR-16b.3: the laptop's mode next to the title */
+.bp-mode {
+  margin-right: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--bp-card);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
 .bp-card {
   background: var(--bp-card);
   border-radius: 12px;

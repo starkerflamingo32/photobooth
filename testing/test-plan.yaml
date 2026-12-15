@@ -3712,3 +3712,120 @@ tests:
     commit: null
     where: null
     evidence: null
+- id: T-16b-a
+  verifies:
+  - FR-16b.1
+  contract: Laptop, mode `none` · `install-booth.sh`; `booth-mode event`; reboot; `booth-mode status`; `install-kiosk-system.sh` (dev mode first); `booth-mode dev` → `none` after the install; `event` after reboot; still `dev` after the kiosk install; after `dev` every setting back to its value before `event` (compared with a snapshot)
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-b
+  verifies:
+  - FR-16b.1
+  contract: 'Stub system (setup test: gsettings, systemctl, nmcli, powerprofilesctl as recording stubs) · event, event, dev → the second `event` changes nothing more; `dev` restores the recorded values only'
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-c
+  verifies:
+  - FR-16b.2
+  contract: Admin user's desktop · open each icon, enter the sudo password → the command runs; result shown; window closes on Enter
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-d
+  verifies:
+  - FR-16b.3
+  contract: Test stack, mode file `event` / `dev` / missing · open the printer page → "Event-Modus" / "Dev-Modus" / no mode text, within T_ui of changing the file
+  tier: integration
+  file: testing/e2e/tests/integration/laptop-mode.spec.ts
+  scenario: null
+  status: written
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-e
+  verifies:
+  - FR-16b.4–16b.6, 16b.8–16b.11
+  contract: 'Laptop · `booth-mode event`, then `booth-mode dev` → after each: data saver state, `cups-daemon` logrotate entry, `install-booth.sh` refusal, `powerprofilesctl get`, suspend and blanking/lock gsettings, notification banners, touch lock behaviour as the requirement says'
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-f
+  verifies:
+  - FR-16b.12
+  contract: Test stack, mode `event`, then `dev` · a photo mail to an address the mail server refuses → `var/log/main.log` line with `g***@…` and no full address; in dev the full address
+  tier: integration
+  file: testing/e2e/tests/integration/laptop-mode.spec.ts
+  scenario: null
+  status: written
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-g
+  verifies:
+  - FR-16b.13
+  contract: Test stack, switch on · mode switch to `dev` (test hook); cause a printer error; switch on by hand; cause one again; mode `event` → switch off after the dev switch, no mail for the first error; mail for the second; after `event` the switch has its value from before `dev`; changes logged with `booth-mode`
+  tier: integration
+  file: testing/e2e/tests/integration/laptop-mode.spec.ts
+  scenario: null
+  status: written
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-h
+  verifies:
+  - FR-16b.14
+  contract: Laptop · `booth-mode event` with (a) everything fine, (b) printer off and a fake 9 GB free disk (test variable) → (a) every item `ok`, test mail arrives; (b) `FEHLER` for printer and disk with reasons, mode still `event`; list in `/var/log/booth-mode.log`
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-i
+  verifies:
+  - FR-16b.15
+  contract: Laptop with photos · `end-event` without a drive; with a drive too small; with a good drive → stops and changes nothing; stops before copying; copies, all hashes equal, then log addresses replaced, form entries, mail copies and sessions gone, settings saved, photos and originals still on the laptop
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null

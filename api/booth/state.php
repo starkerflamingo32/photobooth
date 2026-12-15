@@ -6,6 +6,7 @@
 
 require_once '../../lib/boot.php';
 
+use Photobooth\Booth\Mode\LaptopMode;
 use Photobooth\Booth\Print\Web\OperatorAccess;
 use Photobooth\Booth\Print\Web\ScreenText;
 use Photobooth\Booth\Print\Web\ServiceClient;
@@ -31,6 +32,8 @@ $out = [
     'supply_notices' => ScreenText::supplyNotices(is_array($state['supplies'] ?? null) ? $state['supplies'] : null),
     'operator' => $operator,
     'config' => $configVersion,
+    // FSD §16b, FR-16b.3: the laptop's mode for the printer page.
+    'mode' => LaptopMode::current(),
 ];
 if ($operator) {
     $out['state'] = $state;
