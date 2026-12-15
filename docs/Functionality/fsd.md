@@ -607,7 +607,7 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.5 | Must | When the booth lowers a count to 0, it shall queue one empty alert for that count, worded as FR-8.4. `[user]` 2026-12-03 | approved |
 | FR-8c.6 | Must | A count entered by the operator (FR-8.3, FR-8.11) shall queue no alert. `[derived]` (the operator just looked at the printer) | approved |
 | FR-8c.7 | Must | A state that lasts shall queue no further alert: none while the same copy stays in `ERROR` or `AWAIT_OPERATOR`, none while the same stop of FR-8c.3 lasts, none while a count stays in the level it entered. `[derived]` (the booth polls about once a second) | approved |
-| FR-8c.8 | Must | The booth shall send each alert by e-mail through the admin panel's SMTP settings (`mail.host`, `mail.port`, `mail.secure`, `mail.username`, `mail.password`), from the sender address `mail.fromAddress`, to the recipient set on the printer status page (FR-8c.22), or to `mail.fromAddress` while none is set. `[user]` 2026-12-03; recipient `[user]` 2026-12-04 (v0.55) | approved |
+| FR-8c.8 | Must | The booth shall send each alert by e-mail through the admin panel's SMTP settings (`mail.host`, `mail.port`, `mail.secure`, `mail.username`, `mail.password`), from the sender address `mail.fromAddress`, to the recipient of FR-8c.35. `[user]` 2026-12-03; recipient `[user]` 2026-12-04 (v0.55) (recipient amended v0.71, derived FR-8c.35) | approved |
 | FR-8c.9 | Must | Sending shall not delay printing: while a send attempt runs or hangs, CUPS events still reach the tracker within {{T_cups_poll}} and the print screen and the printer status page still change within {{T_ui}}. `[derived]` G0, G2 | approved |
 | FR-8c.10 | Must | A send attempt that has not ended after {{T_mail_send}} shall be stopped and count as failed. `[derived]` (the booth router may be off or without signal, §17.4 item 6) | approved |
 | FR-8c.11 | Must | After a failed attempt the same alert shall be tried again {{T_mail_retry}} later; alerts are sent in the order they were queued. `[derived]` | approved |
@@ -621,12 +621,21 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.19 | Should | The printer status page shall show the recipient address, the time of the last sent alert and, while alerts wait, their number, the time of the next attempt and the last error (Appendix C). `[derived]` | approved |
 | FR-8c.20 | Must | An alert waiting to be sent shall be dropped as soon as its problem is over: the copy left `ERROR` / `AWAIT_OPERATOR`, the queue stop of FR-8c.3 ended, or the count left the level it entered (refilled, or lowered into the next level, which queues its own alert). An attempt already running is not stopped. The drop is logged with cause `resolved`, not as a warning (an exception to FR-8c.15). `[user]` 2026-12-03 ("only current mails") | approved |
 | FR-8c.21 | Should | An alert sent more than 60 s after it was queued shall start its body with "Gesendet verspätet um hh:mm:ss" (Appendix C). `[derived]` from FR-8c.20 (the operator sees that a mail is late) | approved |
-| FR-8c.22 | Must | The printer status page shall show where alerts go and offer "Empfänger ändern": an entry for the recipient address with "Speichern" / "Abbrechen"; an empty entry means the sender address again. An address that is not valid, longer than 254 characters or upstream's example value shall be refused with "Ungültige E-Mail-Adresse" and the recipient left unchanged. `[user]` 2026-12-04 | approved |
-| FR-8c.23 | Must | The recipient shall survive a booth restart and apply from the next send attempt, also to alerts already waiting; each change shall be logged with the old and new address and the browser, each refused entry with the browser (FR-14.1). `[derived]` as FR-8c.17 | approved |
+| FR-8c.22 | Must | The printer status page shall show where admin mails go (the recipient of FR-8c.35, FR-8c.19) without a way to change it there; "Empfänger ändern" is gone. `[user]` 2026-12-15 (v0.71; replaces the entry on the printer page) | approved |
+| FR-8c.23 | Must | A recipient changed in the admin panel shall apply from the next send attempt, also to alerts already waiting, without a booth restart. `[derived]` FR-8c.35 (v0.71; replaces the printer page's storage and log) | approved |
 | FR-8c.24 | Must | When the booth lowers *paper left* or *prints left* (FR-8.1, FR-8.15) from 2 or more to 1, it shall queue one last alert for that count ("Papier – nur noch 1 Blatt" / "Farbkassette – nur noch 1 Druck", Appendix C). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §4) | approved |
 | FR-8c.25 | Must | The settings section of the printer status page (FR-12b.44) shall have a switch "E-Mail bei fast leer" on / off, on by default; while it is off, no low alert (FR-8c.4) is queued, and each one not queued is logged as `mail-skipped` with cause `low-off`. The warnings on the printer status page (FR-8.2, FR-8.4) and the last and empty alerts (FR-8c.24, FR-8c.5) do not depend on it. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | approved |
 | FR-8c.26 | Must | The settings section shall have a switch "E-Mail bei letztem Blatt / Druck" on / off, on by default; while it is off, no last alert (FR-8c.24) is queued, and each one not queued is logged as `mail-skipped` with cause `last-off`. `[user]` 2026-12-15 (the last alert switchable too) | approved |
 | FR-8c.27 | Must | The switches of FR-8c.25 and FR-8c.26 shall survive a booth restart and apply from the next alert; each change shall be logged with time and browser, and every open printer status page shall show the current setting within {{T_ui}}. `[derived]` as FR-8c.17, FR-12b.39 | approved |
+| FR-8c.28 | Must | The admin panel's mail section shall have a block "Konto für Admin-Mails" (German UI) with a switch `mail.admin_account` "Separates Mailkonto für Admin-Mails verwenden", off by default, and the account's settings `mail.admin_host`, `mail.admin_port` (default 587), `mail.admin_secure` (default `tls`, choices as `mail.secure`), `mail.admin_username`, `mail.admin_password` and `mail.admin_fromAddress`, text fields empty by default; shown in the same admin views as upstream's SMTP settings. Admin mails are the alerts of §8c and the test mail of `booth-mode event` (FR-16b.14). `[user]` 2026-12-15 (spread the sending over two accounts so one account's count rises less) | approved |
+| FR-8c.29 | Must | While `mail.admin_account` is on and the admin account is complete (`mail.admin_host` and `mail.admin_fromAddress` valid and not upstream's example values), the first attempt of every admin mail shall go through the admin account: host, port, encryption and login of FR-8c.28, from `mail.admin_fromAddress`, to the recipient of FR-8c.35. Guest photo mails (§8d, §8e) keep upstream's SMTP settings. `[user]` 2026-12-15 | approved |
+| FR-8c.30 | Must | While `mail.admin_account` is off, admin mails shall be sent as FR-8c.8 (upstream's SMTP settings, the guest account). `[user]` 2026-12-15 (approved as "while the admin host is empty"; trigger now the switch of FR-8c.28, v0.71) | approved |
+| FR-8c.31 | Must | When the first attempt of an admin mail through the admin account fails, it shall be tried again at once through the guest account (as FR-8c.8); when that fails too, each further attempt (FR-8c.11, after {{T_mail_retry}}) shall use the other account than the attempt before: admin, guest, admin, … While the guest account is not set up (FR-8c.18), every attempt uses the admin account. The guest account is the backup of the admin account. `[user]` 2026-12-15 (admin mails are urgent) | approved |
+| FR-8c.32 | Must | While `mail.admin_account` is on and the admin account is not complete (FR-8c.29), admin mails shall be queued and sent through the guest account as FR-8c.30, and the printer status page shall show "Admin-Mailkonto unvollständig – Versand über Gast-Konto" (Appendix C). No alert is queued only while neither account can send: the guest account not set up (FR-8c.18) and the admin account off or not complete. `[user]` 2026-12-15 | approved |
+| FR-8c.33 | Should | The printer status page's mail status shall name the account that sends: "Versand über Admin-Konto" or "Versand über Gast-Konto" (Appendix C). `[derived]` FR-8c.19 | approved |
+| NFR-8c.34 | Must | `mail.admin_username` and `mail.admin_password` shall not reach guest pages (`api/settings.php` carries `secret` for both, as for upstream's mail login) and no password shall be written to a log. `[derived]` §15 | approved |
+| FR-8c.35 | Must | The recipient of admin mails shall be set in the admin panel's mail section: `mail.admin_to` "Empfänger der Admin-Mails" (German UI), empty by default, used whatever `mail.admin_account` is; empty means the sender address of the account the attempt goes through. An address that is not valid or upstream's example value shall not be saved and the admin panel shall mark the setting. `[user]` 2026-12-15 | approved |
+| FR-8c.36 | Must | A recipient set on the printer status page before v0.71 shall become `mail.admin_to` once, at the first start of the booth with this version, while `mail.admin_to` is empty; the takeover shall be logged. `[derived]` FR-8c.35 (the address an operator set must not be lost by the update) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -655,9 +664,6 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.20 | Alerts for a copy error, a queue stop and a low count · copy decided, queue released, count refilled or lowered to 0, one attempt running | each dropped; the running attempt kept; refs kept across a restart | stale alert sent; running attempt cut | unit |
 | FR-8c.21 | Alert sent at once; alert sent after 62 s | no late line; first line "Gesendet verspätet um hh:mm:ss" | late line on a prompt mail; none on a late one | unit |
 | FR-8c.8 | Recipient set through the printer status page's endpoint · one alert | mail received from `mail.fromAddress` by the recipient only; `mail-sent` names it | sent to the sender address; recipient as sender | integration |
-| FR-8c.22 | Set a valid address (spaces around it), five invalid ones (no domain, no TLD, upstream example, 255 characters, a header line), then empty | used; each invalid refused and the recipient unchanged; empty → the sender address | invalid address stored; header injection; no way back to the sender | unit |
-| FR-8c.22 | Printer page: "Empfänger ändern" · enter an address, save; enter "nope", save; clear, save; a printer error after each valid change | page shows "E-Mail an *(address)*", then "Ungültige E-Mail-Adresse" with the address unchanged, then "E-Mail an *(sender)* (Absenderadresse)"; each mail to the address shown | mail to another address; invalid address saved | e2e |
-| FR-8c.23 | Alert waiting (server refusing) · set a recipient · restart · server accepts | the alert goes to the new recipient; the recipient kept across the restart; change logged with old, new and browser | alert to the old address; recipient lost on restart | unit |
 | FR-8c.4 | Threshold 3, paper 3 → 2 → 1 | no low alert at 2 or 1 | a low alert "noch 1 Blatt" | unit |
 | FR-8c.24 | Mail set up, switches on, paper 2, prints 10 · one print reaches `DONE` | one mail "Photobooth: Papier – nur noch 1 Blatt" with the time, both counts and the refill line | no mail; a low mail "noch 1 Blatt"; a mail for the ink | integration |
 | FR-8c.24 | Paper 2 → 1 → 0; prints 2 → 1 by "Blatt verbraucht?" → Ja after `LAYER_1` (FR-8.15); a last alert waiting when its count reaches 0 | one last alert per count at 1, "Farbkassette – nur noch 1 Druck" for the ink; empty alert at 0; the waiting last alert dropped (`resolved`) | a second last alert; a last alert at 2 or 0 | unit |
@@ -666,6 +672,20 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.26 | Last switch off · paper 2 → 1 → 0; threshold 3, paper 4 → 3 | no last alert, `mail-skipped` with cause `last-off` at 1; empty alert at 0; low alert at 3 | a last alert while off; low or empty alert skipped | unit |
 | FR-8c.27 | Both switches off · restart booth-printd | both still off; each change logged (`mail-low`, `mail-last`) with time and browser | back on; change not logged | unit |
 | FR-8c.27 | Two printer pages open, settings open on both · switch "E-Mail bei letztem Blatt / Druck" off on one | the other page shows "aus" within T_ui | the other page stale | e2e |
+| FR-8c.22 | Recipient set in the admin panel · open the printer status page | "E-Mail an *(address)*" shown; no "Empfänger ändern", no entry | a way to change the recipient on the page | e2e |
+| FR-8c.23 | Alert waiting (server refusing) · change `mail.admin_to` in the admin panel · server accepts | the alert goes to the new recipient without a restart | alert to the old address | integration |
+| FR-8c.28 | Fresh config, admin browser · open the admin panel's mail section | block "Konto für Admin-Mails" with the switch "Separates Mailkonto für Admin-Mails verwenden" off and the six settings; port 587, encryption `tls`, the rest empty | a setting missing; another default; the switch on | e2e |
+| FR-8c.29 | Guest account = test mail server login A, admin account = login B (other login and sender), switch on, recipient R · one alert; one guest photo mail | alert received by R from B's address, logged in as B; photo mail from A's address, logged in as A | the alert through A; the photo mail through B | integration |
+| FR-8c.29 | As above · `booth-mode` test mail (`bin/booth-print-mail`) | sent through B, from B's address | sent through A | integration |
+| FR-8c.30 | Admin account complete, switch off · one alert | alert through A from `mail.fromAddress` (as FR-8c.8) | an attempt through B | integration |
+| FR-8c.31 | Switch on, B refusing (test mail server `fail` for B), A working · one alert | attempt 1 through B fails; attempt 2 through A at once (within 2 s) and sent | waiting T_mail_retry before trying A; a second mail | integration |
+| FR-8c.31 | Switch on, A and B refusing · one alert; then B accepting | attempts B, A at once, then after T_mail_retry each B, A, B …; sent through B once it accepts | the same account twice in a row; an attempt sooner than T_mail_retry after the second | integration |
+| FR-8c.31 | Switch on, B refusing, guest account not set up (`mail.host` empty) · one alert | every attempt through B, T_mail_retry apart | an attempt through the unset guest account | unit |
+| FR-8c.32 | Switch on, admin sender empty; then `photobooth@example.com` · printer error | alert queued and sent through A; page shows "Admin-Mailkonto unvollständig – Versand über Gast-Konto"; with A not set up as well: no alert, "E-Mail nicht eingerichtet" | an attempt through B; no alert while A works | e2e |
+| FR-8c.33 | Switch on, account complete; then switch off · open the printer status page | "Versand über Admin-Konto"; then "Versand über Gast-Konto" | no account named; the wrong one | e2e |
+| NFR-8c.34 | Admin login set, `dev.loglevel` 2 · load `api/settings.php` as a guest; send an alert with B refusing | both `secret`; B's password in no log file | the real login in the page; the password in a log | integration |
+| FR-8c.35 | Admin browser · set "Empfänger der Admin-Mails" to R, save, alert; set "nope", save; clear, save, alert through A | alert to R; "nope" not saved and the setting marked; cleared → alert to A's sender address | mail to another address; invalid address saved | e2e |
+| FR-8c.36 | booth-printd settings with a printer-page recipient R from before v0.71, `mail.admin_to` empty · start the booth; set `mail.admin_to` to S, restart | after the first start `mail.admin_to` = R and the takeover logged; after the restart S stays | R lost; S overwritten by R | unit |
 
 ## 8d. Photo Mail Attachments
 
@@ -1448,7 +1468,9 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Counter warnings, singular (FR-8.2) v0.43, approved 2026-11-28 | Farbkassette fast leer – noch 1 Druck *(instead of "1 Drucke")* |
 | Mail switch (FR-8c.16) v0.50, approved 2026-12-03 | E-Mail bei Druckerproblemen: an / aus |
 | Mail status (FR-8c.18, FR-8c.19) v0.50, approved 2026-12-03 | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
-| Mail recipient (FR-8c.22) v0.55, approved 2026-12-05 | Empfänger ändern · E-Mail-Empfänger (leer: Absenderadresse) · Ungültige E-Mail-Adresse · Speichern · Abbrechen · E-Mail an *(address)* (Absenderadresse) |
+| Mail account (FR-8c.32, FR-8c.33) v0.71, approved 2026-12-15 | Versand über Admin-Konto · Versand über Gast-Konto · Admin-Mailkonto unvollständig – Versand über Gast-Konto |
+| Mail recipient (FR-8c.22) v0.55, approved 2026-12-05; v0.71 shown only, approved 2026-12-15 | E-Mail an *(address)* · E-Mail an *(address)* (Absenderadresse) |
+| Admin panel, mail section (FR-8c.28, FR-8c.35) v0.71, approved 2026-12-15 | Konto für Admin-Mails · Separates Mailkonto für Admin-Mails verwenden · Empfänger der Admin-Mails |
 | Settings section (FR-12b.44) v0.59, approved 2026-12-15 | Einstellungen ▸ *(closed)* · Einstellungen ▾ *(open)* |
 | Low threshold (FR-8.18, FR-8.19) v0.59, approved 2026-12-15 | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 60) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 60 eingeben |
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, approved 2026-12-15 | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
@@ -1471,7 +1493,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.70
+fsd_version: 0.72
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1724,7 +1746,21 @@ change_history:
   - 2026-12-15 v0.69: FR-8f.1–8f.10 and NFR-8f.11 approved as written [user] 2026-12-15; FR-8f.12 (switch for the
       gallery webpage on the WebDAV server: label, off by default, off = no page written) proposed [user] 2026-12-15
   - 2026-12-15 v0.70: FR-8f.12 approved as written [user] 2026-12-15; no §8f requirement left proposed
+  - 2026-12-15 v0.71: own SMTP account for admin mails [user] 2026-12-15 (spread the sending over two accounts; the guest
+      account is the backup): block "Konto für Admin-Mails" with the switch "Separates Mailkonto für Admin-Mails
+      verwenden" (FR-8c.28), first attempt through the admin account (FR-8c.29), switch off = guest account
+      (FR-8c.30, approved), on failure at once through the guest account, then alternating (FR-8c.31), incomplete
+      admin account = guest account (FR-8c.32), status names the account (FR-8c.33, approved), login kept from guest
+      pages and logs (NFR-8c.34, approved); recipient of admin mails in the admin panel (FR-8c.35), taken over from
+      the printer page once (FR-8c.36); printer page shows the recipient only (FR-8c.22, FR-8c.23 replaced,
+      FR-8c.8 recipient amended); Appendix C rows; the rest proposed
+  - 2026-12-15 v0.72: FR-8c.8 (amended), FR-8c.22, 8c.23, 8c.28, 8c.29, 8c.31, 8c.32, 8c.35, 8c.36 and the v0.71
+      Appendix C rows approved as written [user] 2026-12-15; no requirement left proposed
 superseded_requirements:
+  # v0.71
+  - FR-8c.22 v0.55 (recipient entry "Empfänger ändern" on the printer status page) — FR-8c.22 v0.71 (shown only;
+      set in the admin panel, FR-8c.35)
+  - FR-8c.23 v0.55 (recipient kept by booth-printd, change logged with the browser) — FR-8c.23 v0.71
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
   # v0.63

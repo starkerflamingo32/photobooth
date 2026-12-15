@@ -2991,7 +2991,7 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailServiceTest.php
   scenario: null
-  status: passing
+  status: retired
   last_run:
     date: '2026-12-15'
     commit: '4167600'
@@ -3004,7 +3004,7 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: passing
+  status: retired
   last_run:
     date: '2026-12-15'
     commit: b5da0979
@@ -3017,7 +3017,7 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailServiceTest.php
   scenario: null
-  status: passing
+  status: retired
   last_run:
     date: '2026-12-15'
     commit: '4167600'
@@ -4058,6 +4058,188 @@ tests:
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
   status: written
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ar
+  verifies:
+  - NFR-8c.34
+  contract: Admin login set, `dev.loglevel` 2 · load `api/settings.php` as a guest; send an alert with B refusing → both `secret`; B's password in no log file
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-as
+  verifies:
+  - FR-8c.22
+  contract: Recipient set in the admin panel · open the printer status page → "E-Mail an *(address)*" shown; no "Empfänger ändern", no entry
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-at
+  verifies:
+  - FR-8c.23
+  contract: Alert waiting (server refusing) · change `mail.admin_to` in the admin panel · server accepts → the alert goes to the new recipient without a restart
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-au
+  verifies:
+  - FR-8c.28
+  contract: Fresh config, admin browser · open the admin panel's mail section → block "Konto für Admin-Mails" with the switch "Separates Mailkonto für Admin-Mails verwenden" off and the six settings; port 587, encryption `tls`, the rest empty
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-av
+  verifies:
+  - FR-8c.29
+  contract: Guest account = test mail server login A, admin account = login B (other login and sender), switch on, recipient R · one alert; one guest photo mail → alert received by R from B's address, logged in as B; photo mail from A's address, logged in as A
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-aw
+  verifies:
+  - FR-8c.29
+  contract: As above · `booth-mode` test mail (`bin/booth-print-mail`) → sent through B, from B's address
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ax
+  verifies:
+  - FR-8c.30
+  contract: Admin account complete, switch off · one alert → alert through A from `mail.fromAddress` (as FR-8c.8)
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ay
+  verifies:
+  - FR-8c.31
+  contract: Switch on, B refusing (test mail server `fail` for B), A working · one alert → attempt 1 through B fails; attempt 2 through A at once (within 2 s) and sent
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-az
+  verifies:
+  - FR-8c.31
+  contract: Switch on, A and B refusing · one alert; then B accepting → attempts B, A at once, then after T_mail_retry each B, A, B …; sent through B once it accepts
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-ba
+  verifies:
+  - FR-8c.31
+  contract: Switch on, B refusing, guest account not set up (`mail.host` empty) · one alert → every attempt through B, T_mail_retry apart
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-bb
+  verifies:
+  - FR-8c.32
+  contract: 'Switch on, admin sender empty; then `photobooth@example.com` · printer error → alert queued and sent through A; page shows "Admin-Mailkonto unvollständig – Versand über Gast-Konto"; with A not set up as well: no alert, "E-Mail nicht eingerichtet"'
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-bc
+  verifies:
+  - FR-8c.33
+  contract: Switch on, account complete; then switch off · open the printer status page → "Versand über Admin-Konto"; then "Versand über Gast-Konto"
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-bd
+  verifies:
+  - FR-8c.35
+  contract: Admin browser · set "Empfänger der Admin-Mails" to R, save, alert; set "nope", save; clear, save, alert through A → alert to R; "nope" not saved and the setting marked; cleared → alert to A's sender address
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8c-be
+  verifies:
+  - FR-8c.36
+  contract: booth-printd settings with a printer-page recipient R from before v0.71, `mail.admin_to` empty · start the booth; set `mail.admin_to` to S, restart → after the first start `mail.admin_to` = R and the takeover logged; after the restart S stays
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
   last_run:
     date: null
     commit: null
