@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-15 |
+| Last updated | 2026-12-16 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -662,7 +662,7 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.20 | Server refusing, low alert waiting · operator enters a full count; server accepts | alert dropped (`resolved`, no warning), never sent | the alert sent after the refill; warning | integration |
 | FR-8c.20 | Alerts for a copy error, a queue stop and a low count · copy decided, queue released, count refilled or lowered to 0, one attempt running | each dropped; the running attempt kept; refs kept across a restart | stale alert sent; running attempt cut | unit |
 | FR-8c.21 | Alert sent at once; alert sent after 62 s | no late line; first line "Gesendet verspätet um hh:mm:ss" | late line on a prompt mail; none on a late one | unit |
-| FR-8c.8 | Recipient set through the printer status page's endpoint · one alert | mail received from `mail.fromAddress` by the recipient only; `mail-sent` names it | sent to the sender address; recipient as sender | integration |
+| FR-8c.8 | Recipient set in the admin panel (`mail.admin_to`, FR-8c.35) · one alert | mail received from `mail.fromAddress` by the recipient only; `mail-sent` names it | sent to the sender address; recipient as sender | integration |
 | FR-8c.4 | Threshold 3, paper 3 → 2 → 1 | no low alert at 2 or 1 | a low alert "noch 1 Blatt" | unit |
 | FR-8c.24 | Mail set up, switches on, paper 2, prints 10 · one print reaches `DONE` | one mail "Photobooth: Papier – nur noch 1 Blatt" with the time, both counts and the refill line | no mail; a low mail "noch 1 Blatt"; a mail for the ink | integration |
 | FR-8c.24 | Paper 2 → 1 → 0; prints 2 → 1 by "Blatt verbraucht?" → Ja after `LAYER_1` (FR-8.15); a last alert waiting when its count reaches 0 | one last alert per count at 1, "Farbkassette – nur noch 1 Druck" for the ink; empty alert at 0; the waiting last alert dropped (`resolved`) | a second last alert; a last alert at 2 or 0 | unit |
@@ -1491,7 +1491,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.73
+fsd_version: 0.74
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1756,6 +1756,8 @@ change_history:
       Appendix C rows approved as written [user] 2026-12-15; no requirement left proposed
   - 2026-12-15 v0.73: FR-8c.36 (takeover of the printer-page recipient) dropped [user] 2026-12-15 (it only
       matters once; the recipient is entered in the admin panel after the update)
+  - 2026-12-16 v0.74: contract row FR-8c.8 (T-8c-y) sets the recipient in the admin panel (`mail.admin_to`)
+      instead of the printer page's endpoint, which v0.71 removed [derived] FR-8c.35; no requirement changed
 superseded_requirements:
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]

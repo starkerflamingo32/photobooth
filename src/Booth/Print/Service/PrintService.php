@@ -85,7 +85,6 @@ final class PrintService
     private float $mailStartedAt = 0.0;
     /** @var array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string}|null last mail settings seen (FR-8c.18, FR-8c.28–8c.35) */
     private ?array $mailSettings = null;
-    /** FR-8c.22: the recipient entered on the printer status page; null = the sender address. */
     /** FR-8.18: {{LOW_THRESHOLD}} as the operator set it, one value for paper and ink. */
     private int $lowThreshold = Supplies::LOW_THRESHOLD;
     /** FR-8c.25, FR-8c.26: the switches for the low and the last alert (mail only). */

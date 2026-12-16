@@ -53,8 +53,30 @@ $(function () {
         }
     });
 
+    // Booth (FSD FR-8c.35): a recipient of the admin mails that is not a valid
+    // address (or upstream's example) is not saved; the setting is marked.
+    const adminToInvalid = function () {
+        const input = document.querySelector('[name="mail[admin_to]"]');
+        if (!input) {
+            return false;
+        }
+        const to = input.value.trim();
+        const bad =
+            to !== '' &&
+            (to.length > 254 || to === 'photobooth@example.com' || !/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(to));
+        $('#mail\\:mail_admin_to').toggleClass('required', bad);
+        if (bad) {
+            input.scrollIntoView({ block: 'center' });
+            input.focus();
+        }
+        return bad;
+    };
+
     $('#save-admin-btn').on('click', function (e) {
         e.preventDefault();
+        if (adminToInvalid()) {
+            return;
+        }
 
         // show loader
         $('.pageLoader').addClass('isActive');

@@ -275,6 +275,15 @@ if ($action === 'reset') {
         $newConfig['mail']['file'] = 'mail-adresses';
     }
 
+    // Booth (FSD FR-8c.35): a recipient of the admin mails that is not valid or
+    // upstream's example is not saved; the one saved before stays.
+    $adminTo = trim((string) ($newConfig['mail']['admin_to'] ?? ''));
+    if ($adminTo !== '' && !\Photobooth\Booth\Print\Notify\MailSettings::validRecipient($adminTo)) {
+        $adminTo = (string) ($config['mail']['admin_to'] ?? '');
+        $logger->debug('Admin mail recipient not valid, not saved.');
+    }
+    $newConfig['mail']['admin_to'] = $adminTo;
+
     if ($newConfig['get_request']['countdown'] || $newConfig['get_request']['processed']) {
         if (isset($newConfig['get_request']['server']) && empty($newConfig['get_request']['server'])) {
             $newConfig['get_request']['countdown'] = false;

@@ -490,7 +490,10 @@
             'mail-account',
             m.configured && m.account ? 'Versand über ' + (m.account === 'admin' ? 'Admin-Konto' : 'Gast-Konto') : ''
         );
-        show('mail-admin-incomplete', m.configured && m.admin_incomplete ? $('mail-admin-incomplete').dataset.text : '');
+        show(
+            'mail-admin-incomplete',
+            m.configured && m.admin_incomplete ? $('mail-admin-incomplete').dataset.text : ''
+        );
         show('mail-sent', m.last_sent ? 'Zuletzt gesendet: ' + hms(m.last_sent) : '');
         show(
             'mail-waiting',

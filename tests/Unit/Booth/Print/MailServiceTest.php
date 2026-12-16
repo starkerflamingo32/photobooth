@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Photobooth\Tests\Unit\Booth\Print;
 
+use Photobooth\Booth\Print\Notify\MailSettings;
 use Photobooth\Booth\Print\Notify\MailTransport;
 use Photobooth\Booth\Print\Service\PrintService;
 use Photobooth\Booth\Print\Service\StateStore;
@@ -170,60 +171,94 @@ final class MailServiceTest extends TestCase
     }
 
     /**
-     * T-8c-z, FR-8c.22, FR-8c.23: a valid recipient is used (up to 254 characters), an invalid one refused
-     * (recipient unchanged, logged with the browser), empty = the sender address.
+     * FR-8c.29, FR-8c.31: both accounts: admin first, then guest,
+     * then alternating; only one account that can send: always that one.
      */
-    public function testRecipientSetting(): void
+    public function testAccountFor(): void
     {
-        $s = $this->service();
-        $t = 1000.0;
-        $s->step($t);
-        $m = $s->state($t)['mail'];
-        $this->assertSame(['booth@mail.test', 'booth@mail.test', false], [$m['to'], $m['from'], $m['to_set']]);
-        $this->assertTrue($s->handle(['op' => 'set-mail-to', 'to' => ' staff@mail.test ', 'browser' => 'A'], $t)['ok']);
-        $m = $s->state($t)['mail'];
-        $this->assertSame(['staff@mail.test', 'booth@mail.test', true], [$m['to'], $m['from'], $m['to_set']]);
-        // 254 characters is the limit; the parts stay within their own limits (local 64, label 63).
-        $long = fn (int $n): string => str_repeat('a', 64) . '@' . str_repeat('b', 63) . '.' . str_repeat('c', 63) . '.' . str_repeat('d', $n - 64 - 1 - 64 - 64 - 5) . '.test';
-        $this->assertSame([254, 255], [strlen($long(254)), strlen($long(255))]);
-        foreach (['nope', 'a@b', 'photobooth@example.com', $long(255), "x@mail.test\nBcc: y@mail.test"] as $bad) {
-            $r = $s->handle(['op' => 'set-mail-to', 'to' => $bad, 'browser' => 'B'], $t);
-            $this->assertSame([false, 'invalid'], [$r['ok'], $r['error'] ?? null], $bad);
-        }
-        $this->assertSame('staff@mail.test', $s->state($t)['mail']['to'], 'unchanged after refusals');
-        // FR-8c.23: each refused entry logged with the browser.
-        $refused = $this->log('mail-to-refused');
-        $this->assertCount(5, $refused);
-        $this->assertSame(array_fill(0, 5, 'B'), array_map(fn ($e) => $e['browser'] ?? null, $refused));
-        $this->assertTrue($s->handle(['op' => 'set-mail-to', 'to' => $long(254), 'browser' => 'A'], $t)['ok'], '254 characters accepted');
-        $this->assertSame($long(254), $s->state($t)['mail']['to']);
-        $this->assertTrue($s->handle(['op' => 'set-mail-to', 'to' => '', 'browser' => 'A'], $t)['ok']);
-        $m = $s->state($t)['mail'];
-        $this->assertSame(['booth@mail.test', false], [$m['to'], $m['to_set']]);
+        $both = ['guest' => true, 'admin' => true];
+        $this->assertSame(['admin', 'guest', 'admin', 'guest'], array_map(fn ($n) => MailSettings::accountFor($both, $n), [0, 1, 2, 3]));
+        $this->assertSame(['admin', 'admin'], array_map(fn ($n) => MailSettings::accountFor(['guest' => false, 'admin' => true], $n), [0, 1]));
+        $this->assertSame(['guest', 'guest'], array_map(fn ($n) => MailSettings::accountFor(['guest' => true, 'admin' => false], $n), [0, 1]));
+        $this->assertNull(MailSettings::accountFor(['guest' => false, 'admin' => false], 0));
     }
 
     /**
-     * T-8c-ab, FR-8c.23: the recipient survives a restart; a waiting alert
-     * goes to the recipient set while it waited; each change logged with old,
-     * new value and browser; mail-sent names the recipient.
+     * FR-8c.28–8c.32, FR-8c.35: which accounts can send; the recipient only
+     * while valid; the switch on with an incomplete account sends as guest.
      */
-    public function testRecipientAppliesAndPersists(): void
+    public function testAccounts(): void
     {
+        $guest = ['host' => 'mail.test', 'fromAddress' => 'booth@mail.test'];
+        $admin = ['admin_account' => true, 'admin_host' => 'mail.test', 'admin_fromAddress' => 'admin@mail.test'];
+        $a = MailSettings::accounts($guest + $admin + ['admin_to' => ' staff@mail.test ']);
+        $this->assertSame([true, true, true, false, 'booth@mail.test', 'admin@mail.test', 'staff@mail.test'], [$a['configured'], $a['guest'], $a['admin'], $a['admin_incomplete'], $a['guest_from'], $a['admin_from'], $a['to']]);
+        $off = MailSettings::accounts(['admin_account' => false] + $admin + $guest);
+        $this->assertSame([false, false, null], [$off['admin'], $off['admin_incomplete'], $off['admin_from']], 'FR-8c.30: switch off');
+        $inc = MailSettings::accounts(['admin_fromAddress' => 'photobooth@example.com'] + $admin + $guest);
+        $this->assertSame([true, false, true], [$inc['configured'], $inc['admin'], $inc['admin_incomplete']], 'FR-8c.32: example sender = incomplete');
+        $none = MailSettings::accounts(['admin_fromAddress' => ''] + $admin);
+        $this->assertFalse($none['configured'], 'FR-8c.32: neither account can send');
+        $this->assertTrue(MailSettings::accounts($admin)['configured'], 'admin account alone can send');
+        $long = fn (int $n): string => str_repeat('a', 64) . '@' . str_repeat('b', 63) . '.' . str_repeat('c', 63) . '.' . str_repeat('d', $n - 64 - 1 - 64 - 64 - 5) . '.test';
+        foreach (['not an address', 'photobooth@example.com', $long(255)] as $bad) {
+            $this->assertNull(MailSettings::accounts($guest + ['admin_to' => $bad])['to'], substr($bad, 0, 40));
+        }
+        $this->assertSame($long(254), MailSettings::accounts($guest + ['admin_to' => $long(254)])['to'], '254 characters');
+    }
+
+    /**
+     * FR-8c.29, FR-8c.31, FR-8c.35: admin account fails → the guest account at
+     * once; empty recipient = the sender address of the attempt's account.
+     */
+    public function testAdminFailsGuestAtOnce(): void
+    {
+        $this->mail->settings = ['guest' => true, 'admin' => true, 'admin_on' => true, 'admin_from' => 'admin@mail.test'] + $this->mail->settings;
+        $this->mail->results = [['ok' => false, 'error' => '535 login'], ['ok' => true, 'error' => '']];
         $s = $this->service();
         $t = 1000.0;
-        $this->mail->result = ['ok' => false, 'error' => '421 down'];
         $this->cups->stop('Printer error: No Paper (03)');
-        $t = $this->steps($s, 2, $t);
-        $this->assertSame('booth@mail.test', $this->mail->started[0]['to']);
-        $s->handle(['op' => 'set-mail-to', 'to' => 'staff@mail.test', 'browser' => 'phone-a'], $t);
-        $this->mail->result = ['ok' => true, 'error' => ''];
-        $s2 = $this->service();
-        $this->assertSame('staff@mail.test', $s2->state($t)['mail']['to'], 'kept across a restart');
-        $this->steps($s2, 62, $t);
-        $this->assertSame('staff@mail.test', $this->mail->started[count($this->mail->started) - 1]['to'], 'the waiting alert goes to the new recipient');
-        $this->assertSame('staff@mail.test', $this->log('mail-sent')[0]['to'] ?? null);
-        $change = $this->log('mail-to')[0];
-        $this->assertSame(['staff@mail.test', null, 'phone-a'], [$change['to'] ?? null, $change['old'] ?? null, $change['browser'] ?? null]);
+        $t = $this->steps($s, 3, $t);
+        $this->assertSame([['admin', 'admin@mail.test'], ['guest', 'booth@mail.test']], array_map(fn ($m) => [$m['account'], $m['to']], $this->mail->started));
+        $this->assertSame('admin', $this->log('mail-failed')[0]['account'] ?? null);
+        $sent = $this->log('mail-sent');
+        $this->assertSame(['guest', 'booth@mail.test'], [$sent[0]['account'] ?? null, $sent[0]['to'] ?? null]);
+        $this->assertSame(0, $s->state($t)['mail']['waiting']);
+    }
+
+    /** FR-8c.31: both failing: admin, guest at once, then T_mail_retry apart alternating; sent once admin accepts. */
+    public function testAlternatingRetries(): void
+    {
+        $this->mail->settings = ['guest' => true, 'admin' => true, 'admin_on' => true, 'admin_from' => 'admin@mail.test', 'to' => 'staff@mail.test'] + $this->mail->settings;
+        $fail = ['ok' => false, 'error' => '421 down'];
+        $this->mail->results = [$fail, $fail, $fail, $fail, ['ok' => true, 'error' => '']];
+        $s = $this->service();
+        $t = 1000.0;
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 3, $t);
+        $this->assertCount(2, $this->mail->started, 'admin, then guest at once');
+        $t = $this->steps($s, 58, $t);
+        $this->assertCount(2, $this->mail->started, 'nothing sooner than T_mail_retry after the second');
+        $t = $this->steps($s, 3 * 61, $t);
+        $this->assertSame(['admin', 'guest', 'admin', 'guest', 'admin'], array_column($this->mail->started, 'account'));
+        $this->assertSame(['staff@mail.test'], array_unique(array_column($this->mail->started, 'to')), 'FR-8c.35: the recipient for every account');
+        $this->assertSame('admin', $this->log('mail-sent')[0]['account'] ?? null);
+    }
+
+    /** T-8c-ba, FR-8c.31: guest account not set up, admin refusing: every attempt through admin, T_mail_retry apart. */
+    public function testAdminOnlyRetries(): void
+    {
+        $this->mail->settings = ['guest' => false, 'admin' => true, 'admin_on' => true, 'guest_from' => null, 'admin_from' => 'admin@mail.test'] + $this->mail->settings;
+        $this->mail->result = ['ok' => false, 'error' => '421 down'];
+        $s = $this->service();
+        $t = 1000.0;
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 3, $t);
+        $this->assertCount(1, $this->mail->started, 'no attempt at once through the unset guest account');
+        $t = $this->steps($s, 58, $t);
+        $this->assertCount(1, $this->mail->started);
+        $this->steps($s, 3 + 61, $t);
+        $this->assertSame(['admin', 'admin', 'admin'], array_column($this->mail->started, 'account'));
     }
 
     /** FR-8c.16, FR-8c.17, FR-8c.18: switch off or mail not set up → nothing queued, skipped with the cause. */
@@ -239,7 +274,7 @@ final class MailServiceTest extends TestCase
         $this->assertSame('off', $this->log('mail-skipped')[0]['reason'] ?? null);
 
         $s->handle(['op' => 'set-mail-alerts', 'on' => true], $t);
-        $this->mail->settings = ['configured' => false, 'to' => null];
+        $this->mail->settings = MailSettings::NONE;
         $this->cups->enable();
         $t = $this->steps($s, 2, $t);
         $this->cups->stop('Printer error: No Paper (03)');
@@ -395,11 +430,13 @@ final class MailServiceTest extends TestCase
 
 final class FakeMail implements MailTransport
 {
-    /** @var array{configured: bool, to: ?string} */
-    public array $settings = ['configured' => true, 'to' => 'booth@mail.test'];
+    /** @var array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string} */
+    public array $settings = ['configured' => true, 'guest' => true, 'admin' => false, 'admin_on' => false, 'admin_incomplete' => false, 'guest_from' => 'booth@mail.test', 'admin_from' => null, 'to' => null];
+    /** @var list<array{ok: bool, error: string}|null>|null per attempt in order (overrides $result while not empty) */
+    public ?array $results = null;
     /** @var array{ok: bool, error: string}|null result of every attempt; null hangs */
     public ?array $result = ['ok' => true, 'error' => ''];
-    /** @var list<array{subject: string, body: string, to: string}> */
+    /** @var list<array{subject: string, body: string, to: string, account: string}> */
     public array $started = [];
     public int $stops = 0;
     private bool $running = false;
@@ -417,11 +454,15 @@ final class FakeMail implements MailTransport
 
     public function poll(): ?array
     {
-        if (!$this->running || $this->result === null) {
+        $result = $this->results !== null && $this->results !== [] ? $this->results[0] : $this->result;
+        if (!$this->running || $result === null) {
             return null;
         }
+        if ($this->results !== null && $this->results !== []) {
+            array_shift($this->results);
+        }
         $this->running = false;
-        return $this->result;
+        return $result;
     }
 
     public function stop(): void

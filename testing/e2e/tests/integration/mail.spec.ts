@@ -280,10 +280,9 @@ test('T-8c-s switch off · restart booth-printd → still off; the change logged
     await expect(operator.locator('[data-bp="mail-alerts"]')).toHaveText('E-Mail bei Druckerproblemen: aus');
 });
 
-test('T-8c-y recipient set through the printer page endpoint · one alert → received by the recipient only, from the sender address; mail-sent names it (FR-8c.8)', async ({ operator, admin }) => {
+test('T-8c-y recipient set in the admin panel · one alert → received by the recipient only, from the sender address; mail-sent names it (FR-8c.8)', async ({ admin }) => {
     await mailReady(admin);
-    await openPrinterPage(operator);
-    expect((await setMailTo(operator, MAIL_STAFF)).ok).toBe(true);
+    await setMailTo(admin, MAIL_STAFF);
     await boothPrint.waitFor((s) => s.mail?.to === MAIL_STAFF && s.mail?.to_set === true, 'recipient set');
     await sim.scenario('empty-tray');
     await sim.lp();

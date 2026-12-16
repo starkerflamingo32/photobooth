@@ -17,6 +17,8 @@
 // running copy processes with their nice value and I/O class (FSD §8d, FR-8d.5–8d.8).
 // ?op=mode&m=event|dev|none writes the laptop mode file as booth-mode would; with &app=1 it also runs
 // bin/booth-mode-app for that mode (FSD §16b tests; the test image makes the mode folder writable).
+// ?op=admin-mail runs bin/booth-print-mail with a test mail as booth-mode event does (no account: admin
+// account first, FR-16b.14, FR-8c.29); answers its exit code and stderr (FSD §8c tests).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -50,6 +52,7 @@ $ops = [
     'mail-copy-age' => ['op' => 'test-set'],
     'mail-copy-procs' => ['op' => 'test-set'],
     'mode' => ['op' => 'test-set'],
+    'admin-mail' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -194,6 +197,13 @@ if ($op === 'mode' && ($r['ok'] ?? false)) {
             $r['ok'] = $code === 0;
         }
     }
+}
+if ($op === 'admin-mail' && ($r['ok'] ?? false)) {
+    $msg = (string) tempnam(sys_get_temp_dir(), 'booth-admin-mail-');
+    file_put_contents($msg, (string) json_encode(['subject' => 'Photobooth: Event-Modus aktiv', 'body' => 'Testmail (test stack).']));
+    exec('php ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/booth-print-mail') . ' ' . escapeshellarg($msg) . ' 2>&1', $out, $code);
+    @unlink($msg);
+    $r = ['ok' => true, 'exit' => $code, 'out' => $out];
 }
 http_response_code(($r['ok'] ?? false) ? 200 : 404);
 echo json_encode($r);

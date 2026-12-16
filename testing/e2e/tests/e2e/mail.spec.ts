@@ -5,8 +5,9 @@ import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint, type LogEntry } from '../../lib/booth-print';
 import { adminSet } from '../../lib/booth';
-import { bp, openPrinterPage, postRelease } from '../../lib/printer-page';
-import { MAIL_FROM, MAIL_SETTINGS, MAIL_STAFF, mailReady, mailSink } from '../../lib/mail';
+import { bp, openPrinterPage, postRelease, setMailTo } from '../../lib/printer-page';
+import { expectAdminLabels } from '../../lib/photo-mail';
+import { MAIL_ADMIN_OFF, MAIL_ADMIN_SETTINGS, MAIL_FROM, MAIL_SETTINGS, MAIL_STAFF, mailReady, mailSink } from '../../lib/mail';
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const skipped = async (): Promise<LogEntry[]> => (await boothPrint.log()).filter((e) => e.event === 'mail-skipped');
@@ -72,53 +73,131 @@ test('T-8c-u server refusing → page shows the address, "Nicht gesendet: 1 – 
     await expect(bp(operator, 'mail-error')).toBeHidden();
 });
 
-test('T-8c-aa printer page "Empfänger ändern": an address, then "nope" (refused), then empty (the sender address); each printer error mailed to the address shown (FR-8c.22)', async ({ operator, admin }) => {
+test('T-8c-as recipient set in the admin panel · open the printer status page → "E-Mail an (address)" shown; no "Empfänger ändern", no entry (FR-8c.22)', async ({ operator, admin }) => {
     await mailReady(admin);
+    await setMailTo(admin, MAIL_STAFF);
+    await boothPrint.waitFor((s) => s.mail?.to === MAIL_STAFF && s.mail.to_set === true, 'recipient read by booth-printd', 10_000);
     await openPrinterPage(operator);
-    const shown = bp(operator, 'mail-to');
-    await expect(shown).toHaveText(`E-Mail an ${MAIL_FROM} (Absenderadresse)`);
-    await expect(bp(operator, 'mail-to-entry')).toBeHidden();
+    await expect(bp(operator, 'mail-to')).toHaveText('E-Mail an ' + MAIL_STAFF);
+    await expect(operator.getByText('Empfänger ändern')).toHaveCount(0);
+    await expect(operator.locator('input[type="email"], [data-bp^="mail-to-"]')).toHaveCount(0);
+});
 
-    // 1. An address: used for the next alert.
-    await bp(operator, 'mail-to-change').click();
-    await expect(bp(operator, 'mail-to-value')).toHaveValue('');
-    await bp(operator, 'mail-to-value').fill(MAIL_STAFF);
-    await bp(operator, 'mail-to-save').click();
-    await expect(shown).toHaveText(`E-Mail an ${MAIL_STAFF}`);
-    await expect(bp(operator, 'mail-to-entry')).toBeHidden();
+test('T-8c-au admin browser · the admin panel\'s mail section → block "Konto für Admin-Mails", the switch off and the six settings with their defaults (FR-8c.28)', async ({ admin }) => {
+    // mailReady puts the admin account back to the defaults (fresh-config defaults: unit AdminMailConfigTest).
+    await mailReady(admin);
+    await admin.goto('/admin/');
+    await expect(admin.locator('#mail\\:mail_admin_heading')).toBeAttached();
+    const field = (key: string) => admin.locator(`[name="mail[${key}]"]:not([type="hidden"])`);
+    await expect(field('admin_account')).toHaveAttribute('type', 'checkbox');
+    await expect(field('admin_account')).not.toBeChecked();
+    await expect(field('admin_port')).toHaveValue('587');
+    await expect(field('admin_secure')).toHaveValue('tls');
+    for (const key of ['admin_host', 'admin_username', 'admin_password', 'admin_fromAddress', 'admin_to']) {
+        await expect(field(key), key).toHaveValue('');
+    }
+    // The block follows upstream's SMTP settings, in the same view.
+    const ids = await admin.evaluate(() => [...document.querySelectorAll('.adminSettingCard')].map((e) => e.id).filter((id) => id.startsWith('mail:')));
+    expect(ids.indexOf('mail:mail_admin_heading')).toBeGreaterThan(ids.indexOf('mail:mail_host'));
+    await expectAdminLabels(admin, {
+        'mail:mail_admin_heading': 'Konto für Admin-Mails',
+        'mail:mail_admin_account': 'Separates Mailkonto für Admin-Mails verwenden',
+        'mail:mail_admin_to': 'Empfänger der Admin-Mails',
+    });
+});
+
+test('T-8c-bb switch on, admin sender empty; then photobooth@example.com · printer error → sent through A, page shows "Admin-Mailkonto unvollständig – Versand über Gast-Konto"; A not set up too → no alert, "E-Mail nicht eingerichtet" (FR-8c.32)', async ({ operator, admin }) => {
+    await mailReady(admin);
+    try {
+        await adminSet(admin, { ...MAIL_ADMIN_SETTINGS, 'mail[admin_fromAddress]': '' });
+        await boothPrint.waitFor((s) => s.mail?.admin_incomplete === true, 'admin account incomplete', 10_000);
+        await openPrinterPage(operator);
+        await expect(bp(operator, 'mail-admin-incomplete')).toHaveText('Admin-Mailkonto unvollständig – Versand über Gast-Konto');
+        await expect(bp(operator, 'mail-account')).toHaveText('Versand über Gast-Konto');
+        await queueStop();
+        const [first] = await mailSink.waitFor(1, 'alert through A');
+        expect([first.login, first.envelope_from]).toEqual(['booth-test', MAIL_FROM]);
+
+        await adminSet(admin, { 'mail[admin_fromAddress]': 'photobooth@example.com' });
+        await openPrinterPage(operator);
+        await expect(bp(operator, 'mail-admin-incomplete')).toHaveText('Admin-Mailkonto unvollständig – Versand über Gast-Konto');
+        expect((await postRelease(operator)).body.ok).toBe(true);
+        await boothPrint.waitFor((s) => !s.cups.queue_stopped, 'queue released');
+        await sim.lp();
+        const mails = await mailSink.waitFor(2, 'second alert through A');
+        expect([mails[1].login, mails[1].envelope_from]).toEqual(['booth-test', MAIL_FROM]);
+
+        await adminSet(admin, { 'mail[host]': 'smtp.example.com' });
+        await boothPrint.waitFor((s) => s.mail?.configured === false, 'neither account can send', 10_000);
+        await openPrinterPage(operator);
+        await expect(bp(operator, 'mail-setup')).toHaveText(/^E-Mail nicht eingerichtet/);
+        await expect(bp(operator, 'mail-admin-incomplete')).toBeHidden();
+        expect((await postRelease(operator)).body.ok).toBe(true);
+        await boothPrint.waitFor((s) => !s.cups.queue_stopped, 'queue released');
+        await sim.lp();
+        await expect.poll(async () => (await skipped()).length, { timeout: 10_000 }).toBe(1);
+        expect((await skipped())[0].reason).toBe('not-set-up');
+        await sleep(3_000);
+        expect(await mailSink.messages()).toHaveLength(2);
+    } finally {
+        await adminSet(admin, { ...MAIL_SETTINGS, ...MAIL_ADMIN_OFF });
+    }
+});
+
+test('T-8c-bc switch on, account complete; then switch off · printer status page → "Versand über Admin-Konto"; then "Versand über Gast-Konto" (FR-8c.33)', async ({ operator, admin }) => {
+    await mailReady(admin);
+    await adminSet(admin, MAIL_ADMIN_SETTINGS);
+    await boothPrint.waitFor((s) => s.mail?.account === 'admin', 'admin account', 10_000);
+    await openPrinterPage(operator);
+    await expect(bp(operator, 'mail-account')).toHaveText('Versand über Admin-Konto');
+    await expect(bp(operator, 'mail-admin-incomplete')).toBeHidden();
+    await adminSet(admin, { 'mail[admin_account]': false });
+    // The open page follows within T_ui.
+    await expect(bp(operator, 'mail-account')).toHaveText('Versand über Gast-Konto', { timeout: 10_000 });
+});
+
+test('T-8c-bd admin browser · "Empfänger der Admin-Mails" R, save, alert; "nope", save; cleared, save, alert → alert to R; "nope" not saved, the setting marked; cleared → alert to A\'s sender address (FR-8c.35)', async ({ operator, admin }) => {
+    await mailReady(admin);
+    const input = admin.locator('[name="mail[admin_to]"]');
+    const fill = async (to: string) => {
+        await admin.goto('/admin/');
+        await input.evaluate((el: HTMLInputElement, to) => {
+            el.value = to;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+        }, to);
+    };
+    const save = async () => {
+        const reloaded = admin.waitForEvent('framenavigated', { predicate: (f) => f === admin.mainFrame(), timeout: 15_000 });
+        await admin.locator('#save-admin-btn').click();
+        await reloaded;
+        await admin.waitForLoadState('load');
+    };
+
+    await fill(MAIL_STAFF);
+    await save();
+    await boothPrint.waitFor((s) => s.mail?.to === MAIL_STAFF && s.mail.to_set === true, 'recipient R', 10_000);
     await queueStop();
-    const [first] = await mailSink.waitFor(1, 'mail to the entered recipient');
+    const [first] = await mailSink.waitFor(1, 'alert to R');
     expect(first.envelope_to).toEqual([MAIL_STAFF]);
 
-    // 2. Not an address: refused, the recipient unchanged.
-    await bp(operator, 'mail-to-change').click();
-    await expect(bp(operator, 'mail-to-value')).toHaveValue(MAIL_STAFF);
-    await bp(operator, 'mail-to-value').fill('nope');
-    await bp(operator, 'mail-to-save').click();
-    await expect(bp(operator, 'mail-to-invalid')).toHaveText('Ungültige E-Mail-Adresse');
-    await expect(bp(operator, 'mail-to-entry')).toBeVisible();
+    await fill('nope');
+    let posted = 0;
+    admin.on('request', (r) => r.url().includes('/api/admin.php') && r.method() === 'POST' && posted++);
+    await admin.locator('#save-admin-btn').click();
+    await expect(admin.locator('#mail\\:mail_admin_to')).toHaveClass(/\brequired\b/);
+    await sleep(1_000);
+    expect(posted, 'nothing saved').toBe(0);
+    await admin.goto('/admin/');
+    await expect(input).toHaveValue(MAIL_STAFF);
     expect((await boothPrint.state()).mail?.to).toBe(MAIL_STAFF);
-    await bp(operator, 'mail-to-cancel').click();
-    await expect(bp(operator, 'mail-to-entry')).toBeHidden();
-    await expect(shown).toHaveText(`E-Mail an ${MAIL_STAFF}`);
 
-    // 3. Empty: the sender address again.
-    await bp(operator, 'mail-to-change').click();
-    await bp(operator, 'mail-to-value').fill('');
-    await bp(operator, 'mail-to-save').click();
-    await expect(shown).toHaveText(`E-Mail an ${MAIL_FROM} (Absenderadresse)`);
-    // A new stop: release the queue, then the next job hits the empty tray again.
+    await fill('');
+    await save();
+    await boothPrint.waitFor((s) => s.mail?.to === MAIL_FROM && s.mail.to_set === false, 'recipient cleared', 10_000);
+    await openPrinterPage(operator);
     expect((await postRelease(operator)).body.ok).toBe(true);
     await boothPrint.waitFor((s) => !s.cups.queue_stopped, 'queue released');
     await sim.lp();
-    await boothPrint.waitFor((s) => s.cups.queue_stopped, 'queue stopped again');
-    const mails = await mailSink.waitFor(2, 'mail to the sender address');
-    expect(mails[1].envelope_to).toEqual([MAIL_FROM]);
-    expect(mails).toHaveLength(2);
-    const changes = (await boothPrint.log()).filter((e) => e.event === 'mail-to');
-    expect(changes.map((e) => [e.to ?? null, e.old ?? null])).toEqual([
-        [MAIL_STAFF, null],
-        [null, MAIL_STAFF],
-    ]);
-    expect((await boothPrint.log()).filter((e) => e.event === 'mail-to-refused')).toHaveLength(1);
+    const mails = await mailSink.waitFor(2, "alert to A's sender address");
+    expect([mails[1].login, mails[1].envelope_to]).toEqual(['booth-test', [MAIL_FROM]]);
 });

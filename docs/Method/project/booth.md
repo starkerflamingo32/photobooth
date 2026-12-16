@@ -68,7 +68,7 @@ while busy, and loads the start page with `location.replace` when the request is
   status page poll it every 500 ms (`T_ui` 2 s).
 - **Printer status page** (§12b): `printer/index.php` (behind `admin/admin_boot.php`, so the admin panel's login
   rule), `assets/js/booth-printer.js`, `assets/sass/booth-printer.scss`. Decisions go to `api/booth/decide.php`, the
-  switch to `api/booth/auto-resume.php`, the mail switch to `api/booth/mail-alerts.php` and the alert recipient to `api/booth/mail-to.php` (§8c), counts to `api/booth/supplies.php`, the answer to "Blatt verbraucht?" to
+  switch to `api/booth/auto-resume.php`, the mail switch to `api/booth/mail-alerts.php` (§8c; the alert recipient is set in the admin panel, `mail.admin_to`, FR-8c.35), counts to `api/booth/supplies.php`, the answer to "Blatt verbraucht?" to
   `api/booth/sheet.php` (POST, CSRF, `Web/OperatorEndpoint`); refused calls are logged by the service. Counter
   warnings are worded once in `ScreenText::supplyNotices` and shown on the page and as a staff notice on the print
   screen. booth-printd checks "Foto fehlt" against the prompt the evidence needs (power-cycle > wait > confirm,
