@@ -879,6 +879,8 @@ The FTP and the WebDAV upload no longer hold the processing screen ("Foto wird b
 | FR-8g.16 | Must | A failed FTP upload shall not end the photo with an error (upstream did): as FR-8f.4, the guest keeps the photo view, and an ERROR naming the photo and the FTP server (no password) shall be written to upstream's main log at every `dev.loglevel`. `[user]` 2026-12-16 | proposed |
 | FR-8g.17 | Must | Printing and the photo mail shall not wait for an upload; a printed QR (`print.qrcode`) encodes the same address as the photo view's QR, whether the upload has finished or not. `[user]` 2026-12-16 | proposed |
 
+Accepted risk `[user]` 2026-12-16: an upload still running when the laptop reboots, crashes or loses power is lost; that photo is not on the server and its QR may keep showing the placeholder. Not covered by a requirement.
+
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
 | FR-8g.9 | WebDAV (QR source) and FTP on, the WebDAV server slowed to finish after 20 s · take a photo; the same with both uploads off | photo view at most 1 s later than with the uploads off; the photo on both servers afterwards | the processing screen waiting for an upload | integration |
@@ -1886,7 +1888,7 @@ change_history:
       on failure the box fades out (FR-8g.14) and the enlarged window shows "QR-Code nicht verfügbar" and closes
       after T_qr_fail_close 5 s (FR-8g.15); FTP failure no longer ends the photo (FR-8g.16, upstream behaviour
       changed); print and mail never wait (FR-8g.17); FR-8f.5 contract row follows; Appendix A, C rows; §1.4;
-      all proposed
+      all proposed; accepted risk: an upload lost to a reboot or power loss [user] 2026-12-16
 superseded_requirements:
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]
