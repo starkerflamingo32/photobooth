@@ -773,14 +773,14 @@ All are in the admin panel's QR section, with German labels (Appendix C, admin p
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
-| FR-8f.1 | Must | The admin panel's QR section shall have a switch `qr.show_button`, off by default. While `qr.enabled` is on and the switch is on, the photo view and the chroma page shall show the QR button, as upstream. While the switch is off, neither page shall show it, and the enlarged QR window shall not open from either page. The small QR on the result photo (`qr.result`) and the gallery's QR and its button stay as they are. `[user]` 2026-12-16 | proposed |
-| FR-8f.2 | Must | The admin panel's QR section shall have the text fields `qr.login_user_label` (default "Benutzer"), `qr.login_user` (default empty), `qr.login_password_label` (default "Passwort") and `qr.login_password` (default empty). The booth shall store them, and the admin panel shall show `qr.login_password` as plain text. `[user]` 2026-12-16 | proposed |
-| FR-8f.3 | Must | The admin panel's QR section shall have a switch `qr.show_login`, off by default. While it is off, no login line (FR-8f.4) shall appear on any guest screen, whatever the fields of FR-8f.2 hold. `[user]` 2026-12-16 | proposed |
-| FR-8f.4 | Must | While `qr.show_login` is on, each login field that is not empty shall give one line, "*label*: *value*". The user name line comes from `qr.login_user_label` and `qr.login_user`, and the password line from `qr.login_password_label` and `qr.login_password`. The user name line comes first. An empty `qr.login_user` or `qr.login_password` shall give no line. The text shall appear exactly as entered: no markup interpreted, nothing cut off. A value wider than the QR wraps onto further lines. `[user]` 2026-12-16 | proposed |
-| FR-8f.5 | Must | On the small QR on the result photo (`qr.result` not `hidden`), the login lines of FR-8f.4 shall appear inside the same rounded white box as the QR, below the QR and below the caption `qr.short_text` if it is shown. The box grows taller to hold them. The QR image keeps its size, and at every `qr.result` position the whole box stays within the visible screen. With no login line, the box looks as it did before this chapter. `[user]` 2026-12-16 | proposed |
-| FR-8f.6 | Must | The enlarged QR window (`showQrCode`, wherever it opens) shall show the login lines of FR-8f.4 between the QR and the help text. `[user]` 2026-12-16 | proposed |
-| FR-8f.7 | Must | The booth shall not use the fields of FR-8f.2 for anything but the lines of FR-8f.4. No upload, gallery, mail, print or other request of the booth shall send them or depend on them. `[user]` 2026-12-16 | proposed |
-| FR-8f.8 | Must | The default labels and the admin panel labels of §8f shall be German and match Appendix C (admin panel QR settings) word for word. `[derived]` FR-7.3 | proposed |
+| FR-8f.1 | Must | The admin panel's QR section shall have a switch `qr.show_button`, off by default. While `qr.enabled` is on and the switch is on, the photo view and the chroma page shall show the QR button, as upstream. While the switch is off, neither page shall show it, and the enlarged QR window shall not open from either page. The small QR on the result photo (`qr.result`) and the gallery's QR and its button stay as they are. `[user]` 2026-12-16 | approved |
+| FR-8f.2 | Must | The admin panel's QR section shall have the text fields `qr.login_user_label` (default "Benutzer"), `qr.login_user` (default empty), `qr.login_password_label` (default "Passwort") and `qr.login_password` (default empty). The booth shall store them, and the admin panel shall show `qr.login_password` as plain text. `[user]` 2026-12-16 | approved |
+| FR-8f.3 | Must | The admin panel's QR section shall have a switch `qr.show_login`, off by default. While it is off, no login line (FR-8f.4) shall appear on any guest screen, whatever the fields of FR-8f.2 hold. `[user]` 2026-12-16 | approved |
+| FR-8f.4 | Must | While `qr.show_login` is on, each login field that is not empty shall give one line, "*label*: *value*". The user name line comes from `qr.login_user_label` and `qr.login_user`, and the password line from `qr.login_password_label` and `qr.login_password`. The user name line comes first. An empty `qr.login_user` or `qr.login_password` shall give no line. The text shall appear exactly as entered: no markup interpreted, nothing cut off. A value wider than the QR wraps onto further lines. `[user]` 2026-12-16 | approved |
+| FR-8f.5 | Must | On the small QR on the result photo (`qr.result` not `hidden`), the login lines of FR-8f.4 shall appear inside the same rounded white box as the QR, below the QR and below the caption `qr.short_text` if it is shown. The box grows taller to hold them. The QR image keeps its size, and at every `qr.result` position the whole box stays within the visible screen. With no login line, the box looks as it did before this chapter. `[user]` 2026-12-16 | approved |
+| FR-8f.6 | Must | The enlarged QR window (`showQrCode`, wherever it opens) shall show the login lines of FR-8f.4 between the QR and the help text. `[user]` 2026-12-16 | approved |
+| FR-8f.7 | Must | The booth shall not use the fields of FR-8f.2 for anything but the lines of FR-8f.4. No upload, gallery, mail, print or other request of the booth shall send them or depend on them. `[user]` 2026-12-16 | approved |
+| FR-8f.8 | Must | The default labels and the admin panel labels of §8f shall be German and match Appendix C (admin panel QR settings) word for word. `[derived]` FR-7.3 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1461,8 +1461,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, approved 2026-12-15 | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
 | Mail button switch (FR-8e.8) v0.63, approved v0.64 | E-Mail-Knopf nach dem Senden ausblenden |
-| Admin panel QR settings (FR-8f.1–8f.3, FR-8f.8) v0.67, proposed | QR-Knopf neben Drucken / Neues Foto anzeigen · Web-Login unter dem QR-Code anzeigen · Bezeichnung Benutzername *(default: Benutzer)* · Benutzername · Bezeichnung Passwort *(default: Passwort)* · Passwort |
-| Login lines under the QR code (FR-8f.4) v0.67, proposed | *label*: *value* (default labels: Benutzer · Passwort) |
+| Admin panel QR settings (FR-8f.1–8f.3, FR-8f.8) v0.67, wording v0.68, approved 2026-12-16 | QR-Knopf anzeigen · Web-Login anzeigen · Bezeichnung Benutzername *(default: Benutzer)* · Benutzername · Bezeichnung Passwort *(default: Passwort)* · Passwort |
+| Login lines under the QR code (FR-8f.4) v0.67, approved 2026-12-16 | *label*: *value* (default labels: Benutzer · Passwort) |
 
 **Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
@@ -1480,7 +1480,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.67
+fsd_version: 0.68
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1725,6 +1725,10 @@ change_history:
       photo view and chroma page (off by default); web login (user name, password, labels) under the small result
       QR and in the enlarged QR window behind one switch (off by default), never used by the booth; FR-8f.1–8f.8,
       all proposed; Appendix C admin labels proposed; §15 accepted risk (login stored and shown as plain text)
+  - 2026-12-16 v0.68: §8f approved [user] 2026-12-16 as written (enlarged window from the gallery shows the login
+      too; in bottom positions the box stays on screen); Appendix C admin labels changed by the owner to
+      "QR-Knopf anzeigen", "Web-Login anzeigen", "Bezeichnung Benutzername", "Benutzername",
+      "Bezeichnung Passwort", "Passwort" and approved
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
