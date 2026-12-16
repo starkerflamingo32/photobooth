@@ -57,7 +57,7 @@ compose_k() {
     local files=(-f "$here/compose.yaml")
     [ "$stacks" -gt 1 ] && files+=(-f "$here/compose.parallel.yaml")
     TEST_PHOTOBOOTH_PORT=$p TEST_GALLERY_PORT=$((p + 1)) TEST_CAMERA_PORT=$((p + 2)) \
-        TEST_SIM_PORT=$((p + 3)) TEST_MAIL_PORT=$((p + 4)) \
+        TEST_SIM_PORT=$((p + 3)) TEST_MAIL_PORT=$((p + 4)) TEST_WEBDAV_PORT=$((p + 5)) TEST_WEBDAV_SLOW_PORT=$((p + 6)) \
         docker compose -p "$(stack_project "$k")" "${files[@]}" "$@"
 }
 compose() { compose_k 1 "$@"; }

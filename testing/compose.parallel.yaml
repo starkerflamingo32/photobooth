@@ -3,7 +3,9 @@
 # volumes and networks. One runner (in the first project) reaches every stack
 # through the host's published ports, so the simulator's and the mail server's
 # control APIs are published too (base+3, base+4; booth base, gallery base+1,
-# camera base+2, with base = TEST_PORT_BASE + 10 per stack).
+# camera base+2, with base = TEST_PORT_BASE + 10 per stack). The test WebDAV
+# server too (base+5, its slow proxy base+6): by name the runner would reach
+# only stack 1's (T-8f-b, T-8f-j 404s, 2026-12-16).
 services:
   cups:
     ports:
@@ -11,3 +13,7 @@ services:
   mail-sink:
     ports:
       - "${TEST_MAIL_PORT:-18084}:8025"
+  webdav:
+    ports:
+      - "${TEST_WEBDAV_PORT:-18085}:80"
+      - "${TEST_WEBDAV_SLOW_PORT:-18086}:8098"

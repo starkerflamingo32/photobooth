@@ -11,6 +11,7 @@ import {
     WEBDAV_USER,
     boothFile,
     davGet,
+    runnerUrl,
     fresh,
     resultQr,
     restoreUploads,
@@ -139,7 +140,7 @@ test('T-8f-j WebDAV QR on · the result screen QR code opens the uploaded photo 
     await snap(booth, 'result-screen-webdav-qr.png');
     expect(url).toBe(`${WEBDAV}/booth-tests/${folder}/party/images/${name}`);
     // The guest's phone opens the address (operator role: a phone-sized browser).
-    const res = await operator.goto(url);
+    const res = await operator.goto(runnerUrl(url));
     expect(res?.status(), 'photo loads on the phone').toBe(200);
     expect(sha256(await res!.body()), 'the phone gets the photo').toBe(await boothFile(booth, 'images', name));
     expect((await davGet(`booth-tests/${folder}/party/images/${name}`)).status).toBe(200);

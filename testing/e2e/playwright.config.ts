@@ -14,6 +14,11 @@ if (STACKS > 1) {
     process.env.BOOTH_URL = `http://host.docker.internal:${port}`;
     process.env.SIM_URL = `http://host.docker.internal:${port + 3}`;
     process.env.MAIL_URL = `http://host.docker.internal:${port + 4}`;
+    // The stack's own web-ftp and WebDAV server, as the runner reaches them; the
+    // booth still reaches its own by name (WEBDAV_URL, settings).
+    process.env.GALLERY_URL = `http://host.docker.internal:${port + 1}`;
+    process.env.WEBDAV_RUNNER_URL = `http://host.docker.internal:${port + 5}`;
+    process.env.WEBDAV_SLOW_RUNNER_URL = `http://host.docker.internal:${port + 6}`;
     process.env.BOOTH_STACK = String(k + 1);
 }
 

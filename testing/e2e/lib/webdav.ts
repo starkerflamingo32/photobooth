@@ -7,7 +7,12 @@ import { PNG } from 'pngjs';
 import { adminSet } from './booth';
 
 const BASE = process.env.BOOTH_URL ?? 'http://host.docker.internal:18080';
+/** The test WebDAV server as the booth reaches it (settings, QR addresses). */
 export const WEBDAV = process.env.WEBDAV_URL ?? 'http://webdav';
+/** The same server as this runner reaches it: its published port in a parallel run (playwright.config.ts). */
+export const WEBDAV_RUNNER = process.env.WEBDAV_RUNNER_URL ?? WEBDAV;
+/** An address on the booth's WebDAV server (e.g. from a QR code), as this runner reaches it. */
+export const runnerUrl = (url: string) => (url.startsWith(WEBDAV + '/') ? WEBDAV_RUNNER + url.slice(WEBDAV.length) : url);
 export const WEBDAV_USER = process.env.WEBDAV_USER ?? 'booth';
 export const WEBDAV_PASSWORD = process.env.WEBDAV_PASSWORD ?? 'test-only-webdav';
 /** The WebDAV endpoint the booth uploads to (FR-8f.2). */
@@ -33,10 +38,10 @@ async function get(url: string, headers: Record<string, string> = {}): Promise<G
 }
 
 /** A file as stored on the WebDAV server (through WebDAV, with the login; PHP not run). */
-export const davGet = (path: string) => get(DAV_ENDPOINT + encodePath(path), { Authorization: auth(WEBDAV_USER, WEBDAV_PASSWORD) });
+export const davGet = (path: string) => get(`${WEBDAV_RUNNER}/dav/` + encodePath(path), { Authorization: auth(WEBDAV_USER, WEBDAV_PASSWORD) });
 
 /** A URL on the test WebDAV server's public website (no login, PHP runs), as a guest's phone opens it. */
-export const publicGet = (url: string) => get(url);
+export const publicGet = (url: string) => get(runnerUrl(url));
 
 /** web-ftp's photo website (upstream FTP upload), with its gallery login. */
 export const ftpGet = (path: string) =>
