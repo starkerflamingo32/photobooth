@@ -164,16 +164,21 @@ test('T-8f-p create_webpage on · index.php = template and config.inc.php writte
 
 test('T-8f-r create_webpage switch · labelled, off by default; off: no page written; on: page; off again: photo uploaded, page unchanged (FR-8f.12)', async ({ booth, admin }) => {
     // The switch in the admin panel: its label in the booth's UI language, off by default.
-    await adminSet(admin, webdavSettings());
-    await admin.goto('/admin/');
-    await admin.locator('#nav-webdav').click();
-    const lang = (await admin.evaluate('config.ui.language')) as string;
-    const label = { de: 'Eine Webseite im WebDAV-Ordner erstellen', en: 'Create webpage on WebDAV folder' }[lang];
-    expect(label, `label for UI language ${lang}`).toBeTruthy();
-    const card = admin.locator('[id="webdav:create_webpage"]');
-    await expect(card).toBeVisible();
-    await expect(card).toContainText(label!);
-    await expect(admin.locator('input[type="checkbox"][name="webdav[create_webpage]"]')).not.toBeChecked();
+    // The WebDAV section is an "advanced" section, as upstream's FTP section (as in the e2e test).
+    await adminSet(admin, { ...webdavSettings(), 'adminpanel[view]': 'advanced' });
+    try {
+        await admin.goto('/admin/');
+        await admin.locator('#nav-webdav').click();
+        const lang = (await admin.evaluate('config.ui.language')) as string;
+        const label = { de: 'Eine Webseite im WebDAV-Ordner erstellen', en: 'Create webpage on WebDAV folder' }[lang];
+        expect(label, `label for UI language ${lang}`).toBeTruthy();
+        const card = admin.locator('[id="webdav:create_webpage"]');
+        await expect(card).toBeVisible();
+        await expect(card).toContainText(label!);
+        await expect(admin.locator('input[type="checkbox"][name="webdav[create_webpage]"]')).not.toBeChecked();
+    } finally {
+        await adminSet(admin, { 'adminpanel[view]': 'basic' });
+    }
 
     const folder = fresh('nopage');
     const where = await webdavOn(admin, { folder });
