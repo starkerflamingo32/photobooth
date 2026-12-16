@@ -4227,3 +4227,55 @@ tests:
     commit: null
     where: null
     evidence: null
+- id: T-12b-bc
+  verifies:
+  - FR-12b.46
+  contract: 'Browser colour setting dark (Playwright `colorScheme: ''dark''`) · open the printer status page with an `ERROR` copy, a supply warning and the settings section open; the same with `light` → dark: page background, card and text colours of the dark column, input fields dark; light: the light column'
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-bd
+  verifies:
+  - FR-12b.47
+  contract: Page open, light, settings and threshold entry open with a typed value · colour setting changed to dark → dark palette within T_ui; no page load; settings section and entry still open with the typed value
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-be
+  verifies:
+  - FR-12b.48
+  contract: Each palette · states idle, supply warning, `ERROR` with decision buttons → the same elements green, amber and red in both palettes
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12b-bf
+  verifies:
+  - NFR-12b.49
+  contract: 'Each palette · states idle, printing, `ERROR` with decisions and confirmation, queue stopped, supply warning, mail waiting with error, settings open with an invalid entry refused → every visible text element ≥ 4.5 : 1 against its effective background colour, computed in the browser'
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null

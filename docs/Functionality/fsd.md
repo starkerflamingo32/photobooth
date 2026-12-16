@@ -922,6 +922,24 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.42 | Must | A "Foto fehlt" applied through the wait prompt shall be logged as sent through it (FR-14.1). `[derived]` FR-12b.24 | approved |
 | FR-12b.44 | Must | The printer status page shall have a section "Einstellungen" holding the threshold entry (FR-8.18) and the switches of FR-8c.25 and FR-8c.26; a button "Einstellungen" opens the section and closes it again. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) (kept out of sight so the page stays clear) | approved |
 | FR-12b.45 | Must | The settings section shall be closed whenever the page is loaded or reloaded, and shall stay open or closed as the operator left it while the page updates (FR-12b.6). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | approved |
+| FR-12b.46 | Must | The printer status page shall follow the browser's colour setting: while the browser reports `prefers-color-scheme: dark` (the phone's or laptop's system setting) it shall use the dark palette of the table below, otherwise the light palette; its input fields, switches and buttons use the same palette. The page shall have no switch of its own for the palette. `[user]` 2026-12-15 (system setting, no toggle); palette `[user]` 2026-12-16 (neutral dark greys; upstream has no dark theme) | proposed |
+| FR-12b.47 | Must | A change of the colour setting while the page is open shall apply within {{T_ui}}, without reloading the page and without closing the settings section or an open entry (FR-12b.45). `[derived]` FR-12b.46, FR-12b.45 | proposed |
+| FR-12b.48 | Must | In both palettes the same elements shall carry the same state colour: green for ok, amber for a warning, red for an error. `[derived]` FR-12b.46 | proposed |
+| NFR-12b.49 | Must | In both palettes every text on the page shall have a contrast ratio of at least **4.5 : 1** against the colour directly behind it (WCAG 2.1 AA, normal text). `[derived]` FR-12b.46; threshold proposed (WCAG AA) — the light palette's grey on the page background measures 4.39 : 1 and would change where it is used | proposed |
+
+**Palettes (FR-12b.46).** Light = the page's colours today (`assets/sass/booth-printer.scss`); dark = the neutral greys the owner chose `[user]` 2026-12-16, with two deviations proposed so that NFR-12b.49 holds: text on a coloured fill is dark, and the dark red is lighter (`#ef4444` gives 3.9 : 1 on a card).
+
+| Role | Light | Dark |
+|---|---|---|
+| page background | `#f3f4f6` | `#111827` |
+| card | `#ffffff` | `#1f2937` |
+| text | `#111827` | `#f3f4f6` |
+| muted text | `#6b7280` | `#9ca3af` |
+| lines, borders | `#d1d5db` | `#374151` |
+| ok (green) | `#15803d` | `#22c55e` |
+| warning (amber) | `#b45309` | `#f59e0b` |
+| error (red) | `#b91c1c` | `#f87171` (proposed; chosen `#ef4444`) |
+| text on a green, amber or red fill | `#ffffff` | `#111827` (proposed) |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -966,6 +984,10 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.42 | "Trotzdem senden" | log entry for the decision marks the wait prompt, with time and browser | decision logged without it | unit |
 | FR-12b.44 | Printer page loaded · tap "Einstellungen"; tap it again | threshold entry and both switches hidden on load; shown after the first tap; hidden after the second | settings visible on load; button does not close them | e2e |
 | FR-12b.45 | Settings open · a print runs (page updates for its stages); then reload | section still open after the print; closed after the reload | closed by an update; open after a reload | e2e |
+| FR-12b.46 | Browser colour setting dark (Playwright `colorScheme: 'dark'`) · open the printer status page with an `ERROR` copy, a supply warning and the settings section open; the same with `light` | dark: page background, card and text colours of the dark column, input fields dark; light: the light column | the light palette while dark is set; a palette switch on the page | e2e |
+| FR-12b.47 | Page open, light, settings and threshold entry open with a typed value · colour setting changed to dark | dark palette within T_ui; no page load; settings section and entry still open with the typed value | a reload; entry or section closed; still light | e2e |
+| FR-12b.48 | Each palette · states idle, supply warning, `ERROR` with decision buttons | the same elements green, amber and red in both palettes | a state colour missing, swapped or grey in one palette | e2e |
+| NFR-12b.49 | Each palette · states idle, printing, `ERROR` with decisions and confirmation, queue stopped, supply warning, mail waiting with error, settings open with an invalid entry refused | every visible text element ≥ 4.5 : 1 against its effective background colour, computed in the browser | any text below 4.5 : 1 | e2e |
 | FR-12b.9 | Settings section open, threshold entry open, an invalid entry refused | all text German (Appendix C) | English text | e2e |
 | FR-12b.31 | 360×800 viewport · settings section open, threshold entry open | page width ≤ 360 px | horizontal scrolling | e2e |
 | FR-12b.32 | 360×800 viewport · settings section open, threshold entry open | every button, input and switch ≥ 48×48 CSS px | a target under 48 px in either dimension | e2e |
@@ -1491,7 +1513,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.74
+fsd_version: 0.75
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1758,6 +1780,9 @@ change_history:
       matters once; the recipient is entered in the admin panel after the update)
   - 2026-12-16 v0.74: contract row FR-8c.8 (T-8c-y) sets the recipient in the admin panel (`mail.admin_to`)
       instead of the printer page's endpoint, which v0.71 removed [derived] FR-8c.35; no requirement changed
+  - 2026-12-16 v0.75: printer status page dark mode — FR-12b.46–12b.48, NFR-12b.49 and the palette table PROPOSED
+      (system setting, no toggle [user] 2026-12-15; neutral dark greys [user] 2026-12-16; red #f87171 and dark text on
+      coloured fills proposed for contrast)
 superseded_requirements:
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]
