@@ -53,7 +53,7 @@ The goal: each photo is printed exactly once, only one print runs at a time, and
 - Sensors on the paper path (ESP32 unit, IR barriers) and a hardware operator panel: removed in v0.16. `[user]`
 - Languages other than German. `[user]`
 - Supporting printers other than the SELPHY CP1300. `[user]` (A2)
-- Changing how photos are taken, uploaded or shared, except the photo mail's attachments (§8d, v0.57) and the guest mail dialog's waiting state, answers and the view after sending (§8e, v0.60), and the WebDAV upload (§8f, v0.68). `[user]` 2026-12-14; §8e `[user]` 2026-12-15
+- Changing how photos are taken, uploaded or shared, except the photo mail's attachments (§8d, v0.57) and the guest mail dialog's waiting state, answers and the view after sending (§8e, v0.60), the WebDAV upload (§8f, v0.68), the QR button and login (§8g, v0.77) and the background upload with the QR placeholder (§8g.4, v0.78, proposed). `[user]` 2026-12-14; §8e `[user]` 2026-12-15; §8g `[user]` 2026-12-16
 - A fixed print limit ("N prints, then stop"): not used and not built; the booth is not rented out. Upstream's limit stays off (FR-8.8). `[user]`
 - Auto-print (`print.auto`, `print.auto_delay`): out of scope until characterised (§17.5). `[user]`
 
@@ -797,7 +797,7 @@ Terms: `<f>` the photo's file name; **storage folder** `<folder>/<title>` (both 
 | FR-8f.2 | Unit: `url` with and without trailing slash and path; folder and title with spaces and punctuation | base URI ends in exactly one `/` with the path kept; storage folder `<slug>/<slug>` | the URL's last folder lost; a double slash | unit |
 | FR-8f.3 | FTP (web-ftp) and WebDAV on · photo 1; FTP off · photo 2; WebDAV off, FTP on · photo 3 | photo 1 on both servers; photo 2 on WebDAV only; photo 3 on web-ftp only, not on WebDAV | a photo missing where it belongs; a photo on a switched-off server | integration |
 | FR-8f.4 | WebDAV on with (a) a closed port, (b) a wrong password, `dev.loglevel` 0 · take a photo each | result screen of each photo; an ERROR in `var/log/main.log` naming the photo and the URL; the password not in the log | error to the guest; no result screen; no log line; the password logged | integration |
-| FR-8f.5 | WebDAV on with a server that accepts and never answers · take a photo | result screen at most T_webdav_connect + T_webdav_stall + 10 s later than with the upload off; an ERROR naming the photo | the booth waits longer; no result screen | integration |
+| FR-8f.5 | WebDAV on with a server that accepts and never answers · take a photo | the upload ends at most T_webdav_connect + T_webdav_stall + 10 s after the photo was processed (the photo view does not wait for it, FR-8g.9, v0.78 proposed); an ERROR naming the photo | the upload never ending; no ERROR | integration |
 | FR-8f.5 | Unit: the WebDAV client's settings | connect timeout 5 s; low-speed limit 1 byte/s for 15 s; no total time limit | a total time limit; no stall limit | unit |
 | FR-8f.6 | Admin browser · enter the test server's URL and login without saving, press "Verbindung testen"; then a wrong password; then an empty URL | the three texts of FR-8f.6 in that order; the URL card marked after the third; config file unchanged | success with the wrong password; the form values saved by the test | e2e |
 | FR-8f.6 | No CSRF token · POST to `api/testWebdavConnection.php` with the test server's URL and login | 403, no connection result in the answer | a connection test without the token | integration |
@@ -862,6 +862,34 @@ All are in the admin panel's QR section, with German labels (Appendix C, admin p
 | FR-8g.8 | Walk the admin panel's QR section and a guest screen with default labels · collect the texts | every string equals its Appendix C row | other wording; English text | e2e |
 
 The password is shown to every guest at the booth and stored as plain text in the Photobooth configuration (§15, accepted risk). The Wi-Fi password must never be entered here (NFR-15.5).
+
+### 8g.4 QR code while the photo uploads
+
+The FTP and the WebDAV upload no longer hold the processing screen ("Foto wird bearbeitet"): the photo view comes as soon as the photo is processed, and the QR shows a blurred placeholder until the photo is on the server. `[user]` 2026-12-16 (v0.78)
+
+| ID | Pri | Requirement | Status |
+|---|---|---|---|
+| FR-8g.9 | Must | The FTP and the WebDAV upload of a photo shall not hold the processing screen: the photo view shall appear as soon as the photo is processed, as with both uploads off; the uploads run on in the background. `[user]` 2026-12-16 | proposed |
+| FR-8g.10 | Must | An upload in the background shall run to its end (done or failed) also when the guest leaves the photo view, takes the next photo or opens the gallery; the uploads of several photos shall run one after another, in the order the photos were taken. `[user]` 2026-12-16 | proposed |
+| FR-8g.11 | Must | While `qr.enabled` is on and the upload the photo's QR points to (FR-8f.8: WebDAV with `webdav.useForQr`, FTP with `ftp.useForQr`) has not finished, the QR in the small box (FR-8g.5) and in the enlarged window (FR-8g.6, wherever it opens) shall be a fixed dummy pattern, blurred, with upstream's loading circle on top. The box keeps its size and position; the caption, the login lines and the help text are shown sharp. Only that upload counts; the other may still run. While no upload feeds the QR (`qr.url`), the real QR is shown at once. `[user]` 2026-12-16 | proposed |
+| FR-8g.12 | Must | The dummy pattern, as shown blurred, shall not be readable as a QR code. `[derived]` FR-8g.11 (the placeholder never leads anywhere; owner: "fixed pattern, not scannable") | proposed |
+| FR-8g.13 | Must | When the QR's upload has finished, the small box and an open enlarged window shall change to the sharp real QR within {{T_ui}}, fading from the blurred dummy over {{T_qr_fade}}; the loading circle goes. `[user]` 2026-12-16 | proposed |
+| FR-8g.14 | Must | When the QR's upload fails (FR-8f.4, FR-8f.5, FR-8g.16), the small box shall fade out over {{T_qr_fade}} within {{T_ui}} and not come back for that photo. `[user]` 2026-12-16 | proposed |
+| FR-8g.15 | Must | An enlarged window that is open when the QR's upload fails, or is opened for that photo afterwards, shall show "QR-Code nicht verfügbar" (Appendix C) instead of the QR, keep the login lines and the help text, and close by itself after {{T_qr_fail_close}}. `[user]` 2026-12-16 | proposed |
+| FR-8g.16 | Must | A failed FTP upload shall not end the photo with an error (upstream did): as FR-8f.4, the guest keeps the photo view, and an ERROR naming the photo and the FTP server (no password) shall be written to upstream's main log at every `dev.loglevel`. `[user]` 2026-12-16 | proposed |
+| FR-8g.17 | Must | Printing and the photo mail shall not wait for an upload; a printed QR (`print.qrcode`) encodes the same address as the photo view's QR, whether the upload has finished or not. `[user]` 2026-12-16 | proposed |
+
+| ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
+|---|---|---|---|---|
+| FR-8g.9 | WebDAV (QR source) and FTP on, the WebDAV server slowed to finish after 20 s · take a photo; the same with both uploads off | photo view at most 1 s later than with the uploads off; the photo on both servers afterwards | the processing screen waiting for an upload | integration |
+| FR-8g.10 | WebDAV slowed (10 s per photo) · take photo 1, at once start photo 2, open the gallery; then wait | both photos on the server, photo 1 finished before photo 2; no upload cancelled | a photo missing on the server; photo 2 before photo 1 | integration |
+| FR-8g.11 | `qr.enabled`, WebDAV QR source slowed, `qr.show_button` and `qr.show_login` on · take a photo, look at the box, open the enlarged window, open the gallery's QR | box at its position and size with the blurred dummy and the loading circle; caption and login lines sharp; the same in both windows; with the QR from `qr.url` (no upload): the real QR at once | the real QR before the upload ends; no circle; login lines or help text blurred; the box missing or moved | e2e |
+| FR-8g.12 | Screenshot of the box and of the enlarged window while blurred, at 1280×800 and 1920×1080 · decode with a QR reader (`jsqr`) | no code found | any code decoded | e2e |
+| FR-8g.13 | As FR-8g.11, enlarged window open · the upload finishes | box and window show the sharp real QR within T_ui after the upload's end, fading over T_qr_fade (0.4–0.6 s measured), no circle; the QR decodes to the photo's address | a jump without fade; blur or circle left; the dummy kept | e2e |
+| FR-8g.14 | WebDAV QR source with a closed port; then FTP QR source with a wrong password · take a photo each | the box fades out within T_ui after the failure, stays away; the photo view stays | the real or dummy QR left; an error screen | e2e |
+| FR-8g.15 | Upload failing · (a) window open at the failure, (b) window opened after it | "QR-Code nicht verfügbar", login lines and help text shown; the window closes by itself T_qr_fail_close later (± 0.5 s) | the dummy or a QR in the window; the window staying open | e2e |
+| FR-8g.16 | FTP on with a wrong password, `dev.loglevel` 0 · take a photo | photo view as without the upload; an ERROR in `var/log/main.log` naming the photo and the FTP server; the password not in the log | an error to the guest; no photo view; no log line; the password logged | integration |
+| FR-8g.17 | WebDAV QR source slowed, `print.qrcode` on · take a photo, press "Drucken" at once; send a photo mail at once | print request accepted without waiting; the print image's QR decodes to the photo view's address; the mail sent without waiting for the upload | the print or the mail waiting for the upload; another address on the print | integration |
 
 ---
 
@@ -1440,6 +1468,8 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_busy_notice` | how long the busy notice stays on screen (FR-6.17) | **3 s** `[user]` (v0.36) |
 | `LOW_THRESHOLD` | supply count at which the low warning starts (not a timing value; FR-8.2); one operator setting for paper and ink (FR-8.18) | **3** until set `[user]`; settable 2 to 60 `[user]` 2026-12-15 |
 | `T_mail_done` | how long the mail dialog shows the check mark and "E-Mail gesendet" before it closes (FR-8e.3) | **2 s** `[user]` 2026-12-15 ("about 2 s") |
+| `T_qr_fade` | fade of the QR box from the blurred dummy to the real QR, and out on a failed upload (FR-8g.13, FR-8g.14) | **0.5 s** `[user]` 2026-12-16 (proposed) |
+| `T_qr_fail_close` | how long the enlarged QR window shows "QR-Code nicht verfügbar" before it closes (FR-8g.15) | **5 s** `[user]` 2026-12-16 (proposed) |
 | `T_mail_wait` | how long the mail dialog waits for `api/sendPic.php` before it gives up (FR-8e.5) | **30 s** `[user]` 2026-12-15 |
 | `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10); for the photo mail, each wait for the mail server (FR-8e.6) | **20 s** `[user]` approved 2026-12-03 (v0.50 proposal 30 s) |
 | `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **30 s** `[user]` approved 2026-12-03 (v0.50 proposal 60 s) |
@@ -1554,6 +1584,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Mail button switch (FR-8e.8) v0.63, approved v0.64 | E-Mail-Knopf nach dem Senden ausblenden |
 | Admin panel QR settings (FR-8g.1–8g.3, FR-8g.8) v0.77, approved 2026-12-16 | QR-Knopf anzeigen · Web-Login anzeigen · Bezeichnung Benutzername *(default: Benutzer)* · Benutzername · Bezeichnung Passwort *(default: Passwort)* · Passwort |
 | Login lines under the QR code (FR-8g.4) v0.77, approved 2026-12-16 | *label*: *value* (default labels: Benutzer · Passwort) |
+| QR not available (FR-8g.15) v0.78, proposed | QR-Code nicht verfügbar |
 
 **Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
@@ -1571,7 +1602,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.77
+fsd_version: 0.78
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1849,6 +1880,13 @@ change_history:
       small result QR and in the enlarged QR window behind one switch (off by default), never used by the booth;
       FR-8g.1–8g.8 and the Appendix C rows approved as written there; §15 accepted risk (login stored and shown as
       plain text). The QR's content stays as FR-8f.7/8f.8 (FTP or WebDAV)
+  - 2026-12-16 v0.78: §8g.4 QR code while the photo uploads [user] 2026-12-16: uploads no longer hold the processing
+      screen (FR-8g.9) and run to their end in order (FR-8g.10); blurred non-scannable dummy QR with the loading
+      circle until the QR's upload is done (FR-8g.11, 8g.12), then a fade to the real QR (FR-8g.13, T_qr_fade 0.5 s);
+      on failure the box fades out (FR-8g.14) and the enlarged window shows "QR-Code nicht verfügbar" and closes
+      after T_qr_fail_close 5 s (FR-8g.15); FTP failure no longer ends the photo (FR-8g.16, upstream behaviour
+      changed); print and mail never wait (FR-8g.17); FR-8f.5 contract row follows; Appendix A, C rows; §1.4;
+      all proposed
 superseded_requirements:
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]

@@ -3892,16 +3892,11 @@ tests:
 - id: T-8f-f
   verifies:
   - FR-8f.5
-  contract: WebDAV on with a server that accepts and never answers · take a photo → result screen at most T_webdav_connect + T_webdav_stall + 10 s later than with the upload off; an ERROR naming the photo
+  contract: WebDAV on with a server that accepts and never answers · take a photo → the upload ends at most T_webdav_connect + T_webdav_stall + 10 s after the photo was processed (the photo view does not wait for it, FR-8g.9, v0.78 proposed); an ERROR naming the photo
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: passing
-  last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+  status: planned
 - id: T-8f-g
   verifies:
   - FR-8f.5
@@ -4427,6 +4422,123 @@ tests:
   - FR-8g.8
   contract: Walk the admin panel's QR section and a guest screen with default labels · collect the texts → every string equals its Appendix C row
   tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8g-m
+  verifies:
+  - FR-8g.9
+  contract: WebDAV (QR source) and FTP on, the WebDAV server slowed to finish after 20 s · take a photo; the same with both uploads off → photo view at most 1 s later than with the uploads off; the photo on both servers afterwards
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8g-n
+  verifies:
+  - FR-8g.10
+  contract: WebDAV slowed (10 s per photo) · take photo 1, at once start photo 2, open the gallery; then wait → both photos on the server, photo 1 finished before photo 2; no upload cancelled
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8g-o
+  verifies:
+  - FR-8g.11
+  contract: '`qr.enabled`, WebDAV QR source slowed, `qr.show_button` and `qr.show_login` on · take a photo, look at the box, open the enlarged window, open the gallery''s QR → box at its position and size with the blurred dummy and the loading circle; caption and login lines sharp; the same in both windows; with the QR from `qr.url` (no upload): the real QR at once'
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8g-p
+  verifies:
+  - FR-8g.12
+  contract: Screenshot of the box and of the enlarged window while blurred, at 1280×800 and 1920×1080 · decode with a QR reader (`jsqr`) → no code found
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8g-q
+  verifies:
+  - FR-8g.13
+  contract: As FR-8g.11, enlarged window open · the upload finishes → box and window show the sharp real QR within T_ui after the upload's end, fading over T_qr_fade (0.4–0.6 s measured), no circle; the QR decodes to the photo's address
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8g-r
+  verifies:
+  - FR-8g.14
+  contract: WebDAV QR source with a closed port; then FTP QR source with a wrong password · take a photo each → the box fades out within T_ui after the failure, stays away; the photo view stays
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8g-s
+  verifies:
+  - FR-8g.15
+  contract: Upload failing · (a) window open at the failure, (b) window opened after it → "QR-Code nicht verfügbar", login lines and help text shown; the window closes by itself T_qr_fail_close later (± 0.5 s)
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8g-t
+  verifies:
+  - FR-8g.16
+  contract: FTP on with a wrong password, `dev.loglevel` 0 · take a photo → photo view as without the upload; an ERROR in `var/log/main.log` naming the photo and the FTP server; the password not in the log
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8g-u
+  verifies:
+  - FR-8g.17
+  contract: WebDAV QR source slowed, `print.qrcode` on · take a photo, press "Drucken" at once; send a photo mail at once → print request accepted without waiting; the print image's QR decodes to the photo view's address; the mail sent without waiting for the upload
+  tier: integration
   file: null
   scenario: null
   status: planned
