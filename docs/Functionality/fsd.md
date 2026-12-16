@@ -922,24 +922,27 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.42 | Must | A "Foto fehlt" applied through the wait prompt shall be logged as sent through it (FR-14.1). `[derived]` FR-12b.24 | approved |
 | FR-12b.44 | Must | The printer status page shall have a section "Einstellungen" holding the threshold entry (FR-8.18) and the switches of FR-8c.25 and FR-8c.26; a button "Einstellungen" opens the section and closes it again. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) (kept out of sight so the page stays clear) | approved |
 | FR-12b.45 | Must | The settings section shall be closed whenever the page is loaded or reloaded, and shall stay open or closed as the operator left it while the page updates (FR-12b.6). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | approved |
-| FR-12b.46 | Must | The printer status page shall follow the browser's colour setting: while the browser reports `prefers-color-scheme: dark` (the phone's or laptop's system setting) it shall use the dark palette of the table below, otherwise the light palette; its input fields, switches and buttons use the same palette. The page shall have no switch of its own for the palette. `[user]` 2026-12-15 (system setting, no toggle); palette `[user]` 2026-12-16 (neutral dark greys; upstream has no dark theme) | proposed |
-| FR-12b.47 | Must | A change of the colour setting while the page is open shall apply within {{T_ui}}, without reloading the page and without closing the settings section or an open entry (FR-12b.45). `[derived]` FR-12b.46, FR-12b.45 | proposed |
-| FR-12b.48 | Must | In both palettes the same elements shall carry the same state colour: green for ok, amber for a warning, red for an error. `[derived]` FR-12b.46 | proposed |
-| NFR-12b.49 | Must | In both palettes every text on the page shall have a contrast ratio of at least **4.5 : 1** against the colour directly behind it (WCAG 2.1 AA, normal text). `[derived]` FR-12b.46; threshold proposed (WCAG AA) — the light palette's grey on the page background measures 4.39 : 1 and would change where it is used | proposed |
+| FR-12b.46 | Must | The printer status page shall follow the browser's colour setting: while the browser reports `prefers-color-scheme: dark` (the phone's or laptop's system setting) it shall use the dark palette of the table below, otherwise the light palette; its input fields, switches and buttons use the same palette. The page shall have no switch of its own for the palette. `[user]` 2026-12-15 (system setting, no toggle); palette `[user]` 2026-12-16 (neutral dark greys; upstream has no dark theme) | approved |
+| FR-12b.47 | Must | A change of the colour setting while the page is open shall apply within {{T_ui}}, without reloading the page and without closing the settings section or an open entry (FR-12b.45). `[derived]` FR-12b.46, FR-12b.45 | approved |
+| FR-12b.48 | Must | In both palettes the same elements shall carry the same state colour: green for ok, amber for a warning, red for an error. `[derived]` FR-12b.46 | approved |
+| NFR-12b.49 | Must | In both palettes every text on the page shall have a contrast ratio of at least **4.5 : 1** against the colour directly behind it (WCAG 2.1 AA, normal text). `[derived]` FR-12b.46; threshold WCAG AA `[user]` 2026-12-16 (with the light grey fixed: `#6b7280` measured 4.39 : 1 on the page background) | approved |
 
-**Palettes (FR-12b.46).** Light = the page's colours today (`assets/sass/booth-printer.scss`); dark = the neutral greys the owner chose `[user]` 2026-12-16, with two deviations proposed so that NFR-12b.49 holds: text on a coloured fill is dark, and the dark red is lighter (`#ef4444` gives 3.9 : 1 on a card).
+**Palettes (FR-12b.46).** Light = the page's colours before v0.75 (`assets/sass/booth-printer.scss`) with a darker grey for muted text; dark = the neutral greys the owner chose, with a lighter red and dark text on coloured fills so that NFR-12b.49 holds `[user]` 2026-12-16.
 
 | Role | Light | Dark |
 |---|---|---|
 | page background | `#f3f4f6` | `#111827` |
 | card | `#ffffff` | `#1f2937` |
 | text | `#111827` | `#f3f4f6` |
-| muted text | `#6b7280` | `#9ca3af` |
+| muted text | `#656d7a` (was `#6b7280`) | `#9ca3af` |
 | lines, borders | `#d1d5db` | `#374151` |
 | ok (green) | `#15803d` | `#22c55e` |
 | warning (amber) | `#b45309` | `#f59e0b` |
-| error (red) | `#b91c1c` | `#f87171` (proposed; chosen `#ef4444`) |
-| text on a green, amber or red fill | `#ffffff` | `#111827` (proposed) |
+| error (red) | `#b91c1c` | `#f87171` |
+| text on a green, amber or red fill | `#ffffff` | `#111827` |
+| warning box background | `#fffbeb` | `#422006` |
+| error box background | `#fef2f2` | `#450a0a` |
+| info box background | `#e0f2fe` | `#082f49` |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1513,7 +1516,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.75
+fsd_version: 0.76
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1783,6 +1786,8 @@ change_history:
   - 2026-12-16 v0.75: printer status page dark mode — FR-12b.46–12b.48, NFR-12b.49 and the palette table PROPOSED
       (system setting, no toggle [user] 2026-12-15; neutral dark greys [user] 2026-12-16; red #f87171 and dark text on
       coloured fills proposed for contrast)
+  - 2026-12-16 v0.76: FR-12b.46–12b.48, NFR-12b.49 and the palette approved [user] 2026-12-16, with red #f87171, dark
+      text on coloured fills and the light muted grey #656d7a (was 4.39 : 1); tinted box colours added to the table
 superseded_requirements:
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]
