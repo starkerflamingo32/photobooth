@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-15 |
+| Last updated | 2026-12-16 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -134,7 +134,7 @@ Decided:
 ### 2.4 Component layering
 
 ```text
-L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b) │ Mail Alerts (§8c) │ Photo Mail Attachments (§8d) │ Photo Mail Dialog (§8e)
+L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b) │ Mail Alerts (§8c) │ Photo Mail Attachments (§8d) │ Photo Mail Dialog (§8e) │ QR Code (§8f)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
 L1 Interfaces   │ CUPS Status Interface incl. printer status query (§9) │ Operator Web UI (§12b)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
@@ -745,6 +745,60 @@ Storing addresses for later (`mail.send_all_later`) goes through the same dialog
 | FR-8e.8 | `mail.hide_mail_button` on (default) · send from the photo view; call upstream's mail button handler on that view; take a new photo; then with the switch off, send again | the photo view without its mail button, the print button there; no dialog opens; the new photo's view has its mail button; with the switch off the mail button stays after the send | the mail button after the send; a dialog from the hidden button; the next photo without its mail button | integration |
 | FR-8e.9 | Walk every layer and answer text (sending, sent, stored, each refusal, not sent, no answer) · collect the dialog's visible text | every string equals its Appendix B row | other wording; English text | e2e |
 
+
+## 8f. QR Code
+
+### 8f.1 Purpose
+
+With `qr.enabled` on, upstream always shows a QR button next to "Drucken" and "Neues Foto" on the photo view (`template/components/stage.results.php`) and on the chroma page (`chroma/index.php`). The button opens the enlarged QR window (`showQrCode`: the QR, then a help text). The admin shall be able to hide that button. `[user]` 2026-12-16
+
+The page a QR code leads to may need a user name and password (at the booth: the photo web server's login, `PHOTO_USER` / `PHOTO_PASSWORD` in photobooth-setup). The guest shall be able to read that login under the QR code. The admin enters it in the admin panel. It is shown to guests only. The booth does not use it for anything else and does not keep it in step with the photo server: the admin does that by hand. `[user]` 2026-12-16
+
+Unchanged: the gallery's own QR (`qr.pswp`) and its button, the QR's content (`qr.url`, `qr.append_filename`), the caption `qr.short_text` and the help text (`qr.custom_text`, `qr.text`).
+
+### 8f.2 Settings
+
+All are in the admin panel's QR section, with German labels (Appendix C, admin panel QR settings).
+
+| Key | Type | Default | Meaning |
+|---|---|---|---|
+| `qr.show_button` | switch | off | Show the QR button on the photo view and the chroma page (FR-8f.1) |
+| `qr.show_login` | switch | off | Show the web login under the QR code (FR-8f.3) |
+| `qr.login_user_label` | text | `Benutzer` | Label of the user name line |
+| `qr.login_user` | text | empty | User name of the page the QR leads to |
+| `qr.login_password_label` | text | `Passwort` | Label of the password line |
+| `qr.login_password` | text | empty | Password of the page the QR leads to, stored and shown as plain text |
+
+### 8f.3 Requirements
+
+| ID | Pri | Requirement | Status |
+|---|---|---|---|
+| FR-8f.1 | Must | The admin panel's QR section shall have a switch `qr.show_button`, off by default. While `qr.enabled` is on and the switch is on, the photo view and the chroma page shall show the QR button, as upstream. While the switch is off, neither page shall show it, and the enlarged QR window shall not open from either page. The small QR on the result photo (`qr.result`) and the gallery's QR and its button stay as they are. `[user]` 2026-12-16 | proposed |
+| FR-8f.2 | Must | The admin panel's QR section shall have the text fields `qr.login_user_label` (default "Benutzer"), `qr.login_user` (default empty), `qr.login_password_label` (default "Passwort") and `qr.login_password` (default empty). The booth shall store them, and the admin panel shall show `qr.login_password` as plain text. `[user]` 2026-12-16 | proposed |
+| FR-8f.3 | Must | The admin panel's QR section shall have a switch `qr.show_login`, off by default. While it is off, no login line (FR-8f.4) shall appear on any guest screen, whatever the fields of FR-8f.2 hold. `[user]` 2026-12-16 | proposed |
+| FR-8f.4 | Must | While `qr.show_login` is on, each login field that is not empty shall give one line, "*label*: *value*". The user name line comes from `qr.login_user_label` and `qr.login_user`, and the password line from `qr.login_password_label` and `qr.login_password`. The user name line comes first. An empty `qr.login_user` or `qr.login_password` shall give no line. The text shall appear exactly as entered: no markup interpreted, nothing cut off. A value wider than the QR wraps onto further lines. `[user]` 2026-12-16 | proposed |
+| FR-8f.5 | Must | On the small QR on the result photo (`qr.result` not `hidden`), the login lines of FR-8f.4 shall appear inside the same rounded white box as the QR, below the QR and below the caption `qr.short_text` if it is shown. The box grows taller to hold them. The QR image keeps its size, and at every `qr.result` position the whole box stays within the visible screen. With no login line, the box looks as it did before this chapter. `[user]` 2026-12-16 | proposed |
+| FR-8f.6 | Must | The enlarged QR window (`showQrCode`, wherever it opens) shall show the login lines of FR-8f.4 between the QR and the help text. `[user]` 2026-12-16 | proposed |
+| FR-8f.7 | Must | The booth shall not use the fields of FR-8f.2 for anything but the lines of FR-8f.4. No upload, gallery, mail, print or other request of the booth shall send them or depend on them. `[user]` 2026-12-16 | proposed |
+| FR-8f.8 | Must | The default labels and the admin panel labels of §8f shall be German and match Appendix C (admin panel QR settings) word for word. `[derived]` FR-7.3 | proposed |
+
+| ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
+|---|---|---|---|---|
+| FR-8f.1 | Fresh config, `qr.enabled` on · take a photo; open the chroma page with a photo; open the gallery | no QR button on the photo view or the chroma page; the small result QR at its `qr.result` position; the gallery's QR button there | a QR button on either page; the gallery's QR button gone | e2e |
+| FR-8f.1 | `qr.enabled` on, `qr.show_button` on · take a photo, tap the QR button; the same on the chroma page | the button next to "Drucken" / "Neues Foto" on both pages; the enlarged window opens with the QR of that photo | button missing; no window | e2e |
+| FR-8f.1 | `qr.show_button` off · on the photo view, call upstream's QR button handler (`[data-command="qrbtn"]` click) and send its keyboard shortcut, if any | no enlarged window opens | the window opens from a hidden button | e2e |
+| FR-8f.1 | `qr.enabled` off, `qr.show_button` on · take a photo | no QR button and no QR anywhere, as upstream | a QR button shown with QR off | e2e |
+| FR-8f.2 | Fresh config · open the admin panel's QR section; enter `max`, `p@ss w<rd>"&`, labels `Name` and `Kennwort`, save, reload the panel | four fields with the defaults "Benutzer", empty, "Passwort", empty; after save and reload the entered values unchanged, the password readable as text | a field missing; other defaults; a value changed or escaped wrongly; the password masked | integration |
+| FR-8f.3 | Fields filled, `qr.show_login` off (default) · take a photo, `qr.result` `right right--bottom`; open the enlarged window | no login line in the small box or the window; the box as before this chapter | a login line while the switch is off | e2e |
+| FR-8f.4 | `qr.show_login` on; cases: both filled; only the user name; only the password; both empty; password `<b>x</b> & "y"`; a user name of 60 characters without spaces · take a photo | both filled: "Benutzer: max", then "Passwort: …"; only one: that line only; both empty: no line; markup shown as typed; the 60-character value wrapped inside the box, all characters visible | a line with an empty value; a bare label; markup interpreted; text cut off or outside the box | e2e |
+| FR-8f.5 | `qr.show_login` on, both fields filled, `qr.short_text` set · take a photo at each `qr.result` position (screen 1280×800 and 1920×1080) | in one white rounded box: QR, caption, user name line, password line, top to bottom; QR image the same size as with `qr.show_login` off; the box entirely inside the viewport | lines outside the box; QR smaller; the box cut off at the screen edge | e2e |
+| FR-8f.5 | As above, `qr.short_text` empty · take a photo | QR, then the login lines directly below it in the box | an empty caption gap; lines above the QR | e2e |
+| FR-8f.6 | `qr.show_login` on, `qr.show_button` on, both fields filled · open the enlarged window from the photo view, from the chroma page and from the gallery's QR button | QR, the login lines, then the help text (custom or default), in that order, each time | the lines below the help text or missing | e2e |
+| FR-8f.7 | Test stack, fields filled with values that match no account · take a photo (FTP upload), open the gallery and the photo page the QR leads to, send a photo mail, print | upload, gallery, mail and print work as with the fields empty; the values appear in no request of the booth (test proxy log, FTP and mail server logs) except the guest page's own config | a request carrying a value; any flow failing or changing when the values change | integration |
+| FR-8f.8 | Walk the admin panel's QR section and a guest screen with default labels · collect the texts | every string equals its Appendix C row | other wording; English text | e2e |
+
+The password is shown to every guest at the booth and stored as plain text in the Photobooth configuration (§15, accepted risk). The Wi-Fi password must never be entered here (NFR-15.5).
+
 ---
 
 # Part B — Interfaces (L1)
@@ -959,7 +1013,7 @@ Configured, not owned: the `selphy` queue (photobooth-setup `native/setup-printe
 
 ## 15. Security
 
-Threat model: physical booth at a private event; the operator web UI on the booth Wi-Fi, which only the laptop and the operator phone join `[user]`; a root-run printer status query on the laptop. Accepted risk: someone with physical access can operate the printer and the laptop. `[user]`
+Threat model: physical booth at a private event; the operator web UI on the booth Wi-Fi, which only the laptop and the operator phone join `[user]`; a root-run printer status query on the laptop. Accepted risk: someone with physical access can operate the printer and the laptop. `[user]` Accepted risk: the web login shown under the QR code (§8f) is stored as plain text in the Photobooth configuration and shown to every guest. It is a login for guests, not a secret from them. `[user]` 2026-12-16
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
@@ -1407,6 +1461,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, approved 2026-12-15 | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
 | Mail button switch (FR-8e.8) v0.63, approved v0.64 | E-Mail-Knopf nach dem Senden ausblenden |
+| Admin panel QR settings (FR-8f.1–8f.3, FR-8f.8) v0.67, proposed | QR-Knopf neben Drucken / Neues Foto anzeigen · Web-Login unter dem QR-Code anzeigen · Bezeichnung Benutzername *(default: Benutzer)* · Benutzername · Bezeichnung Passwort *(default: Passwort)* · Passwort |
+| Login lines under the QR code (FR-8f.4) v0.67, proposed | *label*: *value* (default labels: Benutzer · Passwort) |
 
 **Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
 
@@ -1424,7 +1480,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.66
+fsd_version: 0.67
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1433,7 +1489,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-12-15
+last_updated: 2026-12-16
 change_history:
   - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
   - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
@@ -1665,6 +1721,10 @@ change_history:
       FR-16b.1–16b.15, all proposed; approved the same day [user] with changes: FR-16b.7 (go2rtc only on
       the loopback address) dropped; FR-16b.13 the alert switch defaults to off in dev mode, switchable by hand;
       FR-16b.15 also copies the stored address list
+  - 2026-12-16 v0.67: §8f QR code (owner wish and answers [user] 2026-12-16): switch for the QR button on the
+      photo view and chroma page (off by default); web login (user name, password, labels) under the small result
+      QR and in the enlarged QR window behind one switch (off by default), never used by the booth; FR-8f.1–8f.8,
+      all proposed; Appendix C admin labels proposed; §15 accepted risk (login stored and shown as plain text)
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
