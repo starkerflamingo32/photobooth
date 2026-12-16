@@ -120,6 +120,7 @@ test('T-12b-be, T-12b-bf each palette · idle, supply warning, ERROR with decisi
     await contrast('idle');
     // Printing: real time, so the page stays in a layer while it is measured.
     await sim.scenarioText('id: dark-printing\nprinter: {tray: ok, ink: ok}\nclock: {scale: 1}\n');
+    await boothPrint.timeScale(1);
     await openBooth(booth);
     await takePhoto(booth);
     await printFromResult(booth);
