@@ -2454,7 +2454,7 @@ tests:
 - id: T-15-h
   verifies:
   - NFR-15.8
-  contract: Test stack with photobooth-setup's web server rules · request config, source, `.git`, hidden files, `data/booth-print/state.json`, `var/log/main.log`, folder URLs; then the start page and files pages load → 403 or 404 for every private path (incl. `vendor/autoload.php`); 200 for the start page, `node_modules`, `vendor/Seriously`, the state API
+  contract: Test stack with photobooth-setup's web server rules · request config, source, `.git`, hidden files, `data/booth-print/state.json`, `var/log/main.log`, folder URLs; take a photo, request its `data/booth-upload` state file and the queue counter; then the start page and files pages load → 403 or 404 for every private path (incl. `vendor/autoload.php`); 403 for the existing upload queue files; 200 for the start page, `node_modules`, `vendor/Seriously`, the state API
   tier: integration
   file: testing/e2e/tests/integration/deployment.spec.ts
   scenario: null
@@ -2467,7 +2467,7 @@ tests:
 - id: T-15-i
   verifies:
   - NFR-15.8
-  contract: Laptop after `install-booth.sh` · `install-booth.sh --check`; from the phone on the booth Wi-Fi request `/config/`, a config backup name, `/.git/HEAD`, `/data/`, `/var/log/main.log` → check `ok`; 403/404 from the phone; no `*.bak*` in `config/`; backups only in `/var/backups/photobooth-config` (0700)
+  contract: Laptop after `install-booth.sh` · `install-booth.sh --check`; from the phone on the booth Wi-Fi request `/config/`, a config backup name, `/.git/HEAD`, `/data/`, `/var/log/main.log`, `/data/booth-upload/seq` → check `ok`; 403/404 from the phone; no `*.bak*` in `config/`; backups only in `/var/backups/photobooth-config` (0700)
   tier: bench
   file: null
   scenario: null
