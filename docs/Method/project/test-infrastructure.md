@@ -136,6 +136,23 @@ the log, first 401 (challenge, also held `<ms>`), then 201 — count only status
 opens the gallery after its own photo must reload when the list is missing (`openGallery()` in `e2e/qr.spec.ts`). It
 passed in a longer run only because earlier tests had left photos.
 
+**Page-load races (full runs, 2026-12-17).** Two tests passed alone and failed once in a full `--parallel 2` run:
+after a print the booth page goes to `?refresh=1` by itself (FR-7.15) and interrupts any `page.goto` made at that
+moment (T-7-j: use `gotoAfterPrint()` from `lib/booth.ts`, which `openBooth()` also uses); and `tools.js` fetches
+the translations after the page has loaded, so calling page JS right after `goto` can hit
+`translations === null` (T-8g-j on the chroma page: `waitForFunction('photoboothTools.translations !== null')`
+first).
+
+**Serial files and the test plan.** `qr.spec.ts` runs serially: one failure skips the rest of the file, and
+`test_plan.py record` counts a skipped test as not passed, so those entries come out `failing`. After fixing,
+run the whole file again and record that report. Reruns overwrite `test-results/results-<project>.json`: copy the
+report of a full run away before rerunning single tests; if it is lost, the list reporter log still holds one
+`✓`/`✘` line per test.
+
+**Strict 403 for private files.** A web-rule test that accepts 403 or 404 proves nothing for a path that does
+not exist. For a folder that only fills at runtime (the upload queue `data/booth-upload`), create its files first
+(take a photo) and expect exactly 403 (T-15-h; with the old rules the queue's state file answered 200).
+
 ### Browser test setup (e2e)
 
 Real browsers do what people do at an event, against the virtual stack. `[user]`
