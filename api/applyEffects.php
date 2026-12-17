@@ -7,6 +7,7 @@ require_once '../lib/boot.php';
 use Photobooth\Image;
 use Photobooth\Collage;
 use Photobooth\Rembg;
+use Photobooth\Booth\Upload\UploadQueue;
 use Photobooth\Enum\FolderEnum;
 use Photobooth\Enum\ImageFilterEnum;
 use Photobooth\Processor\ImageProcessor;
@@ -24,7 +25,7 @@ $logger = LoggerService::getInstance()->getLogger('main');
 $logger->debug(basename($_SERVER['PHP_SELF']));
 
 $database = DatabaseManagerService::getInstance();
-$remoteStorage = RemoteStorageService::getInstance();
+$uploadStarted = false;
 
 $processor = null;
 
@@ -336,27 +337,24 @@ try {
             }
         }
 
-        // Store images on remote storage
+        // Upload to the FTP and the WebDAV server in the background (booth FSD
+        // §8g.4): the guest gets the photo view at once (FR-8g.9); a failed
+        // upload is logged by the worker and never ends the photo (FR-8f.4,
+        // FR-8g.16). The QR's server goes first.
+        $uploadSections = [];
         if ($config['ftp']['enabled']) {
-            $remoteStorage->write($remoteStorage->getStorageFolder() . '/images/' . $vars['singleImageFile'], (string) file_get_contents($vars['resultFile']));
-            $remoteStorage->write($remoteStorage->getStorageFolder() . '/thumbs/' . $vars['singleImageFile'], (string) file_get_contents($vars['thumbFile']));
-            if ($config['ftp']['create_webpage']) {
-                $remoteStorage->createWebpage();
-            }
+            $uploadSections[] = RemoteStorageService::SECTION_FTP;
         }
-
-        // WebDAV upload (booth FSD §8f), independent of FTP. A failed upload
-        // is logged and the guest still gets the photo (FR-8f.4).
         if ($config['webdav']['enabled']) {
-            try {
-                RemoteStorageService::getInstance(RemoteStorageService::SECTION_WEBDAV)
-                    ->uploadPhoto($vars['singleImageFile'], $vars['resultFile'], $vars['thumbFile']);
-            } catch (\Throwable $e) {
-                $logger->error('WebDAV upload failed.', [
-                    'photo' => $vars['singleImageFile'],
-                    'url' => $config['webdav']['url'],
-                    'error' => $e->getMessage(),
-                ]);
+            $uploadSections[] = RemoteStorageService::SECTION_WEBDAV;
+        }
+        if ($uploadSections !== []) {
+            $qrSection = RemoteStorageService::getQrSection($config);
+            usort($uploadSections, fn (string $a, string $b): int => ($b === $qrSection) <=> ($a === $qrSection));
+            if (UploadQueue::create(rtrim(PathUtility::getRootPath(), '/'))->enqueue($vars['singleImageFile'], $vars['resultFile'], $vars['thumbFile'], $uploadSections, $qrSection)) {
+                $uploadStarted = true;
+            } else {
+                $logger->error('Upload could not be queued.', ['photo' => $vars['singleImageFile']]);
             }
         }
 
@@ -396,6 +394,10 @@ try {
 
 if (is_array($imageHandler->errorLog) && !empty($imageHandler->errorLog)) {
     $logger->error('Error', $imageHandler->errorLog);
+}
+
+if ($uploadStarted) {
+    UploadQueue::startWorker(rtrim(PathUtility::getRootPath(), '/'));
 }
 
 $data = [

@@ -6,7 +6,7 @@ import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint, type BoothState } from '../../lib/booth-print';
 import {
-    adminSet, openBooth, printFromResult, printScreen, recordPrintScreen, resultPhoto, stage, takePhoto, withMaxMulti,
+    adminSet, gotoAfterPrint, openBooth, printFromResult, printScreen, recordPrintScreen, resultPhoto, stage, takePhoto, withMaxMulti,
     type ScreenEntry,
 } from '../../lib/booth';
 
@@ -38,7 +38,8 @@ async function photoOnResult(booth: Page) {
 }
 
 async function galleryOpen(page: Page) {
-    await page.goto('/gallery/');
+    // After a print the page goes to `?refresh=1` (FR-7.15); T-7-j hit that race (2026-12-17).
+    await gotoAfterPrint(page, '/gallery/');
     await page.locator('[data-pswp-width], .gallery__img, .gallery-list a').first().click();
     await expect(page.locator('.pswp__button--print').first()).toBeVisible();
 }

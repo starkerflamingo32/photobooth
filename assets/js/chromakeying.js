@@ -265,7 +265,10 @@ function saveImage(filename, cb) {
                     .off('click')
                     .on('click', (event) => {
                         event.preventDefault();
-                        photoBooth.showQrCode(resp.filename);
+                        // Booth (FSD FR-8g.1): no enlarged window while the button is off.
+                        if (config.qr.show_button) {
+                            photoBooth.showQrCode(resp.filename);
+                        }
                     });
             }
             if (cb) {

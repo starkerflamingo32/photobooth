@@ -6,6 +6,8 @@ $assetService = AssetService::getInstance();
 
 echo '<script src="' . $assetService->getUrl('api/settings.php') . '"></script>';
 echo '<script src="' . $assetService->getUrl('resources/js/tools.js') . '"></script>';
+// Booth (FSD §8g): QR login lines and the QR placeholder while uploading.
+echo '<script src="' . $assetService->getUrl('resources/js/booth-qr.js') . '"></script>';
 
 if ($remoteBuzzer) {
     echo '<script src="' . $assetService->getUrl('node_modules/socket.io-client/dist/socket.io.min.js') . '"></script>';

@@ -29,6 +29,13 @@
   page gets an empty answer. With `dev.loglevel` 0 (errors only) nothing of the photo mail is logged; the only trace
   is Apache's access log (`POST /api/sendPic.php`, response size: a success is ~413 bytes). Guest photo mails and the
   booth's alerts share one mail account and so one send limit.
+- Upstream's chroma page (`chroma/index.php`) did not load `resources/js/screensaver.js`, so `core.js` stopped at
+  `createScreensaver is not defined` and `photoBooth` never existed there: the page's QR, print and delete buttons did
+  nothing. The fork adds the script tag (found by T-8g-j, 2026-12-16; upstream bug since the screensaver commit
+  aff8d53a).
+- Upstream's gallery: when it is empty at page load, `gallery.images.php` renders only "no images" and no
+  `#galimages`, so `addImage` has nowhere to add new photos until the page reloads (the booth reloads after its idle
+  timeout). Left as upstream (2026-12-16).
 - Upstream workflows the fork does not need are disabled, not deleted
   ([test infrastructure → GitHub Actions plan](test-infrastructure.md#github-actions-plan)).
 

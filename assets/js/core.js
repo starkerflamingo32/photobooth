@@ -1,5 +1,5 @@
 /* eslint n/no-unsupported-features/node-builtins: "off" */
-/* globals initPhotoSwipeFromDOM initRemoteBuzzerFromDOM processChromaImage remoteBuzzerClient rotaryController globalGalleryHandle photoboothTools photoboothPreview virtualKeyboard csrf */
+/* globals initPhotoSwipeFromDOM initRemoteBuzzerFromDOM processChromaImage remoteBuzzerClient rotaryController globalGalleryHandle photoboothTools photoboothPreview virtualKeyboard csrf boothQr */
 
 /* global createScreensaver */
 const photoBooth = (function () {
@@ -1271,11 +1271,23 @@ const photoBooth = (function () {
         }
 
         photoboothTools.modal.open();
-        const body = photoboothTools.modal.element.querySelector('.modal-body');
+        const modal = photoboothTools.modal.element;
+        const body = modal.querySelector('.modal-body');
 
-        const image = document.createElement('img');
-        image.src = environment.publicFolders.api + '/qrcode.php?filename=' + filename;
-        body.appendChild(image);
+        // Booth (FSD §8g): placeholder while uploading (FR-8g.11), "QR-Code
+        // nicht verfügbar" and closing after T_qr_fail_close on failure
+        // (FR-8g.15); login lines between the QR and the help text (FR-8g.6).
+        boothQr.mount(body, filename, {
+            onFail: (qr) => {
+                boothQr.unavailable(qr);
+                setTimeout(() => {
+                    if (photoboothTools.modal.element === modal) {
+                        photoboothTools.modal.close();
+                    }
+                }, boothQr.FAIL_CLOSE_MS);
+            }
+        });
+        boothQr.loginLines('modal-qr-login').forEach((line) => body.appendChild(line));
 
         const qrHelpText = config.qr.custom_text
             ? config.qr.text
@@ -1315,7 +1327,10 @@ const photoBooth = (function () {
             .off('click')
             .on('click', (event) => {
                 event.preventDefault();
-                api.showQrCode(filename);
+                // Booth (FSD FR-8g.1): no enlarged window while the button is off.
+                if (config.qr.show_button) {
+                    api.showQrCode(filename);
+                }
             });
 
         resultPage
@@ -1376,15 +1391,13 @@ const photoBooth = (function () {
                 qrWrapper.id = 'resultQR';
                 qrWrapper.setAttribute('class', 'stage-code ' + config.qr.result);
 
-                const qrResultImage = document.createElement('img');
-                qrResultImage.addEventListener('load', () => {
-                    resultPage.append(qrWrapper);
+                // Booth (FSD §8g): placeholder while uploading, fade out on
+                // failure (FR-8g.11, FR-8g.14); login lines under the caption (FR-8g.5).
+                boothQr.mount(qrWrapper, filename, {
+                    imageClass: 'stage-code__image',
+                    onLoad: () => resultPage.append(qrWrapper),
+                    onFail: () => boothQr.fadeOut(qrWrapper)
                 });
-
-                qrResultImage.src = environment.publicFolders.api + '/qrcode.php?filename=' + filename;
-                qrResultImage.alt = 'QR-Code';
-                qrResultImage.classList.add('stage-code__image');
-                qrWrapper.append(qrResultImage);
 
                 const qrShortText = config.qr.short_text;
                 if (qrShortText && qrShortText.length > 0) {
@@ -1393,6 +1406,7 @@ const photoBooth = (function () {
                     qrCaption.textContent = qrShortText;
                     qrWrapper.append(qrCaption);
                 }
+                boothQr.loginLines('stage-code__login').forEach((line) => qrWrapper.append(line));
             }
 
             if (!filternav.hasClass('sidenav--open')) {

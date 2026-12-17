@@ -23,11 +23,19 @@ export async function printScreenClosed(timeoutMs = 30_000) {
 }
 
 export async function openBooth(page: Page, path = '/') {
+    await gotoAfterPrint(page, path);
+    await expect(stage(page, 'start')).toHaveClass(/stage--active/);
+}
+
+/**
+ * Go to `path` on a page that may just have shown the guest print screen.
+ */
+export async function gotoAfterPrint(page: Page, path: string) {
     await printScreenClosed();
     // The page itself may still be closing its print screen: booth-print.js then
     // goes to `?refresh=1` (FR-7.15) and interrupts this navigation (T-5-r,
     // 2026-11-29); Chromium may report that as net::ERR_ABORTED instead (T-8c-k,
-    // 2026-12-15). The start screen is where both go, so try once more.
+    // 2026-12-15). Both end on a loaded page, so try once more.
     for (let attempt = 0; ; attempt++) {
         try {
             await page.goto(path);
@@ -37,7 +45,6 @@ export async function openBooth(page: Page, path = '/') {
             await page.waitForLoadState();
         }
     }
-    await expect(stage(page, 'start')).toHaveClass(/stage--active/);
 }
 
 /** Start a photo from the start screen and wait for the result screen. */

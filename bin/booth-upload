@@ -1,0 +1,63 @@
+#!/usr/bin/env php
+<?php
+
+// booth-upload: uploads the queued photos to the FTP and the WebDAV server
+// (FSD §8g.4), started in the background by the photo request (FR-8g.9).
+// One worker at a time (blocking lock): a worker started while another runs
+// waits for it, then uploads what is left. Jobs run oldest first (FR-8g.10).
+// A failed upload is an ERROR in the main log, naming the photo and the server
+// (FR-8f.4, FR-8g.16), never the password. Exit 0 always (1: no lock).
+
+declare(strict_types=1);
+
+$root = dirname(__DIR__);
+require $root . '/vendor/autoload.php';
+
+use Photobooth\Booth\Upload\UploadQueue;
+use Photobooth\Service\ConfigurationService;
+use Photobooth\Service\LoggerService;
+use Photobooth\Service\RemoteStorageService;
+
+$queue = UploadQueue::create($root);
+if (!is_dir($queue->dir()) && !@mkdir($queue->dir(), 0775, true) && !is_dir($queue->dir())) {
+    exit(1);
+}
+$lock = @fopen($queue->dir() . '/worker.lock', 'c');
+if ($lock === false || !flock($lock, LOCK_EX)) {
+    exit(1);
+}
+
+$config = ConfigurationService::getInstance()->getConfiguration();
+$logger = LoggerService::getInstance()->getLogger('main');
+
+while (($jobs = $queue->jobs()) !== []) {
+    $job = $jobs[0];
+    $data = $queue->readJob($job);
+    if ($data !== null) {
+        foreach ($data['sections'] as $section) {
+            try {
+                RemoteStorageService::getInstance($section)->uploadPhoto($data['photo'], $data['image'], $data['thumb']);
+                $queue->setResult($data['photo'], $section, true);
+            } catch (\Throwable $e) {
+                $queue->setResult($data['photo'], $section, false);
+                if ($section === RemoteStorageService::SECTION_WEBDAV) {
+                    $logger->error('WebDAV upload failed.', [
+                        'photo' => $data['photo'],
+                        'url' => $config['webdav']['url'] ?? '',
+                        'error' => $e->getMessage(),
+                    ]);
+                } else {
+                    $logger->error('FTP upload failed.', [
+                        'photo' => $data['photo'],
+                        'server' => ($config['ftp']['baseURL'] ?? '') . ':' . ($config['ftp']['port'] ?? ''),
+                        'error' => $e->getMessage(),
+                    ]);
+                }
+            }
+        }
+    }
+    $queue->removeJob($job);
+}
+$queue->sweep();
+flock($lock, LOCK_UN);
+exit(0);

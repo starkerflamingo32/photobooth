@@ -2378,6 +2378,47 @@ return [
             ],
             'value' => $config['qr']['pswp'],
         ],
+        // Booth (FSD §8g): QR button switch and the web login under the QR.
+        'qr_show_button' => [
+            'view' => 'basic',
+            'type' => 'checkbox',
+            'name' => 'qr[show_button]',
+            'value' => $config['qr']['show_button'],
+        ],
+        'qr_show_login' => [
+            'view' => 'basic',
+            'type' => 'checkbox',
+            'name' => 'qr[show_login]',
+            'value' => $config['qr']['show_login'],
+        ],
+        'qr_login_user_label' => [
+            'view' => 'basic',
+            'type' => 'input',
+            'placeholder' => $defaultConfig['qr']['login_user_label'],
+            'name' => 'qr[login_user_label]',
+            'value' => htmlentities($config['qr']['login_user_label'] ?? ''),
+        ],
+        'qr_login_user' => [
+            'view' => 'basic',
+            'type' => 'input',
+            'placeholder' => $defaultConfig['qr']['login_user'],
+            'name' => 'qr[login_user]',
+            'value' => htmlentities($config['qr']['login_user'] ?? ''),
+        ],
+        'qr_login_password_label' => [
+            'view' => 'basic',
+            'type' => 'input',
+            'placeholder' => $defaultConfig['qr']['login_password_label'],
+            'name' => 'qr[login_password_label]',
+            'value' => htmlentities($config['qr']['login_password_label'] ?? ''),
+        ],
+        'qr_login_password' => [
+            'view' => 'basic',
+            'type' => 'input',
+            'placeholder' => $defaultConfig['qr']['login_password'],
+            'name' => 'qr[login_password]',
+            'value' => htmlentities($config['qr']['login_password'] ?? ''),
+        ],
     ],
     'mail' => [
         'view' => 'basic',

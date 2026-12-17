@@ -52,7 +52,7 @@ include PathUtility::getAbsolutePath('template/components/main.head.php');
     <div class="stage-inner">
         <div class="buttonbar buttonbar--bottom">
             <?= ComponentUtility::renderButton('reload', $config['icons']['refresh'], 'reload') ?>
-            <?= ($config['qr']['enabled']) ? ComponentUtility::renderButton('qr', $config['icons']['qr'], 'qrbtn') : '' ?>
+            <?= ($config['qr']['enabled'] && $config['qr']['show_button']) ? ComponentUtility::renderButton('qr', $config['icons']['qr'], 'qrbtn') : '' ?>
             <?= ($config['print']['from_chromakeying']) ? ComponentUtility::renderButton('print', $config['icons']['print'], 'print-btn') : '' ?>
             <?= ($config['picture']['allow_delete']) ? ComponentUtility::renderButton('delete', $config['icons']['delete'], 'deletebtn') : '' ?>
         </div>
@@ -68,6 +68,8 @@ include PathUtility::getAbsolutePath('template/components/main.head.php');
 <?php include PathUtility::getAbsolutePath('template/components/chroma.footer.php'); ?>
 
 <script src="<?=$assetService->getUrl('resources/js/preview.js')?>"></script>
+<!-- booth: core.js needs createScreensaver (missing upstream; FSD FR-8g.6) -->
+<script src="<?=$assetService->getUrl('resources/js/screensaver.js')?>"></script>
 <script src="<?=$assetService->getUrl('resources/js/virtualKeyboard.js')?>"></script>
     <script src="<?=$assetService->getUrl('resources/js/core.js')?>"></script>
     <!-- booth: print screen and print buttons (FSD §7) -->

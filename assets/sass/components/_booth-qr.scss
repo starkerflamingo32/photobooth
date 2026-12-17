@@ -1,0 +1,87 @@
+/**
+ * Booth QR code (FSD §8g): login lines under the QR (FR-8g.4–8g.6) and the
+ * blurred placeholder while the photo uploads (FR-8g.11–8g.15).
+ */
+:root {
+  --booth-qr-fade: 0.5s; // T_qr_fade
+  --booth-qr-blur: 0.6rem;
+}
+
+.booth-qr {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__dummy {
+    filter: blur(var(--booth-qr-blur));
+    transition: opacity var(--booth-qr-fade) linear;
+  }
+
+  &__spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    font-size: 2.5rem;
+    color: #313131;
+    transition: opacity var(--booth-qr-fade) linear;
+  }
+
+  &__real--over {
+    position: absolute;
+    inset: 0;
+    height: 100% !important;
+    opacity: 0;
+    transition: opacity var(--booth-qr-fade) linear;
+  }
+
+  &--ready {
+    .booth-qr__real--over {
+      opacity: 1;
+    }
+    .booth-qr__dummy,
+    .booth-qr__spinner {
+      opacity: 0;
+    }
+  }
+}
+
+.booth-qr-login {
+  margin: 0.3rem 0 0;
+  font-size: 1rem;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  text-align: center;
+}
+
+.booth-qr-fadeout {
+  opacity: 0;
+  transition: opacity var(--booth-qr-fade) linear;
+  pointer-events: none;
+}
+
+.modal-body {
+  .booth-qr {
+    width: 300px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .booth-qr-login {
+    font-size: 1.25rem;
+  }
+
+  .booth-qr-unavailable {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin: 2rem 0;
+  }
+}

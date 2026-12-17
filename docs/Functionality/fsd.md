@@ -778,10 +778,10 @@ Terms: `<f>` the photo's file name; **storage folder** `<folder>/<title>` (both 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
 | FR-8f.1 | Must | The admin panel shall have a section "WebDAV-Server" (German UI; "WebDAV Server" in English) with its own navigation entry, in the panel's own layout (one card per setting, as every section), holding `enabled`, `url`, `username`, `password`, a "Verbindung testen" button, `baseFolder`, `folder`, `title`, `useForQr`, `website`, `urlTemplate` (default `%website%/%folder%/%title%`), `create_webpage`, `template_location` (default `resources/template/index.php`) and `delete`; switches off and text fields empty by default; shown in the same admin views (basic/advanced) as the matching FTP settings. `[user]` 2026-12-14 | approved |
-| FR-8f.2 | Must | While `webdav.enabled` is on, the booth shall upload each new photo before its result screen shows: `data/images/<f>` to `<storage folder>/images/<f>` and `data/thumbs/<f>` to `<storage folder>/thumbs/<f>` on the WebDAV server, byte-identical, creating missing folders, logging in with `webdav.username` / `webdav.password` (Basic or Digest) when a username is set. `[user]` 2026-12-14 | approved |
+| FR-8f.2 | Must | While `webdav.enabled` is on, the booth shall upload each new photo after it is processed, in the background (FR-8g.9; before v0.80: before its result screen shows): `data/images/<f>` to `<storage folder>/images/<f>` and `data/thumbs/<f>` to `<storage folder>/thumbs/<f>` on the WebDAV server, byte-identical, creating missing folders, logging in with `webdav.username` / `webdav.password` (Basic or Digest) when a username is set. `[user]` 2026-12-14 | approved |
 | FR-8f.3 | Must | The WebDAV upload shall not depend on the FTP upload: with both on, each photo is on both servers; with WebDAV on and FTP off, only on the WebDAV server; with WebDAV off, the booth sends no photo to the WebDAV server. `[user]` 2026-12-14 | approved |
 | FR-8f.4 | Must | While the WebDAV upload fails (server unreachable, login refused, an error answer), the guest shall get the result screen of the photo as without the upload, and an ERROR naming the photo and `webdav.url` (no password) shall be written to upstream's main log at every `dev.loglevel`. `[derived]` §1.3 (the booth keeps taking photos); unlike upstream's FTP upload, whose failure ends the photo with an error | approved |
-| FR-8f.5 | Must | A WebDAV request shall give up when connecting takes longer than T_webdav_connect = **5 s** or when it has moved less than 1 byte per second for T_webdav_stall = **15 s**; a slow upload that keeps moving data is not cut off (no total limit). The first failed request ends the photo's upload (FR-8f.4), so a server that stops answering delays the result screen by at most T_webdav_connect + T_webdav_stall + 10 s. `[derived]` FR-8f.4 (values proposed; a stalled request measured 21 s on the test server, 2026-12-14) | approved |
+| FR-8f.5 | Must | A WebDAV request shall give up when connecting takes longer than T_webdav_connect = **5 s** or when it has moved less than 1 byte per second for T_webdav_stall = **15 s**; a slow upload that keeps moving data is not cut off (no total limit). The first failed request ends the photo's upload (FR-8f.4), so with a server that stops answering the upload ends at most T_webdav_connect + T_webdav_stall + 10 s after the photo was processed (v0.80; the photo view does not wait for it, FR-8g.9). `[derived]` FR-8f.4 (values proposed; a stalled request measured 21 s on the test server, 2026-12-14) | approved |
 | FR-8f.6 | Must | The "Verbindung testen" button shall test the server URL with the login entered in the form, also before saving, and show "Erfolgreich mit dem WebDAV-Server verbunden." when the server lists the URL, else "Verbindung zum WebDAV-Server nicht möglich!"; without a valid `http(s)://` URL it shows "Fehlende Parameter! Füllen Sie alle erforderlichen Eingaben aus." and marks the URL setting. The test needs the admin login (when `login.enabled`) and the page's CSRF token. `[user]` 2026-12-14 | approved |
 | FR-8f.7 | Must | While `webdav.enabled` and `webdav.useForQr` are on, the QR codes of a photo (result screen, gallery, print) shall encode the webpage URI, followed by `/images/<f>` while `qr.append_filename` is on (upstream's FTP rule). `[user]` 2026-12-14 | approved |
 | FR-8f.8 | Must | At most one of `ftp.useForQr` and `webdav.useForQr` shall be on: switching one on in the admin panel switches the other off at once, and a save with both on keeps the one switched on last. While both are on all the same (e.g. a deployment config file sets `ftp.useForQr`), the QR codes use WebDAV. `[user]` 2026-12-14 ("either the WebDAV or the FTP one") | approved |
@@ -793,11 +793,11 @@ Terms: `<f>` the photo's file name; **storage folder** `<folder>/<title>` (both 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
 | FR-8f.1 | Fresh config, admin browser · open the admin panel, open the "WebDAV-Server" navigation entry | section shown with every setting of FR-8f.1 as a card; switches off, text fields empty, `urlTemplate` and `template_location` at their defaults | section missing; a setting missing; a switch on by default | e2e |
-| FR-8f.2 | Test WebDAV server, WebDAV on with a fresh folder and title · take a photo | image and thumbnail on the server at `<storage folder>/images/<f>` and `…/thumbs/<f>`, SHA-256 equal to the booth's files | file missing; changed bytes; result screen before the upload | integration |
+| FR-8f.2 | Test WebDAV server, WebDAV on with a fresh folder and title · take a photo, wait for its upload to end | image and thumbnail on the server at `<storage folder>/images/<f>` and `…/thumbs/<f>`, SHA-256 equal to the booth's files | file missing; changed bytes | integration |
 | FR-8f.2 | Unit: `url` with and without trailing slash and path; folder and title with spaces and punctuation | base URI ends in exactly one `/` with the path kept; storage folder `<slug>/<slug>` | the URL's last folder lost; a double slash | unit |
 | FR-8f.3 | FTP (web-ftp) and WebDAV on · photo 1; FTP off · photo 2; WebDAV off, FTP on · photo 3 | photo 1 on both servers; photo 2 on WebDAV only; photo 3 on web-ftp only, not on WebDAV | a photo missing where it belongs; a photo on a switched-off server | integration |
 | FR-8f.4 | WebDAV on with (a) a closed port, (b) a wrong password, `dev.loglevel` 0 · take a photo each | result screen of each photo; an ERROR in `var/log/main.log` naming the photo and the URL; the password not in the log | error to the guest; no result screen; no log line; the password logged | integration |
-| FR-8f.5 | WebDAV on with a server that accepts and never answers · take a photo | the upload ends at most T_webdav_connect + T_webdav_stall + 10 s after the photo was processed (the photo view does not wait for it, FR-8g.9, v0.78 proposed); an ERROR naming the photo | the upload never ending; no ERROR | integration |
+| FR-8f.5 | WebDAV on with a server that accepts and never answers · take a photo | the upload ends at most T_webdav_connect + T_webdav_stall + 10 s after the photo was processed (the photo view does not wait for it, FR-8g.9); an ERROR naming the photo | the upload never ending; no ERROR | integration |
 | FR-8f.5 | Unit: the WebDAV client's settings | connect timeout 5 s; low-speed limit 1 byte/s for 15 s; no total time limit | a total time limit; no stall limit | unit |
 | FR-8f.6 | Admin browser · enter the test server's URL and login without saving, press "Verbindung testen"; then a wrong password; then an empty URL | the three texts of FR-8f.6 in that order; the URL card marked after the third; config file unchanged | success with the wrong password; the form values saved by the test | e2e |
 | FR-8f.6 | No CSRF token · POST to `api/testWebdavConnection.php` with the test server's URL and login | 403, no connection result in the answer | a connection test without the token | integration |
@@ -1604,7 +1604,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.79
+fsd_version: 0.80
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1891,6 +1891,9 @@ change_history:
       all proposed; accepted risk: an upload lost to a reboot or power loss [user] 2026-12-16
   - 2026-12-16 v0.79: FR-8g.9–8g.17, T_qr_fade 0.5 s, T_qr_fail_close 5 s and "QR-Code nicht verfügbar" approved
       [user] 2026-12-16; nothing proposed left
+  - 2026-12-16 v0.80: FR-8f.2 ("before its result screen shows") and FR-8f.5's text follow the approved FR-8g.9:
+      the WebDAV upload runs after the photo, in the background; the FR-8f.2 contract waits for the upload's end
+      and drops "result screen before the upload". Wording only, derived from FR-8g.9 (found while building §8g.4)
 superseded_requirements:
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]

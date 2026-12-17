@@ -3840,16 +3840,11 @@ tests:
 - id: T-8f-b
   verifies:
   - FR-8f.2
-  contract: Test WebDAV server, WebDAV on with a fresh folder and title · take a photo → image and thumbnail on the server at `<storage folder>/images/<f>` and `…/thumbs/<f>`, SHA-256 equal to the booth's files
+  contract: Test WebDAV server, WebDAV on with a fresh folder and title · take a photo, wait for its upload to end → image and thumbnail on the server at `<storage folder>/images/<f>` and `…/thumbs/<f>`, SHA-256 equal to the booth's files
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: passing
-  last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+  status: planned
 - id: T-8f-c
   verifies:
   - FR-8f.2
@@ -3892,7 +3887,7 @@ tests:
 - id: T-8f-f
   verifies:
   - FR-8f.5
-  contract: WebDAV on with a server that accepts and never answers · take a photo → the upload ends at most T_webdav_connect + T_webdav_stall + 10 s after the photo was processed (the photo view does not wait for it, FR-8g.9, v0.78 proposed); an ERROR naming the photo
+  contract: WebDAV on with a server that accepts and never answers · take a photo → the upload ends at most T_webdav_connect + T_webdav_stall + 10 s after the photo was processed (the photo view does not wait for it, FR-8g.9); an ERROR naming the photo
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
@@ -4279,7 +4274,7 @@ tests:
   - FR-8g.1
   contract: Fresh config, `qr.enabled` on · take a photo; open the chroma page with a photo; open the gallery → no QR button on the photo view or the chroma page; the small result QR at its `qr.result` position; the gallery's QR button there
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4292,7 +4287,7 @@ tests:
   - FR-8g.1
   contract: '`qr.enabled` on, `qr.show_button` on · take a photo, tap the QR button; the same on the chroma page → the button next to "Drucken" / "Neues Foto" on both pages; the enlarged window opens with the QR of that photo'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4305,7 +4300,7 @@ tests:
   - FR-8g.1
   contract: '`qr.show_button` off · on the photo view, call upstream''s QR button handler (`[data-command="qrbtn"]` click) and send its keyboard shortcut, if any → no enlarged window opens'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4318,7 +4313,7 @@ tests:
   - FR-8g.1
   contract: '`qr.enabled` off, `qr.show_button` on · take a photo → no QR button and no QR anywhere, as upstream'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4331,7 +4326,7 @@ tests:
   - FR-8g.2
   contract: Fresh config · open the admin panel's QR section; enter `max`, `p@ss w<rd>"&`, labels `Name` and `Kennwort`, save, reload the panel → four fields with the defaults "Benutzer", empty, "Passwort", empty; after save and reload the entered values unchanged, the password readable as text
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4344,7 +4339,7 @@ tests:
   - FR-8g.3
   contract: Fields filled, `qr.show_login` off (default) · take a photo, `qr.result` `right right--bottom`; open the enlarged window → no login line in the small box or the window; the box as before this chapter
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4357,7 +4352,7 @@ tests:
   - FR-8g.4
   contract: '`qr.show_login` on; cases: both filled; only the user name; only the password; both empty; password `<b>x</b> & "y"`; a user name of 60 characters without spaces · take a photo → both filled: "Benutzer: max", then "Passwort: …"; only one: that line only; both empty: no line; markup shown as typed; the 60-character value wrapped inside the box, all characters visible'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4370,7 +4365,7 @@ tests:
   - FR-8g.5
   contract: '`qr.show_login` on, both fields filled, `qr.short_text` set · take a photo at each `qr.result` position (screen 1280×800 and 1920×1080) → in one white rounded box: QR, caption, user name line, password line, top to bottom; QR image the same size as with `qr.show_login` off; the box entirely inside the viewport'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4383,7 +4378,7 @@ tests:
   - FR-8g.5
   contract: As above, `qr.short_text` empty · take a photo → QR, then the login lines directly below it in the box
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4396,7 +4391,7 @@ tests:
   - FR-8g.6
   contract: '`qr.show_login` on, `qr.show_button` on, both fields filled · open the enlarged window from the photo view, from the chroma page and from the gallery''s QR button → QR, the login lines, then the help text (custom or default), in that order, each time'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4409,7 +4404,7 @@ tests:
   - FR-8g.7
   contract: Test stack, fields filled with values that match no account · take a photo (FTP upload), open the gallery and the photo page the QR leads to, send a photo mail, print → upload, gallery, mail and print work as with the fields empty; the values appear in no request of the booth (test proxy log, FTP and mail server logs) except the guest page's own config
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4422,7 +4417,7 @@ tests:
   - FR-8g.8
   contract: Walk the admin panel's QR section and a guest screen with default labels · collect the texts → every string equals its Appendix C row
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4435,7 +4430,7 @@ tests:
   - FR-8g.9
   contract: WebDAV (QR source) and FTP on, the WebDAV server slowed to finish after 20 s · take a photo; the same with both uploads off → photo view at most 1 s later than with the uploads off; the photo on both servers afterwards
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4448,7 +4443,7 @@ tests:
   - FR-8g.10
   contract: WebDAV slowed (10 s per photo) · take photo 1, at once start photo 2, open the gallery; then wait → both photos on the server, photo 1 finished before photo 2; no upload cancelled
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4461,7 +4456,7 @@ tests:
   - FR-8g.11
   contract: '`qr.enabled`, WebDAV QR source slowed, `qr.show_button` and `qr.show_login` on · take a photo, look at the box, open the enlarged window, open the gallery''s QR → box at its position and size with the blurred dummy and the loading circle; caption and login lines sharp; the same in both windows; with the QR from `qr.url` (no upload): the real QR at once'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4474,7 +4469,7 @@ tests:
   - FR-8g.12
   contract: Screenshot of the box and of the enlarged window while blurred, at 1280×800 and 1920×1080 · decode with a QR reader (`jsqr`) → no code found
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4487,7 +4482,7 @@ tests:
   - FR-8g.13
   contract: As FR-8g.11, enlarged window open · the upload finishes → box and window show the sharp real QR within T_ui after the upload's end, fading over T_qr_fade (0.4–0.6 s measured), no circle; the QR decodes to the photo's address
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4500,7 +4495,7 @@ tests:
   - FR-8g.14
   contract: WebDAV QR source with a closed port; then FTP QR source with a wrong password · take a photo each → the box fades out within T_ui after the failure, stays away; the photo view stays
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4513,7 +4508,7 @@ tests:
   - FR-8g.15
   contract: Upload failing · (a) window open at the failure, (b) window opened after it → "QR-Code nicht verfügbar", login lines and help text shown; the window closes by itself T_qr_fail_close later (± 0.5 s)
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4526,7 +4521,7 @@ tests:
   - FR-8g.16
   contract: FTP on with a wrong password, `dev.loglevel` 0 · take a photo → photo view as without the upload; an ERROR in `var/log/main.log` naming the photo and the FTP server; the password not in the log
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
   status: planned
   last_run:
@@ -4539,7 +4534,7 @@ tests:
   - FR-8g.17
   contract: WebDAV QR source slowed, `print.qrcode` on · take a photo, press "Drucken" at once; send a photo mail at once → print request accepted without waiting; the print image's QR decodes to the photo view's address; the mail sent without waiting for the upload
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
   status: planned
   last_run:

@@ -114,7 +114,7 @@ testing/run.sh up [--parallel N] | collect | down
 stack runs one test at a time. `--parallel N` starts N independent stacks — compose projects `booth-test`,
 `booth-test-2` … (`TEST_PROJECT`), each with its own volumes and network, from images built once — and one runner with
 N workers: `playwright.config.ts` points worker k at stack k through its host ports (booth `TEST_PORT_BASE + 10·(k-1)`,
-gallery +1, camera +2, simulator +3, mail server +4; `compose.parallel.yaml` publishes the last two). Playwright hands
+gallery +1, camera +2, simulator +3, mail server +4, WebDAV +5, slow WebDAV proxy +6; `compose.parallel.yaml` publishes the last four). The runner sits in stack 1's network, so a service name (`webdav`, `web-ftp`) always reaches stack 1: a test that reads back what stack k's booth uploaded must use stack k's published port (`WEBDAV_RUNNER_URL`, `GALLERY_URL`; `runnerUrl()` in `lib/webdav.ts`) — T-8f-b/T-8f-j got 404 in CI from stack 1's WebDAV while the file was on stack 2's (fixed 2026-12-16). Playwright hands
 each free worker the next spec file, so a file still runs in order on one stack, and the run gives one report as before.
 Every test carries an annotation `stack` naming its stack; `collect` writes that stack's logs to `test-results/stack-<k>/`
 (stack 1: `stack/`). A spec file that may spread its tests over stacks says so (`test.describe.configure({ mode:
@@ -123,6 +123,18 @@ development VM use N = 2: N = 3 was faster (integration 25.5 instead of 31.4 min
 swapped and five tests with tight real-time limits failed (2026-12-15). `down` removes every stack of the project.
 
 The runner writes the Playwright report, per-role videos, traces and screenshots, and per test the simulator state and CUPS `error_log`, to `test-results/` (artifacts under `artifacts/<suite>/`, so one suite's run keeps the other's; the JSON report as `results.json` and, copied by `run.sh`, `results-<suite>.json`); `collect` adds the stack logs and the booth's `data/` print files. `testing/tools/test_plan.py record test-results/results-<suite>.json <where>` sets `status`/`last_run`; for the unit tier `test_plan.py record-junit <report.xml> <where>` does the same from the JUnit reports CI uploads as `unit-results` (PHPUnit `--log-junit`, `testing/tools/unittest_junit.py` for Python) and fills an empty `file`; `test_plan.py coverage` prints the coverage. The setup's own checks (positive controls of the simulator, browser roles) are `T-17.1-*` and run in every integration and e2e run.
+
+**Slow WebDAV proxy** (`testing/stack/webdav/slow.php`, port 8098 of the webdav service; §8g.4 tests):
+`http://webdav:8098/slow/<ms>/dav/…` holds every PUT `<ms>` ms, `GET /log` lists the finished PUTs
+(`<unix ms> <status> <path>`; `slowLog()` in `lib/qr.ts`). Two traps (2026-12-16): Apache answers a folder without its
+trailing slash with a 301 to its own address, so the proxy rewrites `Location` back onto itself (else the booth's
+WebDAV client followed it to the booth and got 405); and the WebDAV login is HTTP Digest, so every PUT appears twice in
+the log, first 401 (challenge, also held `<ms>`), then 201 — count only status 201.
+
+**Fresh-stack order traps.** A run that starts on a fresh stack has an empty gallery, and upstream then renders no
+`#galimages` list, so photos taken afterwards are not added until the page reloads (upstream `addImage`): a test that
+opens the gallery after its own photo must reload when the list is missing (`openGallery()` in `e2e/qr.spec.ts`). It
+passed in a longer run only because earlier tests had left photos.
 
 ### Browser test setup (e2e)
 

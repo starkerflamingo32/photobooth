@@ -26,7 +26,8 @@ if ($config['ui']['result_buttons']) {
         }
     }
 
-    if ($config['qr']['enabled']) {
+    // Booth (FSD FR-8g.1): the QR button only with qr.show_button.
+    if ($config['qr']['enabled'] && $config['qr']['show_button']) {
         echo ComponentUtility::renderButton('qr', $config['icons']['qr'], 'qrbtn');
     }
     if ($config['gallery']['enabled']) {

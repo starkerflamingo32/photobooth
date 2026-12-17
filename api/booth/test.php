@@ -19,6 +19,8 @@
 // bin/booth-mode-app for that mode (FSD §16b tests; the test image makes the mode folder writable).
 // ?op=admin-mail runs bin/booth-print-mail with a test mail as booth-mode event does (no account: admin
 // account first, FR-16b.14, FR-8c.29); answers its exit code and stderr (FSD §8c tests).
+// ?op=print-file&name=F returns the newest print image of photo F (data/print/<F without .jpg>-*.jpg) as a
+// base64 PNG, for reading its QR code (FSD §8g tests, FR-8g.17).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -53,6 +55,7 @@ $ops = [
     'mail-copy-procs' => ['op' => 'test-set'],
     'mode' => ['op' => 'test-set'],
     'admin-mail' => ['op' => 'test-set'],
+    'print-file' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -110,6 +113,19 @@ if ($op === 'packages' && ($r['ok'] ?? false)) {
     }
     $held = preg_split('/\s+/', trim((string) shell_exec('apt-mark showhold 2>/dev/null'))) ?: [];
     $r = ['ok' => true, 'versions' => $versions, 'held' => array_values(array_intersect($names, $held))];
+}
+if ($op === 'print-file' && ($r['ok'] ?? false)) {
+    $name = basename((string) ($_GET['name'] ?? ''));
+    $files = preg_match('/^[A-Za-z0-9._-]+\.jpg$/', $name) ? (glob(__DIR__ . '/../../data/print/' . substr($name, 0, -4) . '-*.jpg') ?: []) : [];
+    usort($files, fn (string $a, string $b): int => (int) filemtime($b) <=> (int) filemtime($a));
+    $image = $files !== [] ? @imagecreatefromjpeg($files[0]) : false;
+    if ($image instanceof \GdImage) {
+        ob_start();
+        imagepng($image);
+        $r = ['ok' => true, 'file' => basename($files[0]), 'png' => base64_encode((string) ob_get_clean())];
+    } else {
+        $r = ['ok' => false, 'error' => 'no print file'];
+    }
 }
 if (in_array($op, ['photo-file', 'photo-original-remove', 'main-log'], true) && ($r['ok'] ?? false)) {
     $name = basename((string) ($_GET['name'] ?? ''));

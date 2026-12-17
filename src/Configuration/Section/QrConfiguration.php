@@ -46,6 +46,13 @@ final class QrConfiguration
                     ])
                     ->defaultValue('hidden')
                     ->end()
+                // Booth (FSD §8g): QR button switch and the web login under the QR.
+                ->booleanNode('show_button')->defaultValue(false)->end()
+                ->booleanNode('show_login')->defaultValue(false)->end()
+                ->scalarNode('login_user_label')->defaultValue('Benutzer')->end()
+                ->scalarNode('login_user')->defaultValue('')->end()
+                ->scalarNode('login_password_label')->defaultValue('Passwort')->end()
+                ->scalarNode('login_password')->defaultValue('')->end()
             ->end();
     }
 }

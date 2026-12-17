@@ -131,10 +131,10 @@ export function decodeQr(png: Buffer): string {
     return code!.data;
 }
 
-/** The QR code on the result screen, decoded (FR-8f.7). */
-export async function resultQr(booth: Page): Promise<string> {
-    const img = booth.locator('#resultQR img');
-    await expect(img).toBeVisible({ timeout: 15_000 });
+/** The QR code on the result screen, decoded (FR-8f.7); waits for the real QR (after the upload, FR-8g.13). */
+export async function resultQr(booth: Page, timeout = 60_000): Promise<string> {
+    const img = booth.locator('#resultQR .booth-qr:not(.booth-qr--pending) img.booth-qr__real');
+    await expect(img).toBeVisible({ timeout });
     const src = (await img.getAttribute('src'))!;
     const r = await booth.request.get(new URL(src, booth.url()).toString());
     expect(r.status(), 'QR image').toBe(200);
@@ -154,4 +154,25 @@ export async function deletePhoto(page: Page, file: string) {
     )) as { status: number; body: string };
     expect(r.status, r.body).toBe(200);
     return JSON.parse(r.body);
+}
+
+export type UploadStatus = { qr: 'pending' | 'done' | 'failed' | 'none'; sections: Record<string, 'pending' | 'done' | 'failed'> };
+
+/** How the background uploads of photo `name` stand (FSD §8g.4, api/booth/upload-status.php). */
+export async function uploadStatus(name: string): Promise<UploadStatus> {
+    const r = await fetch(`${BASE}/api/booth/upload-status.php?photo=${encodeURIComponent(name)}`);
+    expect(r.status, 'upload-status.php').toBe(200);
+    return (await r.json()) as UploadStatus;
+}
+
+/** Waits until no upload of photo `name` is pending (FR-8g.10); returns the states and when they settled. */
+export async function uploadsSettled(name: string, timeout = 90_000): Promise<UploadStatus & { at: number }> {
+    const end = Date.now() + timeout;
+    for (;;) {
+        const status = await uploadStatus(name);
+        const states = Object.values(status.sections);
+        if (states.length > 0 && !states.includes('pending')) return { ...status, at: Date.now() };
+        if (Date.now() > end) throw new Error(`uploads of ${name} still pending after ${timeout} ms: ${JSON.stringify(status)}`);
+        await new Promise((r) => setTimeout(r, 200));
+    }
 }

@@ -207,7 +207,8 @@ test('T-6-h printer error, no request unfinished · guest takes a photo → phot
     await openBooth(booth);
     await takePhoto(booth);
     await expect(stage(booth, 'result')).toHaveClass(/stage--active/);
-    await expect(stage(booth, 'result').locator('[data-command="qrbtn"]')).toBeVisible();
+    // The small result QR (qr.result); the QR button is off by default since FSD v0.77 (FR-8g.1).
+    await expect(booth.locator('#resultQR .booth-qr')).toBeVisible();
 });
 
 test('T-6-i, T-9-j queue stopped, query running · operator decides → query stopped before cupsenable runs; none after it (FR-6.4, FR-9.11)', async ({ booth, operator }) => {

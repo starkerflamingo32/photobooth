@@ -18,6 +18,7 @@ import {
     publicGet,
     restoreUploads,
     sha256,
+    uploadsSettled,
     webdavOn,
     webdavSettings,
 } from '../../lib/webdav';
@@ -33,10 +34,13 @@ test.afterAll(async ({ browser }) => {
     await page.close();
 });
 
+/** Takes a photo and waits for its background uploads (FSD §8g.4) to end. */
 async function photo(booth: Page): Promise<string> {
     await openBooth(booth);
     await takePhoto(booth);
-    return resultPhoto(booth);
+    const name = await resultPhoto(booth);
+    await uploadsSettled(name);
+    return name;
 }
 
 /** Image and thumbnail of photo `name` on the WebDAV server, as SHA-256 (null: missing). */
@@ -45,10 +49,10 @@ async function onWebdav(folder: string, name: string) {
     return { image: image.sha256, thumb: thumb.sha256, status: [image.status, thumb.status] };
 }
 
-test('T-8f-b WebDAV on, fresh folder · photo and thumbnail on the server, byte-identical, before the result screen (FR-8f.2)', async ({ booth, admin }) => {
+test('T-8f-b WebDAV on, fresh folder · photo and thumbnail on the server, byte-identical, after the photo (FR-8f.2)', async ({ booth, admin }) => {
     const folder = await webdavOn(admin);
     const name = await photo(booth);
-    // Checked as soon as the result screen shows: the upload happens before it.
+    // The upload runs in the background (FR-8g.9); photo() waited for its end.
     const remote = await onWebdav(folder, name);
     expect(remote.status, 'image and thumbnail uploaded').toEqual([200, 200]);
     expect(remote.image).toBe(await boothFile(booth, 'images', name));
@@ -94,24 +98,25 @@ for (const [label, values, url] of failing) {
     });
 }
 
-test('T-8f-f WebDAV server that never answers · result screen at most 5 + 15 + 10 s later than without upload, ERROR logged (FR-8f.5)', async ({ booth, admin }) => {
+test('T-8f-f WebDAV server that never answers · upload ends at most 5 + 15 + 10 s after the photo, ERROR logged (FR-8f.5)', async ({ booth, admin }) => {
     test.setTimeout(240_000);
-    const timed = async () => {
+    // The silent server must not hold an FTP upload in the same queue: WebDAV only.
+    await webdavOn(admin, { url: `${WEBDAV}:8099/` }, { 'dev[loglevel]': 0, 'ftp[enabled]': false });
+    try {
+        const before = await mainLog();
         await openBooth(booth);
-        const t0 = Date.now();
         await takePhoto(booth);
-        return { ms: Date.now() - t0, name: await resultPhoto(booth) };
-    };
-    await adminSet(admin, webdavSettings());
-    const baseline = await timed();
-
-    await webdavOn(admin, { url: `${WEBDAV}:8099/` }, { 'dev[loglevel]': 0 });
-    const before = await mainLog();
-    const stalled = await timed();
-    console.log(`result screen after ${baseline.ms} ms without upload, ${stalled.ms} ms with the silent server`);
-    expect(stalled.ms - baseline.ms).toBeLessThanOrEqual((5 + 15 + 10) * 1000);
-    const added = (await mainLog()).filter((l) => !before.includes(l));
-    expect(added.some((l) => l.includes('[ERROR]') && l.includes('WebDAV upload failed') && l.includes(stalled.name)), added.join('\n')).toBe(true);
+        const name = await resultPhoto(booth);
+        const shown = Date.now();
+        const settled = await uploadsSettled(name, 120_000);
+        console.log(`upload ended ${settled.at - shown} ms after the photo view`);
+        expect(settled.sections.webdav, 'the upload failed').toBe('failed');
+        expect(settled.at - shown).toBeLessThanOrEqual((5 + 15 + 10) * 1000);
+        const added = (await mainLog()).filter((l) => !before.includes(l));
+        expect(added.some((l) => l.includes('[ERROR]') && l.includes('WebDAV upload failed') && l.includes(name)), added.join('\n')).toBe(true);
+    } finally {
+        await adminSet(admin, { 'ftp[enabled]': true });
+    }
 });
 
 test('T-8f-i no CSRF token · api/testWebdavConnection.php answers 403, no connection result (FR-8f.6)', async () => {
