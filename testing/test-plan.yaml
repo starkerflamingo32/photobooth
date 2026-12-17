@@ -11,10 +11,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-b
   verifies:
   - §17.1
@@ -24,10 +24,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-c
   verifies:
   - §17.1
@@ -37,10 +37,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-d
   verifies:
   - §17.1
@@ -50,10 +50,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-e
   verifies:
   - §17.1
@@ -63,10 +63,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-f
   verifies:
   - §17.1
@@ -76,10 +76,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-g
   verifies:
   - §17.1
@@ -89,10 +89,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-h
   verifies:
   - §17.1
@@ -102,10 +102,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-i
   verifies:
   - §17.1
@@ -115,10 +115,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-j
   verifies:
   - §17.1
@@ -128,10 +128,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-k
   verifies:
   - §17.1
@@ -141,10 +141,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-l
   verifies:
   - §17.1
@@ -154,10 +154,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-a
   verifies:
   - FR-5.1
@@ -167,9 +167,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-5-b
   verifies:
@@ -180,10 +180,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-c
   verifies:
   - FR-5.2
@@ -193,9 +193,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-5-d
   verifies:
@@ -206,9 +206,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-5-e
   verifies:
@@ -219,9 +219,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-5-f
   verifies:
@@ -232,9 +232,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-5-g
   verifies:
@@ -245,9 +245,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-5-h
   verifies:
@@ -258,9 +258,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-5-i
   verifies:
@@ -271,10 +271,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-j
   verifies:
   - FR-5.12
@@ -284,10 +284,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-k
   verifies:
   - FR-5.13
@@ -297,10 +297,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-l
   verifies:
   - FR-5.14
@@ -310,9 +310,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-5-m
   verifies:
@@ -351,10 +351,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-p
   verifies:
   - FR-5.20
@@ -364,10 +364,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-q
   verifies:
   - FR-5.21
@@ -377,10 +377,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-a
   verifies:
   - FR-6.1
@@ -390,10 +390,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-b
   verifies:
   - FR-6.12
@@ -403,10 +403,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-c
   verifies:
   - FR-6.8
@@ -416,10 +416,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-d
   verifies:
   - FR-6.9
@@ -429,10 +429,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-e
   verifies:
   - FR-6.16
@@ -442,10 +442,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-f
   verifies:
   - FR-6.10
@@ -455,10 +455,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-g
   verifies:
   - FR-6.17
@@ -468,10 +468,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-h
   verifies:
   - FR-6.2
@@ -481,10 +481,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-i
   verifies:
   - FR-6.4
@@ -494,10 +494,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-j
   verifies:
   - FR-6.4
@@ -520,10 +520,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-l
   verifies:
   - FR-6.15
@@ -533,10 +533,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-m
   verifies:
   - FR-6.15
@@ -546,10 +546,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-n
   verifies:
   - FR-6.15
@@ -559,9 +559,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-6-o
   verifies:
@@ -572,9 +572,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-a
   verifies:
@@ -585,10 +585,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-b
   verifies:
   - FR-7.21
@@ -598,10 +598,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-c
   verifies:
   - FR-7.14
@@ -611,10 +611,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-d
   verifies:
   - FR-7.15
@@ -624,10 +624,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-e
   verifies:
   - FR-7.22
@@ -637,10 +637,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-f
   verifies:
   - FR-7.18
@@ -650,10 +650,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-g
   verifies:
   - FR-7.19
@@ -663,10 +663,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-h
   verifies:
   - FR-7.16
@@ -676,10 +676,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-i
   verifies:
   - FR-7.16
@@ -689,10 +689,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-j
   verifies:
   - FR-7.17
@@ -702,10 +702,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-k
   verifies:
   - FR-7.4
@@ -715,9 +715,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-l
   verifies:
@@ -728,9 +728,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-m
   verifies:
@@ -755,9 +755,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-o
   verifies:
@@ -768,9 +768,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-p
   verifies:
@@ -781,10 +781,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-q
   verifies:
   - FR-7.3
@@ -794,10 +794,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-r
   verifies:
   - FR-7.9
@@ -807,9 +807,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-s
   verifies:
@@ -820,10 +820,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-t
   verifies:
   - FR-7.12
@@ -833,10 +833,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-u
   verifies:
   - FR-7.13
@@ -846,9 +846,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8-a
   verifies:
@@ -859,10 +859,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-b
   verifies:
   - FR-8.1
@@ -872,10 +872,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-c
   verifies:
   - FR-8.2
@@ -885,10 +885,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-d
   verifies:
   - FR-8.3
@@ -898,10 +898,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-e
   verifies:
   - FR-8.11
@@ -911,10 +911,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-f
   verifies:
   - FR-8.12
@@ -924,10 +924,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-g
   verifies:
   - FR-8.4
@@ -937,10 +937,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-h
   verifies:
   - FR-8.13
@@ -950,10 +950,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-i
   verifies:
   - FR-8.13
@@ -963,10 +963,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-j
   verifies:
   - FR-8.14
@@ -976,9 +976,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8-k
   verifies:
@@ -989,10 +989,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-l
   verifies:
   - FR-8.6
@@ -1002,9 +1002,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8-m
   verifies:
@@ -1015,10 +1015,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-n
   verifies:
   - FR-8.8
@@ -1028,10 +1028,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-o
   verifies:
   - FR-8.10
@@ -1041,10 +1041,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-p
   verifies:
   - FR-8.15
@@ -1054,10 +1054,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-q
   verifies:
   - FR-8.15
@@ -1067,9 +1067,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8-r
   verifies:
@@ -1080,10 +1080,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-s
   verifies:
   - FR-8.17
@@ -1093,10 +1093,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-t
   verifies:
   - FR-8.9
@@ -1106,10 +1106,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8b-a
   verifies:
   - FR-8b.1
@@ -1119,10 +1119,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8b-b
   verifies:
   - FR-8b.2
@@ -1145,10 +1145,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8b-d
   verifies:
   - FR-8b.5
@@ -1158,10 +1158,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8b-e
   verifies:
   - FR-8b.3
@@ -1184,10 +1184,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-b
   verifies:
   - FR-9.2
@@ -1197,10 +1197,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-c
   verifies:
   - FR-9.3
@@ -1210,10 +1210,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-d
   verifies:
   - FR-9.4
@@ -1223,9 +1223,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-9-e
   verifies:
@@ -1236,10 +1236,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-f
   verifies:
   - FR-9.6
@@ -1249,10 +1249,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-g
   verifies:
   - FR-9.10
@@ -1262,10 +1262,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-h
   verifies:
   - FR-9.14
@@ -1275,9 +1275,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-9-i
   verifies:
@@ -1288,10 +1288,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-j
   verifies:
   - FR-9.11
@@ -1301,10 +1301,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-k
   verifies:
   - FR-9.7
@@ -1314,10 +1314,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-l
   verifies:
   - FR-9.8
@@ -1327,9 +1327,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-9-m
   verifies:
@@ -1340,9 +1340,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-9-n
   verifies:
@@ -1353,9 +1353,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-9-o
   verifies:
@@ -1366,9 +1366,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-9-p
   verifies:
@@ -1379,9 +1379,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-12b-a
   verifies:
@@ -1392,10 +1392,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-b
   verifies:
   - FR-12b.2
@@ -1405,10 +1405,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-c
   verifies:
   - FR-12b.13
@@ -1418,10 +1418,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-d
   verifies:
   - FR-12b.14
@@ -1431,10 +1431,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-e
   verifies:
   - FR-12b.33
@@ -1444,10 +1444,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-f
   verifies:
   - FR-12b.3
@@ -1457,10 +1457,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-g
   verifies:
   - FR-12b.26
@@ -1470,10 +1470,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-h
   verifies:
   - FR-12b.27
@@ -1483,10 +1483,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-i
   verifies:
   - FR-12b.28
@@ -1496,10 +1496,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-j
   verifies:
   - FR-12b.29
@@ -1509,10 +1509,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-k
   verifies:
   - FR-12b.4
@@ -1522,10 +1522,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-l
   verifies:
   - FR-12b.4
@@ -1535,10 +1535,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-m
   verifies:
   - FR-12b.25
@@ -1548,10 +1548,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-n
   verifies:
   - FR-12b.17
@@ -1561,9 +1561,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-12b-o
   verifies:
@@ -1574,10 +1574,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-p
   verifies:
   - FR-12b.34
@@ -1587,10 +1587,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-q
   verifies:
   - FR-12b.35
@@ -1600,10 +1600,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-r
   verifies:
   - FR-12b.6
@@ -1613,10 +1613,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-s
   verifies:
   - FR-12b.7
@@ -1626,10 +1626,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-t
   verifies:
   - FR-12b.30
@@ -1639,10 +1639,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-u
   verifies:
   - FR-12b.12
@@ -1652,10 +1652,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-v
   verifies:
   - FR-12b.20
@@ -1665,10 +1665,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-w
   verifies:
   - FR-12b.21
@@ -1678,10 +1678,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-x
   verifies:
   - FR-12b.36
@@ -1691,10 +1691,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-y
   verifies:
   - FR-12b.37
@@ -1704,10 +1704,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-z
   verifies:
   - FR-12b.38
@@ -1717,10 +1717,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-aa
   verifies:
   - FR-12b.39
@@ -1730,10 +1730,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ab
   verifies:
   - FR-12b.22
@@ -1743,10 +1743,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ac
   verifies:
   - FR-12b.22
@@ -1756,10 +1756,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ad
   verifies:
   - FR-12b.23
@@ -1769,10 +1769,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ae
   verifies:
   - FR-12b.23
@@ -1782,10 +1782,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-af
   verifies:
   - FR-12b.24
@@ -1795,9 +1795,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-12b-ag
   verifies:
@@ -1808,10 +1808,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ah
   verifies:
   - FR-12b.1
@@ -1834,10 +1834,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-aj
   verifies:
   - FR-12b.31
@@ -1847,10 +1847,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ak
   verifies:
   - FR-12b.32
@@ -1860,10 +1860,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-al
   verifies:
   - FR-12b.10
@@ -1873,10 +1873,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-am
   verifies:
   - FR-12b.10
@@ -1886,10 +1886,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-an
   verifies:
   - FR-12b.11
@@ -1899,10 +1899,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ao
   verifies:
   - FR-12b.15
@@ -1912,10 +1912,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ap
   verifies:
   - FR-12b.19
@@ -1925,10 +1925,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-a
   verifies:
   - NFR-13.2
@@ -1938,10 +1938,10 @@ tests:
   scenario: normal
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-b
   verifies:
   - NFR-13.2
@@ -1977,10 +1977,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-e
   verifies:
   - NFR-13.1
@@ -2003,10 +2003,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-14-b
   verifies:
   - FR-14.2
@@ -2016,10 +2016,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-a
   verifies:
   - NFR-15.1
@@ -2068,10 +2068,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-e
   verifies:
   - NFR-15.3
@@ -2108,10 +2108,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-s
   verifies: *id001
   contract: FR-5.15/FR-6.4 held photo printed by the printer after the fix
@@ -2134,10 +2134,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-u
   verifies: *id002
   contract: FR-5.15/FR-6.4 held photo lost by a power cycle
@@ -2161,10 +2161,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.5-a
   verifies:
   - L-Q1
@@ -2239,10 +2239,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ar
   verifies:
   - FR-12b.40
@@ -2252,10 +2252,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-as
   verifies:
   - FR-12b.41
@@ -2265,10 +2265,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-at
   verifies:
   - FR-12b.41
@@ -2278,10 +2278,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-au
   verifies:
   - FR-12b.42
@@ -2291,9 +2291,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-v
   verifies:
@@ -2304,9 +2304,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-6-p
   verifies:
@@ -2317,10 +2317,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-q
   verifies:
   - FR-6.18
@@ -2330,10 +2330,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-av
   verifies:
   - FR-12b.43
@@ -2343,10 +2343,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-q
   verifies:
   - FR-9.15
@@ -2356,10 +2356,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-aw
   verifies:
   - FR-12b.28
@@ -2369,10 +2369,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-f
   verifies:
   - NFR-13.5
@@ -2382,10 +2382,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-g
   verifies:
   - NFR-13.5
@@ -2408,10 +2408,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-w
   verifies:
   - FR-7.23
@@ -2421,10 +2421,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-r
   verifies:
   - FR-9.8
@@ -2434,9 +2434,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-15-g
   verifies:
@@ -2460,10 +2460,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-i
   verifies:
   - NFR-15.8
@@ -2486,9 +2486,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-x
   verifies:
@@ -2499,10 +2499,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-s
   verifies:
   - FR-6.15
@@ -2512,9 +2512,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-6-t
   verifies:
@@ -2525,10 +2525,10 @@ tests:
   scenario: empty-tray-laptop-hangs
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-u
   verifies:
   - FR-6.15
@@ -2538,9 +2538,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-9-s
   verifies:
@@ -2551,9 +2551,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-9-t
   verifies:
@@ -2564,10 +2564,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-y
   verifies:
   - FR-7.25
@@ -2577,10 +2577,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-z
   verifies:
   - FR-7.26
@@ -2590,10 +2590,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-aa
   verifies:
   - FR-7.27
@@ -2603,10 +2603,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ab
   verifies:
   - FR-7.27
@@ -2616,9 +2616,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-ac
   verifies:
@@ -2629,9 +2629,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-7-ad
   verifies:
@@ -2642,10 +2642,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ae
   verifies:
   - FR-7.29
@@ -2655,10 +2655,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-a
   verifies:
   - FR-8c.1
@@ -2668,10 +2668,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-b
   verifies:
   - FR-8c.1
@@ -2681,9 +2681,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-c
   verifies:
@@ -2694,10 +2694,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-d
   verifies:
   - FR-8c.3
@@ -2707,10 +2707,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-e
   verifies:
   - FR-8c.4
@@ -2720,10 +2720,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-f
   verifies:
   - FR-8c.4
@@ -2733,9 +2733,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-g
   verifies:
@@ -2746,10 +2746,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-h
   verifies:
   - FR-8c.6
@@ -2759,9 +2759,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-i
   verifies:
@@ -2772,9 +2772,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-j
   verifies:
@@ -2785,10 +2785,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-k
   verifies:
   - FR-8c.9
@@ -2798,10 +2798,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-l
   verifies:
   - FR-8c.10
@@ -2811,10 +2811,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-m
   verifies:
   - FR-8c.11
@@ -2824,10 +2824,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-n
   verifies:
   - FR-8c.12
@@ -2837,9 +2837,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-o
   verifies:
@@ -2850,9 +2850,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-p
   verifies:
@@ -2863,10 +2863,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-q
   verifies:
   - FR-8c.15
@@ -2876,10 +2876,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-r
   verifies:
   - FR-8c.16
@@ -2889,10 +2889,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-s
   verifies:
   - FR-8c.17
@@ -2902,10 +2902,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-t
   verifies:
   - FR-8c.18
@@ -2915,10 +2915,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-u
   verifies:
   - FR-8c.19
@@ -2928,10 +2928,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-v
   verifies:
   - FR-8c.20
@@ -2941,10 +2941,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-14'
-    commit: 71a1f480
-    where: GitHub Actions run e2e 49361087997
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-w
   verifies:
   - FR-8c.20
@@ -2954,9 +2954,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-x
   verifies:
@@ -2967,9 +2967,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-y
   verifies:
@@ -2978,7 +2978,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
+  last_run:
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-z
   verifies:
   - FR-8c.22
@@ -3027,10 +3032,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-b
   verifies:
   - FR-8d.1
@@ -3040,9 +3045,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8d-c
   verifies:
@@ -3053,10 +3058,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-d
   verifies:
   - FR-8d.3
@@ -3066,10 +3071,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-e
   verifies:
   - FR-8d.4
@@ -3079,10 +3084,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-v
   verifies:
   - FR-8.18
@@ -3092,9 +3097,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 1b65aed
-    where: local phpunit (PHP 8.3) at 1b65aedf, 166 tests OK
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8-w
   verifies:
@@ -3105,10 +3110,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-x
   verifies:
   - FR-8.19
@@ -3118,9 +3123,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8-y
   verifies:
@@ -3131,10 +3136,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-z
   verifies:
   - FR-8.20
@@ -3144,9 +3149,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8-aa
   verifies:
@@ -3157,10 +3162,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-ab
   verifies:
   - FR-8.22
@@ -3170,9 +3175,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-ac
   verifies:
@@ -3183,9 +3188,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-ad
   verifies:
@@ -3196,10 +3201,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 94c3aeb8
-    where: GitHub Actions run e2e 49486510377
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ae
   verifies:
   - FR-8c.24
@@ -3209,9 +3214,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-af
   verifies:
@@ -3222,9 +3227,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-ag
   verifies:
@@ -3235,10 +3240,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ah
   verifies:
   - FR-8c.26
@@ -3248,9 +3253,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-ai
   verifies:
@@ -3261,9 +3266,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: '4167600'
-    where: local phpunit (PHP 8.3) at 4167600c; same commit green in GitHub Actions run ci 49486677097
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
     evidence: phpunit.xml
 - id: T-8c-aj
   verifies:
@@ -3274,10 +3279,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ax
   verifies:
   - FR-12b.44
@@ -3287,10 +3292,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ay
   verifies:
   - FR-12b.45
@@ -3300,10 +3305,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-az
   verifies:
   - FR-12b.9
@@ -3313,10 +3318,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ba
   verifies:
   - FR-12b.31
@@ -3326,10 +3331,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bb
   verifies:
   - FR-12b.32
@@ -3339,10 +3344,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-af
   verifies:
   - FR-7.24
@@ -3350,12 +3355,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/mail-dialog.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ag
   verifies:
   - FR-7.30
@@ -3365,10 +3370,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ah
   verifies:
   - FR-7.30
@@ -3378,10 +3383,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ai
   verifies:
   - FR-7.30
@@ -3389,12 +3394,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: failing
+  status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 22411985
-    where: GitHub Actions run e2e 49533221282 (cancelled at the job's 90 min limit during the e2e part)
-    evidence: 'Test bug: the test stack''s admin panel is English, the test looked for the German label. Fixed after this run (label of either language shown, German label checked in resources/lang/de.json); not run again yet.'
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-aj
   verifies:
   - FR-7.31
@@ -3402,12 +3407,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ak
   verifies:
   - FR-7.31
@@ -3415,12 +3420,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-al
   verifies:
   - FR-7.22
@@ -3428,12 +3433,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/print-return.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-a
   verifies:
   - FR-8e.1
@@ -3443,10 +3448,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-b
   verifies:
   - FR-8e.1
@@ -3456,10 +3461,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: b5da0979
-    where: local run at b5da0979 (dev VM), e2e 41 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-c
   verifies:
   - FR-8e.2
@@ -3469,10 +3474,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted e2e T-8e
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-d
   verifies:
   - FR-8e.2
@@ -3482,10 +3487,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted e2e T-8e
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-e
   verifies:
   - FR-8e.3
@@ -3495,10 +3500,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-f
   verifies:
   - FR-8e.3
@@ -3508,10 +3513,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted e2e T-8e
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-g
   verifies:
   - FR-8e.4
@@ -3521,10 +3526,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-h
   verifies:
   - FR-8e.4
@@ -3534,10 +3539,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-i
   verifies:
   - FR-8e.5
@@ -3547,10 +3552,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted e2e T-8e
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-j
   verifies:
   - FR-8e.6
@@ -3560,10 +3565,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-k
   verifies:
   - FR-8e.7
@@ -3573,10 +3578,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-l
   verifies:
   - FR-8e.7
@@ -3586,10 +3591,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-m
   verifies:
   - FR-8e.7
@@ -3599,10 +3604,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-n
   verifies:
   - FR-8e.7
@@ -3612,10 +3617,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-o
   verifies:
   - FR-8e.8
@@ -3625,10 +3630,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-p
   verifies:
   - FR-8e.9
@@ -3638,10 +3643,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted e2e T-8e
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-f
   verifies:
   - FR-8d.5
@@ -3651,10 +3656,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-g
   verifies:
   - FR-8d.5
@@ -3662,12 +3667,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Mail/MailCopiesTest.php
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
+    evidence: phpunit.xml
 - id: T-8d-h
   verifies:
   - FR-8d.6
@@ -3677,10 +3682,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-i
   verifies:
   - FR-8d.7
@@ -3690,10 +3695,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-j
   verifies:
   - FR-8d.8
@@ -3703,10 +3708,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-a
   verifies:
   - FR-16b.1
@@ -3725,14 +3730,14 @@ tests:
   - FR-16b.1
   contract: 'Stub system (setup test: gsettings, systemctl, nmcli, powerprofilesctl as recording stubs) · event, event, dev → the second `event` changes nothing more; `dev` restores the recorded values only'
   tier: unit
-  file: null
+  file: photobooth-setup ci/test-booth-mode.sh
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: photobooth-setup c7c5003
+    where: photobooth-setup ci/check.sh (dev VM) and GitHub Actions check 50099604381
+    evidence: Actions log of the check run (no artifacts)
 - id: T-16b-c
   verifies:
   - FR-16b.2
@@ -3755,10 +3760,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-e
   verifies:
   - FR-16b.4–16b.6, 16b.8–16b.11
@@ -3781,10 +3786,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
+    evidence: phpunit.xml
 - id: T-16b-g
   verifies:
   - FR-16b.13
@@ -3794,10 +3799,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 73899f30
-    where: local run at 73899f30 (dev VM), targeted integration 24 passed
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-h
   verifies:
   - FR-16b.14
@@ -3833,10 +3838,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-b
   verifies:
   - FR-8f.2
@@ -3844,7 +3849,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
+  last_run:
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-c
   verifies:
   - FR-8f.2
@@ -3867,10 +3877,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-e
   verifies:
   - FR-8f.4
@@ -3880,10 +3890,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-f
   verifies:
   - FR-8f.5
@@ -3891,7 +3901,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
+  last_run:
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-g
   verifies:
   - FR-8f.5
@@ -3914,10 +3929,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-i
   verifies:
   - FR-8f.6
@@ -3927,10 +3942,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-j
   verifies:
   - FR-8f.7
@@ -3940,10 +3955,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-k
   verifies:
   - FR-8f.7
@@ -3966,10 +3981,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-m
   verifies:
   - FR-8f.8
@@ -4005,10 +4020,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-p
   verifies:
   - FR-8f.10
@@ -4018,10 +4033,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-q
   verifies:
   - NFR-8f.11
@@ -4031,10 +4046,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run e2e 49426525261
-    evidence: test-results/ (Playwright report, videos, traces, stack logs)
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-r
   verifies:
   - FR-8f.12
@@ -4042,12 +4057,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: written
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ar
   verifies:
   - NFR-8c.34
@@ -4055,12 +4070,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/admin-mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-as
   verifies:
   - FR-8c.22
@@ -4068,12 +4083,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-at
   verifies:
   - FR-8c.23
@@ -4081,12 +4096,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/admin-mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-au
   verifies:
   - FR-8c.28
@@ -4094,12 +4109,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-av
   verifies:
   - FR-8c.29
@@ -4107,12 +4122,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/admin-mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-aw
   verifies:
   - FR-8c.29
@@ -4120,12 +4135,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/admin-mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ax
   verifies:
   - FR-8c.30
@@ -4133,12 +4148,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/admin-mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ay
   verifies:
   - FR-8c.31
@@ -4146,12 +4161,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/admin-mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-az
   verifies:
   - FR-8c.31
@@ -4159,12 +4174,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/admin-mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ba
   verifies:
   - FR-8c.31
@@ -4172,12 +4187,12 @@ tests:
   tier: unit
   file: tests/Unit/Booth/Print/MailServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local phpunit at 3ee3b8d4 (dev VM), tests/Unit/Booth 154 passed
+    evidence: phpunit.xml
 - id: T-8c-bb
   verifies:
   - FR-8c.32
@@ -4185,12 +4200,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-bc
   verifies:
   - FR-8c.33
@@ -4198,12 +4213,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-bd
   verifies:
   - FR-8c.35
@@ -4211,12 +4226,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/mail.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bc
   verifies:
   - FR-12b.46
@@ -4224,12 +4239,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/printer-dark.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bd
   verifies:
   - FR-12b.47
@@ -4237,12 +4252,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/printer-dark.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-be
   verifies:
   - FR-12b.48
@@ -4250,12 +4265,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/printer-dark.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bf
   verifies:
   - NFR-12b.49
@@ -4263,12 +4278,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/printer-dark.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-a
   verifies:
   - FR-8g.1
@@ -4276,12 +4291,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-b
   verifies:
   - FR-8g.1
@@ -4289,12 +4304,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-c
   verifies:
   - FR-8g.1
@@ -4302,12 +4317,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-d
   verifies:
   - FR-8g.1
@@ -4315,12 +4330,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-e
   verifies:
   - FR-8g.2
@@ -4328,12 +4343,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-f
   verifies:
   - FR-8g.3
@@ -4341,12 +4356,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-g
   verifies:
   - FR-8g.4
@@ -4354,12 +4369,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-h
   verifies:
   - FR-8g.5
@@ -4367,12 +4382,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-i
   verifies:
   - FR-8g.5
@@ -4380,12 +4395,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-j
   verifies:
   - FR-8g.6
@@ -4393,12 +4408,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-k
   verifies:
   - FR-8g.7
@@ -4406,12 +4421,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-l
   verifies:
   - FR-8g.8
@@ -4419,12 +4434,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-m
   verifies:
   - FR-8g.9
@@ -4432,12 +4447,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-n
   verifies:
   - FR-8g.10
@@ -4445,12 +4460,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-o
   verifies:
   - FR-8g.11
@@ -4458,12 +4473,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-p
   verifies:
   - FR-8g.12
@@ -4471,12 +4486,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-q
   verifies:
   - FR-8g.13
@@ -4484,12 +4499,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-r
   verifies:
   - FR-8g.14
@@ -4497,12 +4512,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-s
   verifies:
   - FR-8g.15
@@ -4510,12 +4525,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-t
   verifies:
   - FR-8g.16
@@ -4523,12 +4538,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-u
   verifies:
   - FR-8g.17
@@ -4536,9 +4551,9 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-17'
+    commit: 3ee3b8d4
+    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    evidence: test-results/ (Playwright report, traces, stack logs)
