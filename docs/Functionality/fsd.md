@@ -1032,7 +1032,7 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.10 | Must | Before each event, the laptop shall have no pending update from Debian's security archive (Debian 12 LTS) except for the packages held by NFR-13.5. `[derived]` 2026-12-18 (only the print stack is pinned; with the data saver mode on (photobooth-setup) the automatic update timers are off, so nothing else updates by itself) | proposed |
 | NFR-15.11 | Must | Before each event, the booth router shall run the newest firmware its maker offers for it. `[derived]` 2026-12-18 (the only device of the booth facing the internet) | proposed |
 | NFR-15.12 | Must | The configuration the booth sends to pages (`api/settings.php`) shall not contain `mail.password`, `ftp.password`, `login.password`, `login.pin` or `login.rental_pin`, for any caller, logged in or not; pages that need these values (the admin panel's form) get them from the server, never from that configuration. `qr.login_password` (§8f) is sent, because guests are shown it. `[derived]` 2026-12-18 (today the whole configuration is sent to every page, readable by anyone who can load one) | proposed |
-| NFR-15.13 | Must | At events, photo uploads from the laptop shall use SFTP (`ftp.type` `sftp`) and mail shall use TLS (`mail.secure` not `none`). `[derived]` 2026-12-18 (uploads and mail leave over LTE; plain FTP sends its password readable; photobooth-setup `native-setup-plan.md` already plans SFTP) | proposed |
+| NFR-15.13 | Must | At events, photo uploads from the laptop shall use SFTP (`ftp.type` `sftp`). `[derived]` 2026-12-18 (uploads leave over LTE; plain FTP sends its password readable; photobooth-setup `native-setup-plan.md` already plans SFTP. Mail needs no rule: upstream offers only `ssl` and `tls` for `mail.secure`) | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1049,7 +1049,7 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.10 | Laptop before an event, data saver off · `apt-get update`, then `apt list --upgradable` | every listed package is one held by NFR-13.5 (`apt-mark showhold`) | any other package with an update from the security archive | bench |
 | NFR-15.11 | Booth router before an event · read the running firmware version in its admin page and the maker's newest for that model | the same version | an older firmware | bench |
 | NFR-15.12 | Test stack, mail, FTP and login passwords and both PINs set to marker strings, `qr.login_password` set · fetch `api/settings.php` without a session and with an admin session; open the admin panel | none of the five markers in either answer; `qr.login_password` present; the admin panel still shows and saves the mail and FTP settings; mail, upload and admin login still work | a marker in any answer; a saved setting lost because the page lacked its value | integration |
-| NFR-15.13 | Booth configured for an event · read the config | `ftp.enabled` on with `ftp.type` `sftp`; `mail.secure` `tls` or `ssl` | `ftp` as type; `mail.secure` `none` | integration |
+| NFR-15.13 | Booth configured for an event · read the config | `ftp.enabled` on with `ftp.type` `sftp` | `ftp` as type | integration |
 
 ---
 
@@ -1745,8 +1745,8 @@ change_history:
   - 2026-12-18 v0.69: security review of staying on pinned versions (owner's question: staff-only booth network,
       no port forwards): §15 threat model lists what stays reachable; NFR-15.9 Bluetooth off at events,
       NFR-15.10 laptop security updates before each event (all but the NFR-13.5 packages), NFR-15.11 router
-      firmware, NFR-15.12 no passwords or PINs in the configuration sent to pages, NFR-15.13 SFTP upload and mail
-      over TLS at events, all proposed; R19 (pinned versions get no fixes), R20 (Debian 12 LTS ends 2028-06-30)
+      firmware, NFR-15.12 no passwords or PINs in the configuration sent to pages, NFR-15.13 SFTP upload
+      at events, all proposed; R19 (pinned versions get no fixes), R20 (Debian 12 LTS ends 2028-06-30)
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
