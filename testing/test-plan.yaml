@@ -4593,8 +4593,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, -g new §8h/NFR-15 tests
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-d
   verifies:
@@ -4606,8 +4606,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, -g new §8h/NFR-15 tests
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-e
   verifies:
@@ -4632,8 +4632,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, -g new §8h/NFR-15 tests
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-g
   verifies:
@@ -4658,8 +4658,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, -g new §8h/NFR-15 tests
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-i
   verifies:
@@ -4671,8 +4671,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, -g new §8h/NFR-15 tests
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-j
   verifies:
@@ -4697,8 +4697,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, after the toggle fix
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-l
   verifies:
@@ -4710,8 +4710,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, after the enum fix
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-m
   verifies:
@@ -4762,8 +4762,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, -g new §8h/NFR-15 tests
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-m
   verifies:
@@ -4788,8 +4788,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, after the enum fix
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-o
   verifies:
@@ -4798,12 +4798,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-p
   verifies:
   - NFR-15.14
@@ -4811,12 +4811,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-q
   verifies:
   - NFR-15.15
@@ -4824,12 +4824,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-r
   verifies:
   - NFR-15.16
@@ -4837,12 +4837,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-s
   verifies:
   - NFR-15.14
@@ -4918,8 +4918,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: ee5079eb
-    where: local run (dev VM), branch secure-names, after the enum fix
+    commit: 52372bd5
+    where: dev VM test stack (TLS test WebDAV server)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-j
   verifies:
