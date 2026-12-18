@@ -1030,7 +1030,7 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`, `cancel -a selphy`, `cat /etc/cups/cups-files.conf`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup provides and the owner installs by hand (no script writes sudoers). Besides it, only upstream Photobooth's own fixed lines from its installer's drop-ins may exist: `/sbin/shutdown -h now`, `/sbin/shutdown -r now` (the admin panel's shut down / restart buttons) and `systemctl start|stop go2rtc.service` (the live preview); no other root rights. `[user]` R14; queue lines 2026-11-28; `cancel -a selphy` v0.44 `[derived]` FR-6.18 (cancelling another user's job is an admin operation); `cat /etc/cups/cups-files.conf` v0.44 `[derived]` NFR-13.4 (the file is root:lp 0640); installed by hand `[user]` 2026-11-29 ; upstream lines kept `[user]` v0.48 (acceptance A-3, T-15-f) | approved |
 | NFR-15.9 | Must | At events, Bluetooth on the laptop shall be off: the `bluetooth` service disabled and not running, and every Bluetooth adapter blocked (`rfkill`). `[derived]` 2026-12-18 (reachable by anyone near the booth without a network; a kernel Bluetooth crash froze the laptop at the 2026-11-22 event, photobooth-setup `event-2026-11-22-findings.md`) | approved |
 | NFR-15.11 | Must | Before each event, the booth router shall run the newest firmware its maker offers for it. `[derived]` 2026-12-18 (the only device of the booth facing the internet) | approved |
-| NFR-15.12 | Must | The configuration the booth sends to pages (`api/settings.php`) shall not contain `mail.password`, `ftp.password`, `login.password`, `login.pin` or `login.rental_pin`, for any caller, logged in or not; pages that need these values (the admin panel's form) get them from the server, never from that configuration. `qr.login_password` (§8f) is sent, because guests are shown it. `[derived]` 2026-12-18 (today the whole configuration is sent to every page, readable by anyone who can load one) | proposed |
+| NFR-15.12 | Must | The configuration the booth sends to pages (`api/settings.php`) shall not contain `mail.password`, `ftp.password`, `login.password`, `login.pin` or `login.rental_pin`, for any caller, logged in or not; pages that need these values (the admin panel's form) get them from the server, never from that configuration. `qr.login_password` (§8f) is sent, because guests are shown it. `[derived]` 2026-12-18 (today the whole configuration is sent to every page, readable by anyone who can load one)  Approved on the condition that it is tested thoroughly on the event laptop before an event (bench row below, acceptance §17.4 item 15). `[user]` 2026-12-18 | approved |
 | NFR-15.13 | Must | At events, photo uploads from the laptop shall use SFTP (`ftp.type` `sftp`). `[derived]` 2026-12-18 (uploads leave over LTE; plain FTP sends its password readable; photobooth-setup `native-setup-plan.md` already plans SFTP. Mail needs no rule: upstream offers only `ssl` and `tls` for `mail.secure`) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
@@ -1047,6 +1047,7 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.9 | Laptop as set up for an event · `systemctl is-enabled bluetooth`, `systemctl is-active bluetooth`, `rfkill list bluetooth`; scan for the laptop from a phone | `disabled` or `masked`; `inactive`; every adapter `Soft blocked: yes`; the laptop not found | service enabled or running; an adapter not blocked; the laptop visible | bench |
 | NFR-15.11 | Booth router before an event · read the running firmware version in its admin page and the maker's newest for that model | the same version | an older firmware | bench |
 | NFR-15.12 | Test stack, mail, FTP and login passwords and both PINs set to marker strings, `qr.login_password` set · fetch `api/settings.php` without a session and with an admin session; open the admin panel | none of the five markers in either answer; `qr.login_password` present; the admin panel still shows and saves the mail and FTP settings; mail, upload and admin login still work | a marker in any answer; a saved setting lost because the page lacked its value | integration |
+| NFR-15.12 | Event laptop with the event's real settings (mail, SFTP, admin login, keypad PIN if used, §8f QR login) · from the operator phone on the booth Wi-Fi fetch `api/settings.php` and every page's loaded config without and with an admin session; then on the laptop: admin login (password and keypad PIN), open and save the admin panel's mail, upload and login sections without changing them, send a test photo mail, take a photo (upload, QR shown with its login), print, open the gallery and the printer status page, run a print error to the mail alert | none of the five values in any answer; every flow works as before the change; after the unchanged save the five values in the config file are byte-identical | a value in an answer; a flow failing or a setting emptied or changed by the save | bench |
 | NFR-15.13 | Booth configured for an event · read the config | `ftp.enabled` on with `ftp.type` `sftp` | `ftp` as type | integration |
 
 ---
@@ -1262,6 +1263,7 @@ Logs on the laptop: `~/b1-*-20261127-*` (printer serial redacted in the copied `
 12. Booth Wi-Fi scanned: WPA2 or WPA3 (NFR-15.1); every guest page and QR code checked: no Wi-Fi password (NFR-15.5).
 13. With the booth router connected to the internet as at an event: the printer status page and the decision endpoint are not reachable from mobile data, through the public photo/QR host or the router's WAN address (NFR-15.3).
 14. Mail alerts (§8c) on the laptop with the event's SMTP settings: the ink cassette taken out mid-print → one mail "Photobooth: Farbkassette fehlt" arrives in the booth's mailbox; the booth router switched off, a paper error, router on again → the mail arrives within {{T_mail_retry}} after the router is back.
+15. NFR-15.12 on the laptop with the event's real settings (bench row): no password or PIN in the configuration pages receive; admin login, keypad PIN, mail, SFTP upload, QR login, print, gallery, printer page and mail alerts all work; saving the admin panel unchanged keeps every password `[user]` 2026-12-18.
 
 Items 10, 12 and 13 (with their bench rows T-12b-ah, T-15-a, T-15-b, T-15-e) need the event router (the LTE
 router) and the photo hosting: they stay planned and are run when both are set up, but they do not block this
@@ -1491,7 +1493,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.70
+fsd_version: 0.71
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1747,6 +1749,8 @@ change_history:
       at events, all proposed; R19 (pinned versions get no fixes), R20 (Debian 12 LTS ends 2028-06-30)
   - 2026-12-18 v0.70: NFR-15.9, NFR-15.11, NFR-15.13 approved [user]; NFR-15.10 (security updates before each
       event) dropped by the owner, ID not reused; R19 mitigation adjusted; NFR-15.12 still proposed
+  - 2026-12-18 v0.71: NFR-15.12 approved [user] on condition of a thorough test on the event laptop: bench
+      row added, acceptance §17.4 item 15
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
