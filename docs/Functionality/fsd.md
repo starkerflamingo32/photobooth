@@ -1077,9 +1077,9 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.11 | Must | Before each event, the booth router shall run the newest firmware its maker offers for it. `[derived]` 2026-12-18 (the only device of the booth facing the internet) | approved |
 | NFR-15.12 | Must | The configuration the booth sends to pages (`api/settings.php`) shall not contain `mail.password`, `ftp.password`, `login.password`, `login.pin` or `login.rental_pin`, for any caller, logged in or not; pages that need these values (the admin panel's form) get them from the server, never from that configuration. `qr.login_password` (§8f) is sent, because guests are shown it. `[derived]` 2026-12-18 (today the whole configuration is sent to every page, readable by anyone who can load one)  Approved on the condition that it is tested thoroughly on the event laptop before an event (bench row below, acceptance §17.4 item 15). `[user]` 2026-12-18 | approved |
 | NFR-15.13 | Must | At events, photo uploads from the laptop shall use SFTP (`ftp.type` `sftp`). `[derived]` 2026-12-18 (uploads leave over LTE; plain FTP sends its password readable; photobooth-setup `native-setup-plan.md` already plans SFTP. Mail needs no rule: upstream offers only `ssl` and `tls` for `mail.secure`) | approved |
-| NFR-15.14 | Must | Every connection the booth opens to a WebDAV server (photo upload or any later WebDAV use) shall be HTTPS. The booth shall send no request to a WebDAV server over plain HTTP, also not after a redirect from HTTPS to HTTP. A connection refused for this sends nothing (no login, no photo); the upload of that photo fails, a WARNING naming the cause goes to the log, and taking photos, the result, the QR code and printing go on. `[user]` 2026-12-18 (very important; no WebDAV feature is built yet: it applies to any that is) | proposed |
-| NFR-15.15 | Must | For every WebDAV connection the booth shall check the server's certificate against the laptop's trusted certificate authorities and the host name of the address. A self-signed, expired, not yet valid or other-host certificate shall end the connection before any login or photo is sent, with the failure behaviour of NFR-15.14. No setting shall turn this check off. `[user]` 2026-12-18 | proposed |
-| NFR-15.16 | Must | The admin panel shall not save a WebDAV address that does not start with `https://` and shall show "WebDAV-Adresse muss mit https:// beginnen" (Appendix C). Another address in the configuration file (edited by hand or from an older version) is still refused at connect (NFR-15.14). `[user]` 2026-12-18 | proposed |
+| NFR-15.14 | Must | Every connection the booth opens to a WebDAV server (photo upload or any later WebDAV use) shall be HTTPS. The booth shall send no request to a WebDAV server over plain HTTP, also not after a redirect from HTTPS to HTTP. A connection refused for this sends nothing (no login, no photo); the upload of that photo fails, a WARNING naming the cause goes to the log, and taking photos, the result, the QR code and printing go on. `[user]` 2026-12-18 (very important; no WebDAV feature is built yet: it applies to any that is) | approved |
+| NFR-15.15 | Must | For every WebDAV connection the booth shall check the server's certificate against the laptop's trusted certificate authorities and the host name of the address. A self-signed, expired, not yet valid or other-host certificate shall end the connection before any login or photo is sent, with the failure behaviour of NFR-15.14. No setting shall turn this check off. `[user]` 2026-12-18 | approved |
+| NFR-15.16 | Must | The admin panel shall not save a WebDAV address that does not start with `https://` and shall show "WebDAV-Adresse muss mit https:// beginnen" (Appendix C). Another address in the configuration file (edited by hand or from an older version) is still refused at connect (NFR-15.14). `[user]` 2026-12-18 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1530,7 +1530,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Admin panel QR settings (FR-8f.1–8f.3, FR-8f.8) v0.67, wording v0.68, approved 2026-12-16 | QR-Knopf anzeigen · Web-Login anzeigen · Bezeichnung Benutzername *(default: Benutzer)* · Benutzername · Bezeichnung Passwort *(default: Passwort)* · Passwort |
 | Naming help text (FR-8g.7) v0.73, proposed | Datumsnamen sind erratbar: Fotos mit Online-Link (QR-Code) können damit von Fremden gefunden werden. Bei Upload „Zufällig“ wählen. |
 | Naming warning (FR-8g.9) v0.73, proposed | Achtung: Hochgeladene Fotos haben erratbare Namen und können von Fremden gefunden werden. Dateibenennung auf „Zufällig“ stellen. |
-| WebDAV address refused (NFR-15.16) v0.72, proposed | WebDAV-Adresse muss mit https:// beginnen |
+| WebDAV address refused (NFR-15.16) v0.72, approved 2026-12-18 | WebDAV-Adresse muss mit https:// beginnen |
 | Login lines under the QR code (FR-8f.4) v0.67, approved 2026-12-16 | *label*: *value* (default labels: Benutzer · Passwort) |
 
 **Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
@@ -1549,7 +1549,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.73
+fsd_version: 0.74
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1813,6 +1813,7 @@ change_history:
   - 2026-12-18 v0.73: §8g photo file names (owner's requirement document 2026-12-18, R1–R9, rewritten in FSD
       style): FR-8g.1–8g.9 from R1–R9; FR-8g.10 added [derived] (random naming at events, since upstream's
       default is dateformatted); database prefix allowed (FR-8g.2); Appendix C texts; all proposed
+  - 2026-12-18 v0.74: NFR-15.14–15.16 (WebDAV only encrypted) and their Appendix C text approved [user]
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
