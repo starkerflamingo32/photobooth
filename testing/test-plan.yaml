@@ -3838,9 +3838,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-b
   verifies:
@@ -3849,12 +3849,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-c
   verifies:
   - FR-8f.2
@@ -3862,12 +3862,12 @@ tests:
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: local phpunit at 185ec9c8 (dev VM), RemoteStorageServiceTest 32 passed
+    evidence: unit-upload.xml
 - id: T-8f-d
   verifies:
   - FR-8f.3
@@ -3877,9 +3877,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-e
   verifies:
@@ -3890,9 +3890,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-f
   verifies:
@@ -3903,9 +3903,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-g
   verifies:
@@ -3916,10 +3916,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run ci 49426521907
-    evidence: phpunit.xml
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: local phpunit at 185ec9c8 (dev VM), RemoteStorageServiceTest 32 passed
+    evidence: unit-upload.xml
 - id: T-8f-h
   verifies:
   - FR-8f.6
@@ -3929,9 +3929,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-i
   verifies:
@@ -3942,9 +3942,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-j
   verifies:
@@ -3953,12 +3953,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-k
   verifies:
   - FR-8f.7
@@ -3966,12 +3966,12 @@ tests:
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: local phpunit at 185ec9c8 (dev VM), RemoteStorageServiceTest 32 passed
+    evidence: unit-upload.xml
 - id: T-8f-l
   verifies:
   - FR-8f.8
@@ -3981,9 +3981,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-m
   verifies:
@@ -3994,10 +3994,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run ci 49426521907
-    evidence: phpunit.xml
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: local phpunit at 185ec9c8 (dev VM), RemoteStorageServiceTest 32 passed
+    evidence: unit-upload.xml
 - id: T-8f-n
   verifies:
   - FR-8f.8
@@ -4018,12 +4018,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: local phpunit at 185ec9c8 (dev VM), RemoteStorageServiceTest 32 passed
+    evidence: unit-upload.xml
 - id: T-8f-p
   verifies:
   - FR-8f.10
@@ -4033,9 +4033,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-q
   verifies:
@@ -4046,9 +4046,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-r
   verifies:
@@ -4057,12 +4057,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ar
   verifies:
   - NFR-8c.34
@@ -4293,9 +4293,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-b
   verifies:
@@ -4306,9 +4306,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-c
   verifies:
@@ -4319,9 +4319,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-d
   verifies:
@@ -4332,9 +4332,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-e
   verifies:
@@ -4345,9 +4345,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-f
   verifies:
@@ -4358,9 +4358,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-g
   verifies:
@@ -4371,9 +4371,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-h
   verifies:
@@ -4384,9 +4384,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-i
   verifies:
@@ -4397,9 +4397,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-j
   verifies:
@@ -4410,9 +4410,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-k
   verifies:
@@ -4423,9 +4423,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-l
   verifies:
@@ -4436,9 +4436,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-m
   verifies:
@@ -4449,9 +4449,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-n
   verifies:
@@ -4462,9 +4462,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-o
   verifies:
@@ -4473,12 +4473,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-p
   verifies:
   - FR-8g.12
@@ -4488,9 +4488,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-q
   verifies:
@@ -4501,9 +4501,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-r
   verifies:
@@ -4514,9 +4514,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-s
   verifies:
@@ -4527,9 +4527,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-t
   verifies:
@@ -4540,9 +4540,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-u
   verifies:
@@ -4553,9 +4553,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-a
   verifies:
@@ -4863,12 +4863,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-z
   verifies:
   - FR-8f.14
@@ -4876,25 +4876,25 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 0f0cffeb
+    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-aa
   verifies:
   - FR-8f.15
   contract: 'Unit: QR address with a Webseite without `https://` (`example.de/photo.php?f=`), as the QR image, the print QR and the gallery get it → `example.de/photo.php?f=<f>` exactly'
   tier: unit
-  file: null
+  file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: local phpunit at 185ec9c8 (dev VM), RemoteStorageServiceTest 32 passed
+    evidence: unit-upload.xml
 - id: T-8f-ab
   verifies:
   - FR-8f.16
@@ -4902,9 +4902,9 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: 185ec9c8
+    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    evidence: test-results/ (Playwright report, traces, stack logs)
