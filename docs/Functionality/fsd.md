@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-18 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -178,6 +178,9 @@ Dependencies point downward only. §10–§12 (unit interface, ESP32 sensor unit
 | R15 | Provoking a jam by hand does not give a clean jam: holding the sheet made the gears slip and **tore the ink sheet** (P-1 job 123), costing a cassette. `[code]` | No provoked jam of any kind in B-1 (no hand-held sheet, no spent cassette); a real jam is recorded if one happens during any print (§17.3). `[user]` approved |
 | R18 | **A job the printer already holds cannot be cancelled from CUPS.** `cancel` removes the job only from CUPS; the printer keeps it and prints it as soon as the cause is fixed. B-1 job 126: resent by `cupsenable` into a missing tray (`No Paper (03)`), cancelled in CUPS, tray back in → the printer printed it a second time. Only a power cycle clears a held job (A4, P-1 job 123, owner report on jams). `[code]` | Never resend a copy while the printer may still hold it (FR-6.4). A manual "Foto fehlt" while the printer query does not show *Idle* without an error is at risk: the printer may still print the held photo after the fix, and the resend duplicates it. Before a manual "Foto fehlt" is applied while the printer is not *Idle* without an error, the operator is asked to switch the printer off and on first (FR-12b.22). While it is *Idle* but has not printed since the error, it may still be about to print the held photo by itself: the operator is asked to wait {{T_selfprint_wait}} first, or to send anyway (FR-12b.40, FR-12b.41). `[user]` approved; wait prompt 2026-11-28 |
 | R17 | Stages and "done" now rest on the backend's message texts (`Printing YELLOW`, `Print complete`, …); a Gutenprint update could change them. `[derived]` | Gutenprint version pinned on the booth (§4.3); texts recorded in P-1/B-1 are test fixtures (§17.1); unknown messages are logged and never move a copy to `DONE` (FR-5.4). |
+
+| R19 | The print stack of NFR-13.5 and the Photobooth commit stay pinned and get no security fixes. `[derived]` 2026-12-18 | CUPS reachable only from the laptop (NFR-15.7) and `cups-browsed` off, so a hole in it only helps someone already running code on the laptop; Photobooth reachable only from the booth Wi-Fi (staff) and the kiosk; everything else on the laptop updated before each event (NFR-15.10). Upstream's security fixes are read when the Photobooth commit is moved. |
+| R20 | Debian 12 gets security fixes only from Debian LTS, which ends 2028-06-30. `[derived]` 2026-12-18 | Move the laptop to a newer Debian before then; NFR-13.5 then needs new pinned versions and the backend texts re-checked (R17). |
 
 R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP32 unit in v0.16; R16 (photo left on the tray) in v0.17, since it does no harm (A8).
 
@@ -1013,7 +1016,7 @@ Configured, not owned: the `selphy` queue (photobooth-setup `native/setup-printe
 
 ## 15. Security
 
-Threat model: physical booth at a private event; the operator web UI on the booth Wi-Fi, which only the laptop and the operator phone join `[user]`; a root-run printer status query on the laptop. Accepted risk: someone with physical access can operate the printer and the laptop. `[user]` Accepted risk: the web login shown under the QR code (§8f) is stored as plain text in the Photobooth configuration and shown to every guest. It is a login for guests, not a secret from them. `[user]` 2026-12-16
+Threat model: physical booth at a private event; the operator web UI on the booth Wi-Fi, which only the laptop and the operator phone join `[user]`; a root-run printer status query on the laptop. No port forwarding to the laptop; the booth Wi-Fi is joined by staff devices only. `[user]` 2026-12-18 What stays reachable without either (review 2026-12-18): Bluetooth and Wi-Fi radios, from anyone near the booth; the outbound connections over the booth router (photo upload, mail, software updates); the booth router itself, which faces the internet; and the touchscreen, from guests. The kiosk browser shows only the booth's own pages. `[derived]` Accepted risk: someone with physical access can operate the printer and the laptop. `[user]` Accepted risk: the web login shown under the QR code (§8f) is stored as plain text in the Photobooth configuration and shown to every guest. It is a login for guests, not a secret from them. `[user]` 2026-12-16
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
@@ -1025,6 +1028,11 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.7 | Must | On the laptop, CUPS shall be reachable only from the laptop itself: no CUPS web interface or administration from the network, no remote access, no printer sharing. Staff manage the queue on the printer page (§12b). `[user]` 2026-11-29 (the fixed print stack of NFR-13.5 gets no later security updates; with CUPS closed, only a program on the laptop could reach its known holes) | approved |
 | NFR-15.8 | Must | On the laptop, the web server shall not hand out the Photobooth configuration or copies of it, the source, library and template folders upstream marks private (`bin`, `config`, `lib`, `src`, `tools`, `template`, `resources/template`, `vendor` except `vendor/Seriously`, which the chroma page loads), the git checkout, hidden files, backup copies (`*.bak*`, `*.orig`, `*~`), the booth's state folder (`data/booth-print`), upstream's log folder (`var`: its logs hold guest mail addresses) or any folder listing. Configuration backups are kept outside the web folder, readable by root only. Pages keep loading their own files (`assets`, `resources`, `node_modules`, `vendor/Seriously`, `private`, photos, thumbnails, QR codes). The rules hold whether or not the web server reads `.htaccess` files. `[derived]` v0.46 (acceptance A-1: Debian's Apache ignores upstream's `.htaccess` files; config backups with the FTP password and the admin login hash were readable from the booth Wi-Fi); `var` added v0.65 `[user]` 2026-12-15 (found on the laptop: `/var/log/main.log` served, with guest mail addresses) | approved |
 | NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`, `cancel -a selphy`, `cat /etc/cups/cups-files.conf`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup provides and the owner installs by hand (no script writes sudoers). Besides it, only upstream Photobooth's own fixed lines from its installer's drop-ins may exist: `/sbin/shutdown -h now`, `/sbin/shutdown -r now` (the admin panel's shut down / restart buttons) and `systemctl start|stop go2rtc.service` (the live preview); no other root rights. `[user]` R14; queue lines 2026-11-28; `cancel -a selphy` v0.44 `[derived]` FR-6.18 (cancelling another user's job is an admin operation); `cat /etc/cups/cups-files.conf` v0.44 `[derived]` NFR-13.4 (the file is root:lp 0640); installed by hand `[user]` 2026-11-29 ; upstream lines kept `[user]` v0.48 (acceptance A-3, T-15-f) | approved |
+| NFR-15.9 | Must | At events, Bluetooth on the laptop shall be off: the `bluetooth` service disabled and not running, and every Bluetooth adapter blocked (`rfkill`). `[derived]` 2026-12-18 (reachable by anyone near the booth without a network; a kernel Bluetooth crash froze the laptop at the 2026-11-22 event, photobooth-setup `event-2026-11-22-findings.md`) | proposed |
+| NFR-15.10 | Must | Before each event, the laptop shall have no pending update from Debian's security archive (Debian 12 LTS) except for the packages held by NFR-13.5. `[derived]` 2026-12-18 (only the print stack is pinned; with the data saver mode on (photobooth-setup) the automatic update timers are off, so nothing else updates by itself) | proposed |
+| NFR-15.11 | Must | Before each event, the booth router shall run the newest firmware its maker offers for it. `[derived]` 2026-12-18 (the only device of the booth facing the internet) | proposed |
+| NFR-15.12 | Must | The configuration the booth sends to pages (`api/settings.php`) shall not contain `mail.password`, `ftp.password`, `login.password`, `login.pin` or `login.rental_pin`, for any caller, logged in or not; pages that need these values (the admin panel's form) get them from the server, never from that configuration. `qr.login_password` (§8f) is sent, because guests are shown it. `[derived]` 2026-12-18 (today the whole configuration is sent to every page, readable by anyone who can load one) | proposed |
+| NFR-15.13 | Must | At events, photo uploads from the laptop shall use SFTP (`ftp.type` `sftp`) and mail shall use TLS (`mail.secure` not `none`). `[derived]` 2026-12-18 (uploads and mail leave over LTE; plain FTP sends its password readable; photobooth-setup `native-setup-plan.md` already plans SFTP) | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1037,6 +1045,11 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.8 | Test stack with photobooth-setup's web server rules · request config, source, `.git`, hidden files, `data/booth-print/state.json`, `var/log/main.log`, folder URLs; then the start page and files pages load | 403 or 404 for every private path (incl. `vendor/autoload.php`); 200 for the start page, `node_modules`, `vendor/Seriously`, the state API | a private path served; a page file blocked | integration |
 | NFR-15.8 | Laptop after `install-booth.sh` · `install-booth.sh --check`; from the phone on the booth Wi-Fi request `/config/`, a config backup name, `/.git/HEAD`, `/data/`, `/var/log/main.log` | check `ok`; 403/404 from the phone; no `*.bak*` in `config/`; backups only in `/var/backups/photobooth-config` (0700) | any of them served; a backup in the web folder | bench |
 | NFR-15.4 | Booth after a photobooth-setup run · `sudo -l -U <web server user>`; list `/etc/sudoers.d/` | only the fixed print-stack command lines, `NOPASSWD`, all from the one drop-in file, plus upstream's shutdown/restart and go2rtc start/stop lines | any other root command; wildcards or arguments; a print-stack rule outside the drop-in | integration |
+| NFR-15.9 | Laptop as set up for an event · `systemctl is-enabled bluetooth`, `systemctl is-active bluetooth`, `rfkill list bluetooth`; scan for the laptop from a phone | `disabled` or `masked`; `inactive`; every adapter `Soft blocked: yes`; the laptop not found | service enabled or running; an adapter not blocked; the laptop visible | bench |
+| NFR-15.10 | Laptop before an event, data saver off · `apt-get update`, then `apt list --upgradable` | every listed package is one held by NFR-13.5 (`apt-mark showhold`) | any other package with an update from the security archive | bench |
+| NFR-15.11 | Booth router before an event · read the running firmware version in its admin page and the maker's newest for that model | the same version | an older firmware | bench |
+| NFR-15.12 | Test stack, mail, FTP and login passwords and both PINs set to marker strings, `qr.login_password` set · fetch `api/settings.php` without a session and with an admin session; open the admin panel | none of the five markers in either answer; `qr.login_password` present; the admin panel still shows and saves the mail and FTP settings; mail, upload and admin login still work | a marker in any answer; a saved setting lost because the page lacked its value | integration |
+| NFR-15.13 | Booth configured for an event · read the config | `ftp.enabled` on with `ftp.type` `sftp`; `mail.secure` `tls` or `ssl` | `ftp` as type; `mail.secure` `none` | integration |
 
 ---
 
@@ -1480,7 +1493,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.68
+fsd_version: 0.69
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1489,7 +1502,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-12-16
+last_updated: 2026-12-18
 change_history:
   - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
   - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
@@ -1729,6 +1742,11 @@ change_history:
       too; in bottom positions the box stays on screen); Appendix C admin labels changed by the owner to
       "QR-Knopf anzeigen", "Web-Login anzeigen", "Bezeichnung Benutzername", "Benutzername",
       "Bezeichnung Passwort", "Passwort" and approved
+  - 2026-12-18 v0.69: security review of staying on pinned versions (owner's question: staff-only booth network,
+      no port forwards): §15 threat model lists what stays reachable; NFR-15.9 Bluetooth off at events,
+      NFR-15.10 laptop security updates before each event (all but the NFR-13.5 packages), NFR-15.11 router
+      firmware, NFR-15.12 no passwords or PINs in the configuration sent to pages, NFR-15.13 SFTP upload and mail
+      over TLS at events, all proposed; R19 (pinned versions get no fixes), R20 (Debian 12 LTS ends 2028-06-30)
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
