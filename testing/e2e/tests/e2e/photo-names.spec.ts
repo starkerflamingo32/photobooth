@@ -9,7 +9,7 @@ const BASE = process.env.BOOTH_URL ?? 'http://host.docker.internal:18080';
 // FSD Appendix C (German UI); English: the booth's own translation in resources/lang/en.json.
 const HELP = {
     de: 'Datumsnamen sind erratbar: Fotos mit Online-Link (QR-Code) können damit von Fremden gefunden werden. Bei Upload „Zufällig“ wählen.',
-    en: 'Date names can be guessed: strangers can find photos with an online link (QR code) by them. With an upload, choose „Zufällig“ (random).',
+    en: 'Date names can be guessed: strangers can find photos with an online link (QR code) by them. With an upload, choose "Random" („Zufällig“).',
 };
 const WARNING = 'Achtung: Hochgeladene Fotos haben erratbare Namen und können von Fremden gefunden werden. Dateibenennung auf „Zufällig“ stellen.';
 

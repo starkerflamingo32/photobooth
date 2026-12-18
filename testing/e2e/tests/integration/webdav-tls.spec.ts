@@ -74,8 +74,8 @@ test('T-15-p valid https:// address · photo on the WebDAV server, sent over TLS
     // Counted before this runner reads the photo back over plain HTTP (davGet).
     expect((await davLog('http')).length, 'nothing over plain HTTP').toBe(httpBefore);
     const puts = (await davLog('tls-443')).slice(tlsBefore).filter((l) => l.method === 'PUT');
-    expect(puts.some((l) => l.path.endsWith(`/images/${name}`) && l.auth), 'PUT over TLS with the login').toBe(true);
-    expect((await davGet(`${folder}/images/${name}`)).sha256).toBe(await boothFile(booth, 'images', name));
+    expect(puts.some((l) => l.path.endsWith(`/${folder}/${name}`) && l.auth), 'PUT over TLS with the login').toBe(true);
+    expect((await davGet(`${folder}/${name}`)).sha256).toBe(await boothFile(booth, 'images', name));
 });
 
 for (const [label, port] of [
