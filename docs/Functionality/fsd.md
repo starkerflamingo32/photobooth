@@ -1666,7 +1666,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Naming help text (FR-8h.7) v0.73 (branch), v0.82, approved 2026-12-18 | Datumsnamen sind erratbar: Fotos mit Online-Link (QR-Code) können damit von Fremden gefunden werden. Bei Upload „Zufällig“ wählen. |
 | Naming warning (FR-8h.9) v0.73 (branch), v0.82, approved 2026-12-18 | Achtung: Hochgeladene Fotos haben erratbare Namen und können von Fremden gefunden werden. Dateibenennung auf „Zufällig“ stellen. |
 | Naming option labels (FR-8h.7) v0.85, approved 2026-12-18 `[user]` | „Datum und Uhrzeit“ (date names), „Zufällig“ (random names) |
-| WebDAV address refused (NFR-15.16) v0.72 (branch), v0.82, approved 2026-12-18 | WebDAV-Adresse muss mit https:// beginnen |
+| Naming help text, English (FR-8h.7, en.json) v0.85, approved 2026-12-18 `[user]` | Date names can be guessed: strangers can find photos with an online link (QR code) by them. With an upload, choose "Random" („Zufällig“). |
+| WebDAV address refused (NFR-15.16) v0.72 (branch), v0.82, approved 2026-12-18 | WebDAV-Adresse muss mit https:// beginnen · en (v0.85, approved 2026-12-18 `[user]`): WebDAV address must start with https:// — translation key `webdav:https_required`, like the Webseite check (FR-8f.16) |
 | Webseite refused (FR-8f.16) v0.84, approved 2026-12-18 | Webseite muss mit https:// beginnen · en (v0.84, approved 2026-12-18 `[user]`): Website must start with https:// — translation key `website_https_required` (FTP and WebDAV), like the WebDAV-address check (NFR-15.16) |
 | Login lines under the QR code (FR-8g.4) v0.77, approved 2026-12-16 | *label*: *value* (default labels: Benutzer · Passwort) |
 | QR not available (FR-8g.15) v0.78, approved 2026-12-16 | QR-Code nicht verfügbar |
@@ -2008,6 +2009,7 @@ change_history:
       host in front (FR-8f.15; upstream made a Webseite without scheme into http://localhost/...); the panel
       saves a changed Webseite only with https:// (FR-8f.16, "Webseite muss mit https:// beginnen"); the QR
       placeholder shows the print screen's circle, not upstream's spinner icon (a gear) (FR-8g.11)
+  - 2026-12-18 v0.85: Appendix C English naming help sentence and the WebDAV-address refusal texts (de/en, translation key) approved [user]
   - 2026-12-18 v0.85: Appendix C naming option labels „Datum und Uhrzeit“ / „Zufällig“ approved [user]
   - 2026-12-18 v0.85: FR-16b.16 [derived] NFR-15.9: event mode switches Bluetooth off, dev restores, the
       self-check reports it (photobooth-setup booth-mode)

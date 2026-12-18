@@ -7,7 +7,7 @@ import { WEBDAV, WEBDAV_TLS, boothFile, davGet, davLog, mainLog, restoreUploads,
 
 const BASE = process.env.BOOTH_URL ?? 'http://host.docker.internal:18080';
 // Appendix C text (de) or its en translation: the test stack's panel language is en.
-const REFUSED = /^(WebDAV-Adresse muss mit https:\/\/ beginnen|The WebDAV address must start with https:\/\/)$/;
+const REFUSED = /^(WebDAV-Adresse muss mit https:\/\/ beginnen|WebDAV address must start with https:\/\/)$/;
 
 // Log level 1 as in event mode (FR-16b.12): level 0 writes errors only, not the refusal WARNINGs.
 test.describe.configure({ mode: 'serial' });
