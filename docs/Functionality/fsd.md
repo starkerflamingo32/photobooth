@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-16 |
+| Last updated | 2026-12-18 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -53,7 +53,7 @@ The goal: each photo is printed exactly once, only one print runs at a time, and
 - Sensors on the paper path (ESP32 unit, IR barriers) and a hardware operator panel: removed in v0.16. `[user]`
 - Languages other than German. `[user]`
 - Supporting printers other than the SELPHY CP1300. `[user]` (A2)
-- Changing how photos are taken, uploaded or shared, except the photo mail's attachments (§8d, v0.57) and the guest mail dialog's waiting state, answers and the view after sending (§8e, v0.60), the WebDAV upload (§8f, v0.68), the QR button and login (§8g, v0.77) and the background upload with the QR placeholder (§8g.4, v0.78). `[user]` 2026-12-14; §8e `[user]` 2026-12-15; §8g `[user]` 2026-12-16
+- Changing how photos are taken, uploaded or shared, except the photo mail's attachments (§8d, v0.57) and the guest mail dialog's waiting state, answers and the view after sending (§8e, v0.60), the WebDAV upload (§8f, v0.68), the QR button and login (§8g, v0.77) the background upload with the QR placeholder (§8g.4, v0.78) and the photo file names (§8h, v0.82). `[user]` 2026-12-14; §8e `[user]` 2026-12-15; §8g `[user]` 2026-12-16
 - A fixed print limit ("N prints, then stop"): not used and not built; the booth is not rented out. Upstream's limit stays off (FR-8.8). `[user]`
 - Auto-print (`print.auto`, `print.auto_delay`): out of scope until characterised (§17.5). `[user]`
 
@@ -134,7 +134,7 @@ Decided:
 ### 2.4 Component layering
 
 ```text
-L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b) │ Mail Alerts (§8c) │ Photo Mail Attachments (§8d) │ Photo Mail Dialog (§8e) │ QR Code (§8g)
+L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b) │ Mail Alerts (§8c) │ Photo Mail Attachments (§8d) │ Photo Mail Dialog (§8e) │ QR Code (§8g) │ Photo File Names (§8h)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
 L1 Interfaces   │ CUPS Status Interface incl. printer status query (§9) │ Operator Web UI (§12b)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
@@ -178,6 +178,8 @@ Dependencies point downward only. §10–§12 (unit interface, ESP32 sensor unit
 | R15 | Provoking a jam by hand does not give a clean jam: holding the sheet made the gears slip and **tore the ink sheet** (P-1 job 123), costing a cassette. `[code]` | No provoked jam of any kind in B-1 (no hand-held sheet, no spent cassette); a real jam is recorded if one happens during any print (§17.3). `[user]` approved |
 | R18 | **A job the printer already holds cannot be cancelled from CUPS.** `cancel` removes the job only from CUPS; the printer keeps it and prints it as soon as the cause is fixed. B-1 job 126: resent by `cupsenable` into a missing tray (`No Paper (03)`), cancelled in CUPS, tray back in → the printer printed it a second time. Only a power cycle clears a held job (A4, P-1 job 123, owner report on jams). `[code]` | Never resend a copy while the printer may still hold it (FR-6.4). A manual "Foto fehlt" while the printer query does not show *Idle* without an error is at risk: the printer may still print the held photo after the fix, and the resend duplicates it. Before a manual "Foto fehlt" is applied while the printer is not *Idle* without an error, the operator is asked to switch the printer off and on first (FR-12b.22). While it is *Idle* but has not printed since the error, it may still be about to print the held photo by itself: the operator is asked to wait {{T_selfprint_wait}} first, or to send anyway (FR-12b.40, FR-12b.41). `[user]` approved; wait prompt 2026-11-28 |
 | R17 | Stages and "done" now rest on the backend's message texts (`Printing YELLOW`, `Print complete`, …); a Gutenprint update could change them. `[derived]` | Gutenprint version pinned on the booth (§4.3); texts recorded in P-1/B-1 are test fixtures (§17.1); unknown messages are logged and never move a copy to `DONE` (FR-5.4). |
+| R19 | The print stack of NFR-13.5 and the Photobooth commit stay pinned and get no security fixes. `[derived]` 2026-12-18 | CUPS reachable only from the laptop (NFR-15.7) and `cups-browsed` off, so a hole in it only helps someone already running code on the laptop; Photobooth reachable only from the booth Wi-Fi (staff) and the kiosk; Bluetooth off (NFR-15.9). The rest of the laptop is not required to be updated before events `[user]` 2026-12-18. Upstream's security fixes are read when the Photobooth commit is moved. |
+| R20 | Debian 12 gets security fixes only from Debian LTS, which ends 2028-06-30. `[derived]` 2026-12-18 | Move the laptop to a newer Debian before then; NFR-13.5 then needs new pinned versions and the backend texts re-checked (R17). |
 
 R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP32 unit in v0.16; R16 (photo left on the tray) in v0.17, since it does no harm (A8).
 
@@ -893,6 +895,51 @@ Accepted risk `[user]` 2026-12-16: an upload still running when the laptop reboo
 | FR-8g.16 | FTP on with a wrong password, `dev.loglevel` 0 · take a photo | photo view as without the upload; an ERROR in `var/log/main.log` naming the photo and the FTP server; the password not in the log | an error to the guest; no photo view; no log line; the password logged | integration |
 | FR-8g.17 | WebDAV QR source slowed, `print.qrcode` on · take a photo, press "Drucken" at once; send a photo mail at once | print request accepted without waiting; the print image's QR decodes to the photo view's address; the mail sent without waiting for the upload | the print or the mail waiting for the upload; another address on the print | integration |
 
+## 8h. Photo File Names
+
+### 8h.1 Purpose
+
+The photo's file name is the only thing that keeps a photo online from strangers: the QR code links to it by name on the photo server, and the server keeps it for about 3 days (owner's setup: upload to the owner's own web space, served by a `photo.php?f=<name>` page there). `[user]` 2026-12-18
+
+Upstream's `Image::createNewFilename()` (`src/Image.php`) makes the "random" name as `md5(microtime())`: it looks random but comes from the time the photo was taken. Someone who knows roughly when a photo was taken can work out every possible name for that time on their own computer and then try only those on the server. `[code]` Owner's estimate, at 100 requests a second: the photo right after one's own (±10 s, about 2 × 10⁷ names) in about 2.5 days; any photo of an event day (6 h, 500 photos online, about 2 × 10¹⁰ names) in about 5 days. With 128 bits from a secure random source, guessing is not feasible. Two names made in the same microsecond are also the same. The other option, `dateformatted` (`20261218_153000.jpg`), can be guessed in minutes. `[user]` 2026-12-18
+
+Upstream's default for `picture.naming` is `dateformatted` (`src/Configuration/Section/PictureConfiguration.php`). `[code]`
+
+Names are made in `api/capture.php` (photo, collage, video, and the temporary rename of a leftover file), `api/selfie.php`, `api/chromakeying/save.php` (two places) and `api/print.php` (the print file). `[code]` The `<database>_` prefix that `api/capture.php` puts in front of the name when `database.file` is not `db` stays as it is. Moving a deleted photo into the `deleted` folder (`FileUtility::moveToDeleted`, `uniqid()` on a clash) makes no new photo name and is not covered.
+
+Not covered: photos already online with old names (delete or rename them on the server before the next event); the photo server and its `photo.php` page, which already accept 32-character hex names and delete photos after 3 days with a daily job; signed links (an HMAC key in the link), not needed while names are random; reporting the `md5(microtime())` naming to upstream, which the owner wants so the fix need not be carried in the fork. `[user]` 2026-12-18
+
+### 8h.2 Requirements
+
+| ID | Pri | Requirement | Status |
+|---|---|---|---|
+| FR-8h.1 | Must | With `picture.naming` `random`, the name part of a new file name shall be made from 16 bytes of the operating system's secure random source (`random_bytes()`), written as hex (`bin2hex()`). `[user]` 2026-12-18 (R1) | approved |
+| FR-8h.2 | Must | A random name shall be the optional `<database>_` prefix, exactly 32 lowercase hex characters and the extension (`.jpg`, `.mp4` for video). Thumbnails, prints, QR codes, the gallery, deleting a photo and the photo upload shall work with these names without other changes. `[user]` 2026-12-18 (R2) | approved |
+| FR-8h.3 | Must | No random name shall contain or be made from a predictable value: no `microtime()`, `time()`, `uniqid()`, counter, `rand()`, `mt_rand()`, or a hash of any of them. `[user]` 2026-12-18 (R3) | approved |
+| FR-8h.4 | Must | If the secure random source fails, the photo shall not be saved: no file in `data/images`, `data/thumbs` or `data/tmp` for it, an ERROR in the log, and the guest gets upstream's normal capture error. No weaker source shall be used instead. `[user]` 2026-12-18 (R4) | approved |
+| FR-8h.5 | Must | Before a random name is used, the booth shall check that no file of that name exists in the images folder (`data/images`); if one does, it shall make a new name, up to 5 tries, and then fail as FR-8h.4. `[user]` 2026-12-18 (R5) | approved |
+| FR-8h.6 | Must | Every place of the fork that makes a name for a taken or made file (single photo, collage, video, chroma photo, selfie, the print file, the temporary rename) shall use FR-8h.1 when the name is random. `[user]` 2026-12-18 (R6) | approved |
+| FR-8h.7 | Should | The admin panel's help text for `picture.naming` shall say that `dateformatted` names can be guessed and must not be used for photos reachable online (Appendix C). `[user]` 2026-12-18 (R7) | approved |
+| FR-8h.8 | Should | A new installation shall have `picture.naming` `random` by default. `[user]` 2026-12-18 (R8) | approved |
+| FR-8h.9 | Should | While the photo upload is on (`ftp.enabled` or `webdav.enabled`, §8f) and `picture.naming` is `dateformatted`, the admin panel shall show the warning of Appendix C next to the naming setting and next to each upload switch that is on, as soon as either setting changes (before saving) and after saving. It warns but does not block saving. `[user]` 2026-12-18 (R9) | approved |
+| FR-8h.10 | Must | At events, `picture.naming` shall be `random`. `[derived]` FR-8h.8 (a default does not change an existing configuration that already holds `dateformatted`, upstream's old default) | approved |
+
+| ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
+|---|---|---|---|---|
+| FR-8h.1 | Unit · make 10,000 random names | every name matches `^[0-9a-f]{32}\.jpg$`; all different | a wrong format; a repeat | unit |
+| FR-8h.1 | Unit · make two names with the clock held at the same microsecond (time functions stubbed) | different names | the same name | unit |
+| FR-8h.2 | Test stack, `picture.naming` `random`, upload on · take a photo; open its thumbnail, the gallery, the QR link (upload server), print it, delete it | name `^[0-9a-f]{32}\.jpg$`; each step works; QR link opens the photo | a step failing for the new name | integration |
+| FR-8h.2 | As above, `database.file` `event1` · take a photo | name `^event1_[0-9a-f]{32}\.jpg$` | the prefix lost or doubled | integration |
+| FR-8h.3 | Source · search `src/`, `api/` and `lib/` for `microtime(`, `md5(time`, `uniqid(`, `mt_rand(`, `rand(` and `time()` and check every hit | no hit builds a photo or print file name (moveToDeleted's `uniqid()` is the only name-related hit, out of scope) | a hit in name making | unit |
+| FR-8h.4 | Integration with the random source made to fail (test hook) · take a photo | capture error to the guest; no new file in `data/images`, `data/thumbs`, `data/tmp`; ERROR in the log | a photo saved; a name made another way | integration |
+| FR-8h.5 | Unit · the random source stubbed to give name A, then B; a file A in the images folder · make a name; then with A for 5 tries | B; after 5 tries a failure as FR-8h.4 | A reused; more than 5 tries | unit |
+| FR-8h.6 | Test stack, `random` · take a collage quickly (all shots), a video, a chroma photo, a selfie; print one | every saved and print file name has 32 hex characters; collage results of quick shots unrelated | a time-based name anywhere | integration |
+| FR-8h.7 | Admin panel · open the help of the naming setting | the Appendix C text | no warning | e2e |
+| FR-8h.8 | Fresh install (empty config) · read `picture.naming` | `random` | `dateformatted` | unit |
+| FR-8h.9 | Admin panel, upload on · set naming to `dateformatted` (not saved); save; switch naming to `random`; then `dateformatted` with upload off | warning next to both settings before and after saving; gone with `random`; gone with upload off; saving possible with the warning shown | no warning; warning blocks saving; warning stays with `random` | e2e |
+| FR-8h.10 | Booth configured for an event · read the config | `picture.naming` `random` | `dateformatted` | integration |
+| FR-8h.10 | Event laptop · take a photo, scan its QR code with a phone | the link's name has 32 hex characters and opens the photo | a date name in the link | bench |
+
 ---
 
 # Part B — Interfaces (L1)
@@ -1132,7 +1179,7 @@ Configured, not owned: the `selphy` queue (photobooth-setup `native/setup-printe
 
 ## 15. Security
 
-Threat model: physical booth at a private event; the operator web UI on the booth Wi-Fi, which only the laptop and the operator phone join `[user]`; a root-run printer status query on the laptop. Accepted risk: someone with physical access can operate the printer and the laptop. `[user]` Accepted risk: the web login shown under the QR code (§8g) is stored as plain text in the Photobooth configuration and shown to every guest. It is a login for guests, not a secret from them. `[user]` 2026-12-16
+Threat model: physical booth at a private event; the operator web UI on the booth Wi-Fi, which only the laptop and the operator phone join `[user]`; a root-run printer status query on the laptop. No port forwarding to the laptop; the booth Wi-Fi is joined by staff devices only. `[user]` 2026-12-18 What stays reachable without either (review 2026-12-18): Bluetooth and Wi-Fi radios, from anyone near the booth; the outbound connections over the booth router (photo upload, mail, software updates); the booth router itself, which faces the internet; and the touchscreen, from guests. The kiosk browser shows only the booth's own pages. `[derived]` Accepted risk: someone with physical access can operate the printer and the laptop. `[user]` Accepted risk: the web login shown under the QR code (§8g) is stored as plain text in the Photobooth configuration and shown to every guest. It is a login for guests, not a secret from them. `[user]` 2026-12-16
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
@@ -1144,6 +1191,13 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.7 | Must | On the laptop, CUPS shall be reachable only from the laptop itself: no CUPS web interface or administration from the network, no remote access, no printer sharing. Staff manage the queue on the printer page (§12b). `[user]` 2026-11-29 (the fixed print stack of NFR-13.5 gets no later security updates; with CUPS closed, only a program on the laptop could reach its known holes) | approved |
 | NFR-15.8 | Must | On the laptop, the web server shall not hand out the Photobooth configuration or copies of it, the source, library and template folders upstream marks private (`bin`, `config`, `lib`, `src`, `tools`, `template`, `resources/template`, `vendor` except `vendor/Seriously`, which the chroma page loads), the git checkout, hidden files, backup copies (`*.bak*`, `*.orig`, `*~`), the booth's state folders (`data/booth-print`; `data/booth-upload`, the upload queue with its photo copies and per-photo state, FR-8g.9), upstream's log folder (`var`: its logs hold guest mail addresses) or any folder listing. Configuration backups are kept outside the web folder, readable by root only. Pages keep loading their own files (`assets`, `resources`, `node_modules`, `vendor/Seriously`, `private`, photos, thumbnails, QR codes). The rules hold whether or not the web server reads `.htaccess` files. `[derived]` v0.46 (acceptance A-1: Debian's Apache ignores upstream's `.htaccess` files; config backups with the FTP password and the admin login hash were readable from the booth Wi-Fi); `var` added v0.65 `[user]` 2026-12-15 (found on the laptop: `/var/log/main.log` served, with guest mail addresses); `data/booth-upload` added v0.81 `[user]` 2026-12-17 (found before deploying §8g.4: the queue's files were served) | approved |
 | NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`, `cancel -a selphy`, `cat /etc/cups/cups-files.conf`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup provides and the owner installs by hand (no script writes sudoers). Besides it, only upstream Photobooth's own fixed lines from its installer's drop-ins may exist: `/sbin/shutdown -h now`, `/sbin/shutdown -r now` (the admin panel's shut down / restart buttons) and `systemctl start|stop go2rtc.service` (the live preview); no other root rights. `[user]` R14; queue lines 2026-11-28; `cancel -a selphy` v0.44 `[derived]` FR-6.18 (cancelling another user's job is an admin operation); `cat /etc/cups/cups-files.conf` v0.44 `[derived]` NFR-13.4 (the file is root:lp 0640); installed by hand `[user]` 2026-11-29 ; upstream lines kept `[user]` v0.48 (acceptance A-3, T-15-f) | approved |
+| NFR-15.9 | Must | At events, Bluetooth on the laptop shall be off: the `bluetooth` service disabled and not running, and every Bluetooth adapter blocked (`rfkill`). `[derived]` 2026-12-18 (reachable by anyone near the booth without a network; a kernel Bluetooth crash froze the laptop at the 2026-11-22 event, photobooth-setup `event-2026-11-22-findings.md`) | approved |
+| NFR-15.11 | Must | Before each event, the booth router shall run the newest firmware its maker offers for it. `[derived]` 2026-12-18 (the only device of the booth facing the internet) | approved |
+| NFR-15.12 | Must | The configuration the booth sends to pages (`api/settings.php`) shall not contain `mail.password`, `ftp.password`, `login.password`, `login.pin` or `login.rental_pin` (nor `webdav.password` and `mail.admin_password`, `[derived]` v0.82: the booth's own secrets, already kept from pages by NFR-8f.11 and NFR-8c.34), for any caller, logged in or not; pages that need these values (the admin panel's form) get them from the server, never from that configuration. `qr.login_password` (§8g) is sent, because guests are shown it. `[derived]` 2026-12-18 (today the whole configuration is sent to every page, readable by anyone who can load one)  Approved on the condition that it is tested thoroughly on the event laptop before an event (bench row below, acceptance §17.4 item 15). `[user]` 2026-12-18 | approved |
+| NFR-15.13 | Must | At events, photo uploads from the laptop shall use SFTP (`ftp.type` `sftp`). `[derived]` 2026-12-18 (uploads leave over LTE; plain FTP sends its password readable; photobooth-setup `native-setup-plan.md` already plans SFTP. Mail needs no rule: upstream offers only `ssl` and `tls` for `mail.secure`) | approved |
+| NFR-15.14 | Must | Every connection the booth opens to a WebDAV server (photo upload or any later WebDAV use) shall be HTTPS. The booth shall send no request to a WebDAV server over plain HTTP, also not after a redirect from HTTPS to HTTP. A connection refused for this sends nothing (no login, no photo); the upload of that photo fails, a WARNING naming the cause goes to the log, and taking photos, the result, the QR code and printing go on. `[user]` 2026-12-18 (very important); applies to the WebDAV upload of §8f, its connection test (FR-8f.6) and every later WebDAV use. A refused QR upload ends the QR as a failed upload does (FR-8g.14) | approved |
+| NFR-15.15 | Must | For every WebDAV connection the booth shall check the server's certificate against the laptop's trusted certificate authorities and the host name of the address. A self-signed, expired, not yet valid or other-host certificate shall end the connection before any login or photo is sent, with the failure behaviour of NFR-15.14. No setting shall turn this check off. `[user]` 2026-12-18 | approved |
+| NFR-15.16 | Must | The admin panel shall not save a WebDAV address that does not start with `https://` and shall show "WebDAV-Adresse muss mit https:// beginnen" (Appendix C). Another address in the configuration file (edited by hand or from an older version) is still refused at connect (NFR-15.14). `[user]` 2026-12-18 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1156,6 +1210,16 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.8 | Test stack with photobooth-setup's web server rules · request config, source, `.git`, hidden files, `data/booth-print/state.json`, `var/log/main.log`, folder URLs; take a photo, request its `data/booth-upload` state file and the queue counter; then the start page and files pages load | 403 or 404 for every private path (incl. `vendor/autoload.php`); 403 for the existing upload queue files; 200 for the start page, `node_modules`, `vendor/Seriously`, the state API | a private path served; a page file blocked | integration |
 | NFR-15.8 | Laptop after `install-booth.sh` · `install-booth.sh --check`; from the phone on the booth Wi-Fi request `/config/`, a config backup name, `/.git/HEAD`, `/data/`, `/var/log/main.log`, `/data/booth-upload/seq` | check `ok`; 403/404 from the phone; no `*.bak*` in `config/`; backups only in `/var/backups/photobooth-config` (0700) | any of them served; a backup in the web folder | bench |
 | NFR-15.4 | Booth after a photobooth-setup run · `sudo -l -U <web server user>`; list `/etc/sudoers.d/` | only the fixed print-stack command lines, `NOPASSWD`, all from the one drop-in file, plus upstream's shutdown/restart and go2rtc start/stop lines | any other root command; wildcards or arguments; a print-stack rule outside the drop-in | integration |
+| NFR-15.9 | Laptop as set up for an event · `systemctl is-enabled bluetooth`, `systemctl is-active bluetooth`, `rfkill list bluetooth`; scan for the laptop from a phone | `disabled` or `masked`; `inactive`; every adapter `Soft blocked: yes`; the laptop not found | service enabled or running; an adapter not blocked; the laptop visible | bench |
+| NFR-15.11 | Booth router before an event · read the running firmware version in its admin page and the maker's newest for that model | the same version | an older firmware | bench |
+| NFR-15.12 | Test stack, mail, FTP and login passwords and both PINs set to marker strings, `qr.login_password` set · fetch `api/settings.php` without a session and with an admin session; open the admin panel | none of the five markers in either answer; `qr.login_password` present; the admin panel still shows and saves the mail and FTP settings; mail, upload and admin login still work | a marker in any answer; a saved setting lost because the page lacked its value | integration |
+| NFR-15.12 | Event laptop with the event's real settings (mail, SFTP, admin login, keypad PIN if used, §8g QR login) · from the operator phone on the booth Wi-Fi fetch `api/settings.php` and every page's loaded config without and with an admin session; then on the laptop: admin login (password and keypad PIN), open and save the admin panel's mail, upload and login sections without changing them, send a test photo mail, take a photo (upload, QR shown with its login), print, open the gallery and the printer status page, run a print error to the mail alert | none of the five values in any answer; every flow works as before the change; after the unchanged save the five values in the config file are byte-identical | a value in an answer; a flow failing or a setting emptied or changed by the save | bench |
+| NFR-15.13 | Booth configured for an event · read the config | `ftp.enabled` on with `ftp.type` `sftp` | `ftp` as type | integration |
+| NFR-15.14 | Test stack with a test WebDAV server answering on HTTP and HTTPS (certificate from a test authority the booth trusts) · upload with an `http://` address written into the config file by hand; then an `https://` address whose server redirects the upload to `http://` | no request reaches the HTTP side (server log); no upload; one WARNING per photo naming the cause; photo, result and QR shown, a print possible | any request over HTTP, with or without login; the photo flow stopped | integration |
+| NFR-15.14 | As above, valid `https://` address · take a photo | the photo on the WebDAV server, sent over TLS (server log) | a plain HTTP request | integration |
+| NFR-15.15 | Test WebDAV server with, in turn, a self-signed, an expired and an other-host certificate · take a photo each time | TLS handshake ended by the booth; no upload; no login header at the server; WARNING naming the certificate problem; photo flow goes on | an upload or a login sent; a setting that accepts the certificate | integration |
+| NFR-15.16 | Admin panel · enter `http://dav.example`, `dav.example`, ` https://dav.example` (leading space trimmed or refused, never saved as http), save; then `https://dav.example` | the first two refused with "WebDAV-Adresse muss mit https:// beginnen", the old value kept; the https address saved | a non-https address saved | integration |
+| NFR-15.14 | Event laptop with the event's WebDAV server · take a photo; capture the laptop's traffic to the server (`tcpdump` on port 80 and 443) | traffic to the server only on 443, TLS; photo on the server | any packet to port 80 of the server | bench |
 
 ---
 
@@ -1370,6 +1434,7 @@ Logs on the laptop: `~/b1-*-20261127-*` (printer serial redacted in the copied `
 12. Booth Wi-Fi scanned: WPA2 or WPA3 (NFR-15.1); every guest page and QR code checked: no Wi-Fi password (NFR-15.5).
 13. With the booth router connected to the internet as at an event: the printer status page and the decision endpoint are not reachable from mobile data, through the public photo/QR host or the router's WAN address (NFR-15.3).
 14. Mail alerts (§8c) on the laptop with the event's SMTP settings: the ink cassette taken out mid-print → one mail "Photobooth: Farbkassette fehlt" arrives in the booth's mailbox; the booth router switched off, a paper error, router on again → the mail arrives within {{T_mail_retry}} after the router is back.
+15. NFR-15.12 on the laptop with the event's real settings (bench row): no password or PIN in the configuration pages receive; admin login, keypad PIN, mail, SFTP upload, QR login, print, gallery, printer page and mail alerts all work; saving the admin panel unchanged keeps every password `[user]` 2026-12-18.
 
 Items 10, 12 and 13 (with their bench rows T-12b-ah, T-15-a, T-15-b, T-15-e) need the event router (the LTE
 router) and the photo hosting: they stay planned and are run when both are set up, but they do not block this
@@ -1585,6 +1650,9 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
 | Mail button switch (FR-8e.8) v0.63, approved v0.64 | E-Mail-Knopf nach dem Senden ausblenden |
 | Admin panel QR settings (FR-8g.1–8g.3, FR-8g.8) v0.77, approved 2026-12-16 | QR-Knopf anzeigen · Web-Login anzeigen · Bezeichnung Benutzername *(default: Benutzer)* · Benutzername · Bezeichnung Passwort *(default: Passwort)* · Passwort |
+| Naming help text (FR-8h.7) v0.73 (branch), v0.82, approved 2026-12-18 | Datumsnamen sind erratbar: Fotos mit Online-Link (QR-Code) können damit von Fremden gefunden werden. Bei Upload „Zufällig“ wählen. |
+| Naming warning (FR-8h.9) v0.73 (branch), v0.82, approved 2026-12-18 | Achtung: Hochgeladene Fotos haben erratbare Namen und können von Fremden gefunden werden. Dateibenennung auf „Zufällig“ stellen. |
+| WebDAV address refused (NFR-15.16) v0.72 (branch), v0.82, approved 2026-12-18 | WebDAV-Adresse muss mit https:// beginnen |
 | Login lines under the QR code (FR-8g.4) v0.77, approved 2026-12-16 | *label*: *value* (default labels: Benutzer · Passwort) |
 | QR not available (FR-8g.15) v0.78, approved 2026-12-16 | QR-Code nicht verfügbar |
 
@@ -1604,7 +1672,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.81
+fsd_version: 0.82
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1613,7 +1681,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-12-15
+last_updated: 2026-12-18
 change_history:
   - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
   - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
@@ -1899,6 +1967,19 @@ change_history:
       test takes a photo and expects 403 for its queue files, the bench row adds `/data/booth-upload/seq`. [user]
       2026-12-17 (found before deployment: photobooth-setup's web server rules only covered `data/booth-print`,
       the queue's state file of a new photo answered 200)
+  - 2026-12-18 v0.82: taken over from branch claude/brave-curie-pxz9dh (its v0.69–v0.75, all approved there
+      [user] 2026-12-18), renumbered to fit booth: security review of staying on pinned versions — §15 threat
+      model (what stays reachable), NFR-15.9 Bluetooth off at events, NFR-15.11 router firmware, NFR-15.12 no
+      passwords or PINs in the configuration sent to pages (approved on condition of a thorough laptop test:
+      bench row, §17.4 item 15), NFR-15.13 SFTP uploads at events; NFR-15.10 (security updates before each event)
+      dropped by the owner, ID not reused; R19, R20. WebDAV only encrypted: NFR-15.14 HTTPS only (also after
+      redirects), NFR-15.15 certificate and host name always checked, NFR-15.16 admin panel saves only https://
+      addresses. Photo file names from a secure random source: the branch's §8g is §8h here (FR-8h.1–8h.10, its
+      FR-8g.*), Appendix C texts. Fitted to booth [derived]: the branch's "§8f" (QR code) is §8g; the branch
+      wrote that no WebDAV feature exists, but booth has it (§8f): NFR-15.14 names it and its connection test
+      (FR-8f.6), a refused QR upload ends the QR as FR-8g.14; FR-8h.9 warns next to each upload switch that is
+      on, FTP or WebDAV; NFR-15.12 also lists webdav.password and mail.admin_password (already kept from pages
+      by NFR-8f.11 and NFR-8c.34)
 superseded_requirements:
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]

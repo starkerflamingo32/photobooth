@@ -142,3 +142,20 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
    for FR-8e.8 v0.63).
    The label "E-Mail-Knopf nach dem Senden ausblenden" was approved by the owner 2026-12-15 (FSD v0.64).
 2. After the owner's local test: merge to `booth`, setup bump.
+
+## Photo file names (FSD §8h, v0.82) — notes for building it
+
+Taken over 2026-12-18 from branch `claude/brave-curie-pxz9dh` (its §8g, v0.73–v0.75; renumbered to §8h here
+because booth's §8g is the QR code). From the owner's requirement document (2026-12-18), a suggestion only, to be
+checked against the code:
+- `Image::createNewFilename(string $naming, string $ext, ?string $dir)`: `bin2hex(random_bytes(16)) . $ext`,
+  up to 5 tries while `$dir/<name>` exists, then throw; never catch `random_bytes()`'s exception inside it
+  (`\Random\RandomException` on PHP 8.2+). Callers pass `FolderEnum::IMAGES->absolute()` and turn the exception
+  into the normal capture error with a log entry.
+- Call sites: `api/capture.php` (2), `api/selfie.php`, `api/chromakeying/save.php` (2), `api/print.php`.
+  `api/capture.php` accepts a client-sent `file` matching `[a-z0-9_]+\.jpg` for the following collage shots.
+- Upstream merges: re-check `createNewFilename()` so the change is not overwritten.
+
+The same take-over brought NFR-15.9–15.16 (security review, WebDAV only over HTTPS). The branch was written as if no
+WebDAV feature existed; on booth NFR-15.14–15.16 apply to the §8f upload, so the test stack's WebDAV server needs
+HTTPS with a test certificate authority the booth trusts, and the existing T-8f-* tests move to `https://`.

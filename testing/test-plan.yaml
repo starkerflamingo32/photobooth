@@ -4557,3 +4557,302 @@ tests:
     commit: 3ee3b8d4
     where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
     evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8h-a
+  verifies:
+  - FR-8h.1
+  contract: Unit · make 10,000 random names → every name matches `^[0-9a-f]{32}\.jpg$`; all different
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-b
+  verifies:
+  - FR-8h.1
+  contract: Unit · make two names with the clock held at the same microsecond (time functions stubbed) → different names
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-c
+  verifies:
+  - FR-8h.2
+  contract: Test stack, `picture.naming` `random`, upload on · take a photo; open its thumbnail, the gallery, the QR link (upload server), print it, delete it → name `^[0-9a-f]{32}\.jpg$`; each step works; QR link opens the photo
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-d
+  verifies:
+  - FR-8h.2
+  contract: As above, `database.file` `event1` · take a photo → name `^event1_[0-9a-f]{32}\.jpg$`
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-e
+  verifies:
+  - FR-8h.3
+  contract: Source · search `src/`, `api/` and `lib/` for `microtime(`, `md5(time`, `uniqid(`, `mt_rand(`, `rand(` and `time()` and check every hit → no hit builds a photo or print file name (moveToDeleted's `uniqid()` is the only name-related hit, out of scope)
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-f
+  verifies:
+  - FR-8h.4
+  contract: Integration with the random source made to fail (test hook) · take a photo → capture error to the guest; no new file in `data/images`, `data/thumbs`, `data/tmp`; ERROR in the log
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-g
+  verifies:
+  - FR-8h.5
+  contract: Unit · the random source stubbed to give name A, then B; a file A in the images folder · make a name; then with A for 5 tries → B; after 5 tries a failure as FR-8h.4
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-h
+  verifies:
+  - FR-8h.6
+  contract: Test stack, `random` · take a collage quickly (all shots), a video, a chroma photo, a selfie; print one → every saved and print file name has 32 hex characters; collage results of quick shots unrelated
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-i
+  verifies:
+  - FR-8h.7
+  contract: Admin panel · open the help of the naming setting → the Appendix C text
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-j
+  verifies:
+  - FR-8h.8
+  contract: Fresh install (empty config) · read `picture.naming` → `random`
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-k
+  verifies:
+  - FR-8h.9
+  contract: Admin panel, upload on · set naming to `dateformatted` (not saved); save; switch naming to `random`; then `dateformatted` with upload off → warning next to both settings before and after saving; gone with `random`; gone with upload off; saving possible with the warning shown
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-l
+  verifies:
+  - FR-8h.10
+  contract: Booth configured for an event · read the config → `picture.naming` `random`
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8h-m
+  verifies:
+  - FR-8h.10
+  contract: Event laptop · take a photo, scan its QR code with a phone → the link's name has 32 hex characters and opens the photo
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-j
+  verifies:
+  - NFR-15.9
+  contract: 'Laptop as set up for an event · `systemctl is-enabled bluetooth`, `systemctl is-active bluetooth`, `rfkill list bluetooth`; scan for the laptop from a phone → `disabled` or `masked`; `inactive`; every adapter `Soft blocked: yes`; the laptop not found'
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-k
+  verifies:
+  - NFR-15.11
+  contract: Booth router before an event · read the running firmware version in its admin page and the maker's newest for that model → the same version
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-l
+  verifies:
+  - NFR-15.12
+  contract: Test stack, mail, FTP and login passwords and both PINs set to marker strings, `qr.login_password` set · fetch `api/settings.php` without a session and with an admin session; open the admin panel → none of the five markers in either answer; `qr.login_password` present; the admin panel still shows and saves the mail and FTP settings; mail, upload and admin login still work
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-m
+  verifies:
+  - NFR-15.12
+  contract: 'Event laptop with the event''s real settings (mail, SFTP, admin login, keypad PIN if used, §8g QR login) · from the operator phone on the booth Wi-Fi fetch `api/settings.php` and every page''s loaded config without and with an admin session; then on the laptop: admin login (password and keypad PIN), open and save the admin panel''s mail, upload and login sections without changing them, send a test photo mail, take a photo (upload, QR shown with its login), print, open the gallery and the printer status page, run a print error to the mail alert → none of the five values in any answer; every flow works as before the change; after the unchanged save the five values in the config file are byte-identical'
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-n
+  verifies:
+  - NFR-15.13
+  contract: Booth configured for an event · read the config → `ftp.enabled` on with `ftp.type` `sftp`
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-o
+  verifies:
+  - NFR-15.14
+  contract: Test stack with a test WebDAV server answering on HTTP and HTTPS (certificate from a test authority the booth trusts) · upload with an `http://` address written into the config file by hand; then an `https://` address whose server redirects the upload to `http://` → no request reaches the HTTP side (server log); no upload; one WARNING per photo naming the cause; photo, result and QR shown, a print possible
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-p
+  verifies:
+  - NFR-15.14
+  contract: As above, valid `https://` address · take a photo → the photo on the WebDAV server, sent over TLS (server log)
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-q
+  verifies:
+  - NFR-15.15
+  contract: Test WebDAV server with, in turn, a self-signed, an expired and an other-host certificate · take a photo each time → TLS handshake ended by the booth; no upload; no login header at the server; WARNING naming the certificate problem; photo flow goes on
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-r
+  verifies:
+  - NFR-15.16
+  contract: Admin panel · enter `http://dav.example`, `dav.example`, ` https://dav.example` (leading space trimmed or refused, never saved as http), save; then `https://dav.example` → the first two refused with "WebDAV-Adresse muss mit https:// beginnen", the old value kept; the https address saved
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-15-s
+  verifies:
+  - NFR-15.14
+  contract: Event laptop with the event's WebDAV server · take a photo; capture the laptop's traffic to the server (`tcpdump` on port 80 and 443) → traffic to the server only on 443, TLS; photo on the server
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
