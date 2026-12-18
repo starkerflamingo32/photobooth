@@ -95,7 +95,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
   letters b and c. Fixed (`[a-z]`); coverage went from 183 to 196 requirements.
 - **Conflict with branch `claude/blissful-wright-eyp85w`** (another session, WebDAV photo upload): it also uses
   **FSD §8e and test IDs `T-8e-*`**, and changes `fsd.md`, `test-plan.yaml`, `configsetup.inc.php`, the language
-  files and the User Manual. Whichever merges second renumbers; proposed: WebDAV becomes §8f. WebDAV is close to a
+  files and the User Manual. Whichever merges second renumbers; proposed: WebDAV becomes §8g (§8f is the QR code since FSD v0.67; the branch is no longer on GitHub, 2026-12-18). Its encryption rules are already in §15: NFR-15.14–15.16 (v0.72). WebDAV is close to a
   drop-in for the FTP upload inside the app (same paths, QR, delete, webpage; a failed upload does not stop the
   photo), but not for the deployment: photobooth-setup has no WebDAV server or config, and the server must also
   serve the photos over HTTP (and PHP for the gallery page) — a plain Nextcloud folder does not.

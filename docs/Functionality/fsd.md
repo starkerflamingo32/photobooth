@@ -1032,6 +1032,9 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.11 | Must | Before each event, the booth router shall run the newest firmware its maker offers for it. `[derived]` 2026-12-18 (the only device of the booth facing the internet) | approved |
 | NFR-15.12 | Must | The configuration the booth sends to pages (`api/settings.php`) shall not contain `mail.password`, `ftp.password`, `login.password`, `login.pin` or `login.rental_pin`, for any caller, logged in or not; pages that need these values (the admin panel's form) get them from the server, never from that configuration. `qr.login_password` (§8f) is sent, because guests are shown it. `[derived]` 2026-12-18 (today the whole configuration is sent to every page, readable by anyone who can load one)  Approved on the condition that it is tested thoroughly on the event laptop before an event (bench row below, acceptance §17.4 item 15). `[user]` 2026-12-18 | approved |
 | NFR-15.13 | Must | At events, photo uploads from the laptop shall use SFTP (`ftp.type` `sftp`). `[derived]` 2026-12-18 (uploads leave over LTE; plain FTP sends its password readable; photobooth-setup `native-setup-plan.md` already plans SFTP. Mail needs no rule: upstream offers only `ssl` and `tls` for `mail.secure`) | approved |
+| NFR-15.14 | Must | Every connection the booth opens to a WebDAV server (photo upload or any later WebDAV use) shall be HTTPS. The booth shall send no request to a WebDAV server over plain HTTP, also not after a redirect from HTTPS to HTTP. A connection refused for this sends nothing (no login, no photo); the upload of that photo fails, a WARNING naming the cause goes to the log, and taking photos, the result, the QR code and printing go on. `[user]` 2026-12-18 (very important; no WebDAV feature is built yet: it applies to any that is) | proposed |
+| NFR-15.15 | Must | For every WebDAV connection the booth shall check the server's certificate against the laptop's trusted certificate authorities and the host name of the address. A self-signed, expired, not yet valid or other-host certificate shall end the connection before any login or photo is sent, with the failure behaviour of NFR-15.14. No setting shall turn this check off. `[user]` 2026-12-18 | proposed |
+| NFR-15.16 | Must | The admin panel shall not save a WebDAV address that does not start with `https://` and shall show "WebDAV-Adresse muss mit https:// beginnen" (Appendix C). Another address in the configuration file (edited by hand or from an older version) is still refused at connect (NFR-15.14). `[user]` 2026-12-18 | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1049,6 +1052,11 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.12 | Test stack, mail, FTP and login passwords and both PINs set to marker strings, `qr.login_password` set · fetch `api/settings.php` without a session and with an admin session; open the admin panel | none of the five markers in either answer; `qr.login_password` present; the admin panel still shows and saves the mail and FTP settings; mail, upload and admin login still work | a marker in any answer; a saved setting lost because the page lacked its value | integration |
 | NFR-15.12 | Event laptop with the event's real settings (mail, SFTP, admin login, keypad PIN if used, §8f QR login) · from the operator phone on the booth Wi-Fi fetch `api/settings.php` and every page's loaded config without and with an admin session; then on the laptop: admin login (password and keypad PIN), open and save the admin panel's mail, upload and login sections without changing them, send a test photo mail, take a photo (upload, QR shown with its login), print, open the gallery and the printer status page, run a print error to the mail alert | none of the five values in any answer; every flow works as before the change; after the unchanged save the five values in the config file are byte-identical | a value in an answer; a flow failing or a setting emptied or changed by the save | bench |
 | NFR-15.13 | Booth configured for an event · read the config | `ftp.enabled` on with `ftp.type` `sftp` | `ftp` as type | integration |
+| NFR-15.14 | Test stack with a test WebDAV server answering on HTTP and HTTPS (certificate from a test authority the booth trusts) · upload with an `http://` address written into the config file by hand; then an `https://` address whose server redirects the upload to `http://` | no request reaches the HTTP side (server log); no upload; one WARNING per photo naming the cause; photo, result and QR shown, a print possible | any request over HTTP, with or without login; the photo flow stopped | integration |
+| NFR-15.14 | As above, valid `https://` address · take a photo | the photo on the WebDAV server, sent over TLS (server log) | a plain HTTP request | integration |
+| NFR-15.15 | Test WebDAV server with, in turn, a self-signed, an expired and an other-host certificate · take a photo each time | TLS handshake ended by the booth; no upload; no login header at the server; WARNING naming the certificate problem; photo flow goes on | an upload or a login sent; a setting that accepts the certificate | integration |
+| NFR-15.16 | Admin panel · enter `http://dav.example`, `dav.example`, ` https://dav.example` (leading space trimmed or refused, never saved as http), save; then `https://dav.example` | the first two refused with "WebDAV-Adresse muss mit https:// beginnen", the old value kept; the https address saved | a non-https address saved | integration |
+| NFR-15.14 | Event laptop with the event's WebDAV server · take a photo; capture the laptop's traffic to the server (`tcpdump` on port 80 and 443) | traffic to the server only on 443, TLS; photo on the server | any packet to port 80 of the server | bench |
 
 ---
 
@@ -1475,6 +1483,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
 | Mail button switch (FR-8e.8) v0.63, approved v0.64 | E-Mail-Knopf nach dem Senden ausblenden |
 | Admin panel QR settings (FR-8f.1–8f.3, FR-8f.8) v0.67, wording v0.68, approved 2026-12-16 | QR-Knopf anzeigen · Web-Login anzeigen · Bezeichnung Benutzername *(default: Benutzer)* · Benutzername · Bezeichnung Passwort *(default: Passwort)* · Passwort |
+| WebDAV address refused (NFR-15.16) v0.72, proposed | WebDAV-Adresse muss mit https:// beginnen |
 | Login lines under the QR code (FR-8f.4) v0.67, approved 2026-12-16 | *label*: *value* (default labels: Benutzer · Passwort) |
 
 **Mail alerts (§8c)** v0.50, approved 2026-12-03. Subject `Photobooth: ` followed by the text below; the body lists the lines below in this order, a line only when its value exists. A late alert (FR-8c.21, v0.52, approved 2026-12-03; text approved 2026-12-03) starts with the line: Gesendet verspätet um hh:mm:ss
@@ -1493,7 +1502,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.71
+fsd_version: 0.72
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1751,6 +1760,9 @@ change_history:
       event) dropped by the owner, ID not reused; R19 mitigation adjusted; NFR-15.12 still proposed
   - 2026-12-18 v0.71: NFR-15.12 approved [user] on condition of a thorough test on the event laptop: bench
       row added, acceptance §17.4 item 15
+  - 2026-12-18 v0.72: WebDAV only encrypted (owner: very important; answers [user] 2026-12-18): NFR-15.14 HTTPS
+      only, also after redirects; NFR-15.15 certificate and host name always checked; NFR-15.16 admin panel saves
+      only https:// addresses; all proposed. No WebDAV feature is built yet (the earlier WebDAV branch is gone)
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
