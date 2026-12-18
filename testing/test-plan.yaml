@@ -2068,9 +2068,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-e
   verifies:
@@ -2460,9 +2460,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-18'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-i
   verifies:
@@ -3839,8 +3839,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-b
   verifies:
@@ -3852,8 +3852,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-c
   verifies:
@@ -3878,8 +3878,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-e
   verifies:
@@ -3891,8 +3891,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-f
   verifies:
@@ -3904,8 +3904,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-g
   verifies:
@@ -3930,8 +3930,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-i
   verifies:
@@ -3943,8 +3943,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-j
   verifies:
@@ -3956,8 +3956,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-k
   verifies:
@@ -3982,8 +3982,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-m
   verifies:
@@ -4021,9 +4021,9 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: local phpunit at 185ec9c8 (dev VM), RemoteStorageServiceTest 32 passed
-    evidence: unit-upload.xml
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-p
   verifies:
   - FR-8f.10
@@ -4034,8 +4034,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-q
   verifies:
@@ -4047,8 +4047,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-r
   verifies:
@@ -4060,8 +4060,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ar
   verifies:
@@ -4294,8 +4294,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-b
   verifies:
@@ -4307,8 +4307,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-c
   verifies:
@@ -4320,8 +4320,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-d
   verifies:
@@ -4333,8 +4333,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-e
   verifies:
@@ -4346,8 +4346,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-f
   verifies:
@@ -4359,8 +4359,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-g
   verifies:
@@ -4372,8 +4372,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-h
   verifies:
@@ -4385,8 +4385,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-i
   verifies:
@@ -4398,8 +4398,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-j
   verifies:
@@ -4411,8 +4411,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-k
   verifies:
@@ -4424,8 +4424,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-l
   verifies:
@@ -4437,8 +4437,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-m
   verifies:
@@ -4450,8 +4450,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-n
   verifies:
@@ -4463,8 +4463,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-o
   verifies:
@@ -4476,8 +4476,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-p
   verifies:
@@ -4489,8 +4489,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-q
   verifies:
@@ -4502,8 +4502,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-r
   verifies:
@@ -4515,8 +4515,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-s
   verifies:
@@ -4528,8 +4528,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-t
   verifies:
@@ -4541,8 +4541,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-u
   verifies:
@@ -4554,8 +4554,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-a
   verifies:
@@ -4593,8 +4593,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-d
   verifies:
@@ -4606,8 +4606,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-e
   verifies:
@@ -4632,8 +4632,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-g
   verifies:
@@ -4658,8 +4658,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-i
   verifies:
@@ -4671,8 +4671,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-j
   verifies:
@@ -4697,8 +4697,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-l
   verifies:
@@ -4710,8 +4710,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-m
   verifies:
@@ -4762,8 +4762,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-m
   verifies:
@@ -4788,8 +4788,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-o
   verifies:
@@ -4801,8 +4801,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-p
   verifies:
@@ -4814,8 +4814,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-q
   verifies:
@@ -4827,8 +4827,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-r
   verifies:
@@ -4840,8 +4840,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-s
   verifies:
@@ -4866,8 +4866,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-z
   verifies:
@@ -4879,8 +4879,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 0f0cffeb
-    where: 'local run at 0f0cffeb (dev VM), integration -g T-8f|T-8g: 18 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-aa
   verifies:
@@ -4905,8 +4905,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 185ec9c8
-    where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-o
   verifies:
@@ -4918,8 +4918,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-18'
-    commit: 52372bd5
-    where: dev VM test stack (TLS test WebDAV server)
+    commit: df9b83b7
+    where: local run at df9b83b7 (dev VM)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-j
   verifies:
