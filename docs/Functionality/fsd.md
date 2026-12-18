@@ -134,7 +134,7 @@ Decided:
 ### 2.4 Component layering
 
 ```text
-L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b) │ Mail Alerts (§8c) │ Photo Mail Attachments (§8d) │ Photo Mail Dialog (§8e) │ QR Code (§8f)
+L2 Application  │ Print Status Tracker (§5) │ Busy Gate (§6) │ Print Screen (§7) │ Supply Counters (§8) │ Print Image (§8b) │ Mail Alerts (§8c) │ Photo Mail Attachments (§8d) │ Photo Mail Dialog (§8e) │ QR Code (§8f) │ Photo File Names (§8g)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
 L1 Interfaces   │ CUPS Status Interface incl. printer status query (§9) │ Operator Web UI (§12b)
 ────────────────┼──────────────────────────────────────────────────────────────────────────────
@@ -801,6 +801,51 @@ All are in the admin panel's QR section, with German labels (Appendix C, admin p
 | FR-8f.8 | Walk the admin panel's QR section and a guest screen with default labels · collect the texts | every string equals its Appendix C row | other wording; English text | e2e |
 
 The password is shown to every guest at the booth and stored as plain text in the Photobooth configuration (§15, accepted risk). The Wi-Fi password must never be entered here (NFR-15.5).
+
+## 8g. Photo File Names
+
+### 8g.1 Purpose
+
+The photo's file name is the only thing that keeps a photo online from strangers: the QR code links to it by name on the photo server, and the server keeps it for about 3 days (owner's setup: upload to the owner's own web space, served by a `photo.php?f=<name>` page there). `[user]` 2026-12-18
+
+Upstream's `Image::createNewFilename()` (`src/Image.php`) makes the "random" name as `md5(microtime())`: it looks random but comes from the time the photo was taken. Someone who knows roughly when a photo was taken can work out every possible name for that time on their own computer and then try only those on the server. `[code]` Owner's estimate, at 100 requests a second: the photo right after one's own (±10 s, about 2 × 10⁷ names) in about 2.5 days; any photo of an event day (6 h, 500 photos online, about 2 × 10¹⁰ names) in about 5 days. With 128 bits from a secure random source, guessing is not feasible. Two names made in the same microsecond are also the same. The other option, `dateformatted` (`20261218_153000.jpg`), can be guessed in minutes. `[user]` 2026-12-18
+
+Upstream's default for `picture.naming` is `dateformatted` (`src/Configuration/Section/PictureConfiguration.php`). `[code]`
+
+Names are made in `api/capture.php` (photo, collage, video, and the temporary rename of a leftover file), `api/selfie.php`, `api/chromakeying/save.php` (two places) and `api/print.php` (the print file). `[code]` The `<database>_` prefix that `api/capture.php` puts in front of the name when `database.file` is not `db` stays as it is. Moving a deleted photo into the `deleted` folder (`FileUtility::moveToDeleted`, `uniqid()` on a clash) makes no new photo name and is not covered.
+
+Not covered: photos already online with old names (delete or rename them on the server before the next event); the photo server and its `photo.php` page, which already accept 32-character hex names and delete photos after 3 days with a daily job; signed links (an HMAC key in the link), not needed while names are random; reporting the `md5(microtime())` naming to upstream, which the owner wants so the fix need not be carried in the fork. `[user]` 2026-12-18
+
+### 8g.2 Requirements
+
+| ID | Pri | Requirement | Status |
+|---|---|---|---|
+| FR-8g.1 | Must | With `picture.naming` `random`, the name part of a new file name shall be made from 16 bytes of the operating system's secure random source (`random_bytes()`), written as hex (`bin2hex()`). `[user]` 2026-12-18 (R1) | proposed |
+| FR-8g.2 | Must | A random name shall be the optional `<database>_` prefix, exactly 32 lowercase hex characters and the extension (`.jpg`, `.mp4` for video). Thumbnails, prints, QR codes, the gallery, deleting a photo and the photo upload shall work with these names without other changes. `[user]` 2026-12-18 (R2) | proposed |
+| FR-8g.3 | Must | No random name shall contain or be made from a predictable value: no `microtime()`, `time()`, `uniqid()`, counter, `rand()`, `mt_rand()`, or a hash of any of them. `[user]` 2026-12-18 (R3) | proposed |
+| FR-8g.4 | Must | If the secure random source fails, the photo shall not be saved: no file in `data/images`, `data/thumbs` or `data/tmp` for it, an ERROR in the log, and the guest gets upstream's normal capture error. No weaker source shall be used instead. `[user]` 2026-12-18 (R4) | proposed |
+| FR-8g.5 | Must | Before a random name is used, the booth shall check that no file of that name exists in the images folder (`data/images`); if one does, it shall make a new name, up to 5 tries, and then fail as FR-8g.4. `[user]` 2026-12-18 (R5) | proposed |
+| FR-8g.6 | Must | Every place of the fork that makes a name for a taken or made file (single photo, collage, video, chroma photo, selfie, the print file, the temporary rename) shall use FR-8g.1 when the name is random. `[user]` 2026-12-18 (R6) | proposed |
+| FR-8g.7 | Should | The admin panel's help text for `picture.naming` shall say that `dateformatted` names can be guessed and must not be used for photos reachable online (Appendix C). `[user]` 2026-12-18 (R7) | proposed |
+| FR-8g.8 | Should | A new installation shall have `picture.naming` `random` by default. `[user]` 2026-12-18 (R8) | proposed |
+| FR-8g.9 | Should | While the photo upload is on (`ftp.enabled`, or a WebDAV upload once built) and `picture.naming` is `dateformatted`, the admin panel shall show the warning of Appendix C next to the naming setting and next to the upload switch, as soon as either setting changes (before saving) and after saving. It warns but does not block saving. `[user]` 2026-12-18 (R9) | proposed |
+| FR-8g.10 | Must | At events, `picture.naming` shall be `random`. `[derived]` FR-8g.8 (a default does not change an existing configuration that already holds `dateformatted`, upstream's old default) | proposed |
+
+| ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
+|---|---|---|---|---|
+| FR-8g.1 | Unit · make 10,000 random names | every name matches `^[0-9a-f]{32}\.jpg$`; all different | a wrong format; a repeat | unit |
+| FR-8g.1 | Unit · make two names with the clock held at the same microsecond (time functions stubbed) | different names | the same name | unit |
+| FR-8g.2 | Test stack, `picture.naming` `random`, upload on · take a photo; open its thumbnail, the gallery, the QR link (upload server), print it, delete it | name `^[0-9a-f]{32}\.jpg$`; each step works; QR link opens the photo | a step failing for the new name | integration |
+| FR-8g.2 | As above, `database.file` `event1` · take a photo | name `^event1_[0-9a-f]{32}\.jpg$` | the prefix lost or doubled | integration |
+| FR-8g.3 | Source · `grep -rnE "microtime\(\|md5\(time\|uniqid\(\|mt_rand\(\|rand\(\|time\(\)" src/ api/ lib/` and check every hit | no hit builds a photo or print file name (moveToDeleted's `uniqid()` is the only name-related hit, out of scope) | a hit in name making | unit |
+| FR-8g.4 | Integration with the random source made to fail (test hook) · take a photo | capture error to the guest; no new file in `data/images`, `data/thumbs`, `data/tmp`; ERROR in the log | a photo saved; a name made another way | integration |
+| FR-8g.5 | Unit · the random source stubbed to give name A, then B; a file A in the images folder · make a name; then with A for 5 tries | B; after 5 tries a failure as FR-8g.4 | A reused; more than 5 tries | unit |
+| FR-8g.6 | Test stack, `random` · take a collage quickly (all shots), a video, a chroma photo, a selfie; print one | every saved and print file name has 32 hex characters; collage results of quick shots unrelated | a time-based name anywhere | integration |
+| FR-8g.7 | Admin panel · open the help of the naming setting | the Appendix C text | no warning | e2e |
+| FR-8g.8 | Fresh install (empty config) · read `picture.naming` | `random` | `dateformatted` | unit |
+| FR-8g.9 | Admin panel, upload on · set naming to `dateformatted` (not saved); save; switch naming to `random`; then `dateformatted` with upload off | warning next to both settings before and after saving; gone with `random`; gone with upload off; saving possible with the warning shown | no warning; warning blocks saving; warning stays with `random` | e2e |
+| FR-8g.10 | Booth configured for an event · read the config | `picture.naming` `random` | `dateformatted` | integration |
+| FR-8g.10 | Event laptop · take a photo, scan its QR code with a phone | the link's name has 32 hex characters and opens the photo | a date name in the link | bench |
 
 ---
 
@@ -1483,6 +1528,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
 | Mail button switch (FR-8e.8) v0.63, approved v0.64 | E-Mail-Knopf nach dem Senden ausblenden |
 | Admin panel QR settings (FR-8f.1–8f.3, FR-8f.8) v0.67, wording v0.68, approved 2026-12-16 | QR-Knopf anzeigen · Web-Login anzeigen · Bezeichnung Benutzername *(default: Benutzer)* · Benutzername · Bezeichnung Passwort *(default: Passwort)* · Passwort |
+| Naming help text (FR-8g.7) v0.73, proposed | Datumsnamen sind erratbar: Fotos mit Online-Link (QR-Code) können damit von Fremden gefunden werden. Bei Upload „Zufällig“ wählen. |
+| Naming warning (FR-8g.9) v0.73, proposed | Achtung: Hochgeladene Fotos haben erratbare Namen und können von Fremden gefunden werden. Dateibenennung auf „Zufällig“ stellen. |
 | WebDAV address refused (NFR-15.16) v0.72, proposed | WebDAV-Adresse muss mit https:// beginnen |
 | Login lines under the QR code (FR-8f.4) v0.67, approved 2026-12-16 | *label*: *value* (default labels: Benutzer · Passwort) |
 
@@ -1502,7 +1549,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.72
+fsd_version: 0.73
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1763,6 +1810,9 @@ change_history:
   - 2026-12-18 v0.72: WebDAV only encrypted (owner: very important; answers [user] 2026-12-18): NFR-15.14 HTTPS
       only, also after redirects; NFR-15.15 certificate and host name always checked; NFR-15.16 admin panel saves
       only https:// addresses; all proposed. No WebDAV feature is built yet (the earlier WebDAV branch is gone)
+  - 2026-12-18 v0.73: §8g photo file names (owner's requirement document 2026-12-18, R1–R9, rewritten in FSD
+      style): FR-8g.1–8g.9 from R1–R9; FR-8g.10 added [derived] (random naming at events, since upstream's
+      default is dateformatted); database prefix allowed (FR-8g.2); Appendix C texts; all proposed
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)

@@ -95,7 +95,7 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
   letters b and c. Fixed (`[a-z]`); coverage went from 183 to 196 requirements.
 - **Conflict with branch `claude/blissful-wright-eyp85w`** (another session, WebDAV photo upload): it also uses
   **FSD §8e and test IDs `T-8e-*`**, and changes `fsd.md`, `test-plan.yaml`, `configsetup.inc.php`, the language
-  files and the User Manual. Whichever merges second renumbers; proposed: WebDAV becomes §8g (§8f is the QR code since FSD v0.67; the branch is no longer on GitHub, 2026-12-18). Its encryption rules are already in §15: NFR-15.14–15.16 (v0.72). WebDAV is close to a
+  files and the User Manual. Whichever merges second renumbers; proposed: WebDAV becomes §8h (§8f is the QR code since FSD v0.67, §8g the photo file names since v0.73; the branch is no longer on GitHub, 2026-12-18). Its encryption rules are already in §15: NFR-15.14–15.16 (v0.72). WebDAV is close to a
   drop-in for the FTP upload inside the app (same paths, QR, delete, webpage; a failed upload does not stop the
   photo), but not for the deployment: photobooth-setup has no WebDAV server or config, and the server must also
   serve the photos over HTTP (and PHP for the gallery page) — a plain Nextcloud folder does not.
@@ -142,3 +142,15 @@ v0.59 and v0.60). Durable rules found on the way are also in [booth.md](booth.md
    for FR-8e.8 v0.63).
    The label "E-Mail-Knopf nach dem Senden ausblenden" was approved by the owner 2026-12-15 (FSD v0.64).
 2. After the owner's local test: merge to `booth`, setup bump.
+
+## Photo file names (FSD §8g, v0.73) — notes for building it
+
+From the owner's requirement document (2026-12-18), a suggestion only, to be checked against the code:
+- `Image::createNewFilename(string $naming, string $ext, ?string $dir)`: `bin2hex(random_bytes(16)) . $ext`,
+  up to 5 tries while `$dir/<name>` exists, then throw; never catch `random_bytes()`'s exception inside it
+  (`\Random\RandomException` on PHP 8.2+). Callers pass `FolderEnum::IMAGES->absolute()` and turn the exception
+  into the normal capture error with a log entry.
+- Call sites: `api/capture.php` (2), `api/selfie.php`, `api/chromakeying/save.php` (2), `api/print.php`.
+  `api/capture.php` accepts a client-sent `file` matching `[a-z0-9_]+\.jpg` for the following collage shots.
+- Upstream merges: re-check `createNewFilename()` so the change is not overwritten.
+
