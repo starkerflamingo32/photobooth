@@ -820,16 +820,16 @@ Not covered: photos already online with old names (delete or rename them on the 
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
-| FR-8g.1 | Must | With `picture.naming` `random`, the name part of a new file name shall be made from 16 bytes of the operating system's secure random source (`random_bytes()`), written as hex (`bin2hex()`). `[user]` 2026-12-18 (R1) | proposed |
-| FR-8g.2 | Must | A random name shall be the optional `<database>_` prefix, exactly 32 lowercase hex characters and the extension (`.jpg`, `.mp4` for video). Thumbnails, prints, QR codes, the gallery, deleting a photo and the photo upload shall work with these names without other changes. `[user]` 2026-12-18 (R2) | proposed |
-| FR-8g.3 | Must | No random name shall contain or be made from a predictable value: no `microtime()`, `time()`, `uniqid()`, counter, `rand()`, `mt_rand()`, or a hash of any of them. `[user]` 2026-12-18 (R3) | proposed |
-| FR-8g.4 | Must | If the secure random source fails, the photo shall not be saved: no file in `data/images`, `data/thumbs` or `data/tmp` for it, an ERROR in the log, and the guest gets upstream's normal capture error. No weaker source shall be used instead. `[user]` 2026-12-18 (R4) | proposed |
-| FR-8g.5 | Must | Before a random name is used, the booth shall check that no file of that name exists in the images folder (`data/images`); if one does, it shall make a new name, up to 5 tries, and then fail as FR-8g.4. `[user]` 2026-12-18 (R5) | proposed |
-| FR-8g.6 | Must | Every place of the fork that makes a name for a taken or made file (single photo, collage, video, chroma photo, selfie, the print file, the temporary rename) shall use FR-8g.1 when the name is random. `[user]` 2026-12-18 (R6) | proposed |
-| FR-8g.7 | Should | The admin panel's help text for `picture.naming` shall say that `dateformatted` names can be guessed and must not be used for photos reachable online (Appendix C). `[user]` 2026-12-18 (R7) | proposed |
-| FR-8g.8 | Should | A new installation shall have `picture.naming` `random` by default. `[user]` 2026-12-18 (R8) | proposed |
-| FR-8g.9 | Should | While the photo upload is on (`ftp.enabled`, or a WebDAV upload once built) and `picture.naming` is `dateformatted`, the admin panel shall show the warning of Appendix C next to the naming setting and next to the upload switch, as soon as either setting changes (before saving) and after saving. It warns but does not block saving. `[user]` 2026-12-18 (R9) | proposed |
-| FR-8g.10 | Must | At events, `picture.naming` shall be `random`. `[derived]` FR-8g.8 (a default does not change an existing configuration that already holds `dateformatted`, upstream's old default) | proposed |
+| FR-8g.1 | Must | With `picture.naming` `random`, the name part of a new file name shall be made from 16 bytes of the operating system's secure random source (`random_bytes()`), written as hex (`bin2hex()`). `[user]` 2026-12-18 (R1) | approved |
+| FR-8g.2 | Must | A random name shall be the optional `<database>_` prefix, exactly 32 lowercase hex characters and the extension (`.jpg`, `.mp4` for video). Thumbnails, prints, QR codes, the gallery, deleting a photo and the photo upload shall work with these names without other changes. `[user]` 2026-12-18 (R2) | approved |
+| FR-8g.3 | Must | No random name shall contain or be made from a predictable value: no `microtime()`, `time()`, `uniqid()`, counter, `rand()`, `mt_rand()`, or a hash of any of them. `[user]` 2026-12-18 (R3) | approved |
+| FR-8g.4 | Must | If the secure random source fails, the photo shall not be saved: no file in `data/images`, `data/thumbs` or `data/tmp` for it, an ERROR in the log, and the guest gets upstream's normal capture error. No weaker source shall be used instead. `[user]` 2026-12-18 (R4) | approved |
+| FR-8g.5 | Must | Before a random name is used, the booth shall check that no file of that name exists in the images folder (`data/images`); if one does, it shall make a new name, up to 5 tries, and then fail as FR-8g.4. `[user]` 2026-12-18 (R5) | approved |
+| FR-8g.6 | Must | Every place of the fork that makes a name for a taken or made file (single photo, collage, video, chroma photo, selfie, the print file, the temporary rename) shall use FR-8g.1 when the name is random. `[user]` 2026-12-18 (R6) | approved |
+| FR-8g.7 | Should | The admin panel's help text for `picture.naming` shall say that `dateformatted` names can be guessed and must not be used for photos reachable online (Appendix C). `[user]` 2026-12-18 (R7) | approved |
+| FR-8g.8 | Should | A new installation shall have `picture.naming` `random` by default. `[user]` 2026-12-18 (R8) | approved |
+| FR-8g.9 | Should | While the photo upload is on (`ftp.enabled`, or a WebDAV upload once built) and `picture.naming` is `dateformatted`, the admin panel shall show the warning of Appendix C next to the naming setting and next to the upload switch, as soon as either setting changes (before saving) and after saving. It warns but does not block saving. `[user]` 2026-12-18 (R9) | approved |
+| FR-8g.10 | Must | At events, `picture.naming` shall be `random`. `[derived]` FR-8g.8 (a default does not change an existing configuration that already holds `dateformatted`, upstream's old default) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1528,8 +1528,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
 | Mail button switch (FR-8e.8) v0.63, approved v0.64 | E-Mail-Knopf nach dem Senden ausblenden |
 | Admin panel QR settings (FR-8f.1–8f.3, FR-8f.8) v0.67, wording v0.68, approved 2026-12-16 | QR-Knopf anzeigen · Web-Login anzeigen · Bezeichnung Benutzername *(default: Benutzer)* · Benutzername · Bezeichnung Passwort *(default: Passwort)* · Passwort |
-| Naming help text (FR-8g.7) v0.73, proposed | Datumsnamen sind erratbar: Fotos mit Online-Link (QR-Code) können damit von Fremden gefunden werden. Bei Upload „Zufällig“ wählen. |
-| Naming warning (FR-8g.9) v0.73, proposed | Achtung: Hochgeladene Fotos haben erratbare Namen und können von Fremden gefunden werden. Dateibenennung auf „Zufällig“ stellen. |
+| Naming help text (FR-8g.7) v0.73, approved 2026-12-18 | Datumsnamen sind erratbar: Fotos mit Online-Link (QR-Code) können damit von Fremden gefunden werden. Bei Upload „Zufällig“ wählen. |
+| Naming warning (FR-8g.9) v0.73, approved 2026-12-18 | Achtung: Hochgeladene Fotos haben erratbare Namen und können von Fremden gefunden werden. Dateibenennung auf „Zufällig“ stellen. |
 | WebDAV address refused (NFR-15.16) v0.72, approved 2026-12-18 | WebDAV-Adresse muss mit https:// beginnen |
 | Login lines under the QR code (FR-8f.4) v0.67, approved 2026-12-16 | *label*: *value* (default labels: Benutzer · Passwort) |
 
@@ -1549,7 +1549,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.74
+fsd_version: 0.75
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1814,6 +1814,7 @@ change_history:
       style): FR-8g.1–8g.9 from R1–R9; FR-8g.10 added [derived] (random naming at events, since upstream's
       default is dateformatted); database prefix allowed (FR-8g.2); Appendix C texts; all proposed
   - 2026-12-18 v0.74: NFR-15.14–15.16 (WebDAV only encrypted) and their Appendix C text approved [user]
+  - 2026-12-18 v0.75: §8g approved [user]: FR-8g.1–8g.10 and both Appendix C texts
 superseded_requirements:
   # v0.65
   - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
