@@ -353,7 +353,9 @@ test('T-8g-q upload ends with the window open · box and window fade to the shar
         const first = frames.find((f) => (f[1][i] ?? 0) > 0.02);
         const full = frames.find((f) => (f[1][i] ?? 0) >= 0.98);
         expect(first && full, `${what}: fade recorded`).toBeTruthy();
-        const fade = full![0] - first![0];
+        // The fade is linear (CSS): its length from the two sampled points, so a slow runner's
+        // dropped frames (first sample at 20 % instead of 2 %) don't shorten it (CI 2026-12-18: 395 ms).
+        const fade = Math.round((full![0] - first![0]) / ((full![1][i] ?? 1) - (first![1][i] ?? 0)));
         console.log(`${what}: fade started ${first![0] - uploadEnd} ms after the upload's end, took ${fade} ms`);
         expect(full![0] - uploadEnd, `${what}: real QR within T_ui of the upload's end`).toBeLessThanOrEqual(T_UI);
         expect(fade, `${what}: fade over T_qr_fade`).toBeGreaterThanOrEqual(400);
