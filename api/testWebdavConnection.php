@@ -30,6 +30,14 @@ $missing = [];
 $url = trim((string) $webdav['url']);
 if ($url === '' || !preg_match('#^https?://[^/\s]+#i', $url)) {
     $missing[] = 'url';
+} elseif (!RemoteStorageService::isHttpsUrl($url)) {
+    // Booth (FSD NFR-15.14, NFR-15.16): nothing is sent to an address that is not https://.
+    echo json_encode([
+        'response' => 'error',
+        'message' => 'webdav:https_required',
+        'missing' => ['url'],
+    ]);
+    exit();
 }
 if ($missing !== []) {
     echo json_encode([

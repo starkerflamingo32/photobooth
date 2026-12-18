@@ -156,6 +156,20 @@ checked against the code:
   `api/capture.php` accepts a client-sent `file` matching `[a-z0-9_]+\.jpg` for the following collage shots.
 - Upstream merges: re-check `createNewFilename()` so the change is not overwritten.
 
+**Built 2026-12-18 (branch `secure-names`):** `src/Booth/Naming/SecureName.php` behind upstream's
+`Image::createNewFilename()` (extra args `$dir`, `$prefix`); test hook `random-fail` (a flag file in
+`data/booth-print/`). Chroma and video are not used at the booth (owner): left out of FR-8h.6 and blocked as
+FR-8h.11 by the install check. `bin/booth-config-check` (`EventConfigCheck`) holds the event config rules
+(FR-8h.10, FR-8h.11, NFR-15.13, NFR-15.14); photobooth-setup's `install-booth.sh --check` prints its lines.
+`ftp.type` is an enum in the effective config (compare `->value`). NFR-15.12: only `login.rental_pin` was
+still sent (its bcrypt hash); `api/settings.php` masks it. NFR-15.14–15.16: `RemoteStorageService` refuses a
+non-https address (`InsecureWebdav`) and sets curl to HTTPS only, also for redirects (sabre follows them on the
+same handle), with the certificate checked; `webdavRefusal()` turns those failures into a WARNING. Test
+WebDAV server: TLS on 443 (valid), 8443 (slow proxy), 8444 self-signed, 8445 expired, 8446 other host; its CA
+is made at every start and trusted by the photobooth container (volume `webdav-ca`); request logs at
+`/_logs/<http|tls-PORT>` (requests from the server itself are not logged). Booth-side test addresses use
+`WEBDAV_TLS` (`https://webdav`), the runner keeps plain HTTP.
+
 The same take-over brought NFR-15.9–15.16 (security review, WebDAV only over HTTPS). The branch was written as if no
 WebDAV feature existed; on booth NFR-15.14–15.16 apply to the §8f upload, so the test stack's WebDAV server needs
 HTTPS with a test certificate authority the booth trusts, and the existing T-8f-* tests move to `https://`.

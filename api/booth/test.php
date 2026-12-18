@@ -24,7 +24,8 @@
 // ?op=random-fail&on=1|0 makes the secure random source of photo names fail or work again; ?op=reset also
 // makes it work again; ?op=photo-list lists the file names in data/images, data/thumbs, data/tmp and
 // data/print (FSD §8h tests, FR-8h.4, FR-8h.6); ?op=config-check runs bin/booth-config-check and answers its
-// exit code and lines (FR-8h.10, FR-8h.11, NFR-15.13).
+// exit code and lines (FR-8h.10, FR-8h.11, NFR-15.13); ?op=webdav-url&url=U writes webdav.url into the
+// config file as an edit by hand would, past the admin panel's https rule (NFR-15.14 tests).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -63,6 +64,7 @@ $ops = [
     'random-fail' => ['op' => 'test-set'],
     'photo-list' => ['op' => 'test-set'],
     'config-check' => ['op' => 'test-set'],
+    'webdav-url' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -105,6 +107,14 @@ if (($op === 'random-fail' || $op === 'reset') && ($r['ok'] ?? false)) {
     } elseif (!$done) {
         $r = ['ok' => false, 'error' => 'random-fail flag not removed'];
     }
+}
+if ($op === 'webdav-url' && ($r['ok'] ?? false)) {
+    $userFile = dirname(__DIR__, 2) . '/config/my.config.inc.php';
+    $user = is_file($userFile) ? (include $userFile) : [];
+    $user = is_array($user) ? $user : [];
+    $user['webdav']['url'] = (string) ($_GET['url'] ?? '');
+    (new \Photobooth\Service\ConfigurationService())->update($user);
+    $r = ['ok' => true, 'url' => $user['webdav']['url']];
 }
 if ($op === 'config-check' && ($r['ok'] ?? false)) {
     exec('php ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/booth-config-check') . ' 2>&1', $out, $code);

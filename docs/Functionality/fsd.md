@@ -1266,6 +1266,7 @@ Terms: **event mode**, **dev mode**; **kiosk user** `photobooth_user`, **admin u
 | FR-16b.13 | Must | Switching to dev mode shall set the printer page's switch "E-Mail bei Druckerproblemen" (FR-8c.16) off; in dev mode it can be switched on by hand on the printer page (for testing) and then works as in FR-8c.16. Switching to event mode sets it back to its value before the last switch to dev mode. Each change by `booth-mode` is logged like a change on the page (FR-8c.17), with `booth-mode` as the browser. `[user]` 2026-12-15 | approved |
 | FR-16b.14 | Must | Switching to event mode shall end with a self-check and switch even when an item fails; each item is shown as `ok` or `FEHLER` with its reason, and the list is also written to `/var/log/booth-mode.log`: (a) `install-booth.sh --check` all ok; (b) printer connected, CUPS queue enabled, booth-printd without error; (c) paper and ink count, `FEHLER` at or below LOW_THRESHOLD; (d) free disk space, `FEHLER` below **10 GB**, with "Platz für ca. N Fotos" (N = free space / average size per photo of all photo folders, 8 MB while there are no photos); (e) clock synchronised (NTP); (f) a test mail "Photobooth: Event-Modus aktiv" to the mail alert recipient accepted by the mail server; (g) every setting of FR-16b.4–16b.6, 16b.8–16b.12 in place. `[user]` 2026-12-15 | approved |
 | FR-16b.15 | Must | `booth-mode end-event` shall need exactly one USB drive (several: it asks which; none: it stops with "Kein USB-Stick gefunden" and changes nothing). It copies the framed photos (`data/images/`), the originals (`data/tmp/`), the photo list (`data/db.txt`) and the stored address list (`mail.send_all_later`, `data/<mail.file>.txt`, not deleted) to `photobooth-<date>/` on the drive, stops before copying when the drive has less free space than needed, and checks the SHA-256 of every copied file. Only when every file checks out it then (a) replaces the mail addresses in upstream's logs by `<Adresse entfernt>`, (b) deletes the kiosk browser's saved form entries, (c) deletes the mail copies (§8d) and the guest PHP sessions, (d) saves the Photobooth settings as a known-good copy on the drive and in `~/known-good-<date>/`; and ends with "N Fotos gesichert, Gastdaten gelöscht". It never deletes photos or originals and does not change the mode. `[user]` 2026-12-15 | approved |
+| FR-16b.16 | Must | Event mode shall switch Bluetooth off as NFR-15.9 requires (the `bluetooth` service disabled and stopped, every adapter blocked with `rfkill`); dev mode restores only what event mode changed (a service or radio that was off before stays off). The self-check (FR-16b.14 (g)) reports Bluetooth when it is not off. `[derived]` NFR-15.9 (v0.85) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1278,6 +1279,7 @@ Terms: **event mode**, **dev mode**; **kiosk user** `photobooth_user`, **admin u
 | FR-16b.13 | Test stack, switch on · mode switch to `dev` (test hook); cause a printer error; switch on by hand; cause one again; mode `event` | switch off after the dev switch, no mail for the first error; mail for the second; after `event` the switch has its value from before `dev`; changes logged with `booth-mode` | a mail while off; the switch not switchable in dev mode; the old value lost | integration |
 | FR-16b.14 | Laptop · `booth-mode event` with (a) everything fine, (b) printer off and a fake 9 GB free disk (test variable) | (a) every item `ok`, test mail arrives; (b) `FEHLER` for printer and disk with reasons, mode still `event`; list in `/var/log/booth-mode.log` | the switch refused; a failing item shown `ok` | bench |
 | FR-16b.15 | Laptop with photos · `end-event` without a drive; with a drive too small; with a good drive | stops and changes nothing; stops before copying; copies, all hashes equal, then log addresses replaced, form entries, mail copies and sessions gone, settings saved, photos and originals still on the laptop | guest data deleted without a verified copy; a photo deleted; the mode changed | bench |
+| FR-16b.16 | Stub system (setup test: systemctl, rfkill as recording stubs) · event, dev; Bluetooth off before event; a radio that stays unblocked | after event: service disabled and inactive, radio blocked; after dev: as before; off before: still off after dev; radio unblocked: the self-check names Bluetooth | Bluetooth on in event mode; dev switching on what was off; a silent self-check | unit |
 
 ## 17. Verification & Validation
 
@@ -1684,7 +1686,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.84
+fsd_version: 0.85
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2005,6 +2007,8 @@ change_history:
       host in front (FR-8f.15; upstream made a Webseite without scheme into http://localhost/...); the panel
       saves a changed Webseite only with https:// (FR-8f.16, "Webseite muss mit https:// beginnen"); the QR
       placeholder shows the print screen's circle, not upstream's spinner icon (a gear) (FR-8g.11)
+  - 2026-12-18 v0.85: FR-16b.16 [derived] NFR-15.9: event mode switches Bluetooth off, dev restores, the
+      self-check reports it (photobooth-setup booth-mode)
 superseded_requirements:
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]

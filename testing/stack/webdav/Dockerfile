@@ -7,13 +7,18 @@
 #   :8099   accepts connections and never answers (FR-8f.5 stall test)
 #   :8098   slow proxy to /dav/: /slow/<ms>/dav/... holds each PUT <ms> ms
 #           (FR-8g.9/8g.10 tests, slow.php)
+#   :443, :8443–8446  the same over TLS, with a valid, self-signed, expired and
+#           other-host certificate (NFR-15.14, NFR-15.15 tests; tls.conf, tls-setup.sh)
 FROM php:8.4-apache
-RUN a2enmod dav dav_fs auth_basic \
+RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -rf /var/lib/apt/lists/* \
+    && a2enmod dav dav_fs auth_basic ssl proxy proxy_http headers setenvif alias \
     && sed -i 's#/var/www/html#/var/www/dav#' /etc/apache2/sites-available/000-default.conf \
+    && sed -i 's#^\(\s*\)CustomLog .*#\1CustomLog /var/log/booth/http.log booth env=!booth_nolog#' /etc/apache2/sites-available/000-default.conf \
     && mkdir -p /var/www/dav /var/lib/apache2/davlock \
     && chown www-data:www-data /var/www/dav /var/lib/apache2/davlock
 COPY webdav.conf /etc/apache2/conf-enabled/booth-webdav.conf
-COPY silent.php slow.php entrypoint.sh /opt/webdav/
-RUN chmod 755 /opt/webdav/entrypoint.sh
-EXPOSE 80 8098 8099
+COPY tls.conf /etc/apache2/conf-enabled/booth-tls.conf
+COPY silent.php slow.php logs.php entrypoint.sh tls-setup.sh /opt/webdav/
+RUN chmod 755 /opt/webdav/entrypoint.sh /opt/webdav/tls-setup.sh
+EXPOSE 80 443 8098 8099 8443 8444 8445 8446
 ENTRYPOINT ["/opt/webdav/entrypoint.sh"]

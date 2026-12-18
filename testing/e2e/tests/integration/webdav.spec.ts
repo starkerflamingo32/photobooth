@@ -8,6 +8,7 @@ import {
     BASE_FOLDER,
     DAV_ENDPOINT,
     WEBDAV,
+    WEBDAV_TLS,
     WEBDAV_PASSWORD,
     boothFile,
     davGet,
@@ -86,7 +87,7 @@ test('T-8f-d FTP and WebDAV on · both; FTP off · WebDAV only; WebDAV off · FT
 });
 
 const failing: [string, Record<string, string>, string][] = [
-    ['closed port', { url: `${WEBDAV}:81/dav/` }, `${WEBDAV}:81/dav/`],
+    ['closed port', { url: `${WEBDAV_TLS}:81/dav/` }, `${WEBDAV_TLS}:81/dav/`],
     ['wrong password', { password: 'wrong-password' }, DAV_ENDPOINT],
 ];
 for (const [label, values, url] of failing) {
@@ -109,7 +110,7 @@ for (const [label, values, url] of failing) {
 test('T-8f-f WebDAV server that never answers · upload ends at most 5 + 15 + 10 s after the photo, ERROR logged (FR-8f.5)', async ({ booth, admin }) => {
     test.setTimeout(240_000);
     // The silent server must not hold an FTP upload in the same queue: WebDAV only.
-    await webdavOn(admin, { url: `${WEBDAV}:8099/` }, { 'dev[loglevel]': 0, 'ftp[enabled]': false });
+    await webdavOn(admin, { url: `${WEBDAV_TLS}:8099/` }, { 'dev[loglevel]': 0, 'ftp[enabled]': false });
     try {
         const before = await mainLog();
         await openBooth(booth);

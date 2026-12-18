@@ -1,7 +1,7 @@
 <?php
 
 // Slow WebDAV (FSD §8g.4 tests, FR-8g.9/8g.10): a proxy on :8098 in front of
-// this server's WebDAV. URL http://webdav:8098/slow/<ms>/dav/... holds every
+// this server's WebDAV. URL http://webdav:8098/slow/<ms>/dav/... (the booth: https://webdav:8443/slow/..., the TLS front) holds every
 // PUT <ms> milliseconds before passing it on (keep <ms> below the booth's
 // 15 s stall limit, FR-8f.5); everything else passes at once.
 // GET /log lists the finished PUTs, "<unix ms> <status> <path>" per line.
@@ -49,7 +49,9 @@ foreach ($http_response_header ?? [] as $i => $line) {
     }
     if (preg_match('/^location:\s*(?:https?:\/\/[^\/]+)?(\/.*)$/i', $line, $loc)) {
         // Apache redirects a folder without its slash; keep the client on this proxy.
-        $line = 'Location: http://' . ($_SERVER['HTTP_HOST'] ?? 'webdav:8098') . '/slow/' . $m[1] . $loc[1];
+        // Behind the TLS front on :8443 (FSD NFR-15.14 tests) the booth came in over https.
+        $scheme = ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https' ? 'https' : 'http';
+        $line = 'Location: ' . $scheme . '://' . ($_SERVER['HTTP_HOST'] ?? 'webdav:8098') . '/slow/' . $m[1] . $loc[1];
     }
     if (!preg_match('/^(transfer-encoding|connection|content-length|keep-alive):/i', $line)) {
         header($line, false);

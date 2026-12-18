@@ -25,8 +25,26 @@ export const runnerUrl = (url: string) =>
           : url;
 export const WEBDAV_USER = process.env.WEBDAV_USER ?? 'booth';
 export const WEBDAV_PASSWORD = process.env.WEBDAV_PASSWORD ?? 'test-only-webdav';
-/** The WebDAV endpoint the booth uploads to (FR-8f.2). */
-export const DAV_ENDPOINT = `${WEBDAV}/dav/`;
+/** The same server over TLS, as the booth must reach it (NFR-15.14): `https://webdav`, certificate from the test CA. */
+export const WEBDAV_TLS = process.env.WEBDAV_TLS_URL ?? WEBDAV.replace(/^http:/, 'https:');
+/** The WebDAV endpoint the booth uploads to (FR-8f.2; https only, NFR-15.14). */
+export const DAV_ENDPOINT = `${WEBDAV_TLS}/dav/`;
+
+/**
+ * Request log of one listener of the test WebDAV server: `http` (port 80) or `tls-<port>`; one
+ * `{method, path, status, auth}` per request the booth (not the server itself) sent (stack/webdav/tls.conf).
+ */
+export async function davLog(name: string): Promise<{ method: string; path: string; status: number; auth: boolean }[]> {
+    const r = await fetch(`${WEBDAV_RUNNER}/_logs/${name}`);
+    expect(r.status, `webdav log ${name}`).toBe(200);
+    return (await r.text())
+        .split('\n')
+        .filter((l) => l.trim() !== '')
+        .map((l) => {
+            const [method, path, status, auth] = l.split(' ');
+            return { method, path, status: Number(status), auth: auth === 'auth=yes' };
+        });
+}
 /** Base folder of every WebDAV test, below the endpoint. */
 export const BASE_FOLDER = 'booth-tests';
 

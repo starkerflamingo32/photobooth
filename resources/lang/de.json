@@ -238,6 +238,7 @@
   "webdav:delete": "Bild auf dem WebDAV-Server löschen, wenn es in der Photobooth gelöscht wird",
   "webdav:enabled": "WebDAV Upload einschalten",
   "webdav:folder": "Ordner",
+  "webdav:https_required": "WebDAV-Adresse muss mit https:// beginnen",
   "webdav:missing_parameters": "Fehlende Parameter! Füllen Sie alle erforderlichen Eingaben aus.",
   "webdav:no_connection": "Verbindung zum WebDAV-Server nicht möglich!",
   "webdav:password": "Passwort",

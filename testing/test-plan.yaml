@@ -4921,3 +4921,16 @@ tests:
     commit: ee5079eb
     where: local run (dev VM), branch secure-names, after the enum fix
     evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-16b-j
+  verifies:
+  - FR-16b.16
+  contract: 'Stub system (setup test: systemctl, rfkill as recording stubs) · event, dev; Bluetooth off before event; a radio that stays unblocked → after event: service disabled and inactive, radio blocked; after dev: as before; off before: still off after dev; radio unblocked: the self-check names Bluetooth'
+  tier: unit
+  file: photobooth-setup ci/test-booth-mode.sh
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-18'
+    commit: setup 74b841f
+    where: dev VM, photobooth-setup ci/test-booth-mode.sh (T-16b-b run, Bluetooth cases), 39 ok
+    evidence: ci/check.sh output (ALL CHECKS PASSED)

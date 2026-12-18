@@ -300,6 +300,17 @@ if ($action === 'reset') {
         $newConfig[$uploadSection]['website'] = $website;
     }
 
+    // Booth (FSD NFR-15.16): a WebDAV address that does not start with https:// is not saved; the one
+    // saved before stays. Leading and trailing spaces are dropped first.
+    if (isset($newConfig['webdav']['url'])) {
+        $webdavUrl = trim((string) $newConfig['webdav']['url']);
+        if ($webdavUrl !== '' && !\Photobooth\Service\RemoteStorageService::isHttpsUrl($webdavUrl)) {
+            $webdavUrl = (string) ($config['webdav']['url'] ?? '');
+            $logger->debug('WebDAV address not https://, not saved.');
+        }
+        $newConfig['webdav']['url'] = $webdavUrl;
+    }
+
     if ($newConfig['get_request']['countdown'] || $newConfig['get_request']['processed']) {
         if (isset($newConfig['get_request']['server']) && empty($newConfig['get_request']['server'])) {
             $newConfig['get_request']['countdown'] = false;

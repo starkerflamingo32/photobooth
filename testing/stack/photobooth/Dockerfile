@@ -51,14 +51,17 @@ COPY --from=sim selphy_sim.py /usr/lib/cups/backend/gutenprint53+usb
 COPY --from=setup-native booth-apache.conf /tmp/booth-apache.conf
 RUN sed 's#@DIR@#/app#g' /tmp/booth-apache.conf > /opt/docker/etc/httpd/conf.d/20-booth-photobooth.conf \
     && rm /tmp/booth-apache.conf
-# Test stack only: trust the test mail server's own CA system-wide at start, so
-# upstream's photo mail (PHPMailer, api/sendPic.php) can STARTTLS to it as it does
-# to a real provider (FSD §8d tests); booth-printd gets it via BOOTH_PRINT_MAIL_CAFILE.
+# Test stack only: trust the test mail server's and the test WebDAV server's own CAs
+# system-wide at start, so upstream's photo mail (PHPMailer, api/sendPic.php) can
+# STARTTLS to it as it does to a real provider (FSD §8d tests) and the WebDAV upload
+# reaches https://webdav with the certificate checked (NFR-15.14, NFR-15.15);
+# booth-printd gets the mail CA via BOOTH_PRINT_MAIL_CAFILE.
 RUN printf '%s\n' '#!/bin/sh' \
-        'if [ -s /run/mail-ca/ca.pem ]; then' \
-        '    cp /run/mail-ca/ca.pem /usr/local/share/ca-certificates/booth-test-mail-sink.crt' \
-        '    update-ca-certificates >/dev/null' \
-        'fi' > /opt/docker/provision/entrypoint.d/60-mail-sink-ca.sh \
+        'for ca in mail-sink webdav; do' \
+        '    d=/run/${ca%-sink}-ca' \
+        '    if [ -s "$d/ca.pem" ]; then cp "$d/ca.pem" "/usr/local/share/ca-certificates/booth-test-$ca.crt"; fi' \
+        'done' \
+        'update-ca-certificates >/dev/null' > /opt/docker/provision/entrypoint.d/60-mail-sink-ca.sh \
     && chmod 755 /opt/docker/provision/entrypoint.d/60-mail-sink-ca.sh
 RUN chmod 755 /usr/local/bin/gphoto2 /opt/docker/provision/entrypoint.d/50-photobooth-config.sh \
         /usr/lib/cups/backend/gutenprint53+usb \

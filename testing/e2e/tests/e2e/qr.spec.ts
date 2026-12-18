@@ -4,7 +4,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect, snap } from '../../lib/fixtures';
 import { adminSet, openBooth, resultPhoto, stage, takePhoto } from '../../lib/booth';
-import { PUBLIC_SITE, WEBDAV, restoreUploads, resultQr, uploadStatus, uploadsSettled, webdavOn } from '../../lib/webdav';
+import { PUBLIC_SITE, WEBDAV, WEBDAV_TLS, restoreUploads, resultQr, uploadStatus, uploadsSettled, webdavOn } from '../../lib/webdav';
 import { QR_DEFAULTS, slowDav, slowLog, tryDecode } from '../../lib/qr';
 import { expectAdminLabels } from '../../lib/photo-mail';
 
@@ -372,7 +372,7 @@ test('T-8g-r QR upload fails (WebDAV closed port; FTP wrong password) · box fad
             await test.step(label, async () => {
                 if (label.startsWith('WebDAV')) {
                     await qrSet(admin, {}, true);
-                    await webdavOn(admin, { url: `${WEBDAV}:81/dav/`, useForQr: true }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
+                    await webdavOn(admin, { url: `${WEBDAV_TLS}:81/dav/`, useForQr: true }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
                 } else {
                     await qrSet(admin, { 'webdav[enabled]': false, 'ftp[enabled]': true, 'ftp[useForQr]': true, 'ftp[password]': 'wrong-ftp-password' }, true);
                 }
@@ -411,7 +411,7 @@ test('T-8g-s QR upload fails · window open at the failure and opened after it: 
     test.setTimeout(180_000);
     await qrSet(admin, { 'qr[show_button]': true, 'qr[show_login]': true, 'qr[login_user]': 'max', 'qr[login_password]': 'geheim' }, true);
     // A server that never answers: the upload fails after the stall limit (FR-8f.5), with the window open.
-    await webdavOn(admin, { url: `${WEBDAV}:8099/`, useForQr: true }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
+    await webdavOn(admin, { url: `${WEBDAV_TLS}:8099/`, useForQr: true }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
     const name = await photo(booth);
     await stage(booth, 'result').locator('[data-command="qrbtn"]').click();
     await expect(modal(booth).locator('.booth-qr--pending')).toBeVisible();

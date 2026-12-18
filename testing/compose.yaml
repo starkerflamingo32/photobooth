@@ -91,6 +91,9 @@ services:
     environment:
       WEBDAV_USER: booth
       WEBDAV_PASSWORD: test-only-webdav
+    volumes:
+      # Its test CA (tls-setup.sh), trusted by the photobooth container.
+      - webdav-ca:/run/webdav-ca
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "-u", "booth:test-only-webdav", "-X", "PROPFIND", "-H", "Depth: 0", "http://localhost/dav/"]
       start_period: 60s
@@ -145,6 +148,7 @@ services:
     volumes:
       - cups-files:/run/booth-cups:ro
       - mail-ca:/run/mail-ca:ro
+      - webdav-ca:/run/webdav-ca:ro
     healthcheck:
       test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://localhost/"]
       # As above: every 2 s while starting, then every 60 s.
@@ -200,3 +204,4 @@ services:
 volumes:
   cups-files:
   mail-ca:
+  webdav-ca:

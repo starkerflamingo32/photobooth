@@ -3,7 +3,7 @@
 import { expect, type Page } from '@playwright/test';
 import jsQR from 'jsqr';
 import { PNG } from 'pngjs';
-import { WEBDAV } from './webdav';
+import { WEBDAV, WEBDAV_TLS } from './webdav';
 
 /** The QR settings of a fresh config (§8g.2), plus the test stack's result position. */
 export const QR_DEFAULTS: Record<string, string | boolean> = {
@@ -19,7 +19,7 @@ export const QR_DEFAULTS: Record<string, string | boolean> = {
 };
 
 /** WebDAV endpoint through the slow proxy: each PUT held `ms` (testing/stack/webdav/slow.php). */
-export const slowDav = (ms: number) => `${WEBDAV}:8098/slow/${ms}/dav/`;
+export const slowDav = (ms: number) => `${WEBDAV_TLS}:8443/slow/${ms}/dav/`;
 
 /** The PUTs the slow proxy has finished: time (ms), status, path. */
 export async function slowLog(): Promise<{ t: number; status: number; path: string }[]> {

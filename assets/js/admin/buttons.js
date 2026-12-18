@@ -106,9 +106,38 @@ $(function () {
         return first !== null;
     };
 
+    // Booth (FSD NFR-15.16): a WebDAV address that does not start with https:// is not saved; the
+    // setting is marked and says why (Appendix C).
+    const webdavUrlInvalid = function () {
+        const input = document.querySelector('[name="webdav[url]"]');
+        if (!input) {
+            return false;
+        }
+        const url = input.value.trim();
+        const bad = url !== '' && !/^https:\/\/[^/\s]+/i.test(url);
+        const card = document.getElementById('webdav:url');
+        $(card).toggleClass('required', bad);
+        let note = card ? card.querySelector('.booth-webdav-https') : null;
+        if (bad && card && !note) {
+            note = document.createElement('p');
+            note.className = 'booth-webdav-https mt-2 text-sm font-bold text-red-600';
+            note.setAttribute('role', 'alert');
+            note.textContent = photoboothTools.getTranslation('webdav:https_required');
+            card.appendChild(note);
+        }
+        if (note) {
+            note.classList.toggle('hidden', !bad);
+        }
+        if (bad) {
+            input.scrollIntoView({ block: 'center' });
+            input.focus();
+        }
+        return bad;
+    };
+
     $('#save-admin-btn').on('click', function (e) {
         e.preventDefault();
-        if (adminToInvalid() || websiteInvalid()) {
+        if (adminToInvalid() || websiteInvalid() || webdavUrlInvalid()) {
             return;
         }
 

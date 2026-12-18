@@ -91,7 +91,8 @@ foreach ($filesToDelete as $fileName) {
         try {
             RemoteStorageService::getInstance(RemoteStorageService::SECTION_WEBDAV)->deletePhoto($fileName);
         } catch (\Throwable $e) {
-            $logger->error('WebDAV delete failed.', [
+            $refused = RemoteStorageService::webdavRefusal($e);
+            $logger->{$refused !== null ? 'warning' : 'error'}($refused !== null ? 'WebDAV delete refused: ' . $refused : 'WebDAV delete failed.', [
                 'photo' => $fileName,
                 'url' => $config['webdav']['url'],
                 'error' => $e->getMessage(),

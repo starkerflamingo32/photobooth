@@ -13,12 +13,13 @@ use League\Flysystem\UnableToListContents;
 use League\Flysystem\UnableToReadFile;
 use League\Flysystem\UnixVisibility\PortableVisibilityConverter;
 use League\Flysystem\WebDAV\WebDAVAdapter;
+use Photobooth\Booth\Upload\HttpsOnlyDavClient;
+use Photobooth\Booth\Upload\InsecureWebdav;
 use Photobooth\Enum\RemoteStorageTypeEnum;
 use Photobooth\Logger\NamedLogger;
 use Photobooth\Utility\ArrayUtility;
 use Photobooth\Utility\PathUtility;
 use Photobooth\Utility\SlugUtility;
-use Sabre\DAV\Client as WebDavClient;
 
 /**
  * Upload of new photos to a remote server: upstream's FTP/SFTP upload
@@ -299,7 +300,7 @@ class RemoteStorageService
             }
             $this->logger->debug('Connection established.', [$files]);
             return true;
-        } catch (FilesystemException | UnableToListContents | UnableToReadFile $exception) {
+        } catch (FilesystemException | UnableToListContents | UnableToReadFile | InsecureWebdav $exception) {
             $this->logger->error('Connection failed.', ['exception' => $exception->getMessage()]);
         }
 
@@ -364,12 +365,16 @@ class RemoteStorageService
      */
     protected function getAdapterForWebdav(array $config): WebDAVAdapter
     {
+        // Booth (FSD NFR-15.14): HTTPS only; nothing is sent to another address, not even the login.
+        if (!self::isHttpsUrl((string) $config['url'])) {
+            throw new InsecureWebdav('WebDAV address is not https://, nothing sent (FSD NFR-15.14)');
+        }
         $settings = ['baseUri' => self::webdavBaseUri((string) $config['url'])];
         if ((string) $config['username'] !== '') {
             $settings['userName'] = (string) $config['username'];
             $settings['password'] = (string) $config['password'];
         }
-        $client = new WebDavClient($settings);
+        $client = new HttpsOnlyDavClient($settings);
         foreach (self::webdavCurlSettings() as $option => $value) {
             $client->addCurlSetting($option, $value);
         }
@@ -383,7 +388,11 @@ class RemoteStorageService
      * WEBDAV_STALL_TIMEOUT ends. No total limit: a slow but moving upload
      * (event LTE) is not cut off.
      *
-     * @return array<int, int>
+     * Booth (FSD NFR-15.14, NFR-15.15): curl speaks only HTTPS (HttpsOnlyDavClient also refuses a
+     * redirect to http://, which sabre follows itself), and always checks the certificate against the system's
+     * authorities and the host name. No setting turns this off.
+     *
+     * @return array<int, int|string|bool>
      */
     public static function webdavCurlSettings(): array
     {
@@ -391,7 +400,41 @@ class RemoteStorageService
             CURLOPT_CONNECTTIMEOUT => self::WEBDAV_CONNECT_TIMEOUT,
             CURLOPT_LOW_SPEED_LIMIT => 1,
             CURLOPT_LOW_SPEED_TIME => self::WEBDAV_STALL_TIMEOUT,
+            CURLOPT_PROTOCOLS_STR => 'https',
+            CURLOPT_REDIR_PROTOCOLS_STR => 'https',
+            CURLOPT_SSL_VERIFYPEER => true,
+            CURLOPT_SSL_VERIFYHOST => 2,
         ];
+    }
+
+    /** An address that starts with https:// and names a host (FSD NFR-15.14, NFR-15.16). */
+    public static function isHttpsUrl(string $url): bool
+    {
+        return (bool) preg_match('#^https://[^/\s]+#i', trim($url));
+    }
+
+    /**
+     * Why a WebDAV failure was a refusal of an insecure connection (FSD NFR-15.14, NFR-15.15): the
+     * address, a redirect to another protocol, or the server's certificate or TLS. Null for every
+     * other failure (FR-8f.4: an ERROR).
+     */
+    public static function webdavRefusal(\Throwable $e): ?string
+    {
+        for ($x = $e; $x !== null; $x = $x->getPrevious()) {
+            if ($x instanceof InsecureWebdav) {
+                return str_starts_with($x->getMessage(), 'redirect') ? 'redirect to http:// refused' : 'address not https://';
+            }
+            $m = $x->getMessage();
+            if (preg_match('/protocol "?http"? not supported|unsupported protocol/i', $m)) {
+                return 'redirect to http:// refused';
+            }
+            // curl's words for a certificate it does not accept (self-signed, expired, unknown authority,
+            // other host); a TLS timeout is not a refusal (FR-8f.5: an ERROR).
+            if (preg_match('/certificate|subject name|issuer/i', $m)) {
+                return 'certificate refused: ' . $m;
+            }
+        }
+        return null;
     }
 
     /**

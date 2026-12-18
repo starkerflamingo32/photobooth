@@ -40,7 +40,14 @@ while (($jobs = $queue->jobs()) !== []) {
                 $queue->setResult($data['photo'], $section, true);
             } catch (\Throwable $e) {
                 $queue->setResult($data['photo'], $section, false);
-                if ($section === RemoteStorageService::SECTION_WEBDAV) {
+                $refused = $section === RemoteStorageService::SECTION_WEBDAV ? RemoteStorageService::webdavRefusal($e) : null;
+                if ($refused !== null) {
+                    // FSD NFR-15.14, NFR-15.15: an insecure connection refused; nothing was sent.
+                    $logger->warning('WebDAV upload refused: ' . $refused, [
+                        'photo' => $data['photo'],
+                        'url' => $config['webdav']['url'] ?? '',
+                    ]);
+                } elseif ($section === RemoteStorageService::SECTION_WEBDAV) {
                     $logger->error('WebDAV upload failed.', [
                         'photo' => $data['photo'],
                         'url' => $config['webdav']['url'] ?? '',
