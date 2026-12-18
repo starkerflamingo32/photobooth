@@ -205,7 +205,12 @@ R4 (IR misreads) and R6 (ESP32 on the shared USB hub) were removed with the ESP3
 
 ### 4.4 Open decisions
 
-None open (v0.56). Decided and removed decisions, for traceability:
+Open since v0.86 (laptop bench 2026-12-18, owner; to be decided at the start of the next session):
+
+- **OD15 — QR address with WebDAV folders.** With the WebDAV settings "Basisordner", "Ordner" and "Titel" set, the photo is uploaded correctly to `<origin>/<Basisordner>/<Ordner>/<Titel>/<name>.jpg` (no `images/`, no thumbnail, as FR-8f), but the QR code still points at the WebDAV origin + name. The rules for composing the QR address from Webseite, Basisordner, Ordner and Titel are to be defined and the logic reworked. `[user]` 2026-12-18
+- **OD16 — dev mode sets defined values.** Dev mode shall set specified values for power profile and suspend (and the mail alert switch) instead of restoring "the values before event mode" (FR-16b.8, FR-16b.12 as built: "Energieprofil und Ruhezustand wie vor dem Event-Modus", "Mail-Alarme wie vor dem Dev-Modus"): the recorded earlier values are not trustworthy and may not have been as expected. Which values is to be decided. `[user]` 2026-12-18
+
+Decided and removed decisions, for traceability:
 
 Decided in v0.53: OD14 — no mail when a problem the booth mailed about is over (printing again, queue released, count refilled); the mail alerts of §8c only call the operator to the booth, and a waiting alert about it is dropped (FR-8c.20). `[user]` 2026-12-03
 
@@ -1688,7 +1693,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.85
+fsd_version: 0.86
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2013,6 +2018,8 @@ change_history:
   - 2026-12-18 v0.85: Appendix C naming option labels „Datum und Uhrzeit“ / „Zufällig“ approved [user]
   - 2026-12-18 v0.85: FR-16b.16 [derived] NFR-15.9: event mode switches Bluetooth off, dev restores, the
       self-check reports it (photobooth-setup booth-mode)
+  - 2026-12-18 v0.86: open decisions OD15 (QR address with WebDAV Basisordner/Ordner/Titel) and OD16
+      (dev mode sets defined values, not the recorded earlier ones), from the laptop bench [user]
 superseded_requirements:
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]
