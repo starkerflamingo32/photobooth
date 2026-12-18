@@ -249,6 +249,7 @@
   "webdav:useForQr": "WebDAV-Upload für den QR-Code verwenden",
   "webdav:username": "Benutzername",
   "webdav:website": "Webseite",
+  "website_https_required": "Webseite muss mit https:// beginnen",
   "gallery": "Galerie",
   "gallery_no_image": "Die Galerie ist noch leer. Mache doch ein paar Bilder!",
   "gallery:gallery_allow_delete": "Löschen von Bildern aus der Galerie zulassen",

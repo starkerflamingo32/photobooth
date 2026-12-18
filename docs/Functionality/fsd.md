@@ -818,7 +818,7 @@ Terms: `<f>` the photo's file name; **storage folder** the set parts of `<folder
 | FR-8f.13 | FTP (web-ftp) on with `useForQr`, folder and title set, gallery page off · take a photo, open its QR, delete it with `ftp.delete` on | photo at `<folder>/<title>/<f>` on web-ftp, no thumbnail; QR = `ftp.website` + `<f>` opens it; after the delete 404 | upstream's `images/` + `thumbs/` layout; a thumbnail uploaded | integration |
 | FR-8f.14 | WebDAV on, base folder, folder and title empty · take a photo; then FTP the same | photo at `/<f>` on the WebDAV server and at the FTP root; no `n-a` anywhere on either server | a `n-a` folder; the photo below a subfolder | integration |
 | FR-8f.15 | Unit: QR address with a Webseite without `https://` (`example.de/photo.php?f=`), as the QR image, the print QR and the gallery get it | `example.de/photo.php?f=<f>` exactly | `http://localhost/` or any host in front | unit |
-| FR-8f.16 | Admin panel, FTP and WebDAV sections · enter `http://example.de/`, `example.de/`, ` https://example.de/p.php?f= `, save; then save another setting with an `http://` website already in the config file | the first two refused with "Webseite muss mit https:// beginnen" at that setting, the old value kept; the third saved trimmed; the unchanged `http://` value kept by the other save | a non-https value saved; an unchanged value from the config file refused or lost | e2e |
+| FR-8f.16 | Admin panel, FTP and WebDAV sections · enter `http://example.de/`, `example.de/`, ` https://example.de/p.php?f= `, save; then save another setting with an `http://` website already in the config file | the first two refused with "Webseite muss mit https:// beginnen" (en: "Website must start with https://") at that setting, the old value kept; the third saved trimmed; the unchanged `http://` value kept by the other save | a non-https value saved; an unchanged value from the config file refused or lost | e2e |
 
 ## 8g. QR Code
 
@@ -1661,7 +1661,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Naming help text (FR-8h.7) v0.73 (branch), v0.82, approved 2026-12-18 | Datumsnamen sind erratbar: Fotos mit Online-Link (QR-Code) können damit von Fremden gefunden werden. Bei Upload „Zufällig“ wählen. |
 | Naming warning (FR-8h.9) v0.73 (branch), v0.82, approved 2026-12-18 | Achtung: Hochgeladene Fotos haben erratbare Namen und können von Fremden gefunden werden. Dateibenennung auf „Zufällig“ stellen. |
 | WebDAV address refused (NFR-15.16) v0.72 (branch), v0.82, approved 2026-12-18 | WebDAV-Adresse muss mit https:// beginnen |
-| Webseite refused (FR-8f.16) v0.84, approved 2026-12-18 | Webseite muss mit https:// beginnen |
+| Webseite refused (FR-8f.16) v0.84, approved 2026-12-18 | Webseite muss mit https:// beginnen · en (v0.84, approved 2026-12-18 `[user]`): Website must start with https:// — translation key `website_https_required` (FTP and WebDAV), like the WebDAV-address check (NFR-15.16) |
 | Login lines under the QR code (FR-8g.4) v0.77, approved 2026-12-16 | *label*: *value* (default labels: Benutzer · Passwort) |
 | QR not available (FR-8g.15) v0.78, approved 2026-12-16 | QR-Code nicht verfügbar |
 
@@ -1989,6 +1989,8 @@ change_history:
       (FR-8f.6), a refused QR upload ends the QR as FR-8g.14; FR-8h.9 warns next to each upload switch that is
       on, FTP or WebDAV; NFR-15.12 also lists webdav.password and mail.admin_password (already kept from pages
       by NFR-8f.11 and NFR-8c.34)
+  - 2026-12-18 v0.84: Appendix C Webseite refusal in English "Website must start with https://" approved [user];
+      translation key website_https_required (de/en), handled like the WebDAV-address check
   - 2026-12-18 v0.84: bench test of v0.81 on the laptop [user] 2026-12-18 (v0.83 is on branch secure-names,
       merged later): with the gallery page off the photo goes straight into the storage folder, without
       images/, thumbs/ or a thumbnail (FR-8f.2, FR-8f.12); delete finds both layouts (FR-8f.9); the same for

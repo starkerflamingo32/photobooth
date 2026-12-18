@@ -175,7 +175,8 @@ test('T-8f-l QR switches · WebDAV on switches FTP off at once, saved so; FTP on
 });
 
 test('T-8f-ab Webseite · a changed value without https:// is refused with its text, the old value kept; https:// saved trimmed; an unchanged http:// value kept (FR-8f.16)', async ({ admin }) => {
-    const REFUSED = 'Webseite muss mit https:// beginnen';
+    // Appendix C, translation key website_https_required: German or English, by the panel's language.
+    const REFUSED = /^(Webseite muss mit https:\/\/ beginnen|Website must start with https:\/\/)$/;
     await adminSet(admin, webdavSettings({ website: 'https://example.de/old/' }));
     const ftpBefore = await (async () => {
         await admin.goto('/admin/');

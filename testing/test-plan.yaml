@@ -4898,7 +4898,7 @@ tests:
 - id: T-8f-ab
   verifies:
   - FR-8f.16
-  contract: Admin panel, FTP and WebDAV sections · enter `http://example.de/`, `example.de/`, ` https://example.de/p.php?f= `, save; then save another setting with an `http://` website already in the config file → the first two refused with "Webseite muss mit https:// beginnen" at that setting, the old value kept; the third saved trimmed; the unchanged `http://` value kept by the other save
+  contract: 'Admin panel, FTP and WebDAV sections · enter `http://example.de/`, `example.de/`, ` https://example.de/p.php?f= `, save; then save another setting with an `http://` website already in the config file → the first two refused with "Webseite muss mit https:// beginnen" (en: "Website must start with https://") at that setting, the old value kept; the third saved trimmed; the unchanged `http://` value kept by the other save'
   tier: e2e
   file: null
   scenario: null

@@ -1272,5 +1272,6 @@
   "webdav:urlTemplate": "Url template for qr generation",
   "webdav:useForQr": "Use the WebDAV upload as input to generate the QR code",
   "webdav:username": "Username",
-  "webdav:website": "Website"
+  "webdav:website": "Website",
+  "website_https_required": "Website must start with https://"
 }

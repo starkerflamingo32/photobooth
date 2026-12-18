@@ -73,8 +73,8 @@ $(function () {
     };
 
     // Booth (FSD FR-8f.16, Appendix C): a Webseite of the FTP or WebDAV upload changed to anything but an
-    // https:// address is not saved; the setting shows why. An unchanged value is left alone.
-    const WEBSITE_REFUSED = 'Webseite muss mit https:// beginnen';
+    // https:// address is not saved; the setting shows why (translation key website_https_required, de/en
+    // approved 2026-12-18). An unchanged value is left alone.
     const websiteInvalid = function () {
         let first = null;
         ['ftp', 'webdav'].forEach((section) => {
@@ -90,7 +90,7 @@ $(function () {
                 note = document.createElement('p');
                 note.className = 'booth-website-refused mt-2 text-sm font-bold text-red-600';
                 note.setAttribute('role', 'alert');
-                note.textContent = WEBSITE_REFUSED;
+                note.textContent = photoboothTools.getTranslation('website_https_required');
                 card.appendChild(note);
             }
             note?.classList.toggle('hidden', !bad);
