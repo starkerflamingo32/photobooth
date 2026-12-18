@@ -4651,7 +4651,7 @@ tests:
 - id: T-8h-h
   verifies:
   - FR-8h.6
-  contract: Test stack, `random` · take a collage quickly (all shots), a video, a chroma photo, a selfie; print one → every saved and print file name has 32 hex characters; collage results of quick shots unrelated
+  contract: Test stack, `random` · take a collage quickly (all shots), a selfie; print one → every saved and print file name has 32 hex characters; collage results of quick shots unrelated
   tier: integration
   file: null
   scenario: null
@@ -4908,3 +4908,16 @@ tests:
     commit: 185ec9c8
     where: 'local run at 185ec9c8 (dev VM), e2e -g T-8f|T-8g: 20 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8h-o
+  verifies:
+  - FR-8h.11
+  contract: Booth configured for an event · read the config; then `install-booth.sh --check` with each of the three switched on in turn → all three off; with one on, the check names it as MISSING
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null

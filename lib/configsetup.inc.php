@@ -874,8 +874,9 @@ return [
             'data-theme-field' => 'true',
             'placeholder' => $defaultConfig['picture']['naming'],
             'options' => [
-                'dateformatted' => 'Date formatted',
-                'random' => 'Random',
+                // Booth (FSD §8h, Appendix C): German labels, the help text names „Zufällig“.
+                'dateformatted' => 'Datum und Uhrzeit',
+                'random' => 'Zufällig',
             ],
             'value' => $config['picture']['naming'],
         ],

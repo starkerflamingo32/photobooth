@@ -21,7 +21,48 @@ $(function () {
     });
     initCollageLayoutOptions();
     initQrSourceExclusive();
+    initNamingWarning();
 });
+
+// Booth FSD FR-8h.9: while a photo upload is on and photos get date names, warn next to the naming setting and
+// next to each upload switch that is on, as soon as either changes (before saving) and after saving (the panel
+// reloads). Warns only, saving stays possible. Text: FSD Appendix C.
+const BOOTH_NAMING_WARNING =
+    'Achtung: Hochgeladene Fotos haben erratbare Namen und können von Fremden gefunden werden. Dateibenennung auf „Zufällig“ stellen.';
+
+function initNamingWarning() {
+    const naming = document.querySelector('select[name="picture[naming]"]');
+    if (!naming) {
+        return;
+    }
+    const uploads = ['ftp[enabled]', 'webdav[enabled]']
+        .map((name) => document.querySelector('input[type="checkbox"][name="' + name + '"]'))
+        .filter((box) => box);
+    const warningIn = (input) => {
+        const card = input.closest('.adminSettingCard');
+        if (!card) {
+            return null;
+        }
+        let warning = card.querySelector('.booth-naming-warning');
+        if (!warning) {
+            warning = document.createElement('p');
+            warning.className = 'booth-naming-warning hidden mt-2 text-sm font-bold text-red-600';
+            warning.setAttribute('role', 'alert');
+            warning.textContent = BOOTH_NAMING_WARNING;
+            card.appendChild(warning);
+        }
+        return warning;
+    };
+    const update = () => {
+        const dated = naming.value === 'dateformatted';
+        const anyUpload = uploads.some((box) => box.checked);
+        warningIn(naming)?.classList.toggle('hidden', !(dated && anyUpload));
+        uploads.forEach((box) => warningIn(box)?.classList.toggle('hidden', !(dated && box.checked)));
+    };
+    naming.addEventListener('change', update);
+    uploads.forEach((box) => box.addEventListener('change', update));
+    update();
+}
 
 // The QR code points to either the FTP or the WebDAV upload (booth FSD
 // FR-8f.8): switching one source on switches the other off.

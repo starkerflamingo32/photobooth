@@ -55,6 +55,7 @@ The goal: each photo is printed exactly once, only one print runs at a time, and
 - Supporting printers other than the SELPHY CP1300. `[user]` (A2)
 - Changing how photos are taken, uploaded or shared, except the photo mail's attachments (§8d, v0.57) and the guest mail dialog's waiting state, answers and the view after sending (§8e, v0.60), the WebDAV upload (§8f, v0.68), the QR button and login (§8g, v0.77) the background upload with the QR placeholder (§8g.4, v0.78) and the photo file names (§8h, v0.82). `[user]` 2026-12-14; §8e `[user]` 2026-12-15; §8g `[user]` 2026-12-16
 - A fixed print limit ("N prints, then stop"): not used and not built; the booth is not rented out. Upstream's limit stays off (FR-8.8). `[user]`
+- Chroma keying, video and filters: not used at the booth and off at events (FR-8h.11). `[user]` 2026-12-18
 - Auto-print (`print.auto`, `print.auto_delay`): out of scope until characterised (§17.5). `[user]`
 
 ### 1.5 High-level flow
@@ -926,10 +927,11 @@ Not covered: photos already online with old names (delete or rename them on the 
 | FR-8h.3 | Must | No random name shall contain or be made from a predictable value: no `microtime()`, `time()`, `uniqid()`, counter, `rand()`, `mt_rand()`, or a hash of any of them. `[user]` 2026-12-18 (R3) | approved |
 | FR-8h.4 | Must | If the secure random source fails, the photo shall not be saved: no file in `data/images`, `data/thumbs` or `data/tmp` for it, an ERROR in the log, and the guest gets upstream's normal capture error. No weaker source shall be used instead. `[user]` 2026-12-18 (R4) | approved |
 | FR-8h.5 | Must | Before a random name is used, the booth shall check that no file of that name exists in the images folder (`data/images`); if one does, it shall make a new name, up to 5 tries, and then fail as FR-8h.4. `[user]` 2026-12-18 (R5) | approved |
-| FR-8h.6 | Must | Every place of the fork that makes a name for a taken or made file (single photo, collage, video, chroma photo, selfie, the print file, the temporary rename) shall use FR-8h.1 when the name is random. `[user]` 2026-12-18 (R6) | approved |
+| FR-8h.6 | Must | Every place of the fork that makes a name for a taken or made file (single photo, collage, selfie, the print file, the temporary rename) shall use FR-8h.1 when the name is random. `[user]` 2026-12-18 (R6); chroma photo and video left out v0.83: not used at the booth, like filters, and off at events (FR-8h.11) `[user]` 2026-12-18. They share the name function of FR-8h.1 all the same. | approved |
 | FR-8h.7 | Should | The admin panel's help text for `picture.naming` shall say that `dateformatted` names can be guessed and must not be used for photos reachable online (Appendix C). `[user]` 2026-12-18 (R7) | approved |
 | FR-8h.8 | Should | A new installation shall have `picture.naming` `random` by default. `[user]` 2026-12-18 (R8) | approved |
 | FR-8h.9 | Should | While the photo upload is on (`ftp.enabled` or `webdav.enabled`, §8f) and `picture.naming` is `dateformatted`, the admin panel shall show the warning of Appendix C next to the naming setting and next to each upload switch that is on, as soon as either setting changes (before saving) and after saving. It warns but does not block saving. `[user]` 2026-12-18 (R9) | approved |
+| FR-8h.11 | Must | At events, chroma keying (`keying.enabled`), video (`video.enabled`) and filters (`filters.enabled`) shall be off: the booth does not use them `[user]` 2026-12-18. photobooth-setup's install check (`install-booth.sh --check`, also run by the event-mode self-check, FR-16b.14) reports each one that is on. | approved |
 | FR-8h.10 | Must | At events, `picture.naming` shall be `random`. `[derived]` FR-8h.8 (a default does not change an existing configuration that already holds `dateformatted`, upstream's old default) | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
@@ -941,11 +943,12 @@ Not covered: photos already online with old names (delete or rename them on the 
 | FR-8h.3 | Source · search `src/`, `api/` and `lib/` for `microtime(`, `md5(time`, `uniqid(`, `mt_rand(`, `rand(` and `time()` and check every hit | no hit builds a photo or print file name (moveToDeleted's `uniqid()` is the only name-related hit, out of scope) | a hit in name making | unit |
 | FR-8h.4 | Integration with the random source made to fail (test hook) · take a photo | capture error to the guest; no new file in `data/images`, `data/thumbs`, `data/tmp`; ERROR in the log | a photo saved; a name made another way | integration |
 | FR-8h.5 | Unit · the random source stubbed to give name A, then B; a file A in the images folder · make a name; then with A for 5 tries | B; after 5 tries a failure as FR-8h.4 | A reused; more than 5 tries | unit |
-| FR-8h.6 | Test stack, `random` · take a collage quickly (all shots), a video, a chroma photo, a selfie; print one | every saved and print file name has 32 hex characters; collage results of quick shots unrelated | a time-based name anywhere | integration |
+| FR-8h.6 | Test stack, `random` · take a collage quickly (all shots), a selfie; print one | every saved and print file name has 32 hex characters; collage results of quick shots unrelated | a time-based name anywhere | integration |
 | FR-8h.7 | Admin panel · open the help of the naming setting | the Appendix C text | no warning | e2e |
 | FR-8h.8 | Fresh install (empty config) · read `picture.naming` | `random` | `dateformatted` | unit |
 | FR-8h.9 | Admin panel, upload on · set naming to `dateformatted` (not saved); save; switch naming to `random`; then `dateformatted` with upload off | warning next to both settings before and after saving; gone with `random`; gone with upload off; saving possible with the warning shown | no warning; warning blocks saving; warning stays with `random` | e2e |
 | FR-8h.10 | Booth configured for an event · read the config | `picture.naming` `random` | `dateformatted` | integration |
+| FR-8h.11 | Booth configured for an event · read the config; then `install-booth.sh --check` with each of the three switched on in turn | all three off; with one on, the check names it as MISSING | one of them on at an event; the check silent | integration |
 | FR-8h.10 | Event laptop · take a photo, scan its QR code with a phone | the link's name has 32 hex characters and opens the photo | a date name in the link | bench |
 
 ---
@@ -1989,6 +1992,9 @@ change_history:
       (FR-8f.6), a refused QR upload ends the QR as FR-8g.14; FR-8h.9 warns next to each upload switch that is
       on, FTP or WebDAV; NFR-15.12 also lists webdav.password and mail.admin_password (already kept from pages
       by NFR-8f.11 and NFR-8c.34)
+  - 2026-12-18 v0.83: chroma photo and video left out of FR-8h.6 and its contract [user] 2026-12-18 (not used at
+      the booth, like filters); FR-8h.11 (new): chroma keying, video and filters off at events, reported by
+      photobooth-setup's install check [user] 2026-12-18 ("block them or similar"); §1.4 non-goal
   - 2026-12-18 v0.84: Appendix C Webseite refusal in English "Website must start with https://" approved [user];
       translation key website_https_required (de/en), handled like the WebDAV-address check
   - 2026-12-18 v0.84: bench test of v0.81 on the laptop [user] 2026-12-18 (v0.83 is on branch secure-names,

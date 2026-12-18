@@ -13,6 +13,9 @@ $config['mail']['password'] = 'secret';
 $config['login']['username'] = 'secret';
 $config['login']['password'] = 'secret';
 $config['login']['pin'] = 'secret';
+// Booth (FSD NFR-15.12): the rental keypad PIN too; its hash went to every page, and a 4-digit PIN's hash is
+// found again offline in seconds.
+$config['login']['rental_pin'] = 'secret';
 $config['ftp']['username'] = 'secret';
 $config['ftp']['password'] = 'secret';
 $config['webdav']['username'] = 'secret';

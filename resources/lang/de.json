@@ -690,7 +690,7 @@
   "manual:pictures:picture_frame_top_percentage": "Prozentuale Größe des oberen Rands des Rahmens von der gesamten Breite",
   "manual:pictures:picture_keep_original": "Wenn diese Option aktiviert ist, werden die Originalbilder im tmp-Ordner gespeichert.",
   "manual:pictures:picture_key": "Geben Sie die Key-ID an, welche zum Erstellen eines Fotos verwendet werden soll (z.B. 13 ist die Eingabetaste). Verwenden Sie beispielsweise <a href=\"https://keycode.info\" target=\"_blank\">https://keycode.info</a>, um die Key-ID herauszufinden.",
-  "manual:pictures:picture_naming": "Wählen Sie zwischen datumsformatierten oder zufällig benannten Bildern. Bei datumsformatierten Bildern können Sie das Bild mit Datum und Uhrzeit in der Galerie anzeigen lassen.",
+  "manual:pictures:picture_naming": "Wählen Sie zwischen datumsformatierten oder zufällig benannten Bildern. Bei datumsformatierten Bildern können Sie das Bild mit Datum und Uhrzeit in der Galerie anzeigen lassen. Datumsnamen sind erratbar: Fotos mit Online-Link (QR-Code) können damit von Fremden gefunden werden. Bei Upload „Zufällig“ wählen.",
   "manual:pictures:picture_permissions": "Ändern der Berechtigungen für aufgenommene Bilder mit dem Befehl \"chmod\". Bitte ändern Sie diesen Wert nur, wenn Sie mit Dateiberechtigungen unter Linux / Unix vertraut sind.",
   "manual:pictures:picture_polaroid_effect": "Wenn diese Option aktiviert ist, wird nach der Aufnahme ein Polaroid-Effekt auf Ihr Bild angewendet.",
   "manual:pictures:picture_polaroid_rotation": "Legen Sie den Grad fest, um den ein Bild mit Polaroid-Effekt gedreht wird.",

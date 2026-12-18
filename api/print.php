@@ -55,7 +55,7 @@ try {
 
     $imageHandler = new Image();
     $imageHandler->debugLevel = $config['dev']['loglevel'];
-    $vars['randomName'] = $imageHandler->createNewFilename('random');
+    $vars['randomName'] = $imageHandler->createNewFilename('random', '.jpg', FolderEnum::PRINT->absolute());
     $vars['fileName'] = basename($_GET['filename']);
     if ($vars['fileName'] === '' || !preg_match('/^[A-Za-z0-9._-]+$/', $vars['fileName'])) {
         throw new \Exception('Invalid filename provided.');

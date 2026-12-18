@@ -28,15 +28,14 @@ try {
     if (!empty($_POST['file']) && (preg_match('/^[a-z0-9_]+\.jpg$/', $_POST['file']) || preg_match('/^[a-z0-9_]+\.(mp4)$/', $_POST['file']))) {
         $file = $_POST['file'];
     } else {
-        $file = $_POST['style'] === 'video' ? Image::createNewFilename($config['picture']['naming'], '.mp4') : Image::createNewFilename($config['picture']['naming']);
-        if ($config['database']['file'] != 'db') {
-            $file = $config['database']['file'] . '_' . $file;
-        }
+        // Booth (FSD FR-8h.2, FR-8h.5): the database prefix is part of the name checked for being free.
+        $prefix = $config['database']['file'] != 'db' ? $config['database']['file'] . '_' : '';
+        $file = Image::createNewFilename($config['picture']['naming'], $_POST['style'] === 'video' ? '.mp4' : '.jpg', null, $prefix);
     }
 
     $filename_tmp = FolderEnum::TEMP->absolute() . DIRECTORY_SEPARATOR . $file;
     if (file_exists($filename_tmp)) {
-        $random = $_POST['style'] === 'video' ? Image::createNewFilename('random', '.mp4') : Image::createNewFilename('random');
+        $random = Image::createNewFilename('random', $_POST['style'] === 'video' ? '.mp4' : '.jpg', FolderEnum::TEMP->absolute());
         $filename_random = FolderEnum::TEMP->absolute() . DIRECTORY_SEPARATOR . $random;
         rename($filename_tmp, $filename_random);
     }

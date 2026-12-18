@@ -1,0 +1,22 @@
+#!/usr/bin/env php
+<?php
+
+// booth-config-check: the Photobooth settings an event needs (FSD FR-8h.10, FR-8h.11, NFR-15.13, NFR-15.14),
+// on the effective configuration. One line per check, "ok <text>" or "MISSING <text>"; exit 0 all ok, 2 not.
+// Run as the web server user by photobooth-setup's `install-booth.sh --check`.
+
+declare(strict_types=1);
+
+$root = dirname(__DIR__);
+chdir($root);
+require $root . '/vendor/autoload.php';
+
+use Photobooth\Booth\Mode\EventConfigCheck;
+use Photobooth\Service\ConfigurationService;
+
+$failed = 0;
+foreach (EventConfigCheck::run(ConfigurationService::getInstance()->getConfiguration()) as $line) {
+    echo ($line['ok'] ? 'ok ' : 'MISSING ') . $line['text'] . "\n";
+    $failed += $line['ok'] ? 0 : 1;
+}
+exit($failed === 0 ? 0 : 2);

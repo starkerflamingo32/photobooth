@@ -21,6 +21,10 @@
 // account first, FR-16b.14, FR-8c.29); answers its exit code and stderr (FSD §8c tests).
 // ?op=print-file&name=F returns the newest print image of photo F (data/print/<F without .jpg>-*.jpg) as a
 // base64 PNG, for reading its QR code (FSD §8g tests, FR-8g.17).
+// ?op=random-fail&on=1|0 makes the secure random source of photo names fail or work again; ?op=reset also
+// makes it work again; ?op=photo-list lists the file names in data/images, data/thumbs, data/tmp and
+// data/print (FSD §8h tests, FR-8h.4, FR-8h.6); ?op=config-check runs bin/booth-config-check and answers its
+// exit code and lines (FR-8h.10, FR-8h.11, NFR-15.13).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -56,6 +60,9 @@ $ops = [
     'mode' => ['op' => 'test-set'],
     'admin-mail' => ['op' => 'test-set'],
     'print-file' => ['op' => 'test-set'],
+    'random-fail' => ['op' => 'test-set'],
+    'photo-list' => ['op' => 'test-set'],
+    'config-check' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -88,6 +95,26 @@ if ($op === 'print-image' && ($r['ok'] ?? false) && is_string($r['file'] ?? null
     header('Content-Type: image/png');
     readfile($r['file']);
     exit;
+}
+if (($op === 'random-fail' || $op === 'reset') && ($r['ok'] ?? false)) {
+    $flag = \Photobooth\Booth\Naming\SecureName::failFlagPath();
+    $on = $op === 'random-fail' && ($_GET['on'] ?? '1') === '1';
+    $done = $on ? file_put_contents($flag, "1\n") !== false : (!is_file($flag) || unlink($flag));
+    if ($op === 'random-fail') {
+        $r = ['ok' => $done, 'failing' => is_file($flag)];
+    } elseif (!$done) {
+        $r = ['ok' => false, 'error' => 'random-fail flag not removed'];
+    }
+}
+if ($op === 'config-check' && ($r['ok'] ?? false)) {
+    exec('php ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/booth-config-check') . ' 2>&1', $out, $code);
+    $r = ['ok' => true, 'exit' => $code, 'lines' => $out];
+}
+if ($op === 'photo-list' && ($r['ok'] ?? false)) {
+    $r = ['ok' => true];
+    foreach (['images', 'thumbs', 'tmp', 'print'] as $d) {
+        $r[$d] = array_values(array_map('basename', array_filter(glob(__DIR__ . '/../../data/' . $d . '/*') ?: [], 'is_file')));
+    }
 }
 if ($op === 'age-sessions' && ($r['ok'] ?? false)) {
     // lib/boot.php sets upstream's session path and lifetime (48 h) and starts a session.

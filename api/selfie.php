@@ -38,9 +38,18 @@ if (isset($_FILES['images'])) {
             throw new \Exception('Failed to upload selfie.');
         }
 
-        foreach ($uploadedFiles as $imageName) {
+        foreach ($uploadedFiles as $index => $imageName) {
             $tmp = FolderEnum::TEMP->absolute() . DIRECTORY_SEPARATOR . $imageName;
-            $imageNewName = Image::createNewFilename($config['picture']['naming']);
+            try {
+                $imageNewName = Image::createNewFilename($config['picture']['naming']);
+            } catch (\Exception $e) {
+                // Booth (FSD FR-8h.4): no name from the secure random source, so no photo is saved, and
+                // the uploads not yet named do not stay in data/tmp.
+                foreach (array_slice($uploadedFiles, $index) as $left) {
+                    @unlink(FolderEnum::TEMP->absolute() . DIRECTORY_SEPARATOR . $left);
+                }
+                throw $e;
+            }
             $filename_photo = FolderEnum::IMAGES->absolute() . DIRECTORY_SEPARATOR . $imageNewName;
             $filename_tmp = FolderEnum::TEMP->absolute() . DIRECTORY_SEPARATOR . $imageNewName;
             $filename_thumb = FolderEnum::THUMBS->absolute() . DIRECTORY_SEPARATOR . $imageNewName;

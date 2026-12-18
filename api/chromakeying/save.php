@@ -38,21 +38,31 @@ $imageHandler->debugLevel = $config['dev']['loglevel'];
 
 $saveCopy = false;
 $applyEffects = false;
-if (!isset($_POST['file']) || empty($_POST['file'])) {
-    $file = $imageHandler->createNewFilename($config['picture']['naming']);
-} else {
-    $saveCopy = true;
-    $applyEffects = true;
-    $file = $_POST['file'];
-}
-
 $database = DatabaseManagerService::getInstance();
-if ($config['database']['file'] != 'db') {
-    $file = $config['database']['file'] . '_' . $file;
+// Booth (FSD FR-8h.2, FR-8h.5): the database prefix is part of the name checked for being free.
+$prefix = $config['database']['file'] != 'db' ? $config['database']['file'] . '_' : '';
+try {
+    if (!isset($_POST['file']) || empty($_POST['file'])) {
+        $file = $imageHandler->createNewFilename($config['picture']['naming'], '.jpg', null, $prefix);
+    } else {
+        $saveCopy = true;
+        $applyEffects = true;
+        $file = $_POST['file'];
+    }
+
+    if ($saveCopy) {
+        // Upstream: the copy's name has no database prefix.
+        $file = $imageHandler->createNewFilename($config['picture']['naming']);
+    }
+} catch (\Exception $e) {
+    // FSD FR-8h.4: no name from the secure random source, no photo saved.
+    $data = ['error' => $e->getMessage()];
+    $logger->error($e->getMessage(), $data);
+    echo json_encode($data);
+    die();
 }
 
 if ($saveCopy) {
-    $file = $imageHandler->createNewFilename($config['picture']['naming']);
     if (!$config['keying']['show_all']) {
         $database->deleteContentFromDB($_POST['file']);
 

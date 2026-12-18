@@ -3,6 +3,8 @@
 namespace Photobooth;
 
 use GdImage;
+use Photobooth\Booth\Naming\SecureName;
+use Photobooth\Enum\FolderEnum;
 use Photobooth\Service\ImageMetadataCacheService;
 use Photobooth\Utility\FontUtility;
 use Photobooth\Utility\ImageUtility;
@@ -304,15 +306,20 @@ class Image
 
     /**
      * Creates a new filename for the image.
+     *
+     * Booth (FSD §8h): a random name comes from SecureName (secure random
+     * source, free in $dir, default the images folder); upstream made it from
+     * md5(microtime()), which can be guessed from the time of the photo.
+     * $prefix (upstream's `<database>_`) goes in front of either kind of name.
+     *
+     * @throws \Random\RandomException|\RuntimeException when no random name can be made (FR-8h.4, FR-8h.5)
      */
-    public static function createNewFilename(string $naming = 'random', string $ext = '.jpg'): string
+    public static function createNewFilename(string $naming = 'random', string $ext = '.jpg', ?string $dir = null, string $prefix = ''): string
     {
         if ($naming === 'dateformatted') {
-            $name = date('Ymd_His') . $ext;
-        } else {
-            $name = md5(microtime()) . $ext;
+            return $prefix . date('Ymd_His') . $ext;
         }
-        return $name;
+        return SecureName::make($ext, $dir ?? FolderEnum::IMAGES->absolute(), $prefix);
     }
 
     /**

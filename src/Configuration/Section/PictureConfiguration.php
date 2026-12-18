@@ -151,7 +151,8 @@ final class PictureConfiguration
                     ->end()
                 ->enumNode('naming')
                     ->values(['dateformatted', 'random'])
-                    ->defaultValue('dateformatted')
+                    // Booth (FSD FR-8h.8): random by default; date names can be guessed (§8h).
+                    ->defaultValue('random')
                     ->end()
                 ->scalarNode('permissions')
                     ->info('0644 (rw-r--r--), 0666 (rw-rw-rw-), 0600 (rw-------)')
