@@ -4,7 +4,7 @@
 import type { Locator, Page } from '@playwright/test';
 import { test, expect, snap } from '../../lib/fixtures';
 import { adminSet, openBooth, resultPhoto, stage, takePhoto } from '../../lib/booth';
-import { WEBDAV, restoreUploads, resultQr, uploadStatus, uploadsSettled, webdavOn } from '../../lib/webdav';
+import { PUBLIC_SITE, WEBDAV, restoreUploads, resultQr, uploadStatus, uploadsSettled, webdavOn } from '../../lib/webdav';
 import { QR_DEFAULTS, slowDav, slowLog, tryDecode } from '../../lib/qr';
 import { expectAdminLabels } from '../../lib/photo-mail';
 
@@ -272,6 +272,9 @@ test('T-8g-o slow upload · blurred dummy and loading circle in box, window and 
     const checkPending = async (scope: Locator, where: string) => {
         await expect(scope.locator('.booth-qr--pending img.booth-qr__dummy'), where).toBeVisible();
         await expect(scope.locator('.booth-qr__spinner'), where).toBeVisible();
+        // The print screen's circle (FR-8g.11, v0.84), not upstream's spinner icon (a gear).
+        await expect(scope.locator('.booth-qr__spinner svg circle'), `${where}: loading circle`).toHaveCount(1);
+        await expect(scope.locator('.booth-qr__spinner.fa, .booth-qr__spinner .fa, [class*="fa-cog"]'), `${where}: no gear`).toHaveCount(0);
         await expect(scope.locator('img.booth-qr__real'), `${where}: no real QR yet`).toHaveCount(0);
         expect(await scope.locator('img.booth-qr__dummy').evaluate((el) => getComputedStyle(el).filter), where).toMatch(/blur\(/);
         for (const text of await scope.locator('.booth-qr-login, .stage-code__caption, .modal-body > p').all()) {
@@ -332,7 +335,7 @@ test('T-8g-p blurred dummy at 1280×800 and 1920×1080 · no QR code decoded fro
 test('T-8g-q upload ends with the window open · box and window fade to the sharp real QR within T_ui, over T_qr_fade (FR-8g.13)', async ({ booth, admin }) => {
     test.setTimeout(180_000);
     await qrSet(admin, { 'qr[show_button]': true }, true);
-    await webdavOn(admin, { url: slowDav(6_000), useForQr: true, website: WEBDAV }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
+    await webdavOn(admin, { url: slowDav(6_000), useForQr: true, website: `${PUBLIC_SITE}/` }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
     const name = await photo(booth);
     await stage(booth, 'result').locator('[data-command="qrbtn"]').click();
     await expect(modal(booth).locator('.booth-qr--pending')).toBeVisible();
@@ -358,7 +361,7 @@ test('T-8g-q upload ends with the window open · box and window fade to the shar
     }
     await expect(booth.locator('.booth-qr--pending')).toHaveCount(0);
     expect(await booth.locator('img.booth-qr__real').first().evaluate((el) => getComputedStyle(el).filter)).toBe('none');
-    expect(await resultQr(booth), 'QR decodes to the photo address').toContain(`/images/${name}`);
+    expect(await resultQr(booth), 'QR decodes to the photo address (Webseite + name, FR-8f.7)').toBe(`${PUBLIC_SITE}/${name}`);
 });
 
 test('T-8g-r QR upload fails (WebDAV closed port; FTP wrong password) · box fades out within T_ui and stays away; photo view stays (FR-8g.14)', async ({ booth, admin }) => {

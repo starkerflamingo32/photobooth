@@ -81,9 +81,9 @@ foreach ($filesToDelete as $fileName) {
         $database->deleteContentFromDB($fileName);
     }
 
+    // Booth (FSD FR-8f.9, FR-8f.13): the photo's files in either layout (straight in, images/, thumbs/).
     if ($config['ftp']['enabled'] && $config['ftp']['delete']) {
-        $remoteStorage->delete($remoteStorage->getStorageFolder() . '/images/' . $fileName);
-        $remoteStorage->delete($remoteStorage->getStorageFolder() . '/thumbs/' . $fileName);
+        $remoteStorage->deletePhoto($fileName);
     }
 
     // WebDAV (booth FSD FR-8f.9): a failure is logged, the local delete stands.

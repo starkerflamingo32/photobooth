@@ -79,7 +79,11 @@ class RemoteStorageService
     {
         $url = (string) $config['qr']['url'];
         $section = self::getQrSection($config);
-        if ($section !== null) {
+        if ($section !== null && !($config[$section]['create_webpage'] ?? false)) {
+            // Booth (FSD FR-8f.7, FR-8f.15): without the gallery page, the Webseite exactly as written followed
+            // by the file name (e.g. https://example.de/photo.php?f=<f>): no slash, folder or images/ added.
+            $url = trim((string) $config[$section]['website']);
+        } elseif ($section !== null) {
             $url = self::buildWebpageUri($config[$section]);
             if ($config['qr']['append_filename']) {
                 $url .= '/images/';
@@ -90,6 +94,18 @@ class RemoteStorageService
         }
 
         return $url;
+    }
+
+    /**
+     * The address a QR code of photo $filename encodes, absolute (result screen, gallery, print). From an
+     * upload it is getQrUrl() exactly as built (FSD FR-8f.15: never the booth's host in front, also for a
+     * Webseite without https://); upstream's own `qr.url` is made absolute on the booth as before.
+     */
+    public static function getQrAddress(array $config, string $filename): string
+    {
+        $url = self::getQrUrl($config, $filename);
+
+        return self::getQrSection($config) !== null ? $url : PathUtility::getPublicPath($url, true);
     }
 
     /**
@@ -107,28 +123,54 @@ class RemoteStorageService
         return $new;
     }
 
-    /** Upload photo $filename and its thumbnail (and the webpage, if set) to this section's server. */
+    /**
+     * Upload photo $filename to this section's server (FSD FR-8f.2, FR-8f.13): straight into the storage
+     * folder; only with the gallery page on, upstream's images/ + thumbs/ layout with the thumbnail, and
+     * the page itself.
+     */
     public function uploadPhoto(string $filename, string $imageFile, string $thumbFile): void
     {
-        $this->write($this->getStorageFolder() . '/images/' . $filename, (string) file_get_contents($imageFile));
-        $this->write($this->getStorageFolder() . '/thumbs/' . $filename, (string) file_get_contents($thumbFile));
-        if ($this->config['create_webpage']) {
-            $this->createWebpage();
+        if (!$this->config['create_webpage']) {
+            $this->write($this->remotePath($filename), (string) file_get_contents($imageFile));
+            return;
+        }
+        $this->write($this->remotePath('images/' . $filename), (string) file_get_contents($imageFile));
+        $this->write($this->remotePath('thumbs/' . $filename), (string) file_get_contents($thumbFile));
+        $this->createWebpage();
+    }
+
+    /** Delete photo $filename from this section's server, in either layout (FSD FR-8f.9). */
+    public function deletePhoto(string $filename): void
+    {
+        // delete() skips a path that does not exist.
+        foreach (self::photoPaths($this->getStorageFolder(), $filename) as $path) {
+            $this->delete($path);
         }
     }
 
-    /** Delete photo $filename and its thumbnail from this section's server. */
-    public function deletePhoto(string $filename): void
+    /** Every place photo $filename can be in below $storage: straight in, images/, thumbs/ (FSD FR-8f.9). */
+    public static function photoPaths(string $storage, string $filename): array
     {
-        $this->delete($this->getStorageFolder() . '/images/' . $filename);
-        $this->delete($this->getStorageFolder() . '/thumbs/' . $filename);
+        return array_map(fn (string $p): string => self::joinPath($storage, $p), [$filename, 'images/' . $filename, 'thumbs/' . $filename]);
+    }
+
+    /** $path below this section's storage folder. */
+    public function remotePath(string $path): string
+    {
+        return self::joinPath($this->getStorageFolder(), $path);
+    }
+
+    /** $storage/$path, or $path alone when there is no storage folder (FSD FR-8f.14). */
+    public static function joinPath(string $storage, string $path): string
+    {
+        return $storage === '' ? $path : $storage . '/' . $path;
     }
 
     public function createWebpage(): void
     {
         // The page is written once (FSD FR-8f.10). Upstream checked for config.php,
         // which is never written, and so uploaded the page again with every photo.
-        if ($this->fileExists($this->getStorageFolder() . '/index.php') && $this->fileExists($this->getStorageFolder() . '/config.inc.php')) {
+        if ($this->fileExists($this->remotePath('index.php')) && $this->fileExists($this->remotePath('config.inc.php'))) {
             return;
         }
 
@@ -163,13 +205,16 @@ class RemoteStorageService
             'theme' => [
                 '--primary-color' => $config['colors']['primary'],
                 '--secondary-color' => $config['colors']['secondary'],
-                '--button-font-color' => $config['colors']['button_font'],
+                // Booth: upstream read colors.button_font, a key that moved to fonts.button_font_color; the PHP
+                // warning broke the upload's JSON answer. Was patched by photobooth-setup's install (a local
+                // change on the laptop); fixed here, the install's sed now finds nothing to change.
+                '--button-font-color' => $config['fonts']['button_font_color'] ?? '#ffffff',
                 '--font-color' => $config['colors']['font'],
             ]
         ];
 
-        $this->write($this->getStorageFolder() . '/config.inc.php', "<?php\n\nreturn " . ArrayUtility::export($parameters) . ";\n");
-        $this->write($this->getStorageFolder() . '/index.php', (string) file_get_contents($templateLocation));
+        $this->write($this->remotePath('config.inc.php'), "<?php\n\nreturn " . ArrayUtility::export($parameters) . ";\n");
+        $this->write($this->remotePath('index.php'), (string) file_get_contents($templateLocation));
     }
 
     public function getWebpageUri(): string
@@ -177,15 +222,30 @@ class RemoteStorageService
         return self::buildWebpageUri($this->config);
     }
 
-    /** `urlTemplate` with %website%, %folder% and %title% (as slug) of a section's config. */
+    /**
+     * `urlTemplate` with %website%, %folder% and %title% (as slug) of a section's config. An empty folder
+     * or title is left out with its slash (FSD FR-8f.14: no n-a, no double slash).
+     */
     public static function buildWebpageUri(array $sectionConfig): string
     {
         $template = (string) $sectionConfig['urlTemplate'];
-        $template = str_replace('%website%', $sectionConfig['website'], $template);
-        $template = str_replace('%folder%', $sectionConfig['folder'], $template);
-        $template = str_replace('%title%', SlugUtility::create($sectionConfig['title']), $template);
+        $template = str_replace('%website%', trim((string) $sectionConfig['website']), $template);
+        $template = str_replace('%folder%', self::slugOrEmpty((string) $sectionConfig['folder'], false), $template);
+        $template = str_replace('%title%', self::slugOrEmpty((string) $sectionConfig['title']), $template);
+        // Slashes left by an empty part (not the two after a scheme), and one at the end.
+        $template = (string) preg_replace('#(?<!:)/{2,}#', '/', $template);
 
-        return $template;
+        return rtrim($template, '/');
+    }
+
+    /** The slug of $part, or '' when it is empty (upstream's slug would be n-a). */
+    private static function slugOrEmpty(string $part, bool $slug = true): string
+    {
+        $part = trim($part);
+        if ($part === '') {
+            return '';
+        }
+        return $slug ? SlugUtility::create($part) : $part;
     }
 
     public function getStorageFolder(): string
@@ -193,10 +253,15 @@ class RemoteStorageService
         return self::buildStorageFolder($this->config);
     }
 
-    /** `<folder>/<title>` (both as slugs) of a section's config, below the base folder. */
+    /**
+     * `<folder>/<title>` (both as slugs) of a section's config, below the base folder; an empty part is left
+     * out, none set gives '' (FSD FR-8f.14; upstream made each empty part n-a).
+     */
     public static function buildStorageFolder(array $sectionConfig): string
     {
-        return SlugUtility::create($sectionConfig['folder']) . '/' . SlugUtility::create($sectionConfig['title']);
+        $parts = array_filter([self::slugOrEmpty((string) ($sectionConfig['folder'] ?? '')), self::slugOrEmpty((string) ($sectionConfig['title'] ?? ''))], fn (string $p): bool => $p !== '');
+
+        return implode('/', $parts);
     }
 
     public function fileExists(string $location): bool

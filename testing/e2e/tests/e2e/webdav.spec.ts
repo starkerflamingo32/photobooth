@@ -6,6 +6,7 @@ import { test, expect, snap } from '../../lib/fixtures';
 import { adminSet, openBooth, resultPhoto, takePhoto } from '../../lib/booth';
 import {
     DAV_ENDPOINT,
+    PUBLIC_SITE,
     WEBDAV,
     WEBDAV_PASSWORD,
     WEBDAV_USER,
@@ -130,20 +131,21 @@ test('T-8f-h "Verbindung testen" · unsaved values: connected; wrong password: n
     await expect(field(admin, 'username')).toHaveValue('');
 });
 
-test('T-8f-j WebDAV QR on · the result screen QR code opens the uploaded photo on a phone (FR-8f.7)', async ({ booth, admin, operator }) => {
+test('T-8f-j WebDAV QR on, gallery page off · the QR is the Webseite + file name and opens the photo on a phone (FR-8f.7)', async ({ booth, admin, operator }) => {
     const folder = fresh('qr');
-    await webdavOn(admin, { folder, title: 'party', useForQr: true, website: `${WEBDAV}/booth-tests`, urlTemplate: '%website%/%folder%/%title%' });
+    // The Webseite points at the storage folder on the test site; the QR adds only the file name.
+    await webdavOn(admin, { folder, title: 'party', useForQr: true, website: `${PUBLIC_SITE}/booth-tests/${folder}/party/` });
     await openBooth(booth);
     await takePhoto(booth);
     const name = await resultPhoto(booth);
     const url = await resultQr(booth);
     await snap(booth, 'result-screen-webdav-qr.png');
-    expect(url).toBe(`${WEBDAV}/booth-tests/${folder}/party/images/${name}`);
+    expect(url).toBe(`${PUBLIC_SITE}/booth-tests/${folder}/party/${name}`);
     // The guest's phone opens the address (operator role: a phone-sized browser).
     const res = await operator.goto(runnerUrl(url));
     expect(res?.status(), 'photo loads on the phone').toBe(200);
     expect(sha256(await res!.body()), 'the phone gets the photo').toBe(await boothFile(booth, 'images', name));
-    expect((await davGet(`booth-tests/${folder}/party/images/${name}`)).status).toBe(200);
+    expect((await davGet(`booth-tests/${folder}/party/${name}`)).status).toBe(200);
     await snap(operator, 'phone-webdav-photo.png');
 });
 
@@ -170,4 +172,53 @@ test('T-8f-l QR switches · WebDAV on switches FTP off at once, saved so; FTP on
     await toggle(admin, 'ftp', 'useForQr').click();
     await expect(checkbox(admin, 'ftp', 'useForQr')).toBeChecked();
     await expect(checkbox(admin, 'webdav', 'useForQr'), 'WebDAV QR off at once').not.toBeChecked();
+});
+
+test('T-8f-ab Webseite · a changed value without https:// is refused with its text, the old value kept; https:// saved trimmed; an unchanged http:// value kept (FR-8f.16)', async ({ admin }) => {
+    const REFUSED = 'Webseite muss mit https:// beginnen';
+    await adminSet(admin, webdavSettings({ website: 'https://example.de/old/' }));
+    const ftpBefore = await (async () => {
+        await admin.goto('/admin/');
+        return admin.locator('input[name="ftp[website]"]').inputValue();
+    })();
+    expect(ftpBefore, "the stack's FTP Webseite is http:// (photobooth-setup)").toMatch(/^http:\/\//);
+
+    for (const bad of ['http://example.de/', 'example.de/']) {
+        await admin.goto('/admin/');
+        await field(admin, 'website').fill(bad);
+        let saved = false;
+        admin.on('request', (r) => {
+            if (r.url().includes('/api/admin.php') && r.method() === 'POST') saved = true;
+        });
+        await admin.locator('#save-admin-btn').click();
+        const note = card(admin, 'website').locator('.booth-website-refused');
+        await expect(note, `${bad}: refused`).toBeVisible();
+        await expect(note).toHaveText(REFUSED);
+        await snap(admin, 'T-8f-ab-refused');
+        await admin.waitForTimeout(500);
+        expect(saved, `${bad}: not sent`).toBe(false);
+        await admin.goto('/admin/');
+        await expect(field(admin, 'website'), `${bad}: old value kept`).toHaveValue('https://example.de/old/');
+    }
+
+    // The server refuses it as well (a save without the panel's check).
+    const answer = (await admin.evaluate(`(async () => {
+        const data = new FormData(document.querySelector('form'));
+        data.set('webdav[website]', 'http://example.de/direct/');
+        data.append('type', 'config');
+        data.append(csrf.key, csrf.token);
+        const res = await fetch('../api/admin.php', { method: 'POST', body: data });
+        return res.status;
+    })()`)) as number;
+    expect(answer).toBe(200);
+    await admin.goto('/admin/');
+    await expect(field(admin, 'website'), 'server kept the old value').toHaveValue('https://example.de/old/');
+
+    // https:// is saved, trimmed; the unchanged http:// FTP Webseite stays as it was.
+    await adminSet(admin, { 'webdav[website]': '  https://example.de/p.php?f= ' });
+    await admin.goto('/admin/');
+    await expect(field(admin, 'website')).toHaveValue('https://example.de/p.php?f=');
+    await expect(admin.locator('input[name="ftp[website]"]'), 'unchanged http:// value kept').toHaveValue(ftpBefore);
+
+    await adminSet(admin, webdavSettings());
 });

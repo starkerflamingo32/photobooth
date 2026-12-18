@@ -72,9 +72,43 @@ $(function () {
         return bad;
     };
 
+    // Booth (FSD FR-8f.16, Appendix C): a Webseite of the FTP or WebDAV upload changed to anything but an
+    // https:// address is not saved; the setting shows why. An unchanged value is left alone.
+    const WEBSITE_REFUSED = 'Webseite muss mit https:// beginnen';
+    const websiteInvalid = function () {
+        let first = null;
+        ['ftp', 'webdav'].forEach((section) => {
+            const input = document.querySelector('[name="' + section + '[website]"]');
+            if (!input) {
+                return;
+            }
+            const card = input.closest('.adminSettingCard');
+            const value = input.value.trim();
+            const bad = value !== '' && value !== input.defaultValue.trim() && !/^https:\/\/[^/\s]+/i.test(value);
+            let note = card ? card.querySelector('.booth-website-refused') : null;
+            if (bad && card && !note) {
+                note = document.createElement('p');
+                note.className = 'booth-website-refused mt-2 text-sm font-bold text-red-600';
+                note.setAttribute('role', 'alert');
+                note.textContent = WEBSITE_REFUSED;
+                card.appendChild(note);
+            }
+            note?.classList.toggle('hidden', !bad);
+            card?.classList.toggle('required', bad);
+            if (bad && !first) {
+                first = input;
+            }
+        });
+        if (first) {
+            first.scrollIntoView({ block: 'center' });
+            first.focus();
+        }
+        return first !== null;
+    };
+
     $('#save-admin-btn').on('click', function (e) {
         e.preventDefault();
-        if (adminToInvalid()) {
+        if (adminToInvalid() || websiteInvalid()) {
             return;
         }
 

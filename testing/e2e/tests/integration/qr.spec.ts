@@ -5,7 +5,7 @@ import { test, expect } from '../../lib/fixtures';
 import { adminSet, openBooth, printFromResult, resultPhoto, stage, takePhoto } from '../../lib/booth';
 import { mailReady, mailSink } from '../../lib/mail';
 import { sim } from '../../lib/sim';
-import { WEBDAV, davGet, decodeQr, ftpGet, mainLog, restoreUploads, uploadStatus, uploadsSettled, webdavOn } from '../../lib/webdav';
+import { PUBLIC_SITE, davGet, decodeQr, ftpGet, mainLog, restoreUploads, uploadStatus, uploadsSettled, webdavOn } from '../../lib/webdav';
 import { QR_DEFAULTS, slowDav, slowLog, ftpPassword } from '../../lib/qr';
 
 const BASE = process.env.BOOTH_URL ?? 'http://host.docker.internal:18080';
@@ -115,7 +115,7 @@ test('T-8g-m slow WebDAV (QR source) and FTP · photo view at most 1 s later tha
     const settled = await uploadsSettled(p.name, 120_000);
     expect(settled.sections).toEqual({ webdav: 'done', ftp: 'done' });
     expect(settled.at - p.shown, 'the slow upload took its time').toBeGreaterThanOrEqual(15_000);
-    expect((await davGet(`${folder}/images/${p.name}`)).status, 'on WebDAV').toBe(200);
+    expect((await davGet(`${folder}/${p.name}`)).status, 'on WebDAV (straight in, FR-8f.2)').toBe(200);
     expect((await ftpGet(`booth/event/images/${p.name}`)).status, 'on web-ftp').toBe(200);
 });
 
@@ -134,9 +134,10 @@ test('T-8g-n slow WebDAV · photo 2 right after photo 1, gallery opened; both up
     const s1 = await uploadsSettled(first.name, 10_000);
     expect(s1.sections.webdav).toBe('done');
     expect(s2.sections.webdav).toBe('done');
-    for (const n of [first.name, second.name]) expect((await davGet(`${folder}/images/${n}`)).status, `${n} on WebDAV`).toBe(200);
+    for (const n of [first.name, second.name]) expect((await davGet(`${folder}/${n}`)).status, `${n} on WebDAV`).toBe(200);
 
-    const puts = (await slowLog()).slice(logBefore).filter((l) => l.status === 201 && l.path.includes('/images/')); // each PUT is first answered 401 (auth challenge)
+    // Photos only (no thumbnails without the gallery page, FR-8f.2); each PUT is first answered 401 (auth challenge).
+    const puts = (await slowLog()).slice(logBefore).filter((l) => l.status === 201 && /\.jpg$/.test(l.path));
     const order = puts.map((l) => l.path.split('/').pop());
     expect(order, 'image uploads in photo order').toEqual([first.name, second.name]);
 });
@@ -167,7 +168,7 @@ test('T-8g-u slow WebDAV QR source, print.qrcode on · print and photo mail at o
     test.setTimeout(180_000);
     await adminSet(admin, { ...QR_DEFAULTS, 'print[qrcode]': true, 'mail[enabled]': true });
     await mailReady(admin);
-    await webdavOn(admin, { url: slowDav(10_000), useForQr: true, website: WEBDAV, create_webpage: false }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
+    await webdavOn(admin, { url: slowDav(10_000), useForQr: true, website: `${PUBLIC_SITE}/`, create_webpage: false }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
     try {
         const p = await timedPhoto(booth);
         const t0 = Date.now();
@@ -196,7 +197,7 @@ test('T-8g-u slow WebDAV QR source, print.qrcode on · print and photo mail at o
         const printed = decodeQr(Buffer.from(body.png, 'base64'));
         const viewQr = decodeQr(Buffer.from(await (await booth.request.get(`${BASE}/api/qrcode.php?filename=${p.name}`)).body()));
         expect(printed, 'print QR = photo view QR').toBe(viewQr);
-        expect(printed).toContain(`/images/${p.name}`);
+        expect(printed, 'Webseite + file name (FR-8f.7)').toBe(`${PUBLIC_SITE}/${p.name}`);
         await uploadsSettled(p.name, 120_000);
     } finally {
         await adminSet(admin, { 'print[qrcode]': false });

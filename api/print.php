@@ -157,8 +157,8 @@ if (!file_exists($vars['printFile'])) {
         }
 
         if ($config['print']['qrcode']) {
-            // qr.url, or the FTP or WebDAV upload's webpage (booth FSD FR-8f.7/8f.8).
-            $imageHandler->qrUrl = PathUtility::getPublicPath(RemoteStorageService::getQrUrl($config, $vars['fileName']), true);
+            // qr.url, or the FTP or WebDAV upload's address (booth FSD FR-8f.7/8f.8, FR-8f.15).
+            $imageHandler->qrUrl = RemoteStorageService::getQrAddress($config, $vars['fileName']);
             $imageHandler->qrSize = $config['print']['qrSize'];
             $imageHandler->qrMargin = $config['print']['qrMargin'];
             $imageHandler->qrColor = $config['print']['qrBgColor'];

@@ -3,7 +3,6 @@
 /** @var array $config */
 
 use Photobooth\Service\RemoteStorageService;
-use Photobooth\Utility\PathUtility;
 use Photobooth\Utility\QrCodeUtility;
 
 require_once '../lib/boot.php';
@@ -16,8 +15,8 @@ if ($filename) {
         echo 'Invalid filename.';
         exit();
     }
-    // qr.url, or the FTP or WebDAV upload's webpage (booth FSD FR-8f.7/8f.8).
-    $url = PathUtility::getPublicPath(RemoteStorageService::getQrUrl($config, $filename), true);
+    // qr.url, or the FTP or WebDAV upload's address (booth FSD FR-8f.7/8f.8, FR-8f.15).
+    $url = RemoteStorageService::getQrAddress($config, $filename);
     try {
         $result = QrCodeUtility::create($url);
         header('Content-Type: ' . $result->getMimeType());

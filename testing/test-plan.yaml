@@ -3845,29 +3845,29 @@ tests:
 - id: T-8f-b
   verifies:
   - FR-8f.2
-  contract: Test WebDAV server, WebDAV on with a fresh folder and title · take a photo, wait for its upload to end → image and thumbnail on the server at `<storage folder>/images/<f>` and `…/thumbs/<f>`, SHA-256 equal to the booth's files
+  contract: Test WebDAV server, WebDAV on with a fresh folder and title, gallery page off · take a photo, wait for its upload to end → image on the server at `<storage folder>/<f>`, SHA-256 equal to the booth's file; no `images/`, no `thumbs/`, no thumbnail anywhere in the folder
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-c
   verifies:
   - FR-8f.2
-  contract: 'Unit: `url` with and without trailing slash and path; folder and title with spaces and punctuation → base URI ends in exactly one `/` with the path kept; storage folder `<slug>/<slug>`'
+  contract: 'Unit: `url` with and without trailing slash and path; folder and title with spaces and punctuation; folder or title or both empty; photo path with the gallery page off and on → base URI ends in exactly one `/` with the path kept; storage folder `<slug>/<slug>`, `<slug>`, empty; photo path `<storage>/<f>` (off) or `<storage>/images/<f>` and `…/thumbs/<f>` (on), `<f>` alone with no storage folder'
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run ci 49426521907
-    evidence: phpunit.xml
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-d
   verifies:
   - FR-8f.3
@@ -3949,29 +3949,29 @@ tests:
 - id: T-8f-j
   verifies:
   - FR-8f.7
-  contract: WebDAV on with `useForQr`, website and template set · take a photo, read the result screen's QR code, open it as a phone → the QR decodes to `<webpage URI>/images/<f>`; opening it returns the photo (same SHA-256)
+  contract: WebDAV on with `useForQr`, website `<test site>/<storage folder>/`, gallery page off · take a photo, read the result screen's QR code, open it as a phone → the QR decodes to the website followed directly by `<f>`; opening it returns the photo (same SHA-256)
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full e2e --parallel 2: 60 passed, T-8g-j race fixed then green 4x'
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-k
   verifies:
   - FR-8f.7
-  contract: 'Unit: QR URL of `<f>` for FTP only, WebDAV only, both, neither, `qr.append_filename` on/off → WebDAV / FTP webpage URI + `/images/<f>`, or `qr.url` + `<f>`; without append no file name'
+  contract: 'Unit: QR URL of `<f>` for FTP only, WebDAV only, both, neither, gallery page off/on, `qr.append_filename` on/off, website with `?f=`, with a trailing slash, without `https://` → off: website + `<f>` exactly; on: webpage URI + `/images/<f>`; or `qr.url` + `<f>`; without append no file name'
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-15'
-    commit: 4d9dd6da
-    where: GitHub Actions run ci 49426521907
-    evidence: phpunit.xml
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-l
   verifies:
   - FR-8f.8
@@ -4014,16 +4014,16 @@ tests:
 - id: T-8f-o
   verifies:
   - FR-8f.9
-  contract: WebDAV on, `delete` on · take a photo, delete it in the booth; `delete` off · the same → with `delete` on, image and thumbnail gone from the server (404); with it off, both still there
+  contract: WebDAV on, `delete` on · take a photo, delete it in the booth; a photo uploaded with the gallery page on, then the page off, delete it; `delete` off · the same → with `delete` on, the photo's files gone from the server (404) in both layouts; with it off, all still there
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-p
   verifies:
   - FR-8f.10
@@ -4053,16 +4053,16 @@ tests:
 - id: T-8f-r
   verifies:
   - FR-8f.12
-  contract: Fresh config, WebDAV on, fresh folder · open the WebDAV section; take a photo; switch `create_webpage` on, take a photo; switch it off, take a photo → switch "Eine Webseite im WebDAV-Ordner erstellen" shown and off; after photo 1 only `images/` and `thumbs/` in the storage folder; after photo 2 `index.php` and `config.inc.php` there; after photo 3 photo 3 uploaded and the page unchanged
+  contract: Fresh config, WebDAV on, fresh folder · open the WebDAV section; take a photo; switch `create_webpage` on, take a photo; switch it off, take a photo → switch "Eine Webseite im WebDAV-Ordner erstellen" shown and off; after photo 1 only photo 1 in the storage folder (no subfolder, no thumbnail); after photo 2 `index.php` and `config.inc.php` there; after photo 3 photo 3 uploaded straight into the folder and the page unchanged
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8c-ar
   verifies:
   - NFR-8c.34
@@ -4469,16 +4469,16 @@ tests:
 - id: T-8g-o
   verifies:
   - FR-8g.11
-  contract: '`qr.enabled`, WebDAV QR source slowed, `qr.show_button` and `qr.show_login` on · take a photo, look at the box, open the enlarged window, open the gallery''s QR → box at its position and size with the blurred dummy and the loading circle; caption and login lines sharp; the same in both windows; with the QR from `qr.url` (no upload): the real QR at once'
+  contract: '`qr.enabled`, WebDAV QR source slowed, `qr.show_button` and `qr.show_login` on · take a photo, look at the box, open the enlarged window, open the gallery''s QR → box at its position and size with the blurred dummy and the print screen''s loading circle (no gear); caption and login lines sharp; the same in both windows; with the QR from `qr.url` (no upload): the real QR at once'
   tier: e2e
   file: testing/e2e/tests/e2e/qr.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: local run at 3ee3b8d4 (dev VM), e2e qr.spec.ts 15 passed (6 of them were skipped in the full e2e run after the T-8g-j race)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8g-p
   verifies:
   - FR-8g.12
@@ -4848,6 +4848,58 @@ tests:
   - NFR-15.14
   contract: Event laptop with the event's WebDAV server · take a photo; capture the laptop's traffic to the server (`tcpdump` on port 80 and 443) → traffic to the server only on 443, TLS; photo on the server
   tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8f-y
+  verifies:
+  - FR-8f.13
+  contract: FTP (web-ftp) on with `useForQr`, folder and title set, gallery page off · take a photo, open its QR, delete it with `ftp.delete` on → photo at `<folder>/<title>/<f>` on web-ftp, no thumbnail; QR = `ftp.website` + `<f>` opens it; after the delete 404
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8f-z
+  verifies:
+  - FR-8f.14
+  contract: WebDAV on, base folder, folder and title empty · take a photo; then FTP the same → photo at `/<f>` on the WebDAV server and at the FTP root; no `n-a` anywhere on either server
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8f-aa
+  verifies:
+  - FR-8f.15
+  contract: 'Unit: QR address with a Webseite without `https://` (`example.de/photo.php?f=`), as the QR image, the print QR and the gallery get it → `example.de/photo.php?f=<f>` exactly'
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-8f-ab
+  verifies:
+  - FR-8f.16
+  contract: Admin panel, FTP and WebDAV sections · enter `http://example.de/`, `example.de/`, ` https://example.de/p.php?f= `, save; then save another setting with an `http://` website already in the config file → the first two refused with "Webseite muss mit https:// beginnen" at that setting, the old value kept; the third saved trimmed; the unchanged `http://` value kept by the other save
+  tier: e2e
   file: null
   scenario: null
   status: planned

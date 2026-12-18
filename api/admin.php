@@ -284,6 +284,22 @@ if ($action === 'reset') {
     }
     $newConfig['mail']['admin_to'] = $adminTo;
 
+    // Booth (FSD FR-8f.16): a Webseite of the FTP or WebDAV upload changed to anything but an https://
+    // address is not saved; the one saved before stays. An unchanged value (written by photobooth-setup or an
+    // older version) is kept as it is.
+    foreach (['ftp', 'webdav'] as $uploadSection) {
+        if (!isset($newConfig[$uploadSection]['website'])) {
+            continue;
+        }
+        $website = trim((string) $newConfig[$uploadSection]['website']);
+        $savedWebsite = trim((string) ($config[$uploadSection]['website'] ?? ''));
+        if ($website !== '' && $website !== $savedWebsite && !preg_match('#^https://[^/\s]+#i', $website)) {
+            $logger->debug('Webseite not https://, not saved.', ['section' => $uploadSection]);
+            $website = (string) ($config[$uploadSection]['website'] ?? '');
+        }
+        $newConfig[$uploadSection]['website'] = $website;
+    }
+
     if ($newConfig['get_request']['countdown'] || $newConfig['get_request']['processed']) {
         if (isset($newConfig['get_request']['server']) && empty($newConfig['get_request']['server'])) {
             $newConfig['get_request']['countdown'] = false;

@@ -12,7 +12,17 @@ export const WEBDAV = process.env.WEBDAV_URL ?? 'http://webdav';
 /** The same server as this runner reaches it: its published port in a parallel run (playwright.config.ts). */
 export const WEBDAV_RUNNER = process.env.WEBDAV_RUNNER_URL ?? WEBDAV;
 /** An address on the booth's WebDAV server (e.g. from a QR code), as this runner reaches it. */
-export const runnerUrl = (url: string) => (url.startsWith(WEBDAV + '/') ? WEBDAV_RUNNER + url.slice(WEBDAV.length) : url);
+/**
+ * The Webseite tests give the uploads (FSD FR-8f.16: the panel saves only https://): a name for the test WebDAV
+ * server's public site. The QR encodes it as written; runnerUrl() maps it to that site to open it.
+ */
+export const PUBLIC_SITE = 'https://photos.booth.test';
+export const runnerUrl = (url: string) =>
+    url.startsWith(PUBLIC_SITE + '/')
+        ? WEBDAV_RUNNER + url.slice(PUBLIC_SITE.length)
+        : url.startsWith(WEBDAV + '/')
+          ? WEBDAV_RUNNER + url.slice(WEBDAV.length)
+          : url;
 export const WEBDAV_USER = process.env.WEBDAV_USER ?? 'booth';
 export const WEBDAV_PASSWORD = process.env.WEBDAV_PASSWORD ?? 'test-only-webdav';
 /** The WebDAV endpoint the booth uploads to (FR-8f.2). */

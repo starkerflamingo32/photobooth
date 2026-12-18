@@ -162,8 +162,13 @@ const boothQr = (function () {
         dummy.src = api.placeholderSrc();
         box.appendChild(dummy);
 
-        const spinner = document.createElement('i');
-        spinner.className = 'booth-qr__spinner ' + config.icons.spinner;
+        // FR-8g.11: the guest print screen's loading circle (booth-print.js), not upstream's spinner icon (a gear).
+        const spinner = document.createElement('span');
+        spinner.className = 'booth-qr__spinner';
+        spinner.innerHTML =
+            '<svg viewBox="0 0 50 50" aria-hidden="true"><circle cx="25" cy="25" r="20" fill="none" ' +
+            'stroke="currentColor" stroke-opacity=".25" stroke-width="4"/><path d="M25 5a20 20 0 0 1 20 20" fill="none" ' +
+            'stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
         box.appendChild(spinner);
 
         watch(filename, box, (state) => {
