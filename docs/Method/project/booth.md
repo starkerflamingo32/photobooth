@@ -258,7 +258,7 @@ Owner's checks right after the install; not yet recorded in the test plan (no ru
 - `booth-mode` writes `dbus-daemon[…] Activating service name='ca.desrt.dconf'` lines between its own (gsettings for the kiosk user without a session bus): harmless, to be silenced.
 - Bluetooth off in event mode, the phone does not find the laptop: pass. `rfkill` is not installed on the laptop (`rfkill: command not found`), so T-15-j's `rfkill list bluetooth` cannot run as written: read `/sys/class/rfkill/*/soft` instead, or install `rfkill`.
 - `booth-mode status` without sudo: `command not found` — `/usr/local/sbin` is not in a normal user's PATH. `sudo booth-mode status` works. Docs say `booth-mode status` without sudo: fix the docs or also install a link in `/usr/local/bin`.
-- After a reboot: mode still `event`, data saver still on, `install-booth.sh` refuses with the event-mode message: pass.
+- After a reboot: mode still `event`, data saver still on, `install-booth.sh` refuses with the event-mode message: pass. (The refusal, FR-16b.6, was dropped in FSD v0.87, owner 2026-12-19.)
 - Dev mode: touch works; it says "Energieprofil und Ruhezustand wie vor dem Event-Modus" — the owner wants defined values instead (OD16).
 - Not tested: desktop icons (T-16b-c), `end-event` (T-16b-i), settings privacy (T-15-m), phone requests of T-15-i, T-15-b.
 - Every `install-booth.sh` run opened the welcome page: upstream's `npm run build` ends with `clean:skipwelcome` (deletes `welcome/.skip_welcome`). Fixed in setup e751e21 (touch after the build, `--check` line); not yet on the laptop (one-off: `sudo -u "$(stat -c %U /var/www/html)" touch /var/www/html/welcome/.skip_welcome`).

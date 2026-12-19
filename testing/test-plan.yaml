@@ -3766,8 +3766,8 @@ tests:
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-e
   verifies:
-  - FR-16b.4–16b.6, 16b.8–16b.11
-  contract: 'Laptop · `booth-mode event`, then `booth-mode dev` → after each: data saver state, `cups-daemon` logrotate entry, `install-booth.sh` refusal, `powerprofilesctl get`, suspend and blanking/lock gsettings, notification banners, touch lock behaviour as the requirement says'
+  - FR-16b.4–16b.5, 16b.8–16b.11
+  contract: 'Laptop · `booth-mode event`, then `booth-mode dev` → after each: data saver state, `cups-daemon` logrotate entry, `powerprofilesctl get`, suspend and blanking/lock gsettings, notification banners, touch lock behaviour as the requirement says'
   tier: bench
   file: null
   scenario: null

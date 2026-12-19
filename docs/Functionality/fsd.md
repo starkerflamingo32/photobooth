@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-18 |
+| Last updated | 2026-12-19 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -1262,14 +1262,13 @@ Terms: **event mode**, **dev mode**; **kiosk user** `photobooth_user`, **admin u
 | FR-16b.3 | Must | The printer page (§12b) shall show the current mode ("Event-Modus", "Dev-Modus"; nothing while `none`) next to its title, within {{T_ui}} of a switch. `[user]` 2026-12-15 | approved |
 | FR-16b.4 | Must | Event mode shall turn data saver on and dev mode shall turn it off, as `toggle-datasaver-mode.sh` "Turn on" / "Turn off" (metered networks, update timers, GNOME Software, Chromium background traffic, PackageKit and fwupd masked). `[user]` 2026-12-15 | approved |
 | FR-16b.5 | Must | In event mode CUPS shall not be restarted by log rotation: the `cups-daemon` logrotate entry is disabled; dev mode enables it again. `[derived]` acceptance E-1, F-E1-1 (job 267 printed twice after the midnight CUPS restart) | approved |
-| FR-16b.6 | Must | In event mode `install-booth.sh` (and `install-kiosk*.sh`) shall refuse to install with "Event-Modus aktiv – zuerst `sudo booth-mode dev`" and change nothing; `install-booth.sh --check` still runs. `[user]` 2026-12-15 | approved |
 | FR-16b.8 | Must | In event mode the laptop shall use the power profile "performance" and never suspend by itself, on battery or mains, for the kiosk user and the login screen; dev mode restores the previous profile and suspend settings. `[user]` 2026-12-15 (GNOME suspended on battery before) | approved |
 | FR-16b.9 | Must | In event mode the kiosk user's screen shall never blank and never lock; in dev mode it blanks after **5 min** without input and does not lock (touch or a key wakes it straight to the session). `[user]` 2026-12-15 (supersedes the earlier "blanking is set by hand", for the modes) | approved |
 | FR-16b.10 | Must | In event mode the kiosk user's session shall show no notification banners (GNOME "Do not disturb"); dev mode shows them. `[user]` 2026-12-15 | approved |
 | FR-16b.11 | Must | The kiosk shall start at login in both modes. The touch lock (kiosk wish, setup 9e392c2) is active only in event mode; in dev mode the touchscreen is never locked. `[user]` 2026-12-15 | approved |
 | FR-16b.12 | Must | In event mode Photobooth's `dev.loglevel` shall be 1 and every mail address written to upstream's logs (`var/log/*.log`) by the photo mail shall be masked as first character + `***@` + domain (e.g. `g***@gmail.com`); in dev mode `dev.loglevel` is 2 and addresses are written unmasked. `[user]` 2026-12-15 | approved |
 | FR-16b.13 | Must | Switching to dev mode shall set the printer page's switch "E-Mail bei Druckerproblemen" (FR-8c.16) off; in dev mode it can be switched on by hand on the printer page (for testing) and then works as in FR-8c.16. Switching to event mode sets it back to its value before the last switch to dev mode. Each change by `booth-mode` is logged like a change on the page (FR-8c.17), with `booth-mode` as the browser. `[user]` 2026-12-15 | approved |
-| FR-16b.14 | Must | Switching to event mode shall end with a self-check and switch even when an item fails; each item is shown as `ok` or `FEHLER` with its reason, and the list is also written to `/var/log/booth-mode.log`: (a) `install-booth.sh --check` all ok; (b) printer connected, CUPS queue enabled, booth-printd without error; (c) paper and ink count, `FEHLER` at or below LOW_THRESHOLD; (d) free disk space, `FEHLER` below **10 GB**, with "Platz für ca. N Fotos" (N = free space / average size per photo of all photo folders, 8 MB while there are no photos); (e) clock synchronised (NTP); (f) a test mail "Photobooth: Event-Modus aktiv" to the mail alert recipient accepted by the mail server; (g) every setting of FR-16b.4–16b.6, 16b.8–16b.12 in place. `[user]` 2026-12-15 | approved |
+| FR-16b.14 | Must | Switching to event mode shall end with a self-check and switch even when an item fails; each item is shown as `ok` or `FEHLER` with its reason, and the list is also written to `/var/log/booth-mode.log`: (a) `install-booth.sh --check` all ok; (b) printer connected, CUPS queue enabled, booth-printd without error; (c) paper and ink count, `FEHLER` at or below LOW_THRESHOLD; (d) free disk space, `FEHLER` below **10 GB**, with "Platz für ca. N Fotos" (N = free space / average size per photo of all photo folders, 8 MB while there are no photos); (e) clock synchronised (NTP); (f) a test mail "Photobooth: Event-Modus aktiv" to the mail alert recipient accepted by the mail server; (g) every setting of FR-16b.4–16b.5, 16b.8–16b.12 in place. `[user]` 2026-12-15 | approved |
 | FR-16b.15 | Must | `booth-mode end-event` shall need exactly one USB drive (several: it asks which; none: it stops with "Kein USB-Stick gefunden" and changes nothing). It copies the framed photos (`data/images/`), the originals (`data/tmp/`), the photo list (`data/db.txt`) and the stored address list (`mail.send_all_later`, `data/<mail.file>.txt`, not deleted) to `photobooth-<date>/` on the drive, stops before copying when the drive has less free space than needed, and checks the SHA-256 of every copied file. Only when every file checks out it then (a) replaces the mail addresses in upstream's logs by `<Adresse entfernt>`, (b) deletes the kiosk browser's saved form entries, (c) deletes the mail copies (§8d) and the guest PHP sessions, (d) saves the Photobooth settings as a known-good copy on the drive and in `~/known-good-<date>/`; and ends with "N Fotos gesichert, Gastdaten gelöscht". It never deletes photos or originals and does not change the mode. `[user]` 2026-12-15 | approved |
 | FR-16b.16 | Must | Event mode shall switch Bluetooth off as NFR-15.9 requires (the `bluetooth` service disabled and stopped, every adapter blocked with `rfkill`); dev mode restores only what event mode changed (a service or radio that was off before stays off). The self-check (FR-16b.14 (g)) reports Bluetooth when it is not off. `[derived]` NFR-15.9 (v0.85) | approved |
 
@@ -1279,7 +1278,7 @@ Terms: **event mode**, **dev mode**; **kiosk user** `photobooth_user`, **admin u
 | FR-16b.1 | Stub system (setup test: gsettings, systemctl, nmcli, powerprofilesctl as recording stubs) · event, event, dev | the second `event` changes nothing more; `dev` restores the recorded values only | a value restored that the switch did not change | unit |
 | FR-16b.2 | Admin user's desktop · open each icon, enter the sudo password | the command runs; result shown; window closes on Enter | an icon in the kiosk user's session | bench |
 | FR-16b.3 | Test stack, mode file `event` / `dev` / missing · open the printer page | "Event-Modus" / "Dev-Modus" / no mode text, within T_ui of changing the file | a wrong or stale mode | integration |
-| FR-16b.4–16b.6, 16b.8–16b.11 | Laptop · `booth-mode event`, then `booth-mode dev` | after each: data saver state, `cups-daemon` logrotate entry, `install-booth.sh` refusal, `powerprofilesctl get`, suspend and blanking/lock gsettings, notification banners, touch lock behaviour as the requirement says | any item not as stated | bench |
+| FR-16b.4–16b.5, 16b.8–16b.11 | Laptop · `booth-mode event`, then `booth-mode dev` | after each: data saver state, `cups-daemon` logrotate entry, `powerprofilesctl get`, suspend and blanking/lock gsettings, notification banners, touch lock behaviour as the requirement says | any item not as stated | bench |
 | FR-16b.12 | Test stack, mode `event`, then `dev` · a photo mail to an address the mail server refuses | `var/log/main.log` line with `g***@…` and no full address; in dev the full address | a full address in event mode | integration |
 | FR-16b.13 | Test stack, switch on · mode switch to `dev` (test hook); cause a printer error; switch on by hand; cause one again; mode `event` | switch off after the dev switch, no mail for the first error; mail for the second; after `event` the switch has its value from before `dev`; changes logged with `booth-mode` | a mail while off; the switch not switchable in dev mode; the old value lost | integration |
 | FR-16b.14 | Laptop · `booth-mode event` with (a) everything fine, (b) printer off and a fake 9 GB free disk (test variable) | (a) every item `ok`, test mail arrives; (b) `FEHLER` for printer and disk with reasons, mode still `event`; list in `/var/log/booth-mode.log` | the switch refused; a failing item shown `ok` | bench |
@@ -1693,7 +1692,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.86
+fsd_version: 0.87
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2020,7 +2019,12 @@ change_history:
       self-check reports it (photobooth-setup booth-mode)
   - 2026-12-18 v0.86: open decisions OD15 (QR address with WebDAV Basisordner/Ordner/Titel) and OD16
       (dev mode sets defined values, not the recorded earlier ones), from the laptop bench [user]
+  - 2026-12-19 v0.87: FR-16b.6 (installs refuse in event mode) dropped [user] 2026-12-19: installing no longer
+      needs a mode switch; FR-16b.14 (g) and the T-16b-e contract without it
 superseded_requirements:
+  # v0.87
+  - FR-16b.6 v0.66 (install-booth.sh / install-kiosk*.sh refuse in event mode, "Event-Modus aktiv – zuerst
+      `sudo booth-mode dev`") — dropped, no replacement [user] 2026-12-19
   # v0.73
   - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]
   # v0.71

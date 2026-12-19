@@ -222,6 +222,27 @@ def fsd_requirements():
     return reqs
 
 
+def expand_refs(ref, reqs):
+    """Requirement IDs named by one `verifies` entry: "FR-16b.4–16b.5, 16b.8–16b.11"
+    gives FR-16b.4, FR-16b.5, FR-16b.8 … FR-16b.11 (FR or NFR, whichever the FSD has);
+    anything else is returned as it is."""
+    out = []
+    for part in (p.strip() for p in ref.split(",")):
+        m = re.fullmatch(
+            r"(?:N?FR-)?(\d+[a-z]?)\.(\d+)(?:–(?:N?FR-)?(\d+[a-z]?)\.(\d+))?", part
+        )
+        if not m or (m.group(3) and m.group(3) != m.group(1)):
+            out.append(part)
+            continue
+        first, last = int(m.group(2)), int(m.group(4) or m.group(2))
+        for i in range(first, last + 1):
+            ids = [k + "%s.%d" % (m.group(1), i) for k in ("FR-", "NFR-")]
+            out.extend(
+                [x for x in ids if x in reqs] or ([part] if first == last else [])
+            )
+    return out
+
+
 def coverage(strict=False):
     plan = load_plan()
     reqs = fsd_requirements()
@@ -231,8 +252,9 @@ def coverage(strict=False):
             sys.exit("%s: unknown status %r" % (t["id"], t["status"]))
         if t["status"] == "retired":
             continue
-        for r in t["verifies"]:
-            by_req.setdefault(r, []).append(t)
+        for ref in t["verifies"]:
+            for r in expand_refs(ref, reqs):
+                by_req.setdefault(r, []).append(t)
     rows = {"no test": [], "failing": [], "not yet run": [], "passing": []}
     for r, prio in reqs.items():
         if prio == "May":
