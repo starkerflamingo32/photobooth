@@ -1265,7 +1265,7 @@ Terms: **event mode**, **dev mode**; **kiosk user** `photobooth_user`, **admin u
 | FR-16b.4 | Must | Event mode shall turn data saver on and dev mode shall turn it off, each to fixed values. On: every saved NetworkManager connection metered (`connection.metered yes`); the timers `apt-daily`, `apt-daily-upgrade` and `fwupd-refresh` disabled and stopped; `packagekit` and `fwupd` masked; GNOME Software does not download updates (`download-updates` false) and is not started in the kiosk user's session; the Chromium background-traffic policy installed. Off: the connections of the booth's LTE router (TP-Link Archer MR200, its connection named in photobooth-setup `LAPTOP.md`) metered `yes`, every other saved connection `unknown` (NetworkManager decides); the three timers enabled and started; `packagekit` and `fwupd` unmasked; `download-updates` true; GNOME Software starts as normal (the kiosk user's `Hidden` override removed); the Chromium policy removed. `[user]` 2026-12-15; fixed values, LTE router always metered v0.90 `[user]` 2026-12-19 (OD16) | approved |
 | FR-16b.5 | Must | In event mode CUPS shall not be restarted by log rotation: the `cups-daemon` logrotate entry is disabled; dev mode enables it again. `[derived]` acceptance E-1, F-E1-1 (job 267 printed twice after the midnight CUPS restart) | approved |
 | FR-16b.8 | Must | The laptop shall use the power profile `performance` in event mode and `balanced` in dev mode. In dev mode the kiosk user and the login screen suspend (not hibernate) after **15 min** without input on battery and never on mains (`sleep-inactive-battery-type` `suspend`, `sleep-inactive-battery-timeout` 900, `sleep-inactive-ac-type` `nothing`). In event mode they never suspend by themselves (`sleep-inactive-battery-type` and `sleep-inactive-ac-type` `nothing`): on battery the power watch shuts the laptop down instead (FR-16b.18). `[user]` 2026-12-15 (GNOME suspended on battery before); fixed values v0.90 `[user]` 2026-12-19 (OD16); event mode without suspend, shutdown instead v0.91 `[user]` 2026-12-19 | approved |
-| FR-16b.9 | Must | In event mode the kiosk user's screen shall never blank and never lock; in dev mode it blanks after **1 min** without input and does not lock (touch or a key wakes it straight to the session). `[user]` 2026-12-15 (supersedes the earlier "blanking is set by hand", for the modes); 1 min v0.90 `[user]` 2026-12-19 (OD16) | approved |
+| FR-16b.9 | Must | In event mode the kiosk user's screen shall never blank and never lock; in dev mode it blanks after **1 min** without input and does not lock (a key wakes it straight to the session; on the Acer a touch does not wake it, accepted `[user]` 2026-12-19 laptop bench). `[user]` 2026-12-15 (supersedes the earlier "blanking is set by hand", for the modes); 1 min v0.90 `[user]` 2026-12-19 (OD16) | approved |
 | FR-16b.10 | Must | In event mode the kiosk user's session shall show no notification banners (GNOME "Do not disturb"); dev mode shows them. `[user]` 2026-12-15 | approved |
 | FR-16b.11 | Must | The kiosk shall start at login in both modes. The touch lock (kiosk wish, setup 9e392c2) is active only in event mode; in dev mode the touchscreen is never locked. `[user]` 2026-12-15 | approved |
 | FR-16b.12 | Must | In event mode Photobooth's `dev.loglevel` shall be 1 and every mail address written to upstream's logs (`var/log/*.log`) by the photo mail shall be masked as first character + `***@` + domain (e.g. `g***@gmail.com`); in dev mode `dev.loglevel` is 2 and addresses are written unmasked. `[user]` 2026-12-15 | approved |
@@ -1569,7 +1569,7 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_power_ignore` | a power cut shorter than this shows nothing (FR-16b.17) | **2 min** `[user]` 2026-12-19 |
 | `T_power_shutdown` | time from the start of a power cut to the shutdown in event mode (FR-16b.18) | **15 min** `[user]` 2026-12-19 |
 | `POWER_LOW` | battery charge below which the laptop shuts down at once on battery in event mode (not a timing value; FR-16b.18) | **20 %** `[user]` 2026-12-19 |
-| `T_power_poll` | max time between two readings of the power supply by `booth-power` (FR-16b.19) | **30 s** `[user]` 2026-12-19 |
+| `T_power_poll` | max time between two readings of the power supply by `booth-power` (FR-16b.19) | **10 s** `[user]` 2026-12-19 (v0.92; 30 s in v0.91: on the laptop bench the red message stayed up to 30 s after plugging back in, unintuitive for staff) |
 | `T_mail_wait` | how long the mail dialog waits for `api/sendPic.php` before it gives up (FR-8e.5) | **30 s** `[user]` 2026-12-15 |
 | `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10); for the photo mail, each wait for the mail server (FR-8e.6) | **20 s** `[user]` approved 2026-12-03 (v0.50 proposal 30 s) |
 | `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **30 s** `[user]` approved 2026-12-03 (v0.50 proposal 60 s) |
@@ -1712,7 +1712,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.91
+fsd_version: 0.92
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2157,6 +2157,10 @@ change_history:
       booth-power (FR-16b.19, T_power_poll 30 s); event mode no longer suspends on battery (FR-16b.8);
       self-check (g) covers the power watch (FR-16b.14); Appendix C power cut message; approved [user]
       2026-12-19 with: the message also covers the guest print screen, T_power_poll 30 s
+  - >-
+      2026-12-19 v0.92: T_power_poll 10 s (was 30 s) [user] 2026-12-19 after the laptop bench (the red message
+      stayed too long after plugging back in); FR-16b.9 wording: a key wakes the blanked screen, a touch does not on
+      the Acer (accepted [user] 2026-12-19); approved
 superseded_requirements:
   # v0.91
   - >-

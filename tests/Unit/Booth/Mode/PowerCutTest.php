@@ -52,8 +52,8 @@ final class PowerCutTest extends TestCase
         $mains = ['mains' => true, 'since' => null, 'charge' => 80, 'shutdown_at' => null, 'updated' => self::NOW];
         $this->assertFalse(PowerCut::forScreen($mains, 'event', self::NOW)['show']);
         $this->assertFalse(PowerCut::forScreen(null, 'event', self::NOW)['show']);
-        $this->assertTrue(PowerCut::forScreen(self::cut(600, 80, 90), 'event', self::NOW)['show']);
-        $this->assertFalse(PowerCut::forScreen(self::cut(600, 80, 91), 'event', self::NOW)['show']);
+        $this->assertTrue(PowerCut::forScreen(self::cut(600, 80, 30), 'event', self::NOW)['show']);
+        $this->assertFalse(PowerCut::forScreen(self::cut(600, 80, 31), 'event', self::NOW)['show']);
     }
 
     public function testCountdownNeverBelowZero(): void

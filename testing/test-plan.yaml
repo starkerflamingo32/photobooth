@@ -3772,12 +3772,13 @@ tests:
   tier: bench
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 135fa622
+    where: 'laptop bench by the owner 2026-12-19 (fork 135fa622, setup 7aad555): booth-mode dev then event, every item as FR-16b.4–16b.11 say (v0.90 fixed values)'
+    evidence: owner's report 2026-12-19
+  note: 'dev mode: the blanked screen wakes on a key, not on a touch (Acer); accepted by the owner, FR-16b.9 v0.92 wording'
 - id: T-16b-f
   verifies:
   - FR-16b.12
@@ -3814,10 +3815,10 @@ tests:
   status: planned
   last_run:
     date: '2026-12-19'
-    commit: e1347d0a
-    where: 'laptop bench by the owner 2026-12-19 (fork e1347d0a, setup de47d32): booth-mode event self-check all ok incl. "Alle Event-Einstellungen gesetzt", except "FEHLER Drucker nicht per USB verbunden" (printer not plugged in); then dev ok'
-    evidence: owner's report; laptop /var/log/booth-mode.log entry 2026-12-19 18:42:08
-  note: 'loglevel defect fixed (abf5d5db, T-16b-k) and confirmed on the laptop 2026-12-19; still to run: (a) with the printer connected (every item ok), (b) printer off + fake 9 GB'
+    commit: 135fa622
+    where: 'laptop bench by the owner 2026-12-19 (fork 135fa622, setup 7aad555): (a) printer connected, every item ok incl. "Alle Event-Einstellungen gesetzt" and the test mail'
+    evidence: owner's report 2026-12-19
+  note: '(a) passed 2026-12-19; still to run: (b) printer off + `sudo BOOTH_MODE_DF_GB=9 booth-mode event` (LAPTOP.md "Self-check test")'
 - id: T-16b-k
   verifies:
   - FR-16b.14, 16b.12
@@ -4775,13 +4776,13 @@ tests:
   tier: bench
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
-  note: '2026-12-18 bench: Bluetooth off in event mode and the phone does not find the laptop, but `rfkill` is not installed on the laptop, so the contract''s `rfkill list bluetooth` step could not run; not recorded as passing'
+    date: '2026-12-19'
+    commit: 135fa622
+    where: 'laptop bench by the owner 2026-12-19 (fork 135fa622, setup 7aad555): event mode, LAPTOP.md radio line soft 1 for both bluetooth entries, 0 for both wlan; the phone does not find the laptop; Bluetooth service off per the self-check (g)'
+    evidence: owner's report 2026-12-19
+  note: '2026-12-18: rfkill command missing; since setup 262525c booth-mode uses /sys/class/rfkill and LAPTOP.md reads it'
 - id: T-15-k
   verifies:
   - NFR-15.11
@@ -5064,7 +5065,8 @@ tests:
   scenario: null
   status: planned
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 135fa622
+    where: 'laptop bench by the owner 2026-12-19 (fork 135fa622, setup 7aad555): unplug 3 min → red with countdown and charge, normal again after plugging in (up to 30 s with T_power_poll 30 s)'
+    evidence: owner's report 2026-12-19
+  note: 'passed so far: unplug 3 min, plug in; still to run: unplug 1 min, unplug and wait 15 min (shutdown), 19 % battery; owner: red message stayed too long after plugging in → T_power_poll 10 s (v0.92), re-check after the update'

@@ -7,7 +7,7 @@ namespace Photobooth\Booth\Mode;
 /**
  * The red power cut message on the kiosk's booth pages, FSD FR-16b.17.
  * photobooth-setup's power watch `booth-power` (FR-16b.19) writes FILE every
- * T_power_poll (30 s): mains, since (first reading on battery), charge,
+ * T_power_poll (10 s): mains, since (first reading on battery), charge,
  * shutdown_at, updated (seconds since 1970). It also shuts the laptop down
  * (FR-16b.18); the app only shows the message.
  */
@@ -18,8 +18,8 @@ final class PowerCut
     public const T_POWER_IGNORE = 120;
     /** POWER_LOW: below it the message shows at once and says the booth shuts down now. */
     public const POWER_LOW = 20;
-    /** A state older than three readings (3 × T_power_poll) is not trusted: no message. */
-    public const T_STALE = 90;
+    /** A state older than three readings (3 × T_power_poll, 10 s since FSD v0.92) is not trusted: no message. */
+    public const T_STALE = 30;
 
     /** @return array<string, mixed>|null */
     public static function read(string $file = self::FILE): ?array
