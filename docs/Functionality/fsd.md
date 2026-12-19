@@ -1711,158 +1711,206 @@ approval_status: not approved
 created: 2026-11-23
 last_updated: 2026-12-19
 change_history:
-  - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
-  - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
+  - >-
+      2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
+  - >-
+      2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
       CUPS errors only, IR observations as information; operator panel (rotary encoder + I²C OLED);
       one CUPS job per copy; FAST_RETURN=0; no sensor-less fallback booth; bench session B-1;
       print limit and auto-print out of scope until tested in the virtual test setup
-  - 2026-11-24 v0.3: OD7 decided — the print screen stays up until the request is finished, no early exit (FR-7.14);
+  - >-
+      2026-11-24 v0.3: OD7 decided — the print screen stays up until the request is finished, no early exit (FR-7.14);
       FR-6.2 narrowed to printer errors with no request running; start screen right after the print screen closes
       (FR-7.15); upstream copies dialog reused for choosing copies (FR-7.16); gallery reprints stay allowed (FR-7.17);
       screen after a cancelled print added to OD6
-  - 2026-11-25 v0.4: operator web UI on a phone on the booth Wi-Fi as the main operator interface (§12b);
+  - >-
+      2026-11-25 v0.4: operator web UI on a phone on the booth Wi-Fi as the main operator interface (§12b);
       operator panel reduced to a minimal fallback (§12); first-decision-wins between phone and panel (FR-10.8);
       printing independent of Wi-Fi (NFR-13.3); security requirements for the booth Wi-Fi and web UI (§15);
       OD9 (web UI login) added; OD1 gains the web UI option; R10–R12 added; acceptance items 6–7 added
-  - 2026-11-25 v0.5: OD9 decided — the web UI reuses the upstream admin login (48 h sessions); a "Drucker" button
+  - >-
+      2026-11-25 v0.5: OD9 decided — the web UI reuses the upstream admin login (48 h sessions); a "Drucker" button
       in the upstream login menu opens the printer status page (FR-12b.13); no self-logout on that page (FR-12b.14)
-  - 2026-11-25 v0.6: tests live in the fork (§17.0); virtual test setup detailed (simulated SELPHY backend, simulated
+  - >-
+      2026-11-25 v0.6: tests live in the fork (§17.0); virtual test setup detailed (simulated SELPHY backend, simulated
       ESP32, scenario files) and browser test setup with guest/admin/operator browsers (§17.1, new e2e tier);
       GitHub Actions plan rewritten (§17.2); upstream print-limit characterisation added (§17.5, L-Q1…L-Q10, S1…S9); R13
-  - 2026-11-25 v0.7: no fixed print limit (booth not rented out); upstream limit off (FR-8.8); paper/ink counters
+  - >-
+      2026-11-25 v0.7: no fixed print limit (booth not rented out); upstream limit off (FR-8.8); paper/ink counters
       rewritten as Must and moved into Phase 2 (§8), counting at DONE, block at zero, empty tray vs misfeed (FR-8.6);
       Phase 5 removed; §17.5 reduced to the event failure, limit=0 check, auto-print and rate limit (L-Q1…L-Q4,
       S1…S5); OD10 added; baseline corrected to upstream dev 49b09a94
-  - 2026-11-25 v0.8: OD10 decided — after "Foto fehlt" the phone asks "Blatt verbraucht?" (FR-8.10); A7 added;
+  - >-
+      2026-11-25 v0.8: OD10 decided — after "Foto fehlt" the phone asks "Blatt verbraucht?" (FR-8.10); A7 added;
       B-Q4 extended (ink use after a jam)
-  - 2026-11-25 v0.9: sensor hardware (§11.2: rear through-beam ~1–2 cm behind the slot, front reflective sensor over a
+  - >-
+      2026-11-25 v0.9: sensor hardware (§11.2: rear through-beam ~1–2 cm behind the slot, front reflective sensor over a
       reflector on the tray, analog receivers on ESP32 ADC1); A8 paper path (out back and front each pass, fully
       retracting); front protrusion / front eject / output cleared events; firmware requirements FR-11.7…11.15,
       NFR-11.16; OD11 decided as A: a copy is sent only with the output clear (`WAIT_OUTPUT`, FR-5.16), print screen
       waits between copies (FR-7.19), "Fertig" for T_take_hint after the last copy (FR-7.18), "Bitte zuerst das Foto
       aus dem Drucker nehmen" before a new request (FR-7.20); B-Q7; new Appendix A values
-  - 2026-11-25 v0.10: sensors are HW-201 modules at 3.3 V with an added analog wire; rear module rebuilt as a
+  - >-
+      2026-11-25 v0.10: sensors are HW-201 modules at 3.3 V with an added analog wire; rear module rebuilt as a
       through-beam barrier (IR LED on wires below the paper); §11.2 rewritten; FR-11.9 LED-off subtraction now May
       (rear only); FR-11.17 flash immunity, FR-11.18 digital/analog cross-check added; state from the analog reading
-  - 2026-11-25 v0.11: FR-11.18 removed (digital OUT not used, little value); weak pull-down on each ADC pin so a
+  - >-
+      2026-11-25 v0.11: FR-11.18 removed (digital OUT not used, little value); weak pull-down on each ADC pin so a
       broken analog wire shows as a sensor fault (FR-11.12)
-  - 2026-11-25 v0.12: ESP32 board is an ESP32-C6 mini: ADC1 on GPIO0–6, 12-bit, 12 dB attenuation, calibration;
+  - >-
+      2026-11-25 v0.12: ESP32 board is an ESP32-C6 mini: ADC1 on GPIO0–6, 12-bit, 12 dB attenuation, calibration;
       classic-ESP32 pin references (GPIO 32–39, ADC2 / Wi-Fi) removed
-  - 2026-11-26 v0.13: pre-bench run P-1 on the real SELPHY (§17.3.1): fast return on confirmed (completed 10.4 s, eject
+  - >-
+      2026-11-26 v0.13: pre-bench run P-1 on the real SELPHY (§17.3.1): fast return on confirmed (completed 10.4 s, eject
       ~58 s); FAST_RETURN=0 keeps the backend attached (completed ~2.6 s after the eject), 1 of 5 clean prints for R7;
       SetEnv must be in cups-files.conf (§4.3, NFR-13.2); A6 confirmed; CUPS stage messages recorded (§9.1, OD1);
       preliminary pass timings in Appendix A
-  - 2026-11-26 v0.14: P-1 error runs (§17.3.1): empty tray → Paper Feed (02), tray removed → No Paper (03),
+  - >-
+      2026-11-26 v0.14: P-1 error runs (§17.3.1): empty tray → Paper Feed (02), tray removed → No Paper (03),
       cassette removed → No Ink (07); printer prints the held photo by itself after the fix (A4 contradicted for
       paper/ink; FR-7.7 and Appendix B hints under review); duplicate on cupsenable confirmed (R3, B-Q5); standalone
       printer status query sees the held print while CUPS is blind, with ~17 s hangs (R14, OD1); jam still open
-  - 2026-11-26 v0.15: P-1 job 123: hand-held "jam" tore the ink sheet → Unknown Error (0c) during printing reached
+  - >-
+      2026-11-26 v0.15: P-1 job 123: hand-held "jam" tore the ink sheet → Unknown Error (0c) during printing reached
       CUPS (R2 settled for FAST_RETURN=0); power cycle loses the held photo, resend correct; resend into a missing
       tray → No Paper (03), then auto-print; A4 wrong both ways; per-error staff hints proposed (Appendix B);
       R15 (no hand-provoked jams), B-1 print 5 changed; B-Q6 not seen
-  - 2026-11-27 v0.16: ESP32 unit removed completely [user] — the laptop gets the status from CUPS and the printer
+  - >-
+      2026-11-27 v0.16: ESP32 unit removed completely [user] — the laptop gets the status from CUPS and the printer
       (v0.15 frozen as fsd-esp32-v0.15.md). Stages from backend messages (FR-5.2), DONE from Print complete after
       LAYER_4 (FR-5.3), completed before LAYER_4 → AWAIT_OPERATOR (FR-5.4); printer status query while the queue is
       stopped as evidence (FR-9.7…9.9, FR-5.14); §10, §11, §12 removed; phone is the only operator interface
       (decisions FR-12b.17/18, fallback OD12); OD11 reopened (WAIT_OUTPUT gone), OD13 auto-reconcile added;
       OD1, OD2, OD8 removed; R4, R6 removed, R16, R17 added; NFR-13.4 FAST_RETURN check, NFR-15.4 root rule;
       B-1 without unit (B-Q7 removed, B-Q8, B-Q9 added); Appendix A/B/C cut down to the sensor-free setup
-  - 2026-11-27 v0.17: OD11 decided — a photo left on the tray does not disturb the next print; take-photo message
+  - >-
+      2026-11-27 v0.17: OD11 decided — a photo left on the tray does not disturb the next print; take-photo message
       for T_take_hint between copies, then the next copy (FR-7.19), FR-7.20 and R16 removed, B-Q8 answered;
       OD12 decided — fallback is the printer status page on the booth laptop via admin login and menu, no hidden
       gesture (FR-12b.20); NFR-15.4 — needed root commands run without a password, approved; printer query
       reliability tested at a real event (§17.6 E-1, E-Q1 replaces B-Q9, Phase 5), OD13 decided from it
-  - 2026-11-27 v0.18: OD13 proposal — middle option after E-1: the booth decides by itself only on clean printer
+  - >-
+      2026-11-27 v0.18: OD13 proposal — middle option after E-1: the booth decides by itself only on clean printer
       query evidence (printing → Idle without a hang; Idle after a power cycle without printing), the operator
       decides everything else; automatic decisions logged and shown on the phone with their reason
-  - 2026-11-27 v0.19: OD13 made a planned decision point (does not block "defined"); review block 1 — FR-5.2,
+  - >-
+      2026-11-27 v0.19: OD13 made a planned decision point (does not block "defined"); review block 1 — FR-5.2,
       5.3, 5.4, 5.6, 5.14, FR-9.7…9.10 approved; FEEDING stage ("Papier wird eingezogen") added to FR-5.2
-  - 2026-11-27 v0.20: review block 2 — FR-7.7 per-error staff hints approved; Appendix B hints rewritten: paper/ink
+  - >-
+      2026-11-27 v0.20: review block 2 — FR-7.7 per-error staff hints approved; Appendix B hints rewritten: paper/ink
       errors "printer prints by itself" with the print button as fallback after a minute; 06 and 0b to be checked;
       0b follows the printer display (power cycle), no "remove paper" step
-  - 2026-11-27 v0.21: review block 3 — OD3 (defaults 18 sheets / 56 prints), OD4 (restore print screen, FR-7.12),
+  - >-
+      2026-11-27 v0.21: review block 3 — OD3 (defaults 18 sheets / 56 prints), OD4 (restore print screen, FR-7.12),
       OD5 (busy notice, FR-6.10) decided; FR-8.4 changed to warn only: a count of 0 no longer blocks printing
       (FR-6.12 narrowed)
-  - 2026-11-27 v0.22: review block 4 — T_take_hint 3 s, LOW_THRESHOLD 3, T_ui 2 s, T_resume 5 s
-  - 2026-11-27 v0.23: review block 5 — FR-7.9, 8.9, 12b.7, 12b.10, 12b.12, 12b.15, 12b.19, NFR-13.4, FR-14.2
+  - >-
+      2026-11-27 v0.22: review block 4 — T_take_hint 3 s, LOW_THRESHOLD 3, T_ui 2 s, T_resume 5 s
+  - >-
+      2026-11-27 v0.23: review block 5 — FR-7.9, 8.9, 12b.7, 12b.10, 12b.12, 12b.15, 12b.19, NFR-13.4, FR-14.2
       approved; no requirement left `proposed`
-  - 2026-11-27 v0.24: review block 6 — Appendix B and C wording approved; header "Load defined" updated
-  - 2026-11-27 v0.25: 0x0A identified from the Gutenprint source (Debian 12 and upstream) as "Incorrect media for job";
+  - >-
+      2026-11-27 v0.24: review block 6 — Appendix B and C wording approved; header "Load defined" updated
+  - >-
+      2026-11-27 v0.25: 0x0A identified from the Gutenprint source (Debian 12 and upstream) as "Incorrect media for job";
       OD6 decided — 0x0A is a printer error, copy resent after the fix (FR-5.18); R9, B-Q6 updated; Appendix B
       rows for 0a, 08 ("Incorrect Ink loaded" upstream, seen at the 2026-11-22 event) and 05; 0c is "Ink jam" upstream
-  - 2026-11-27 v0.26: OD13 decided — auto-resume (middle option) in force now (FR-6.15), switch "Automatisch
+  - >-
+      2026-11-27 v0.26: OD13 decided — auto-resume (middle option) in force now (FR-6.15), switch "Automatisch
       fortsetzen" on the printer page, default on (FR-12b.21); E-1 now checks auto-resume and sets the default
-  - 2026-11-27 v0.27: review of the simple open items — T_printer_poll 1 s, T_query_hang 20 s; A2, A3, booth router
+  - >-
+      2026-11-27 v0.27: review of the simple open items — T_printer_poll 1 s, T_query_hang 20 s; A2, A3, booth router
       (same LTE router), §15 threat model confirmed [user]; NFR-15.4 root commands in one sudoers drop-in file;
       R15: no provoked jam at all, B-1 print 5 is a third normal print; real jam → power cycle cancels the held job
       (A4); B-1 runs now, ahead of Phase 1; §17.5 no longer blocks Load defined
-  - 2026-11-27 v0.28: B-1 run (§17.3.2): Appendix A filled [user] — stall limits 40/20/20 s, T_cups_poll 2 s,
+  - >-
+      2026-11-27 v0.28: B-1 run (§17.3.2): Appendix A filled [user] — stall limits 40/20/20 s, T_cups_poll 2 s,
       T_query_hang 25 s (hangs 18 s); R7 at 4 of 5 clean prints, accepted; new §8b Print Image (FR-8b.1–8b.3,
       prescale to the 1248 x 1871 CUPS raster, algorithm normative) [user]; R18: a held job cannot be cancelled
       from CUPS (duplicate in B-1 job 126), mitigation proposed
-  - 2026-11-27 v0.29: R18 mitigation approved [user] — power cycle before a manual "Foto fehlt" unless the printer
+  - >-
+      2026-11-27 v0.29: R18 mitigation approved [user] — power cycle before a manual "Foto fehlt" unless the printer
       is Idle without an error (FR-12b.22); operator text proposed (Appendix C)
-  - 2026-11-27 v0.30: /define audit of v0.27–v0.29 (evolve-mode, requirement-quality): FR-12b.22 split into
+  - >-
+      2026-11-27 v0.30: /define audit of v0.27–v0.29 (evolve-mode, requirement-quality): FR-12b.22 split into
       FR-12b.22–12b.24 (atomic); FR-8b.1 states the result only, FR-8b.2 no longer repeats FR-8b.3; FR-8b.3 input
       is upstream's print image [user]; FR-8b.4 fallback to the upstream path on failure [user], T_prepare 10 s
       proposed; FR-7.21 preparation shown as the SENT text [user]; §8b tolerances approved; §8b purpose
       present-state; §17.0 unit tier lists §8b
-  - 2026-11-27 v0.31: T_prepare 10 s approved [user]
-  - 2026-11-27 v0.32: Appendix C power-cycle text approved [user]; nothing proposed left
-  - 2026-11-27 v0.33: contracts for the 20 Must/Should without one (NFR-13.2, FR-7.2, 7.3, 7.9, 7.12, 7.13, 8.9, 12b.1, 12b.9,
+  - >-
+      2026-11-27 v0.31: T_prepare 10 s approved [user]
+  - >-
+      2026-11-27 v0.32: Appendix C power-cycle text approved [user]; nothing proposed left
+  - >-
+      2026-11-27 v0.33: contracts for the 20 Must/Should without one (NFR-13.2, FR-7.2, 7.3, 7.9, 7.12, 7.13, 8.9, 12b.1, 12b.9,
       12b.10, 12b.11, 12b.15, 12b.19, 14.1, 14.2, NFR-13.1, 15.1–15.4); FR-12b.9 touch targets ≥ 48×48 CSS px at 360 px
       width [user]; FR-12b.10 list covers requests since booth service start [user]; NFR-15.1 narrowed to WPA2/WPA3 and
       no guest exposure of the password, staff-only knowledge moved to the user manual [user]
-  - 2026-11-27 v0.34: three planes installed (docs/00-Overview.md, docs/Method/, docs/UserDocumentation/);
+  - >-
+      2026-11-27 v0.34: three planes installed (docs/00-Overview.md, docs/Method/, docs/UserDocumentation/);
       §16 moved to the user manual, §17.0 'where tests live', §17.1, §17.1.1, §17.2 moved to
       Method/project/test-infrastructure.md, pointers left under the same numbers; phase 3 has no phase dependency
-  - 2026-11-27 v0.35: FR-7.15 start screen within T_ui [user]; FR-9.7 / T_printer_poll: 1 s ± 10 % from the end of
+  - >-
+      2026-11-27 v0.35: FR-7.15 start screen within T_ui [user]; FR-9.7 / T_printer_poll: 1 s ± 10 % from the end of
       one query to the start of the next [user]
-  - 2026-11-27 v0.36: gate fixes — 24 compound requirements split, original IDs keep their first obligation,
+  - >-
+      2026-11-27 v0.36: gate fixes — 24 compound requirements split, original IDs keep their first obligation,
       35 new IDs (FR-5.19–5.21, 6.16–6.17, 7.22, 8.11–8.17, 8b.5, 9.11–9.14, 12b.25–12b.39, NFR-15.5–15.6), contracts
       split to match; FR-5.14 and FR-5.18 UI parts point to FR-12b.28 / FR-12b.4 instead of restating them;
       FR-6.17 busy notice for T_busy_notice 3 s [user]; provenance added to FR-7.2, 7.9, 8.9, 9.1, 9.5, 12b.6,
       12b.7, 12b.15, 14.1; "shall" wording for FR-7.9, 12b.9, NFR-13.1, 15.4; state model: E15 "Behoben" column,
       "—" defined, auto-resume as a source of E10/E11; Phase 4 includes installing the stack on the laptop and
       depends on Phases 2 and 3; §17.4 items 10–13 for the bench-tier contracts
-  - 2026-11-27 v0.37: test plan pointer goes to the Method (own format; harness skills not used) [user]
-  - 2026-11-27 v0.38: Phase 1 status; §17.5.1 preliminary characterisation runs V-1 on booth (L-Q2…L-Q4 preliminary, L-Q1 for 76d76e36^ open)
-  - 2026-11-28 v0.39: Phase 1 done (suites green in GitHub Actions); §17.5.1 replaced by runs V-2 in Actions against
+  - >-
+      2026-11-27 v0.37: test plan pointer goes to the Method (own format; harness skills not used) [user]
+  - >-
+      2026-11-27 v0.38: Phase 1 status; §17.5.1 preliminary characterisation runs V-1 on booth (L-Q2…L-Q4 preliminary, L-Q1 for 76d76e36^ open)
+  - >-
+      2026-11-28 v0.39: Phase 1 done (suites green in GitHub Actions); §17.5.1 replaced by runs V-2 in Actions against
       49b09a94, 76d76e36^ and booth: L-Q1…L-Q4 answered (event failure reproduced on 76d76e36^, fixed by #1667);
       photobooth-setup de216d07 sets FAST_RETURN=0 in cups-files.conf (NFR-13.2, T-13-a)
-  - 2026-11-28 v0.40: §2.3 decided — booth-printd (PHP service) and polling [user]; NFR-15.4 names cupsenable /
+  - >-
+      2026-11-28 v0.40: §2.3 decided — booth-printd (PHP service) and polling [user]; NFR-15.4 names cupsenable /
       cupsdisable [user]; FR-12b.40–12b.42 wait prompt before "Foto fehlt" while the printer is Idle but has not
       printed since the error [user], T_selfprint_wait 20 s [user], Appendix C text proposed
-  - 2026-11-28 v0.41: Appendix C wait-prompt text approved [user]; FR-7.16 how the copies reach the print stack
+  - >-
+      2026-11-28 v0.41: Appendix C wait-prompt text approved [user]; FR-7.16 how the copies reach the print stack
       (decided by the implementation); FR-7.6 contract example `Unknown Error (0d)`, since `08` is a known error in
       Appendix B
-  - 2026-11-28 v0.42: Appendix C texts of the printer status page that §12b did not name, proposed (increment 3);
+  - >-
+      2026-11-28 v0.42: Appendix C texts of the printer status page that §12b did not name, proposed (increment 3);
       FR-12b.2 access follows upstream's admin panel rule (login required only while upstream's login is enabled)
-  - 2026-11-28 v0.43: Appendix C texts of the counter section, entry and "Blatt verbraucht?" detail, and the
+  - >-
+      2026-11-28 v0.43: Appendix C texts of the counter section, entry and "Blatt verbraucht?" detail, and the
       singular "noch 1 Druck" in the FR-8.2 ink warning; proposed (increment 4) and approved [user]
-  - 2026-11-28 v0.44: queue release when the queue is stopped and no copy waits (after a crash): FR-6.18,
+  - >-
+      2026-11-28 v0.44: queue release when the queue is stopped and no copy waits (after a crash): FR-6.18,
       FR-12b.43, FR-6.11 allows it [user]; Appendix C texts approved;
       NFR-15.4 adds `cancel -a selphy` (needed by FR-6.18); FR-9.15 + T_backend_gone: no query until a
       backend ended by a stop has gone; NFR-15.4 adds `cat /etc/cups/cups-files.conf` and NFR-13.4
       says where the check reads the file (laptop: that line; Docker: the cups service's copy on a shared volume);
       FR-12b.28 groups repeated query results; all v0.44 changes approved [user] 2026-11-28
-  - 2026-11-29 v0.45: NFR-13.5 fixed print stack versions: the event laptop's CUPS 2.4.2-3+deb12u9,
+  - >-
+      2026-11-29 v0.45: NFR-13.5 fixed print stack versions: the event laptop's CUPS 2.4.2-3+deb12u9,
       cups-filters and Gutenprint (u10 first chosen, then replaced the same day) [user], from a fixed
       snapshot.debian.org timestamp, held; NFR-15.4 sudoers drop-in installed by
       hand by the owner [user]; NFR-15.7 CUPS on the laptop reachable from the laptop only (web interface
       closed; staff use the printer page) [user]
-  - 2026-11-29 v0.46: from Phase 4 acceptance run A-1 on the event laptop: FR-9.8 a reported printer
+  - >-
+      2026-11-29 v0.46: from Phase 4 acceptance run A-1 on the event laptop: FR-9.8 a reported printer
       state counts whatever the query's exit code (laptop: Idle, `Media type: None`, exit 1, so
       auto-resume never fired); FR-14.1 logs each query's lines and exit code; FR-7.23 no upstream
       page reload under the open print screen (`time_to_live` 60 s flashed the start screen);
       NFR-15.8 the laptop's web server hands out no config, backups, source, git or listings
       [derived]; FR-8.6 the `Paper Feed (02)` text keeps the count of the error; FR-7.24 a booth page
       reloads on the idle start screen after settings are saved [user]; owner approved the fixes 2026-11-29
-  - 2026-11-30 v0.47: FR-6.15 (a) a query hang while the printer prints no longer blocks the automatic
+  - >-
+      2026-11-30 v0.47: FR-6.15 (a) a query hang while the printer prints no longer blocks the automatic
       "Foto ist da"; only the printer being unreachable after *printing* does (acceptance run A-2,
       F-A2-1: the real SELPHY's query hangs ~17 s at layer changes, R14, so (a) never fired) [user]
       approved 2026-11-30
-  - 2026-12-01 v0.48: FR-9.16 a backend message with `libusb error -4` (USB device gone) is the printer
+  - >-
+      2026-12-01 v0.48: FR-9.16 a backend message with `libusb error -4` (USB device gone) is the printer
       error *not connected*, Appendix B "Drucker nicht verbunden" with the hint "USB-Kabel und Strom prüfen.
       Dann am Handy bestätigen, ob das Foto da ist." (trigger was assumed), and the booth stops the queue
       until the decision (CUPS retry-job would resend the job); FR-6.15 (c) the operator always
@@ -1873,62 +1921,79 @@ change_history:
       NFR-15.4: upstream Photobooth's fixed sudo lines (shutdown/restart, go2rtc start/stop) are allowed
       besides the print-stack drop-in — kept [user] 2026-12-01 (A-3, T-15-f)
       §17.4: items 10, 12, 13 (event router + photo hosting) stay planned but are non-blocking [user]
-  - 2026-12-01 v0.49: print screen for the guest only [user] 2026-12-01: FR-7.25 one background for
+  - >-
+      2026-12-01 v0.49: print screen for the guest only [user] 2026-12-01: FR-7.25 one background for
       every state (no red error, no green "Fertig"); FR-7.26 no staff hint, raw CUPS line or counter
       notice on the booth (FR-7.6, FR-7.13, FR-8.2, FR-8.4 changed to the printer status page; Appendix C
       "Für das Personal" label removed); FR-7.27 "Foto wird gedruckt" while a copy is in ERROR and the
       printer query reports printing (tracker and phone unchanged; not in AWAIT_OPERATOR); FR-7.28 loading
       circle while printing; FR-7.29 animated check mark with the final "Fertig"
-  - 2026-12-03 v0.50: §8c mail alerts [user] 2026-12-03: one mail per printer error, copy waiting for the
+  - >-
+      2026-12-03 v0.50: §8c mail alerts [user] 2026-12-03: one mail per printer error, copy waiting for the
       operator, queue stopped without a request, counter low and counter empty (FR-8c.1–8c.7), through the
       admin panel's SMTP settings to the booth's own address (FR-8c.8), never delaying printing, with timeout,
       retry, expiry, outbox limit and restart survival (FR-8c.9–8c.14), logged (FR-8c.15), switch and status on
       the printer page (FR-8c.16–8c.19); T_mail_send, T_mail_retry, T_mail_keep, MAIL_OUTBOX_MAX and the
       Appendix C mail texts proposed; OD14 (mail when the problem is over) open; §17.4 item 14
-  - 2026-12-03 v0.51: FR-8c.1–8c.19 approved [user]; T_mail_send, T_mail_retry, T_mail_keep,
+  - >-
+      2026-12-03 v0.51: FR-8c.1–8c.19 approved [user]; T_mail_send, T_mail_retry, T_mail_keep,
       MAIL_OUTBOX_MAX and the Appendix C mail texts still proposed; OD14 still open
-  - 2026-12-03 v0.52: only current mails [user]: T_mail_send 20 s, T_mail_retry 30 s, T_mail_keep 15 min,
+  - >-
+      2026-12-03 v0.52: only current mails [user]: T_mail_send 20 s, T_mail_retry 30 s, T_mail_keep 15 min,
       MAIL_OUTBOX_MAX 10 approved [user]; FR-8c.20 (drop a waiting alert once its problem is over) and
       FR-8c.21 ("Gesendet verspätet um" line) proposed
-  - 2026-12-03 v0.53: Appendix C mail and printer page texts approved [user]; OD14 decided [user]: no mail
+  - >-
+      2026-12-03 v0.53: Appendix C mail and printer page texts approved [user]; OD14 decided [user]: no mail
       when a mailed problem is over
-  - 2026-12-03 v0.54: FR-8c.20 and FR-8c.21 approved [user]; §8c merged into branch booth for event 1
-  - 2026-12-04 v0.55: separate alert recipient [user] 2026-12-04: FR-8c.8 amended (to the recipient set on
+  - >-
+      2026-12-03 v0.54: FR-8c.20 and FR-8c.21 approved [user]; §8c merged into branch booth for event 1
+  - >-
+      2026-12-04 v0.55: separate alert recipient [user] 2026-12-04: FR-8c.8 amended (to the recipient set on
       the printer page, else the sender address), FR-8c.22 (entry on the printer page), FR-8c.23 (kept,
       applies to waiting alerts, logged), Appendix C recipient texts; all proposed
-  - 2026-12-05 v0.56: FR-8c.8 (amended), FR-8c.22, FR-8c.23 and the Appendix C recipient texts approved
+  - >-
+      2026-12-05 v0.56: FR-8c.8 (amended), FR-8c.22, FR-8c.23 and the Appendix C recipient texts approved
       [user]; no requirement left proposed
-  - 2026-12-14 v0.57: §8d photo mail attachments [user] 2026-12-10/14: framed photo plus the original
+  - >-
+      2026-12-14 v0.57: §8d photo mail attachments [user] 2026-12-10/14: framed photo plus the original
       `<name>-original.<ext>` (FR-8d.1), framed only when the original is missing (FR-8d.2), admin switch
       `mail.attach_original` on by default (FR-8d.3), every recipient (FR-8d.4); all proposed; §1.4 non-goal narrowed
-  - 2026-12-14 v0.58: FR-8d.1–8d.4, the admin label "Original-Foto zusätzlich anhängen" and the §1.4 change
+  - >-
+      2026-12-14 v0.58: FR-8d.1–8d.4, the admin label "Original-Foto zusätzlich anhängen" and the §1.4 change
       approved [user]; no requirement left proposed
-  - 2026-12-15 v0.59: event 1 (photobooth-setup event-1-findings.md §4, §5) [user] 2026-12-15: LOW_THRESHOLD
+  - >-
+      2026-12-15 v0.59: event 1 (photobooth-setup event-1-findings.md §4, §5) [user] 2026-12-15: LOW_THRESHOLD
       an operator setting, one value for paper and ink, at least 2 (FR-8.18–8.22; upper bound 99 proposed);
       last alert at 1 (FR-8c.24) with FR-8c.4 narrowed to 2…LOW_THRESHOLD; switches for the low and the last
       alert, mail only, the printer page warnings stay (FR-8c.25–8c.27); a settings section, closed on every
       page load (FR-12b.44, 12b.45); Appendix A and C texts; all proposed
-  - 2026-12-15 v0.60: guest mail dialog [user] 2026-12-15 (acceptance E-1, F-E1-2: no feedback while sending,
+  - >-
+      2026-12-15 v0.60: guest mail dialog [user] 2026-12-15 (acceptance E-1, F-E1-2: no feedback while sending,
       guests tapped 7–9 times): a layer with the loading circle while sending, one send at a time, everything locked
       incl. close, the check mark and "E-Mail gesendet" for T_mail_done, then the dialog closes; German answers for
       each cause; T_mail_wait; the mail does not hold the page's session (FR-8e.1–8e.9, §8e); admin switches for the
       view after a mail (photo view / start screen) and after a print (FR-7.30, FR-7.15 and FR-7.22 amended), and
       for hiding the print button after each (FR-7.31, FR-8e.8); FR-7.24 contract row for upstream's mail dialog
       (a div, not a <dialog>) and the gallery; §1.4 widened; Appendix A, B and C texts; all proposed
-  - 2026-12-15 v0.61: owner decisions [user] 2026-12-15: LOW_THRESHOLD upper bound 60 (was 99 proposed;
+  - >-
+      2026-12-15 v0.61: owner decisions [user] 2026-12-15: LOW_THRESHOLD upper bound 60 (was 99 proposed;
       FR-8.18, FR-8.19, Appendix A, C); T_mail_wait 30 s approved (Appendix A); the too-many-mails text
       "… bitte in einer Minute noch einmal versuchen" (was "in ein paar Minuten"; upstream's window is at most
       60 s; Appendix B, FR-8e.4 contract). Requirements of v0.59 and v0.60 stay proposed until their Appendix B
       and C texts are approved
-  - 2026-12-15 v0.62: all Appendix B and C texts of v0.59 and v0.60 and every requirement of v0.59–v0.61
+  - >-
+      2026-12-15 v0.62: all Appendix B and C texts of v0.59 and v0.60 and every requirement of v0.59–v0.61
       (FR-7.15, 7.22, 7.30, 7.31, FR-8.18–8.22, FR-8c.4, 8c.24–8c.27, FR-8e.1–8e.9, FR-12b.44, 12b.45) approved
       [user] 2026-12-15; no requirement left proposed
-  - 2026-12-15 v0.63: FR-8e.8 [user] 2026-12-15: after a sent mail the switch hides the photo view's mail button
+  - >-
+      2026-12-15 v0.63: FR-8e.8 [user] 2026-12-15: after a sent mail the switch hides the photo view's mail button
       (`mail.hide_mail_button`, on by default; the owner's choice), not its print button; FR-8e.7 and FR-8e.8
       contract rows follow; Appendix C label "E-Mail-Knopf nach dem Senden ausblenden" proposed
-  - 2026-12-15 v0.64: Appendix C label "E-Mail-Knopf nach dem Senden ausblenden" approved [user] 2026-12-15;
+  - >-
+      2026-12-15 v0.64: Appendix C label "E-Mail-Knopf nach dem Senden ausblenden" approved [user] 2026-12-15;
       nothing proposed left
-  - 2026-12-15 v0.65: photo mail sends mail copies (laptop test of v0.58: a send took about three times as long):
+  - >-
+      2026-12-15 v0.65: photo mail sends mail copies (laptop test of v0.58: a send took about three times as long):
       FR-8d.5 [user] 2026-12-15 (long side at most 3000 px, never enlarged, JPEG quality 85), FR-8d.6 fallback to
       the stored file; FR-8d.1 amended (no longer byte-identical); §8d.1 purpose; all proposed
       Same day, owner review [user] 2026-12-15: FR-8d.1, 8d.5, 8d.6 approved with the change that a picture of
@@ -1937,23 +2002,29 @@ change_history:
       owner's wish; later the same day [user]: the original is re-saved at quality 85 too (camera files are about
       quality 98; laptop: 2.52 MB → 0.65 MB), stored files untouched; FR-8d.7 with keep time 15 min and reuse approved [user] 2026-12-15; FR-8d.8 lowest priority approved [user] 2026-12-15;
       nothing proposed left
-  - 2026-12-15 v0.66: §16b laptop modes (event mode, dev mode; owner wish and answers [user] 2026-12-15):
+  - >-
+      2026-12-15 v0.66: §16b laptop modes (event mode, dev mode; owner wish and answers [user] 2026-12-15):
       FR-16b.1–16b.15, all proposed; approved the same day [user] with changes: FR-16b.7 (go2rtc only on
       the loopback address) dropped; FR-16b.13 the alert switch defaults to off in dev mode, switchable by hand;
       FR-16b.15 also copies the stored address list
-  - 2026-12-15 v0.67: §17 evidence per scenario: browser traces and screenshots; browser video off by default, also
+  - >-
+      2026-12-15 v0.67: §17 evidence per scenario: browser traces and screenshots; browser video off by default, also
       in CI [user] 2026-12-15 (never used; recording starves the booth's timers on small machines). Wording only;
       the run records of §17 (artifacts with videos) stay as they were
-  - 2026-12-15 v0.68: §8f WebDAV photo upload (written 2026-12-14 as §8e / v0.59 on branch claude/blissful-wright-eyp85w,
+  - >-
+      2026-12-15 v0.68: §8f WebDAV photo upload (written 2026-12-14 as §8e / v0.59 on branch claude/blissful-wright-eyp85w,
       renumbered §8f, FR-8f, NFR-8f, T-8f because v0.60 gave §8e to the photo mail dialog) [user] 2026-12-14: own admin section (FR-8f.1), upload of photo and
       thumbnail (FR-8f.2) independent of FTP (FR-8f.3), failure does not stop the photo (FR-8f.4) with
       T_webdav_connect 5 s / T_webdav_stall 15 s (FR-8f.5), test connection (FR-8f.6), QR code (FR-8f.7) from
       FTP or WebDAV only (FR-8f.8), delete (FR-8f.9), gallery webpage (FR-8f.10), login kept from guest pages
       (NFR-8f.11); all proposed; §1.4 non-goal narrowed
-  - 2026-12-15 v0.69: FR-8f.1–8f.10 and NFR-8f.11 approved as written [user] 2026-12-15; FR-8f.12 (switch for the
+  - >-
+      2026-12-15 v0.69: FR-8f.1–8f.10 and NFR-8f.11 approved as written [user] 2026-12-15; FR-8f.12 (switch for the
       gallery webpage on the WebDAV server: label, off by default, off = no page written) proposed [user] 2026-12-15
-  - 2026-12-15 v0.70: FR-8f.12 approved as written [user] 2026-12-15; no §8f requirement left proposed
-  - 2026-12-15 v0.71: own SMTP account for admin mails [user] 2026-12-15 (spread the sending over two accounts; the guest
+  - >-
+      2026-12-15 v0.70: FR-8f.12 approved as written [user] 2026-12-15; no §8f requirement left proposed
+  - >-
+      2026-12-15 v0.71: own SMTP account for admin mails [user] 2026-12-15 (spread the sending over two accounts; the guest
       account is the backup): block "Konto für Admin-Mails" with the switch "Separates Mailkonto für Admin-Mails
       verwenden" (FR-8c.28), first attempt through the admin account (FR-8c.29), switch off = guest account
       (FR-8c.30, approved), on failure at once through the guest account, then alternating (FR-8c.31), incomplete
@@ -1961,41 +2032,52 @@ change_history:
       pages and logs (NFR-8c.34, approved); recipient of admin mails in the admin panel (FR-8c.35), taken over from
       the printer page once (FR-8c.36); printer page shows the recipient only (FR-8c.22, FR-8c.23 replaced,
       FR-8c.8 recipient amended); Appendix C rows; the rest proposed
-  - 2026-12-15 v0.72: FR-8c.8 (amended), FR-8c.22, 8c.23, 8c.28, 8c.29, 8c.31, 8c.32, 8c.35, 8c.36 and the v0.71
+  - >-
+      2026-12-15 v0.72: FR-8c.8 (amended), FR-8c.22, 8c.23, 8c.28, 8c.29, 8c.31, 8c.32, 8c.35, 8c.36 and the v0.71
       Appendix C rows approved as written [user] 2026-12-15; no requirement left proposed
-  - 2026-12-15 v0.73: FR-8c.36 (takeover of the printer-page recipient) dropped [user] 2026-12-15 (it only
+  - >-
+      2026-12-15 v0.73: FR-8c.36 (takeover of the printer-page recipient) dropped [user] 2026-12-15 (it only
       matters once; the recipient is entered in the admin panel after the update)
-  - 2026-12-16 v0.74: contract row FR-8c.8 (T-8c-y) sets the recipient in the admin panel (`mail.admin_to`)
+  - >-
+      2026-12-16 v0.74: contract row FR-8c.8 (T-8c-y) sets the recipient in the admin panel (`mail.admin_to`)
       instead of the printer page's endpoint, which v0.71 removed [derived] FR-8c.35; no requirement changed
-  - 2026-12-16 v0.75: printer status page dark mode — FR-12b.46–12b.48, NFR-12b.49 and the palette table PROPOSED
+  - >-
+      2026-12-16 v0.75: printer status page dark mode — FR-12b.46–12b.48, NFR-12b.49 and the palette table PROPOSED
       (system setting, no toggle [user] 2026-12-15; neutral dark greys [user] 2026-12-16; red #f87171 and dark text on
       coloured fills proposed for contrast)
-  - 2026-12-16 v0.76: FR-12b.46–12b.48, NFR-12b.49 and the palette approved [user] 2026-12-16, with red #f87171, dark
+  - >-
+      2026-12-16 v0.76: FR-12b.46–12b.48, NFR-12b.49 and the palette approved [user] 2026-12-16, with red #f87171, dark
       text on coloured fills and the light muted grey #656d7a (was 4.39 : 1); tinted box colours added to the table
-  - 2026-12-16 v0.77: §8g QR code, taken over from branch claude/brave-curie-pxz9dh (written and approved there
+  - >-
+      2026-12-16 v0.77: §8g QR code, taken over from branch claude/brave-curie-pxz9dh (written and approved there
       as §8f, v0.67–v0.68 [user] 2026-12-16; renumbered §8g, FR-8g, because §8f is the WebDAV upload): switch for the
       QR button on the photo view and chroma page (off by default); web login (user name, password, labels) under the
       small result QR and in the enlarged QR window behind one switch (off by default), never used by the booth;
       FR-8g.1–8g.8 and the Appendix C rows approved as written there; §15 accepted risk (login stored and shown as
       plain text). The QR's content stays as FR-8f.7/8f.8 (FTP or WebDAV)
-  - 2026-12-16 v0.78: §8g.4 QR code while the photo uploads [user] 2026-12-16: uploads no longer hold the processing
+  - >-
+      2026-12-16 v0.78: §8g.4 QR code while the photo uploads [user] 2026-12-16: uploads no longer hold the processing
       screen (FR-8g.9) and run to their end in order (FR-8g.10); blurred non-scannable dummy QR with the loading
       circle until the QR's upload is done (FR-8g.11, 8g.12), then a fade to the real QR (FR-8g.13, T_qr_fade 0.5 s);
       on failure the box fades out (FR-8g.14) and the enlarged window shows "QR-Code nicht verfügbar" and closes
       after T_qr_fail_close 5 s (FR-8g.15); FTP failure no longer ends the photo (FR-8g.16, upstream behaviour
       changed); print and mail never wait (FR-8g.17); FR-8f.5 contract row follows; Appendix A, C rows; §1.4;
       all proposed; accepted risk: an upload lost to a reboot or power loss [user] 2026-12-16
-  - 2026-12-16 v0.79: FR-8g.9–8g.17, T_qr_fade 0.5 s, T_qr_fail_close 5 s and "QR-Code nicht verfügbar" approved
+  - >-
+      2026-12-16 v0.79: FR-8g.9–8g.17, T_qr_fade 0.5 s, T_qr_fail_close 5 s and "QR-Code nicht verfügbar" approved
       [user] 2026-12-16; nothing proposed left
-  - 2026-12-16 v0.80: FR-8f.2 ("before its result screen shows") and FR-8f.5's text follow the approved FR-8g.9:
+  - >-
+      2026-12-16 v0.80: FR-8f.2 ("before its result screen shows") and FR-8f.5's text follow the approved FR-8g.9:
       the WebDAV upload runs after the photo, in the background; the FR-8f.2 contract waits for the upload's end
       and drops "result screen before the upload". Wording only, derived from FR-8g.9 (found while building §8g.4)
-  - 2026-12-17 v0.81: NFR-15.8 also keeps `data/booth-upload` (the §8g.4 upload queue: photo copies, also of
+  - >-
+      2026-12-17 v0.81: NFR-15.8 also keeps `data/booth-upload` (the §8g.4 upload queue: photo copies, also of
       photos deleted before their upload, and per-photo state) from the web server; contract rows: the integration
       test takes a photo and expects 403 for its queue files, the bench row adds `/data/booth-upload/seq`. [user]
       2026-12-17 (found before deployment: photobooth-setup's web server rules only covered `data/booth-print`,
       the queue's state file of a new photo answered 200)
-  - 2026-12-18 v0.82: taken over from branch claude/brave-curie-pxz9dh (its v0.69–v0.75, all approved there
+  - >-
+      2026-12-18 v0.82: taken over from branch claude/brave-curie-pxz9dh (its v0.69–v0.75, all approved there
       [user] 2026-12-18), renumbered to fit booth: security review of staying on pinned versions — §15 threat
       model (what stays reachable), NFR-15.9 Bluetooth off at events, NFR-15.11 router firmware, NFR-15.12 no
       passwords or PINs in the configuration sent to pages (approved on condition of a thorough laptop test:
@@ -2008,12 +2090,15 @@ change_history:
       (FR-8f.6), a refused QR upload ends the QR as FR-8g.14; FR-8h.9 warns next to each upload switch that is
       on, FTP or WebDAV; NFR-15.12 also lists webdav.password and mail.admin_password (already kept from pages
       by NFR-8f.11 and NFR-8c.34)
-  - 2026-12-18 v0.83: chroma photo and video left out of FR-8h.6 and its contract [user] 2026-12-18 (not used at
+  - >-
+      2026-12-18 v0.83: chroma photo and video left out of FR-8h.6 and its contract [user] 2026-12-18 (not used at
       the booth, like filters); FR-8h.11 (new): chroma keying, video and filters off at events, reported by
       photobooth-setup's install check [user] 2026-12-18 ("block them or similar"); §1.4 non-goal
-  - 2026-12-18 v0.84: Appendix C Webseite refusal in English "Website must start with https://" approved [user];
+  - >-
+      2026-12-18 v0.84: Appendix C Webseite refusal in English "Website must start with https://" approved [user];
       translation key website_https_required (de/en), handled like the WebDAV-address check
-  - 2026-12-18 v0.84: bench test of v0.81 on the laptop [user] 2026-12-18 (v0.83 is on branch secure-names,
+  - >-
+      2026-12-18 v0.84: bench test of v0.81 on the laptop [user] 2026-12-18 (v0.83 is on branch secure-names,
       merged later): with the gallery page off the photo goes straight into the storage folder, without
       images/, thumbs/ or a thumbnail (FR-8f.2, FR-8f.12); delete finds both layouts (FR-8f.9); the same for
       FTP/SFTP (FR-8f.13); empty folder, title, base folder left out, never n-a, none set = /<f> (FR-8f.14);
@@ -2021,115 +2106,189 @@ change_history:
       host in front (FR-8f.15; upstream made a Webseite without scheme into http://localhost/...); the panel
       saves a changed Webseite only with https:// (FR-8f.16, "Webseite muss mit https:// beginnen"); the QR
       placeholder shows the print screen's circle, not upstream's spinner icon (a gear) (FR-8g.11)
-  - 2026-12-18 v0.85: Appendix C English naming help sentence and the WebDAV-address refusal texts (de/en, translation key) approved [user]
-  - 2026-12-18 v0.85: Appendix C naming option labels „Datum und Uhrzeit“ / „Zufällig“ approved [user]
-  - 2026-12-18 v0.85: FR-16b.16 [derived] NFR-15.9: event mode switches Bluetooth off, dev restores, the
+  - >-
+      2026-12-18 v0.85: Appendix C English naming help sentence and the WebDAV-address refusal texts (de/en, translation key) approved [user]
+  - >-
+      2026-12-18 v0.85: Appendix C naming option labels „Datum und Uhrzeit“ / „Zufällig“ approved [user]
+  - >-
+      2026-12-18 v0.85: FR-16b.16 [derived] NFR-15.9: event mode switches Bluetooth off, dev restores, the
       self-check reports it (photobooth-setup booth-mode)
-  - 2026-12-18 v0.86: open decisions OD15 (QR address with WebDAV Basisordner/Ordner/Titel) and OD16
+  - >-
+      2026-12-18 v0.86: open decisions OD15 (QR address with WebDAV Basisordner/Ordner/Titel) and OD16
       (dev mode sets defined values, not the recorded earlier ones), from the laptop bench [user]
-  - 2026-12-19 v0.87: FR-16b.6 (installs refuse in event mode) dropped [user] 2026-12-19: installing no longer
+  - >-
+      2026-12-19 v0.87: FR-16b.6 (installs refuse in event mode) dropped [user] 2026-12-19: installing no longer
       needs a mode switch; FR-16b.14 (g) and the T-16b-e contract without it
-  - 2026-12-19 v0.88: OD15 decided [user] 2026-12-19: WebDAV section with one folder field "Ordner"
+  - >-
+      2026-12-19 v0.88: OD15 decided [user] 2026-12-19: WebDAV section with one folder field "Ordner"
       (`webdav.path`, levels as slugs, empty = server URL) instead of Basisordner/Ordner/Titel; QR = Webseite +
       folder + <f>, one "/" added only after a Webseite ending in neither "/" nor "=" (FR-8f.7); no WebDAV
       gallery page, URL template or thumbnail (FR-8f.1, FR-8f.2, FR-8f.10; FR-8f.12 dropped); delete one path
       (FR-8f.9); FTP unchanged, its rules now in FR-8f.13; FR-8f.14 for WebDAV levels; old values dropped.
       Appendix C: Ordner label/help, WebDAV Webseite, QR switch and delete help; all approved [user] 2026-12-19
-  - 2026-12-19 v0.89: verification rows (no requirement changed) for the loglevel status test (FR-16b.14, integration)
+  - >-
+      2026-12-19 v0.89: verification rows (no requirement changed) for the loglevel status test (FR-16b.14, integration)
       and the install script tests of photobooth-setup (FR-16b.1/16b.2, FR-16b.11, NFR-15.4/15.7/15.8, NFR-13.5,
-      FR-6.11, FR-8h.11; unit, setup ci/test-install-scripts.sh); proposed, the owner asked for them 2026-12-19 (goal point 3)
+      FR-6.11, FR-8h.11; unit, setup ci/test-install-scripts.sh) [user] approved 2026-12-19 (goal point 3)
 superseded_requirements:
   # v0.88
-  - FR-8f.12 v0.70 (switch `webdav.create_webpage` "Eine Webseite im WebDAV-Ordner erstellen", off by default;
+  - >-
+      FR-8f.12 v0.70 (switch `webdav.create_webpage` "Eine Webseite im WebDAV-Ordner erstellen", off by default;
       off = no page) — dropped with the setting; FR-8f.10 now says the WebDAV upload writes no page [user] 2026-12-19
-  - FR-8f.1, FR-8f.2, FR-8f.7, FR-8f.9, FR-8f.10, FR-8f.13, FR-8f.14 v0.84 (WebDAV with Basisordner/Ordner/Titel,
+  - >-
+      FR-8f.1, FR-8f.2, FR-8f.7, FR-8f.9, FR-8f.10, FR-8f.13, FR-8f.14 v0.84 (WebDAV with Basisordner/Ordner/Titel,
       URL template, gallery page; FTP rules shared) — rewritten for one WebDAV folder field (OD15) [user] 2026-12-19
   # v0.87
-  - FR-16b.6 v0.66 (install-booth.sh / install-kiosk*.sh refuse in event mode, "Event-Modus aktiv – zuerst
+  - >-
+      FR-16b.6 v0.66 (install-booth.sh / install-kiosk*.sh refuse in event mode, "Event-Modus aktiv – zuerst
       `sudo booth-mode dev`") — dropped, no replacement [user] 2026-12-19
   # v0.73
-  - FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]
+  - >-
+      FR-8c.36 v0.71 (printer-page recipient taken over into `mail.admin_to` once) — dropped, no replacement [user]
   # v0.71
-  - FR-8c.22 v0.55 (recipient entry "Empfänger ändern" on the printer status page) — FR-8c.22 v0.71 (shown only;
+  - >-
+      FR-8c.22 v0.55 (recipient entry "Empfänger ändern" on the printer status page) — FR-8c.22 v0.71 (shown only;
       set in the admin panel, FR-8c.35)
-  - FR-8c.23 v0.55 (recipient kept by booth-printd, change logged with the browser) — FR-8c.23 v0.71
+  - >-
+      FR-8c.23 v0.55 (recipient kept by booth-printd, change logged with the browser) — FR-8c.23 v0.71
   # v0.65
-  - FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
+  - >-
+      FR-8d.1 v0.57 (attachments byte-identical to the stored files) — FR-8d.1 v0.65 (mail copies, FR-8d.5)
   # v0.63
-  - FR-8e.8 v0.60 (`mail.hide_print_button`, off: no print button after a mail) — FR-8e.8 v0.63
+  - >-
+      FR-8e.8 v0.60 (`mail.hide_print_button`, off: no print button after a mail) — FR-8e.8 v0.63
       (`mail.hide_mail_button`, on: no mail button after a mail)
   # v0.60
-  - FR-7.15 v0.3 (always the start screen after "Fertig") — FR-7.15 v0.60 (unless FR-7.30)
-  - FR-7.22 v0.36 (the result view never again) — FR-7.22 v0.60 (once by FR-7.30, print button per FR-7.31)
+  - >-
+      FR-7.15 v0.3 (always the start screen after "Fertig") — FR-7.15 v0.60 (unless FR-7.30)
+  - >-
+      FR-7.22 v0.36 (the result view never again) — FR-7.22 v0.60 (once by FR-7.30, print button per FR-7.31)
   # v0.59
-  - FR-8c.4 v0.50 (low alert down to 1) — FR-8c.4 v0.59 (low alert 2…LOW_THRESHOLD; at 1 the last alert, FR-8c.24)
+  - >-
+      FR-8c.4 v0.50 (low alert down to 1) — FR-8c.4 v0.59 (low alert 2…LOW_THRESHOLD; at 1 the last alert, FR-8c.24)
   # v0.55
-  - FR-8c.8 v0.50 (from and to the sender address) — FR-8c.8 v0.55 (to the recipient, else the sender address)
+  - >-
+      FR-8c.8 v0.50 (from and to the sender address) — FR-8c.8 v0.55 (to the recipient, else the sender address)
   # v0.49
-  - FR-7.6 v0.48 (raw CUPS message small on the print screen) — printer status page only
-  - FR-7.13 v0.48 (staff hint on the print screen) — printer status page only
-  - FR-8.2, FR-8.4 v0.48 (counter staff notice on the print screen) — printer status page only
-  - Appendix C "Für das Personal: (hint)" label — no staff text on the print screen
+  - >-
+      FR-7.6 v0.48 (raw CUPS message small on the print screen) — printer status page only
+  - >-
+      FR-7.13 v0.48 (staff hint on the print screen) — printer status page only
+  - >-
+      FR-8.2, FR-8.4 v0.48 (counter staff notice on the print screen) — printer status page only
+  - >-
+      Appendix C "Für das Personal: (hint)" label — no staff text on the print screen
   # v0.30
-  - FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24
-  - FR-8b.1 v0.28 (incl. lossless, ppi=300 and option list) — result only; means in §8b.1
+  - >-
+      FR-12b.22 v0.29 (prompt, apply-after-confirm and logging in one) — FR-12b.22, 12b.23, 12b.24
+  - >-
+      FR-8b.1 v0.28 (incl. lossless, ppi=300 and option list) — result only; means in §8b.1
   # v0.28
-  - T_query_hang 20 s (v0.27) — 25 s; print path `lp -o landscape -o fit-to-page <camera JPEG>` — §8b
+  - >-
+      T_query_hang 20 s (v0.27) — 25 s; print path `lp -o landscape -o fit-to-page <camera JPEG>` — §8b
   # v0.27
-  - R15 mitigation v0.15 and B-1 print 5 v0.15 (spent cassette or real jam) — no provoked jam; print 5 normal
+  - >-
+      R15 mitigation v0.15 and B-1 print 5 v0.15 (spent cassette or real jam) — no provoked jam; print 5 normal
   # v0.26
-  - OD13 v0.18–v0.25 (evidence only until E-1, middle option as proposed result) — auto-resume in force now with a switch (FR-6.15, FR-12b.21)
+  - >-
+      OD13 v0.18–v0.25 (evidence only until E-1, middle option as proposed result) — auto-resume in force now with a switch (FR-6.15, FR-12b.21)
   # v0.21
-  - FR-8.4 v0.20 (count 0 blocks new prints and holds the next copy) — warning only (FR-8.4 v0.21)
+  - >-
+      FR-8.4 v0.20 (count 0 blocks new prints and holds the next copy) — warning only (FR-8.4 v0.21)
   # v0.20
-  - FR-7.7 v0.16 (one rule: press the print button, confirm on the phone) — per-error hints (FR-7.7 v0.20)
+  - >-
+      FR-7.7 v0.16 (one rule: press the print button, confirm on the phone) — per-error hints (FR-7.7 v0.20)
   # v0.17
-  - FR-7.20 v0.16 (remind the guest to take an earlier photo before a new request) — not needed, photo on the tray does no harm
-  - FR-7.19 v0.16 (mechanism open) — fixed time T_take_hint
-  - R16 (photo left on the tray) — does no harm (A8)
-  - B-Q8, B-Q9 — answered by the owner / moved to E-Q1 (§17.6)
-  - OD11, OD12 — decided (FR-7.19, FR-12b.20)
+  - >-
+      FR-7.20 v0.16 (remind the guest to take an earlier photo before a new request) — not needed, photo on the tray does no harm
+  - >-
+      FR-7.19 v0.16 (mechanism open) — fixed time T_take_hint
+  - >-
+      R16 (photo left on the tray) — does no harm (A8)
+  - >-
+      B-Q8, B-Q9 — answered by the owner / moved to E-Q1 (§17.6)
+  - >-
+      OD11, OD12 — decided (FR-7.19, FR-12b.20)
   # v0.16 — ESP32 unit removed (full text in fsd-esp32-v0.15.md)
-  - §10 Unit Interface FR-10.1, 10.2, 10.3, 10.5, 10.6, 10.9 — no unit
-  - FR-10.7, FR-10.8 — continue as FR-12b.17, FR-12b.18 (decisions from browsers only)
-  - §11 ESP32 Sensor Unit, all FR-11.x / NFR-11.16 — no unit
-  - §12 Operator Panel, all FR-12.x — no panel; fallback OD12
-  - FR-5.2, FR-5.3 v0.15 (stages / DONE from rear passes and front eject) — from backend messages (v0.16 FR-5.2, FR-5.3)
-  - FR-5.4, FR-5.6 v0.15 (no CUPS event sets DONE) — CUPS sets DONE only after LAYER_4 (v0.16 FR-5.3, FR-5.4)
-  - FR-5.10 (IR report is information) — no IR
-  - FR-5.14 v0.15 (IR evidence) — evidence from backend messages and the printer query (v0.16 FR-5.14)
-  - FR-5.16 (send only with the output clear, WAIT_OUTPUT) — no output sensor; OD11 reopened
-  - FR-5.17 (front protrusion never DONE) — no front sensor
-  - FR-6.13 (IR information never blocks) — no IR
-  - FR-6.14 (occupied output does not reject) — no output sensor
-  - FR-7.8 ("Sensor offline") — no unit
-  - FR-7.11 (IR information styling) — no IR
-  - FR-7.20 v0.15 (must wait for photo taken) — Should, depends on OD11
-  - FR-12b.5 (web UI works while the unit is offline) — no unit
-  - FR-12b.8 (decision made on the panel shown) — FR-12b.18
-  - FR-12b.16 (output state on the phone) — no output sensor
-  - OD1 (unit offline), OD2 (IR events without a job), OD8 (panel while booth unreachable) — no unit/panel
-  - R4 (IR misreads), R6 (ESP32 on the shared USB hub) — no unit
-  - B-Q7 (front sensor) — no unit
+  - >-
+      §10 Unit Interface FR-10.1, 10.2, 10.3, 10.5, 10.6, 10.9 — no unit
+  - >-
+      FR-10.7, FR-10.8 — continue as FR-12b.17, FR-12b.18 (decisions from browsers only)
+  - >-
+      §11 ESP32 Sensor Unit, all FR-11.x / NFR-11.16 — no unit
+  - >-
+      §12 Operator Panel, all FR-12.x — no panel; fallback OD12
+  - >-
+      FR-5.2, FR-5.3 v0.15 (stages / DONE from rear passes and front eject) — from backend messages (v0.16 FR-5.2, FR-5.3)
+  - >-
+      FR-5.4, FR-5.6 v0.15 (no CUPS event sets DONE) — CUPS sets DONE only after LAYER_4 (v0.16 FR-5.3, FR-5.4)
+  - >-
+      FR-5.10 (IR report is information) — no IR
+  - >-
+      FR-5.14 v0.15 (IR evidence) — evidence from backend messages and the printer query (v0.16 FR-5.14)
+  - >-
+      FR-5.16 (send only with the output clear, WAIT_OUTPUT) — no output sensor; OD11 reopened
+  - >-
+      FR-5.17 (front protrusion never DONE) — no front sensor
+  - >-
+      FR-6.13 (IR information never blocks) — no IR
+  - >-
+      FR-6.14 (occupied output does not reject) — no output sensor
+  - >-
+      FR-7.8 ("Sensor offline") — no unit
+  - >-
+      FR-7.11 (IR information styling) — no IR
+  - >-
+      FR-7.20 v0.15 (must wait for photo taken) — Should, depends on OD11
+  - >-
+      FR-12b.5 (web UI works while the unit is offline) — no unit
+  - >-
+      FR-12b.8 (decision made on the panel shown) — FR-12b.18
+  - >-
+      FR-12b.16 (output state on the phone) — no output sensor
+  - >-
+      OD1 (unit offline), OD2 (IR events without a job), OD8 (panel while booth unreachable) — no unit/panel
+  - >-
+      R4 (IR misreads), R6 (ESP32 on the shared USB hub) — no unit
+  - >-
+      B-Q7 (front sensor) — no unit
   # earlier
-  - FR-11.18 v0.10 (digital OUT / analog cross-check) — removed; broken wire caught by a pull-down and FR-11.12
-  - FR-11.9 v0.9 (Must: LED-off/LED-on subtraction for both sensors) — May, rear only; HW-201 LEDs are always on (FR-11.17)
-  - FR-8.1–8.4 v0.6 (Should/May, later phase) — rewritten as §8.2 v0.7
-  - Phase 5 (supply counters / print limit) — counters in Phase 2, no print limit
-  - §17.5 v0.6 L-Q1…L-Q10, S1…S9 — reduced to L-Q1…L-Q4, S1…S5
-  - FR-12.1 v0.3 (panel shows the full CUPS error text) — short text on the panel, full text on the web UI (FR-12b.3)
-  - FR-12.2 v0.3 (panel must show IR information) — now May (FR-12.8); IR information shown on the web UI
-  - FR-6.2 v0.2 (photos keep working while a print runs) — print screen stays up (FR-7.14)
-  - FR-5.7 (fallback HANDED_OVER) — no booth without ESP32 unit (itself superseded by v0.16)
-  - FR-5.8 (queue position) — no print queue (FR-6.1)
-  - FR-6.3 (keep queued jobs) — no print queue
-  - FR-6.5 (unit disconnect never blocks) — replaced by OD1
-  - FR-6.6 (sensor error blocks) — IR reports are information (FR-5.10, FR-6.13)
-  - FR-6.7 (accept prints while printing) — one print at a time (FR-6.1)
-  - FR-7.7 v0.1 ("do not press the printer button") — pressing it is the only fix (A4)
-  - FR-10.3 v0.1, FR-10.4 (CUPS-only fallback stages) — replaced by OD1
-  - NFR-12.2 (some mechanism re-enables the queue) — booth reconciliation (FR-6.4, FR-6.11)
-  - FR-13.x → FR-14.x (renumbered with the new §12)
+  - >-
+      FR-11.18 v0.10 (digital OUT / analog cross-check) — removed; broken wire caught by a pull-down and FR-11.12
+  - >-
+      FR-11.9 v0.9 (Must: LED-off/LED-on subtraction for both sensors) — May, rear only; HW-201 LEDs are always on (FR-11.17)
+  - >-
+      FR-8.1–8.4 v0.6 (Should/May, later phase) — rewritten as §8.2 v0.7
+  - >-
+      Phase 5 (supply counters / print limit) — counters in Phase 2, no print limit
+  - >-
+      §17.5 v0.6 L-Q1…L-Q10, S1…S9 — reduced to L-Q1…L-Q4, S1…S5
+  - >-
+      FR-12.1 v0.3 (panel shows the full CUPS error text) — short text on the panel, full text on the web UI (FR-12b.3)
+  - >-
+      FR-12.2 v0.3 (panel must show IR information) — now May (FR-12.8); IR information shown on the web UI
+  - >-
+      FR-6.2 v0.2 (photos keep working while a print runs) — print screen stays up (FR-7.14)
+  - >-
+      FR-5.7 (fallback HANDED_OVER) — no booth without ESP32 unit (itself superseded by v0.16)
+  - >-
+      FR-5.8 (queue position) — no print queue (FR-6.1)
+  - >-
+      FR-6.3 (keep queued jobs) — no print queue
+  - >-
+      FR-6.5 (unit disconnect never blocks) — replaced by OD1
+  - >-
+      FR-6.6 (sensor error blocks) — IR reports are information (FR-5.10, FR-6.13)
+  - >-
+      FR-6.7 (accept prints while printing) — one print at a time (FR-6.1)
+  - >-
+      FR-7.7 v0.1 ("do not press the printer button") — pressing it is the only fix (A4)
+  - >-
+      FR-10.3 v0.1, FR-10.4 (CUPS-only fallback stages) — replaced by OD1
+  - >-
+      NFR-12.2 (some mechanism re-enables the queue) — booth reconciliation (FR-6.4, FR-6.11)
+  - >-
+      FR-13.x → FR-14.x (renumbered with the new §12)
 open_decisions: none open
 related_test_baseline: P-1 2026-11-26 (pre-bench, §17.3.1); B-1 2026-11-27 (jobs 125–129, §17.3.2); V-2 2026-11-28 (§17.5 on 49b09a94, 76d76e36^ and booth in GitHub Actions, runs 46137659133 and 46139977667, §17.5.1); E-1 first event (acceptance.md → E-1; E-Q1 answered in part, repeat at the next event)
 ```

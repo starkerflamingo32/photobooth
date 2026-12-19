@@ -243,7 +243,21 @@ def expand_refs(ref, reqs):
     return out
 
 
+def check_lifecycle():
+    """Appendix D's lifecycle block must stay valid YAML (it was broken from v0.9 to
+    v0.89 by a plain-text entry containing ": ")."""
+    sec = FSD.read_text(encoding="utf-8").split("## Appendix D", 1)[1]
+    block = sec.split("```yaml\n", 1)[1].split("```", 1)[0]
+    try:
+        data = yaml.safe_load(block)
+    except yaml.YAMLError as e:
+        sys.exit("fsd.md Appendix D is not valid YAML: %s" % e)
+    if not isinstance(data, dict) or "fsd_version" not in data:
+        sys.exit("fsd.md Appendix D: no fsd_version")
+
+
 def coverage(strict=False):
+    check_lifecycle()
     plan = load_plan()
     reqs = fsd_requirements()
     by_req = {}
