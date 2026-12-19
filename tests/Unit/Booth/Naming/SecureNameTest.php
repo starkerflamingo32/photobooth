@@ -149,6 +149,7 @@ namespace Photobooth\Tests\Unit\Booth\Naming {
                 'api/printDB.php' => ['time()'],
                 'api/booth/state.php' => ['microtime('],
                 'api/booth/test.php' => ['time()'],
+                'api/booth/power.php' => ['time()'], // the power cut countdown (FR-16b.17)
                 'api/sendPic.php' => ['time()'],
                 'api/controller.php' => ['time()'],
                 'lib/boot.php' => ['time()'],
