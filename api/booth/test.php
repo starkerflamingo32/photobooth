@@ -25,7 +25,9 @@
 // makes it work again; ?op=photo-list lists the file names in data/images, data/thumbs, data/tmp and
 // data/print (FSD §8h tests, FR-8h.4, FR-8h.6); ?op=config-check runs bin/booth-config-check and answers its
 // exit code and lines (FR-8h.10, FR-8h.11, NFR-15.13); ?op=webdav-url&url=U writes webdav.url into the
-// config file as an edit by hand would, past the admin panel's https rule (NFR-15.14 tests).
+// config file as an edit by hand would, past the admin panel's https rule (NFR-15.14 tests); ?op=webdav-old
+// adds the WebDAV settings of a version before v0.88 (baseFolder old-base, folder, title, urlTemplate,
+// create_webpage on, template_location) to the config file as written, unprocessed (FR-8f.10 test).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -65,6 +67,7 @@ $ops = [
     'photo-list' => ['op' => 'test-set'],
     'config-check' => ['op' => 'test-set'],
     'webdav-url' => ['op' => 'test-set'],
+    'webdav-old' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -115,6 +118,22 @@ if ($op === 'webdav-url' && ($r['ok'] ?? false)) {
     $user['webdav']['url'] = (string) ($_GET['url'] ?? '');
     (new \Photobooth\Service\ConfigurationService())->update($user);
     $r = ['ok' => true, 'url' => $user['webdav']['url']];
+}
+if ($op === 'webdav-old' && ($r['ok'] ?? false)) {
+    $userFile = dirname(__DIR__, 2) . '/config/my.config.inc.php';
+    $user = is_file($userFile) ? (include $userFile) : [];
+    $user = is_array($user) ? $user : [];
+    $user['webdav'] = array_merge($user['webdav'] ?? [], [
+        'baseFolder' => 'old-base',
+        'folder' => 'old-folder',
+        'title' => 'Old Title',
+        'urlTemplate' => '%website%/%folder%/%title%',
+        'create_webpage' => true,
+        'template_location' => 'resources/template/index.php',
+    ]);
+    $done = file_put_contents($userFile, "<?php\n\nreturn " . \Photobooth\Utility\ArrayUtility::export($user) . ";\n") !== false;
+    \Photobooth\Helper::clearCache($userFile);
+    $r = ['ok' => $done, 'webdav' => $user['webdav']];
 }
 if ($op === 'config-check' && ($r['ok'] ?? false)) {
     exec('php ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/booth-config-check') . ' 2>&1', $out, $code);

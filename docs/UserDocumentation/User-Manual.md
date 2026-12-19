@@ -89,22 +89,28 @@ Printer check after any installation or CUPS update: `FAST_RETURN 0` must be set
 
 Without the phone or Wi-Fi, the same printer page opens on the booth laptop: admin login → menu → **Drucker**.
 
-### Photo upload to a WebDAV server (FSD §8f, proposed v0.59)
+### Photo upload to a WebDAV server (FSD §8f, v0.88)
 
-Besides the FTP upload, every new photo and its thumbnail can go to a WebDAV server (Nextcloud, ownCloud, a NAS).
+Besides the FTP upload, every new photo can go to a WebDAV server (Nextcloud, ownCloud, a NAS, a webspace).
+Only the photo is uploaded: no thumbnail and no gallery page; downloads and any gallery are the web server's job.
 Admin panel in the **advanced** view → **WebDAV-Server**:
 
 - **Server-URL**: the full WebDAV address with its path, e.g. `https://cloud.example.com/remote.php/dav/files/booth/`
   (Nextcloud: *Files → Settings → WebDAV*). Username and password as for that account (for Nextcloud an app
   password).
 - **Verbindung testen** checks the address and login as entered, before saving.
-- **Basisordner / Ordner / Titel**: where the photos go: `<Basisordner>/<Ordner>/<Titel>/images/` and `…/thumbs/`
-  below the address; missing folders are created.
-- **WebDAV-Upload für den QR-Code verwenden**: the QR code then points to the photo on **Webseite** (the public
-  address of those folders, e.g. a public share), built from the **URL-Vorlage** exactly as for FTP. Only one of FTP
-  and WebDAV can feed the QR code: switching one on switches the other off.
-- **Bild auf dem WebDAV-Server löschen…** and **Eine Webseite im WebDAV-Ordner erstellen** work as for FTP (the
-  webpage needs a server that runs PHP).
+- **Ordner**: the folder below the Server-URL the photos go to, with as many levels as needed, e.g.
+  `2026/hochzeit-anna`. Each level is turned into a slug (`Hochzeit Anna` → `hochzeit-anna`); empty = straight into
+  the Server-URL's folder. Missing folders are created. Change it per event.
+- **WebDAV-Upload für den QR-Code verwenden**: the QR code then points to the photo: **Webseite** + Ordner + file
+  name. Webseite is the public address of the Server-URL's folder, e.g. a webspace's download script
+  `https://example.de/photo.php?f=` → QR `https://example.de/photo.php?f=2026/hochzeit-anna/<photo>.jpg`. A `/` is
+  added after the Webseite only when it ends in neither `/` nor `=`. Only one of FTP and WebDAV can feed the QR code:
+  switching one on switches the other off.
+- **Bild auf dem WebDAV-Server löschen…**: deleting a photo in the booth deletes it on the server too.
+
+Versions before FSD v0.88 had the settings Basisordner, Titel, URL-Vorlage and "Eine Webseite im WebDAV-Ordner
+erstellen": they are gone, and their old values are not used. Enter **Ordner** again after the update.
 
 FTP and WebDAV are independent; with both on, each photo goes to both. If the WebDAV server is unreachable or refuses
 the login, guests still get their photo: the booth waits at most about 30 seconds and writes an error naming the photo

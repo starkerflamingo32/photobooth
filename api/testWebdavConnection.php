@@ -20,7 +20,7 @@ $logger->debug(basename($_SERVER['PHP_SELF']));
 
 $webdav = $config['webdav'];
 $posted = is_array($_POST['webdav'] ?? null) ? $_POST['webdav'] : [];
-foreach (['url', 'username', 'password', 'baseFolder'] as $key) {
+foreach (['url', 'username', 'password'] as $key) {
     if (isset($posted[$key]) && is_string($posted[$key])) {
         $webdav[$key] = $posted[$key];
     }

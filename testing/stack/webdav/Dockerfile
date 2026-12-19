@@ -3,7 +3,8 @@
 #   /dav/   WebDAV with Basic login (WEBDAV_USER / WEBDAV_PASSWORD), files
 #           stored as they are (no PHP)
 #   /       the same files read-only for everyone, PHP on: the public
-#           website the QR codes and the gallery webpage point to
+#           website the QR codes and the gallery webpage point to;
+#           /photo.php?f=<path> sends a file below it (a webspace's download script)
 #   :8099   accepts connections and never answers (FR-8f.5 stall test)
 #   :8098   slow proxy to /dav/: /slow/<ms>/dav/... holds each PUT <ms> ms
 #           (FR-8g.9/8g.10 tests, slow.php)
@@ -18,7 +19,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends openssl && rm -
     && chown www-data:www-data /var/www/dav /var/lib/apache2/davlock
 COPY webdav.conf /etc/apache2/conf-enabled/booth-webdav.conf
 COPY tls.conf /etc/apache2/conf-enabled/booth-tls.conf
-COPY silent.php slow.php logs.php entrypoint.sh tls-setup.sh /opt/webdav/
+COPY silent.php slow.php logs.php photo.php entrypoint.sh tls-setup.sh /opt/webdav/
 RUN chmod 755 /opt/webdav/entrypoint.sh /opt/webdav/tls-setup.sh
 EXPOSE 80 443 8098 8099 8443 8444 8445 8446
 ENTRYPOINT ["/opt/webdav/entrypoint.sh"]

@@ -2973,26 +2973,12 @@ return [
             'name' => 'TESTWEBDAVCONNECTION',
             'value' => 'test-webdav-connection',
         ],
-        'baseFolder' => [
+        'path' => [
             'view' => 'advanced',
             'type' => 'input',
-            'placeholder' => 'mysite',
-            'name' => 'webdav[baseFolder]',
-            'value' => $config['webdav']['baseFolder'],
-        ],
-        'folder' => [
-            'view' => 'advanced',
-            'type' => 'input',
-            'placeholder' => 'photobooth',
-            'name' => 'webdav[folder]',
-            'value' => $config['webdav']['folder'],
-        ],
-        'title' => [
-            'view' => 'advanced',
-            'type' => 'input',
-            'placeholder' => '',
-            'name' => 'webdav[title]',
-            'value' => $config['webdav']['title'],
+            'placeholder' => '2026/hochzeit-anna',
+            'name' => 'webdav[path]',
+            'value' => $config['webdav']['path'],
         ],
         'useForQr' => [
             'view' => 'basic',
@@ -3003,29 +2989,9 @@ return [
         'website' => [
             'view' => 'advanced',
             'type' => 'input',
-            'placeholder' => 'https://photobooth.com',
+            'placeholder' => 'https://example.de/photo.php?f=',
             'name' => 'webdav[website]',
             'value' => $config['webdav']['website'],
-        ],
-        'urlTemplate' => [
-            'view' => 'advanced',
-            'type' => 'input',
-            'placeholder' => '%website%/%folder%/%title%',
-            'name' => 'webdav[urlTemplate]',
-            'value' => $config['webdav']['urlTemplate'],
-        ],
-        'create_webpage' => [
-            'view' => 'basic',
-            'type' => 'checkbox',
-            'name' => 'webdav[create_webpage]',
-            'value' => $config['webdav']['create_webpage'],
-        ],
-        'template_location' => [
-            'view' => 'advanced',
-            'type' => 'input',
-            'placeholder' => 'resources/template/index.php',
-            'name' => 'webdav[template_location]',
-            'value' => $config['webdav']['template_location'],
         ],
         'delete' => [
             'view' => 'basic',

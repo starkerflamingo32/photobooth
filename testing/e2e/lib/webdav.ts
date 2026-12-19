@@ -45,7 +45,7 @@ export async function davLog(name: string): Promise<{ method: string; path: stri
             return { method, path, status: Number(status), auth: auth === 'auth=yes' };
         });
 }
-/** Base folder of every WebDAV test, below the endpoint. */
+/** First level of every WebDAV test's folder, below the endpoint. */
 export const BASE_FOLDER = 'booth-tests';
 
 const auth = (user: string, password: string) => 'Basic ' + Buffer.from(`${user}:${password}`).toString('base64');
@@ -82,48 +82,40 @@ const encodePath = (path: string) => path.split('/').map(encodeURIComponent).joi
 /** A folder name no earlier test used, so every test starts on an empty storage folder. */
 export const fresh = (prefix: string) => `${prefix}-${Date.now().toString(36)}${Math.floor(Math.random() * 1e4)}`;
 
-/** Storage folder below the endpoint: base folder / folder / title (upstream's slugs; tests use slug-safe names). */
-export const storage = (folder: string, title: string) => `${BASE_FOLDER}/${folder}/${title}`;
-
-/** Admin settings of the WebDAV section, fields not given at their defaults (FR-8f.1). */
+/** Admin settings of the WebDAV section, fields not given at their defaults (FR-8f.1: no other fields since v0.88). */
 export function webdavSettings(values: Record<string, string | boolean> = {}): Record<string, string | boolean> {
     const all: Record<string, string | boolean> = {
         enabled: false,
         url: '',
         username: '',
         password: '',
-        baseFolder: '',
-        folder: '',
-        title: '',
+        path: '',
         useForQr: false,
         website: '',
-        urlTemplate: '%website%/%folder%/%title%',
-        create_webpage: false,
-        template_location: 'resources/template/index.php',
         delete: false,
         ...values,
     };
     return Object.fromEntries(Object.entries(all).map(([k, v]) => [`webdav[${k}]`, v]));
 }
 
-/** WebDAV on, uploading to the test server into a fresh folder; returns the storage folder. */
+/**
+ * WebDAV on, uploading to the test server into a fresh folder `booth-tests/<fresh>` (or `values.path`); returns
+ * the WebDAV folder below the endpoint (FSD §8f terms; tests use slug-safe paths, so it is the path as given).
+ */
 export async function webdavOn(admin: Page, values: Record<string, string | boolean> = {}, extra: Record<string, string | number | boolean> = {}) {
-    const folder = (values.folder as string) ?? fresh('f');
-    const title = (values.title as string) ?? 'event';
+    const path = (values.path as string) ?? `${BASE_FOLDER}/${fresh('f')}`;
     await adminSet(admin, {
         ...webdavSettings({
             enabled: true,
             url: DAV_ENDPOINT,
             username: WEBDAV_USER,
             password: WEBDAV_PASSWORD,
-            baseFolder: BASE_FOLDER,
-            folder,
-            title,
             ...values,
+            path,
         }),
         ...extra,
     });
-    return storage(folder, title);
+    return path;
 }
 
 /**

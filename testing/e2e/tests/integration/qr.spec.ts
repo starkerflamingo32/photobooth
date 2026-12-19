@@ -168,7 +168,7 @@ test('T-8g-u slow WebDAV QR source, print.qrcode on · print and photo mail at o
     test.setTimeout(180_000);
     await adminSet(admin, { ...QR_DEFAULTS, 'print[qrcode]': true, 'mail[enabled]': true });
     await mailReady(admin);
-    await webdavOn(admin, { url: slowDav(10_000), useForQr: true, website: `${PUBLIC_SITE}/`, create_webpage: false }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
+    const folder = await webdavOn(admin, { url: slowDav(10_000), useForQr: true, website: `${PUBLIC_SITE}/` }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
     try {
         const p = await timedPhoto(booth);
         const t0 = Date.now();
@@ -197,7 +197,7 @@ test('T-8g-u slow WebDAV QR source, print.qrcode on · print and photo mail at o
         const printed = decodeQr(Buffer.from(body.png, 'base64'));
         const viewQr = decodeQr(Buffer.from(await (await booth.request.get(`${BASE}/api/qrcode.php?filename=${p.name}`)).body()));
         expect(printed, 'print QR = photo view QR').toBe(viewQr);
-        expect(printed, 'Webseite + file name (FR-8f.7)').toBe(`${PUBLIC_SITE}/${p.name}`);
+        expect(printed, 'Webseite + folder + file name (FR-8f.7)').toBe(`${PUBLIC_SITE}/${folder}/${p.name}`);
         await uploadsSettled(p.name, 120_000);
     } finally {
         await adminSet(admin, { 'print[qrcode]': false });

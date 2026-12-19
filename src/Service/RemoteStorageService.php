@@ -73,15 +73,18 @@ class RemoteStorageService
 
     /**
      * The URL a QR code for photo $filename encodes (result screen, gallery,
-     * print): the remote webpage of getQrSection(), else `qr.url`; with
-     * `qr.append_filename` the file name is appended (remote: under images/).
+     * print): from the upload of getQrSection(), else `qr.url`; with
+     * `qr.append_filename` the file name is appended.
      */
     public static function getQrUrl(array $config, string $filename): string
     {
         $url = (string) $config['qr']['url'];
         $section = self::getQrSection($config);
+        if ($section === self::SECTION_WEBDAV) {
+            return self::webdavQrUrl($config['webdav'], $filename, (bool) $config['qr']['append_filename']);
+        }
         if ($section !== null && !($config[$section]['create_webpage'] ?? false)) {
-            // Booth (FSD FR-8f.7, FR-8f.15): without the gallery page, the Webseite exactly as written followed
+            // Booth (FSD FR-8f.13, FR-8f.15): FTP without the gallery page, the Webseite exactly as written followed
             // by the file name (e.g. https://example.de/photo.php?f=<f>): no slash, folder or images/ added.
             $url = trim((string) $config[$section]['website']);
         } elseif ($section !== null) {
@@ -95,6 +98,40 @@ class RemoteStorageService
         }
 
         return $url;
+    }
+
+    /**
+     * WebDAV QR (FSD FR-8f.7): the Webseite as written, then the WebDAV folder and `/` (when set), then the file
+     * name; one `/` after the Webseite only when it ends in neither `/` nor `=` (e.g. photo.php?f=). Without
+     * $appendFilename the Webseite alone.
+     */
+    public static function webdavQrUrl(array $webdavConfig, string $filename, bool $appendFilename): string
+    {
+        $website = trim((string) $webdavConfig['website']);
+        if (!$appendFilename) {
+            return $website;
+        }
+        $rest = self::joinPath(self::buildWebdavFolder((string) ($webdavConfig['path'] ?? '')), $filename);
+        $separator = $website === '' || str_ends_with($website, '/') || str_ends_with($website, '=') ? '' : '/';
+
+        return $website . $separator . $rest;
+    }
+
+    /**
+     * The WebDAV folder below `webdav.url` (FSD §8f terms, FR-8f.14): the levels of `webdav.path` split at `/`,
+     * each as a slug; empty levels (and levels of only punctuation) left out; '' for none.
+     */
+    public static function buildWebdavFolder(string $path): string
+    {
+        $levels = [];
+        foreach (explode('/', $path) as $level) {
+            $slug = self::slugOrEmpty($level);
+            if ($slug !== '' && $slug !== 'n-a') {
+                $levels[] = $slug;
+            }
+        }
+
+        return implode('/', $levels);
     }
 
     /**
@@ -131,7 +168,8 @@ class RemoteStorageService
      */
     public function uploadPhoto(string $filename, string $imageFile, string $thumbFile): void
     {
-        if (!$this->config['create_webpage']) {
+        // WebDAV (FSD FR-8f.2, FR-8f.10): the photo only, never a thumbnail or page.
+        if ($this->section === self::SECTION_WEBDAV || !$this->config['create_webpage']) {
             $this->write($this->remotePath($filename), (string) file_get_contents($imageFile));
             return;
         }
@@ -140,16 +178,19 @@ class RemoteStorageService
         $this->createWebpage();
     }
 
-    /** Delete photo $filename from this section's server, in either layout (FSD FR-8f.9). */
+    /** Delete photo $filename from this section's server (WebDAV: FSD FR-8f.9; FTP: either layout, FR-8f.13). */
     public function deletePhoto(string $filename): void
     {
         // delete() skips a path that does not exist.
-        foreach (self::photoPaths($this->getStorageFolder(), $filename) as $path) {
+        $paths = $this->section === self::SECTION_WEBDAV
+            ? [$this->remotePath($filename)]
+            : self::photoPaths($this->getStorageFolder(), $filename);
+        foreach ($paths as $path) {
             $this->delete($path);
         }
     }
 
-    /** Every place photo $filename can be in below $storage: straight in, images/, thumbs/ (FSD FR-8f.9). */
+    /** Every place an FTP photo $filename can be in below $storage: straight in, images/, thumbs/ (FSD FR-8f.13). */
     public static function photoPaths(string $storage, string $filename): array
     {
         return array_map(fn (string $p): string => self::joinPath($storage, $p), [$filename, 'images/' . $filename, 'thumbs/' . $filename]);
@@ -231,7 +272,7 @@ class RemoteStorageService
     {
         $template = (string) $sectionConfig['urlTemplate'];
         $template = str_replace('%website%', trim((string) $sectionConfig['website']), $template);
-        $template = str_replace('%folder%', self::slugOrEmpty((string) $sectionConfig['folder'], false), $template);
+        $template = str_replace('%folder%', self::slugOrEmpty((string) $sectionConfig['folder']), $template);
         $template = str_replace('%title%', self::slugOrEmpty((string) $sectionConfig['title']), $template);
         // Slashes left by an empty part (not the two after a scheme), and one at the end.
         $template = (string) preg_replace('#(?<!:)/{2,}#', '/', $template);
@@ -249,9 +290,12 @@ class RemoteStorageService
         return $slug ? SlugUtility::create($part) : $part;
     }
 
+    /** WebDAV: the WebDAV folder (FSD §8f terms); FTP: the storage folder below its base folder. */
     public function getStorageFolder(): string
     {
-        return self::buildStorageFolder($this->config);
+        return $this->section === self::SECTION_WEBDAV
+            ? self::buildWebdavFolder((string) ($this->config['path'] ?? ''))
+            : self::buildStorageFolder($this->config);
     }
 
     /**
@@ -289,11 +333,9 @@ class RemoteStorageService
         $this->logger->debug('Testing upload connection.', ['section' => $this->section]);
         try {
             $files = [];
-            // WebDAV: the server URL itself (URL and login); the base folder and
-            // everything below it are created by the first upload (FSD FR-8f.6).
-            $filesystem = $this->section === self::SECTION_WEBDAV
-                ? new Filesystem($this->getAdapterForWebdav(['baseFolder' => ''] + $this->config))
-                : $this->filesystem;
+            // WebDAV: the server URL itself (URL and login); the folder below it is created by the first
+            // upload (FSD FR-8f.6). The adapter has no prefix, so this lists the URL.
+            $filesystem = $this->filesystem;
             $contents = $filesystem->listContents('/', false);
             foreach ($contents as $object) {
                 $files[] = $object->path();
@@ -360,8 +402,8 @@ class RemoteStorageService
 
     /**
      * WebDAV server from one URL (scheme, host, port, path), e.g.
-     * https://cloud.example.com/remote.php/dav/files/booth/; `baseFolder` is a
-     * folder below it. Basic or Digest login when a username is set.
+     * https://cloud.example.com/remote.php/dav/files/booth/; paths (the WebDAV folder, FSD §8f) are relative
+     * to it. Basic or Digest login when a username is set.
      */
     protected function getAdapterForWebdav(array $config): WebDAVAdapter
     {
@@ -379,7 +421,7 @@ class RemoteStorageService
             $client->addCurlSetting($option, $value);
         }
 
-        return new WebDAVAdapter($client, trim((string) $config['baseFolder'], '/'));
+        return new WebDAVAdapter($client);
     }
 
     /**

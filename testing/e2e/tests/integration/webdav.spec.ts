@@ -1,22 +1,17 @@
 // WebDAV photo upload (FSD §8f) against the test WebDAV server
 // (testing/stack/webdav). Test IDs are the test plan's.
-import { readFileSync } from 'node:fs';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../../lib/fixtures';
 import { adminSet, openBooth, resultPhoto, stage, takePhoto } from '../../lib/booth';
 import {
-    BASE_FOLDER,
     DAV_ENDPOINT,
-    WEBDAV,
     WEBDAV_TLS,
     WEBDAV_PASSWORD,
     boothFile,
     davGet,
     deletePhoto,
-    fresh,
     ftpGet,
     mainLog,
-    publicGet,
     restoreUploads,
     decodeQr,
     sha256,
@@ -46,8 +41,8 @@ async function photo(booth: Page): Promise<string> {
 }
 
 /**
- * Photo `name` on the WebDAV server, in the layout without the gallery page (FR-8f.2, v0.84: straight into the
- * storage folder) and in the gallery page's images/ + thumbs/: SHA-256 of the straight-in file and the three
+ * Photo `name` on the WebDAV server: straight into the WebDAV folder (FR-8f.2), and the images/ + thumbs/ of
+ * the gallery page the WebDAV upload no longer writes (FR-8f.10): SHA-256 of the straight-in file and the three
  * statuses [straight in, images/, thumbs/].
  */
 async function onWebdav(folder: string, name: string) {
@@ -57,15 +52,17 @@ async function onWebdav(folder: string, name: string) {
 const STRAIGHT_IN = [200, 404, 404];
 const NOWHERE = [404, 404, 404];
 
-test('T-8f-b WebDAV on, fresh folder, gallery page off · photo straight into the folder, byte-identical; no thumbnail or subfolder (FR-8f.2)', async ({ booth, admin }) => {
+test('T-8f-b WebDAV on, fresh two-level folder · photo straight into the folder, byte-identical; nothing else there (FR-8f.2)', async ({ booth, admin }) => {
     const folder = await webdavOn(admin);
+    expect(folder.split('/').length, 'two levels').toBe(2);
     const name = await photo(booth);
     // The upload runs in the background (FR-8g.9); photo() waited for its end.
     const remote = await onWebdav(folder, name);
     expect(remote.status, 'photo straight in; no images/ or thumbs/').toEqual(STRAIGHT_IN);
     expect(remote.image).toBe(await boothFile(booth, 'images', name));
     const listing = await davGet(`${folder}/`);
-    expect(listing.text, 'no subfolder in the storage folder').not.toMatch(/\/(images|thumbs)\//);
+    expect(listing.text, 'no subfolder in the WebDAV folder').not.toMatch(/\/(images|thumbs)\//);
+    for (const page of ['index.php', 'config.inc.php']) expect((await davGet(`${folder}/${page}`)).status, `no ${page}`).toBe(404);
 });
 
 test('T-8f-d FTP and WebDAV on · both; FTP off · WebDAV only; WebDAV off · FTP only (FR-8f.3)', async ({ booth, admin }) => {
@@ -136,22 +133,13 @@ test('T-8f-i no CSRF token · api/testWebdavConnection.php answers 403, no conne
     expect(text).not.toContain('webdav:');
 });
 
-test('T-8f-o delete on · the photo\'s files gone in both layouts; delete off · kept (FR-8f.9)', async ({ booth, admin }) => {
-    const folder = fresh('del');
-    const where = await webdavOn(admin, { folder, delete: true });
+test('T-8f-o delete on · <WebDAV folder>/<f> gone; delete off · kept (FR-8f.9)', async ({ booth, admin }) => {
+    const where = await webdavOn(admin, { delete: true });
     const gone = await photo(booth);
     expect((await onWebdav(where, gone)).status).toEqual(STRAIGHT_IN);
     const answer = await deletePhoto(booth, gone);
     expect(answer.success, JSON.stringify(answer)).toBe(true);
     expect((await onWebdav(where, gone)).status, 'deleted on the server').toEqual(NOWHERE);
-
-    // Uploaded with the gallery page on (images/ + thumbs/), deleted after switching it off.
-    await webdavOn(admin, { folder, delete: true, create_webpage: true });
-    const older = await photo(booth);
-    expect((await onWebdav(where, older)).status, 'gallery layout').toEqual([404, 200, 200]);
-    await webdavOn(admin, { folder, delete: true, create_webpage: false });
-    expect((await deletePhoto(booth, older)).success).toBe(true);
-    expect((await onWebdav(where, older)).status, 'deleted in the gallery layout').toEqual(NOWHERE);
 
     await adminSet(admin, { 'webdav[delete]': false });
     const kept = await photo(booth);
@@ -159,70 +147,29 @@ test('T-8f-o delete on · the photo\'s files gone in both layouts; delete off ·
     expect((await onWebdav(where, kept)).status, 'kept on the server').toEqual(STRAIGHT_IN);
 });
 
-test('T-8f-p create_webpage on · index.php = template and config.inc.php written once; page lists both photos (FR-8f.10)', async ({ booth, admin }) => {
-    const folder = fresh('web');
-    const title = 'Gallery Test';
-    await webdavOn(admin, { folder, title, create_webpage: true });
-    // Upstream's slug rule (SlugUtility): the title's storage folder.
-    const slugFolder = `${BASE_FOLDER}/${folder}/gallery-test`;
-    const first = await photo(booth);
-    const index1 = await davGet(`${slugFolder}/index.php`);
-    const config1 = await davGet(`${slugFolder}/config.inc.php`);
-    expect(index1.status, 'index.php uploaded').toBe(200);
-    expect(index1.sha256, 'index.php is the template').toBe(sha256(readFileSync('/work/template-index.php')));
-    expect(config1.status, 'config.inc.php uploaded').toBe(200);
-    expect(config1.text).toContain("'title' => 'Gallery Test'");
+/** A test hook of the booth (api/booth/test.php), answering ok. */
+async function hook(op: string, query = ''): Promise<Record<string, any>> {
+    const r = await fetch(`${BASE}/api/booth/test.php?op=${op}${query}`, { method: 'POST' });
+    const body = await r.json();
+    expect(body.ok, `${op}: ${JSON.stringify(body)}`).toBe(true);
+    return body;
+}
 
-    const second = await photo(booth);
-    const index2 = await davGet(`${slugFolder}/index.php`);
-    const config2 = await davGet(`${slugFolder}/config.inc.php`);
-    expect(index2.etag, 'index.php not written again').toBe(index1.etag);
-    expect(config2.etag, 'config.inc.php not written again').toBe(config1.etag);
-
-    const page = await publicGet(`${WEBDAV}/${slugFolder}/`);
-    expect(page.status, 'gallery page runs on the server').toBe(200);
-    expect(page.text).toContain('Gallery Test');
-    for (const name of [first, second]) expect(page.text, `page lists ${name}`).toContain(name);
-});
-
-test('T-8f-r create_webpage switch · labelled, off by default; off: no page written; on: page; off again: photo uploaded, page unchanged (FR-8f.12)', async ({ booth, admin }) => {
-    // The switch in the admin panel: its label in the booth's UI language, off by default.
-    // The WebDAV section is an "advanced" section, as upstream's FTP section (as in the e2e test).
-    await adminSet(admin, { ...webdavSettings(), 'adminpanel[view]': 'advanced' });
+test('T-8f-p older config with create_webpage on · only the photo in the WebDAV folder: no page, no thumbnail, old base folder unused (FR-8f.10)', async ({ booth, admin }) => {
+    const where = await webdavOn(admin);
+    // As a config file of a version before v0.88 would hold them, written past the admin panel.
+    await hook('webdav-old');
     try {
-        await admin.goto('/admin/');
-        await admin.locator('#nav-webdav').click();
-        const lang = (await admin.evaluate('config.ui.language')) as string;
-        const label = { de: 'Eine Webseite im WebDAV-Ordner erstellen', en: 'Create webpage on WebDAV folder' }[lang];
-        expect(label, `label for UI language ${lang}`).toBeTruthy();
-        const card = admin.locator('[id="webdav:create_webpage"]');
-        await expect(card).toBeVisible();
-        await expect(card).toContainText(label!);
-        await expect(admin.locator('input[type="checkbox"][name="webdav[create_webpage]"]')).not.toBeChecked();
+        const name = await photo(booth);
+        expect((await onWebdav(where, name)).status, 'photo straight in, no images/ or thumbs/').toEqual(STRAIGHT_IN);
+        for (const page of ['index.php', 'config.inc.php']) expect((await davGet(`${where}/${page}`)).status, `no ${page}`).toBe(404);
+        for (const old of ['old-base', `old-base/${where}`, 'old-base/old-folder/old-title']) {
+            expect((await davGet(`${old}/${name}`)).status, `nothing below ${old}`).toBe(404);
+        }
     } finally {
-        await adminSet(admin, { 'adminpanel[view]': 'basic' });
+        // A save through the panel drops the old keys again (the configuration has no such settings).
+        await adminSet(admin, webdavSettings());
     }
-
-    const folder = fresh('nopage');
-    const where = await webdavOn(admin, { folder });
-    const first = await photo(booth);
-    expect((await onWebdav(where, first)).status, 'photo 1 straight in, no subfolder or thumbnail').toEqual(STRAIGHT_IN);
-    expect((await davGet(`${where}/index.php`)).status, 'no index.php while off').toBe(404);
-    expect((await davGet(`${where}/config.inc.php`)).status, 'no config.inc.php while off').toBe(404);
-
-    await webdavOn(admin, { folder, create_webpage: true });
-    const second = await photo(booth);
-    expect((await onWebdav(where, second)).status, 'photo 2 in the gallery layout').toEqual([404, 200, 200]);
-    const index = await davGet(`${where}/index.php`);
-    const config = await davGet(`${where}/config.inc.php`);
-    expect(index.status, 'index.php after switching on').toBe(200);
-    expect(config.status, 'config.inc.php after switching on').toBe(200);
-
-    await webdavOn(admin, { folder, create_webpage: false });
-    const third = await photo(booth);
-    expect((await onWebdav(where, third)).status, 'photo 3 straight in').toEqual(STRAIGHT_IN);
-    expect((await davGet(`${where}/index.php`)).etag, 'page left as it was').toBe(index.etag);
-    expect((await davGet(`${where}/config.inc.php`)).etag).toBe(config.etag);
 });
 
 test('T-8f-q WebDAV login set · api/settings.php carries "secret" for username and password (NFR-8f.11)', async ({ admin }) => {
@@ -258,8 +205,8 @@ test('T-8f-y FTP, gallery page off · photo straight into <folder>/<title>, no t
     }
 });
 
-test('T-8f-z base folder, folder and title empty · photo at /<f> on the WebDAV server and the FTP root; no n-a (FR-8f.14)', async ({ booth, admin }) => {
-    await webdavOn(admin, { baseFolder: '', folder: '', title: '' }, { ...FTP_STACK, 'ftp[folder]': '', 'ftp[title]': '', 'ftp[create_webpage]': false });
+test('T-8f-z WebDAV folder empty; FTP base folder, folder and title empty · photo at /<f> on the WebDAV server and the FTP root; no n-a (FR-8f.14)', async ({ booth, admin }) => {
+    await webdavOn(admin, { path: '' }, { ...FTP_STACK, 'ftp[folder]': '', 'ftp[title]': '', 'ftp[create_webpage]': false });
     try {
         const name = await photo(booth);
         const image = await boothFile(booth, 'images', name);

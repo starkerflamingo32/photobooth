@@ -335,7 +335,7 @@ test('T-8g-p blurred dummy at 1280×800 and 1920×1080 · no QR code decoded fro
 test('T-8g-q upload ends with the window open · box and window fade to the sharp real QR within T_ui, over T_qr_fade (FR-8g.13)', async ({ booth, admin }) => {
     test.setTimeout(180_000);
     await qrSet(admin, { 'qr[show_button]': true }, true);
-    await webdavOn(admin, { url: slowDav(6_000), useForQr: true, website: `${PUBLIC_SITE}/` }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
+    const folder = await webdavOn(admin, { url: slowDav(6_000), useForQr: true, website: `${PUBLIC_SITE}/` }, { 'ftp[enabled]': false, 'ftp[useForQr]': false });
     const name = await photo(booth);
     await stage(booth, 'result').locator('[data-command="qrbtn"]').click();
     await expect(modal(booth).locator('.booth-qr--pending')).toBeVisible();
@@ -363,7 +363,7 @@ test('T-8g-q upload ends with the window open · box and window fade to the shar
     }
     await expect(booth.locator('.booth-qr--pending')).toHaveCount(0);
     expect(await booth.locator('img.booth-qr__real').first().evaluate((el) => getComputedStyle(el).filter)).toBe('none');
-    expect(await resultQr(booth), 'QR decodes to the photo address (Webseite + name, FR-8f.7)').toBe(`${PUBLIC_SITE}/${name}`);
+    expect(await resultQr(booth), 'QR decodes to the photo address (Webseite + folder + name, FR-8f.7)').toBe(`${PUBLIC_SITE}/${folder}/${name}`);
 });
 
 test('T-8g-r QR upload fails (WebDAV closed port; FTP wrong password) · box fades out within T_ui and stays away; photo view stays (FR-8g.14)', async ({ booth, admin }) => {

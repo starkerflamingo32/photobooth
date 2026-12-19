@@ -3832,42 +3832,42 @@ tests:
 - id: T-8f-a
   verifies:
   - FR-8f.1
-  contract: Fresh config, admin browser · open the admin panel, open the "WebDAV-Server" navigation entry → section shown with every setting of FR-8f.1 as a card; switches off, text fields empty, `urlTemplate` and `template_location` at their defaults
+  contract: Fresh config, admin browser · open the admin panel, open the "WebDAV-Server" navigation entry → section shown with exactly the settings of FR-8f.1, each as a card; switches off, text fields empty
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-b
   verifies:
   - FR-8f.2
-  contract: Test WebDAV server, WebDAV on with a fresh folder and title, gallery page off · take a photo, wait for its upload to end → image on the server at `<storage folder>/<f>`, SHA-256 equal to the booth's file; no `images/`, no `thumbs/`, no thumbnail anywhere in the folder
+  contract: Test WebDAV server, WebDAV on with a fresh two-level `path` · take a photo, wait for its upload to end → image on the server at `<WebDAV folder>/<f>`, SHA-256 equal to the booth's file; nothing else in the folder (no `images/`, no `thumbs/`, no thumbnail, no page)
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-c
   verifies:
   - FR-8f.2
-  contract: 'Unit: `url` with and without trailing slash and path; folder and title with spaces and punctuation; folder or title or both empty; photo path with the gallery page off and on → base URI ends in exactly one `/` with the path kept; storage folder `<slug>/<slug>`, `<slug>`, empty; photo path `<storage>/<f>` (off) or `<storage>/images/<f>` and `…/thumbs/<f>` (on), `<f>` alone with no storage folder'
+  contract: 'Unit: `url` with and without trailing slash and path; `path` empty, one level, two levels, with spaces, umlauts and punctuation, with leading, trailing and double slashes, a level of only punctuation → base URI ends in exactly one `/` with the path kept; WebDAV folder the levels as slugs joined by one `/` (`2026/Hochzeit Anna` → `2026/hochzeit-anna`), empty and punctuation-only levels left out, empty `path` → photo path `<f>`'
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
-    evidence: phpunit.xml
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-d
   verifies:
   - FR-8f.3
@@ -3949,29 +3949,29 @@ tests:
 - id: T-8f-j
   verifies:
   - FR-8f.7
-  contract: WebDAV on with `useForQr`, website `<test site>/<storage folder>/`, gallery page off · take a photo, read the result screen's QR code, open it as a phone → the QR decodes to the website followed directly by `<f>`; opening it returns the photo (same SHA-256)
+  contract: WebDAV on with `useForQr`, `path` `<fresh>/Party Gäste`, website `<test site>/photo.php?f=` (a script on the test site that sends the file below the WebDAV root named by `f`) · take a photo, read the result screen's QR code, open it as a phone → the QR decodes to the website followed by `<fresh>/party-gaste/<f>`; opening it returns the photo (same SHA-256)
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-k
   verifies:
   - FR-8f.7
-  contract: 'Unit: QR URL of `<f>` for FTP only, WebDAV only, both, neither, gallery page off/on, `qr.append_filename` on/off, website with `?f=`, with a trailing slash, without `https://` → off: website + `<f>` exactly; on: webpage URI + `/images/<f>`; or `qr.url` + `<f>`; without append no file name'
+  contract: 'Unit: WebDAV QR URL of `<f>` with Webseite ending in `=`, in `/`, in neither (e.g. `https://example.de/fotos`), with spaces around; `path` empty, one and two levels, with spaces; `qr.append_filename` on/off; older config with `webdav.create_webpage` on → `=`/`/`: Webseite + folder + `/` + `<f>` without an extra slash; neither: one `/` added; empty path: Webseite + `<f>`; off: Webseite alone; `create_webpage` ignored'
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
-    evidence: phpunit.xml
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-l
   verifies:
   - FR-8f.8
@@ -4014,29 +4014,29 @@ tests:
 - id: T-8f-o
   verifies:
   - FR-8f.9
-  contract: WebDAV on, `delete` on · take a photo, delete it in the booth; a photo uploaded with the gallery page on, then the page off, delete it; `delete` off · the same → with `delete` on, the photo's files gone from the server (404) in both layouts; with it off, all still there
+  contract: WebDAV on, `delete` on · take a photo, delete it in the booth; `delete` off · the same → with `delete` on, `<WebDAV folder>/<f>` gone from the server (404); with it off, still there
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
-    evidence: phpunit.xml
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-p
   verifies:
   - FR-8f.10
-  contract: WebDAV on, `create_webpage` on, fresh folder · take two photos; open the storage folder's web address → `index.php` equal to the template and `config.inc.php` with the title, both written once; the page lists both photos
+  contract: 'WebDAV on, fresh `path`, an older config with `webdav.create_webpage` on and a template location set (written into the config file) · take a photo → only `<f>` in the WebDAV folder: no `index.php`, no `config.inc.php`, no `images/`, no `thumbs/`'
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-q
   verifies:
   - NFR-8f.11
@@ -4055,14 +4055,15 @@ tests:
   - FR-8f.12
   contract: Fresh config, WebDAV on, fresh folder · open the WebDAV section; take a photo; switch `create_webpage` on, take a photo; switch it off, take a photo → switch "Eine Webseite im WebDAV-Ordner erstellen" shown and off; after photo 1 only photo 1 in the storage folder (no subfolder, no thumbnail); after photo 2 `index.php` and `config.inc.php` there; after photo 3 photo 3 uploaded straight into the folder and the page unchanged
   tier: integration
-  file: testing/e2e/tests/integration/webdav.spec.ts
+  file: null
   scenario: null
-  status: passing
+  status: retired
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
+  note: 'FR-8f.12 dropped in FSD v0.88 (OD15: no WebDAV gallery page switch)'
 - id: T-8c-ar
   verifies:
   - NFR-8c.34
@@ -4872,29 +4873,29 @@ tests:
 - id: T-8f-z
   verifies:
   - FR-8f.14
-  contract: WebDAV on, base folder, folder and title empty · take a photo; then FTP the same → photo at `/<f>` on the WebDAV server and at the FTP root; no `n-a` anywhere on either server
+  contract: WebDAV on with `path` empty; FTP with base folder, folder and title empty · take a photo → photo at `/<f>` on the WebDAV server and at the FTP root; no `n-a` anywhere on either server
   tier: integration
   file: null
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-aa
   verifies:
   - FR-8f.15
-  contract: 'Unit: QR address with a Webseite without `https://` (`example.de/photo.php?f=`), as the QR image, the print QR and the gallery get it → `example.de/photo.php?f=<f>` exactly'
+  contract: 'Unit: QR address with a Webseite without `https://` (`example.de/photo.php?f=`), WebDAV and FTP, as the QR image, the print QR and the gallery get it → `example.de/photo.php?f=<f>` (WebDAV: with the folder) exactly'
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
-    evidence: phpunit.xml
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-8f-ab
   verifies:
   - FR-8f.16

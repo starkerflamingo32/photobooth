@@ -75,26 +75,28 @@ async function openWebdavSection(admin: Page) {
     await expect(admin.locator('#webdav')).toBeVisible();
 }
 
-test('T-8f-a admin panel · "WebDAV-Server" section with every setting as a card, off and empty by default (FR-8f.1)', async ({ admin }) => {
+test('T-8f-a admin panel · "WebDAV-Server" section with exactly the settings of FR-8f.1 as cards, off and empty by default (FR-8f.1)', async ({ admin }) => {
     await adminSet(admin, webdavSettings());
     await openWebdavSection(admin);
     const t = await texts(admin);
     await expect(admin.locator('#nav-webdav')).toHaveText(t.section);
     await expect(admin.locator('#webdav h1')).toHaveText(t.section);
-    const keys = ['enabled', 'url', 'username', 'password', 'test_connection', 'baseFolder', 'folder', 'title', 'useForQr', 'website', 'urlTemplate', 'create_webpage', 'template_location', 'delete'];
+    const keys = ['enabled', 'url', 'username', 'password', 'test_connection', 'path', 'useForQr', 'website', 'delete'];
     for (const key of keys) {
         await expect(card(admin, key), `card ${key}`).toBeVisible();
         await expect(card(admin, key)).toHaveClass(/adminSettingCard/);
     }
     await expect(admin.locator('#webdav .adminSettingCard')).toHaveCount(keys.length);
-    for (const key of ['enabled', 'useForQr', 'create_webpage', 'delete']) {
+    for (const key of ['enabled', 'useForQr', 'delete']) {
         await expect(checkbox(admin, 'webdav', key), `${key} off`).not.toBeChecked();
     }
-    for (const key of ['url', 'username', 'password', 'baseFolder', 'folder', 'title', 'website']) {
+    for (const key of ['url', 'username', 'password', 'path', 'website']) {
         await expect(field(admin, key), `${key} empty`).toHaveValue('');
     }
-    await expect(field(admin, 'urlTemplate')).toHaveValue('%website%/%folder%/%title%');
-    await expect(field(admin, 'template_location')).toHaveValue('resources/template/index.php');
+    // Gone since v0.88 (OD15): no base folder, title, URL template, gallery page or template location.
+    for (const key of ['baseFolder', 'folder', 'title', 'urlTemplate', 'create_webpage', 'template_location']) {
+        await expect(admin.locator(`[name="webdav[${key}]"]`), `no ${key}`).toHaveCount(0);
+    }
     await expect(admin.locator('#test-webdav-connection')).toBeVisible();
     await card(admin, 'enabled').scrollIntoViewIfNeeded();
     await snap(admin, 'admin-webdav-section.png');
@@ -131,21 +133,22 @@ test('T-8f-h "Verbindung testen" · unsaved values: connected; wrong password: n
     await expect(field(admin, 'username')).toHaveValue('');
 });
 
-test('T-8f-j WebDAV QR on, gallery page off · the QR is the Webseite + file name and opens the photo on a phone (FR-8f.7)', async ({ booth, admin, operator }) => {
-    const folder = fresh('qr');
-    // The Webseite points at the storage folder on the test site; the QR adds only the file name.
-    await webdavOn(admin, { folder, title: 'party', useForQr: true, website: `${PUBLIC_SITE}/booth-tests/${folder}/party/` });
+test('T-8f-j WebDAV QR on, folder of several levels, Webseite …/photo.php?f= · the QR is Webseite + folder slugs + file name and opens the photo on a phone (FR-8f.7)', async ({ booth, admin, operator }) => {
+    const id = fresh('qr');
+    // A webspace's download script (test site /photo.php): it sends the file below the WebDAV root named by f.
+    const website = `${PUBLIC_SITE}/photo.php?f=`;
+    await webdavOn(admin, { path: `booth-tests/${id}/Party Gäste`, useForQr: true, website });
     await openBooth(booth);
     await takePhoto(booth);
     const name = await resultPhoto(booth);
     const url = await resultQr(booth);
     await snap(booth, 'result-screen-webdav-qr.png');
-    expect(url).toBe(`${PUBLIC_SITE}/booth-tests/${folder}/party/${name}`);
+    expect(url, 'Webseite + folder levels as slugs + name, no slash after =').toBe(`${website}booth-tests/${id}/party-gaste/${name}`);
     // The guest's phone opens the address (operator role: a phone-sized browser).
     const res = await operator.goto(runnerUrl(url));
     expect(res?.status(), 'photo loads on the phone').toBe(200);
     expect(sha256(await res!.body()), 'the phone gets the photo').toBe(await boothFile(booth, 'images', name));
-    expect((await davGet(`booth-tests/${folder}/party/${name}`)).status).toBe(200);
+    expect((await davGet(`booth-tests/${id}/party-gaste/${name}`)).status).toBe(200);
     await snap(operator, 'phone-webdav-photo.png');
 });
 
