@@ -63,6 +63,7 @@ $ops = [
     'mail-copy-procs' => ['op' => 'test-set'],
     'mode' => ['op' => 'test-set'],
     'mode-status' => ['op' => 'test-set'],
+    'power' => ['op' => 'test-set'],
     'admin-mail' => ['op' => 'test-set'],
     'print-file' => ['op' => 'test-set'],
     'random-fail' => ['op' => 'test-set'],
@@ -270,6 +271,27 @@ if ($op === 'mode' && ($r['ok'] ?? false)) {
             $r['app'] = ['exit' => $code, 'out' => $out];
             $r['ok'] = $code === 0;
         }
+    }
+}
+// FR-16b.17: the power watch's state as booth-power writes it on the laptop, with the
+// cut started `ago` seconds before now (mains=1: no cut; clear=1: no file).
+if ($op === 'power' && ($r['ok'] ?? false)) {
+    $file = \Photobooth\Booth\Mode\PowerCut::FILE;
+    if (($_GET['clear'] ?? '') === '1') {
+        $r = ['ok' => !is_file($file) || unlink($file)];
+    } else {
+        $now = time();
+        $mains = ($_GET['mains'] ?? '0') === '1';
+        $since = $mains ? null : $now - (int) ($_GET['ago'] ?? 0);
+        $state = [
+            'mains' => $mains,
+            'since' => $since,
+            'charge' => isset($_GET['charge']) ? (int) $_GET['charge'] : 80,
+            'shutdown_at' => $since === null ? null : $since + 900,
+            'mode' => \Photobooth\Booth\Mode\LaptopMode::current(),
+            'updated' => $now - (int) ($_GET['age'] ?? 0),
+        ];
+        $r = ['ok' => file_put_contents($file, json_encode($state) . "\n") !== false, 'state' => $state];
     }
 }
 if ($op === 'mode-status' && ($r['ok'] ?? false)) {

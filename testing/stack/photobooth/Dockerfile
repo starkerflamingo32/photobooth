@@ -107,3 +107,6 @@ RUN if [ -f /app/resources/booth-print/supervisor.conf ]; then \
 # The laptop mode file (FSD §16b): written by photobooth-setup's booth-mode as
 # root on the laptop; here the test hook api/booth/test.php?op=mode writes it.
 RUN mkdir -p /var/lib/photobooth-mode && chown application:application /var/lib/photobooth-mode
+# The power watch's state (FSD FR-16b.19): written by photobooth-setup's booth-power
+# as root on the laptop; here the test hook api/booth/test.php?op=power writes it.
+RUN mkdir -p /run/booth-power && chown application:application /run/booth-power

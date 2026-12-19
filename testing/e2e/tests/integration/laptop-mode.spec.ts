@@ -4,9 +4,10 @@
 // booth-mode does on the laptop and runs bin/booth-mode-app. Test IDs are the test plan's.
 import type { Page } from '@playwright/test';
 import { test, expect } from '../../lib/fixtures';
-import { adminSet, openBooth, resultPhoto, takePhoto } from '../../lib/booth';
+import { adminSet, openBooth, printFromResult, printScreen, printScreenClosed, resultPhoto, takePhoto } from '../../lib/booth';
 import { boothPrint } from '../../lib/booth-print';
 import { mailReady } from '../../lib/mail';
+import { sim } from '../../lib/sim';
 import { bp, openPrinterPage, setMailAlerts } from '../../lib/printer-page';
 
 const BASE = process.env.BOOTH_URL ?? 'http://host.docker.internal:18080';
@@ -39,6 +40,7 @@ async function sendPic(page: Page, image: string, recipient: string): Promise<an
 test.describe.configure({ mode: 'serial' });
 
 test.afterEach(async ({ admin }) => {
+    await testOp('power', { clear: '1' });
     await setMode('none');
     await adminSet(admin, { 'dev[loglevel]': 0 });
 });
@@ -113,4 +115,75 @@ test('T-16b-g switch off before · event: on; dev: off, switchable on by hand; e
     const changes = (await boothPrint.log()).filter((e) => e.event === 'mail-alerts' && String(e.browser) === 'booth-mode');
     expect(changes.length, 'changes by booth-mode logged').toBeGreaterThanOrEqual(4);
     await setMailAlerts(operator, true);
+});
+
+// FR-16b.17: booth-power.js polls api/booth/power.php every second; the test hook writes the
+// power watch's state file as booth-power does on the laptop (FR-16b.19 is tested in photobooth-setup).
+const T_POWER_SHOW = 1_000 + T_UI;
+const power = (ago: number, extra: Record<string, string> = {}) => testOp('power', { ago: String(ago), ...extra });
+const red = (page: Page) => page.locator('#booth-power-cut');
+
+test('T-16b-n power cut in event mode · nothing before 2 min; red over start screen, result view and print screen; gone on mains; never on printer/admin page or in dev mode (FR-16b.17)', async ({ booth, operator, admin }) => {
+    expect((await setMode('event')).mode).toBe('event');
+    await openBooth(booth);
+    await openPrinterPage(operator);
+    await admin.goto('/admin/');
+
+    // The cut ages in real time, so well below T_power_ignore (the 119 s / 120 s edge: PowerCutTest).
+    await power(90);
+    await booth.waitForTimeout(T_POWER_SHOW + 500);
+    await expect(red(booth), 'a cut shorter than T_power_ignore shows nothing').toBeHidden({ timeout: 1_000 });
+
+    await power(120, { charge: '73' });
+    await expect(red(booth)).toBeVisible({ timeout: T_POWER_SHOW });
+    await expect(red(booth)).toContainText('Stromausfall');
+    await expect(red(booth)).toContainText('Bitte Stromversorgung wiederherstellen');
+    await expect(red(booth)).toContainText('Die Fotobox schaltet sich in 13 min aus');
+    await expect(red(booth)).toContainText('Akku: 73 %');
+    // Kept current: later in the cut, lower charge.
+    await power(900 - 45, { charge: '61' });
+    await expect(red(booth)).toContainText('in weniger als 1 min', { timeout: T_POWER_SHOW });
+    await expect(red(booth)).toContainText('Akku: 61 %');
+    await power(30, { charge: '19' });
+    await expect(red(booth)).toContainText('Akku fast leer – die Fotobox schaltet sich jetzt aus', { timeout: T_POWER_SHOW });
+    // The message takes every touch: the start button underneath cannot be pressed.
+    await booth.locator('[data-command="takePic"]').first().click({ force: true, timeout: 2_000 }).catch(() => undefined);
+    await booth.waitForTimeout(1_500);
+    await expect(booth.locator('.stage[data-stage="start"]')).toHaveClass(/stage--active/);
+    // Never on the printer page or the admin pages.
+    await operator.waitForTimeout(T_POWER_SHOW);
+    expect(await operator.locator('#booth-power-cut').count(), 'printer page').toBe(0);
+    expect(await admin.locator('#booth-power-cut').count(), 'admin page').toBe(0);
+    await expect(operator.getByText('Stromausfall')).toHaveCount(0);
+    await expect(admin.getByText('Stromausfall')).toHaveCount(0);
+
+    await power(0, { mains: '1' });
+    await expect(red(booth)).toBeHidden({ timeout: T_POWER_SHOW });
+    await expect(booth.locator('.stage[data-stage="start"]')).toHaveClass(/stage--active/);
+
+    // Over the result view; back to the same view after mains.
+    await takePhoto(booth);
+    await resultPhoto(booth);
+    await power(150);
+    await expect(red(booth)).toBeVisible({ timeout: T_POWER_SHOW });
+    await power(0, { mains: '1' });
+    await expect(red(booth)).toBeHidden({ timeout: T_POWER_SHOW });
+    await expect(booth.locator('.stage[data-stage="result"]')).toHaveClass(/stage--active/);
+
+    // Over the guest print screen during a print; the print carries on behind it.
+    expect((await printFromResult(booth)).status).toBe(200);
+    await expect(printScreen(booth)).toBeVisible({ timeout: T_UI });
+    await power(150);
+    await expect(red(booth)).toBeVisible({ timeout: T_POWER_SHOW });
+    await sim.waitFor((st) => st.outputs.length >= 1, 'print out behind the message');
+    await power(0, { mains: '1' });
+    await expect(red(booth)).toBeHidden({ timeout: T_POWER_SHOW });
+    await printScreenClosed(60_000);
+
+    // Dev mode: nothing, also on a long cut.
+    expect((await setMode('dev')).mode).toBe('dev');
+    await openBooth(booth);
+    await power(180);
+    await booth.waitForTimeout(T_POWER_SHOW + 500);
+    await expect(red(booth)).toBeHidden();
 });

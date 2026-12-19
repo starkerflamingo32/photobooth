@@ -103,6 +103,8 @@ if ($config['ui']['selfie_mode']) {
     <!-- booth: print screen and print buttons (FSD §7) -->
     <script src="<?=$assetService->getUrl('resources/js/booth-print.js')?>"></script>
     <script src="<?=$assetService->getUrl('resources/js/booth-mail.js')?>"></script>
+    <!-- booth: power cut message in event mode (FSD FR-16b.17) -->
+    <script src="<?=$assetService->getUrl('resources/js/booth-power.js')?>"></script>
 
 <?php include PathUtility::getAbsolutePath('template/components/start.adminshortcut.php'); ?>
 <?php ProcessService::getInstance()->boot(); ?>
