@@ -5016,3 +5016,55 @@ tests:
     commit: photobooth-setup 3badf2d
     where: dev VM, photobooth-setup ci/test-booth-mode.sh (Bluetooth cases of the T-16b-b run)
     evidence: ci/check.sh output (ALL CHECKS PASSED)
+- id: T-16b-n
+  verifies:
+  - FR-16b.17
+  contract: Test stack, mode `event` · power state (test hook) on battery since 1 min 59 s, then since 2 min; at the start screen, in the result view and on the print screen during a print; mains again; printer page and admin page open meanwhile; mode `dev` on battery since 3 min; a print started before the cut → nothing at 1 min 59 s; the red message within T_ui at 2 min with "Stromausfall", "Bitte Stromversorgung wiederherstellen", "13 min" and the charge, both updated; no photo can be started; gone within T_ui after mains, the same view as before; nothing on the printer and admin pages; nothing in dev mode; the print finishes
+  tier: integration
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-o
+  verifies:
+  - FR-16b.18
+  contract: 'Stub system (setup test: `booth-power` with a fake `/sys/class/power_supply`, a test clock, `systemctl` as recording stub) · event: on battery 14 min 59 s, then 15 min; mains back after 10 min, then a new cut; battery 19 % on battery at 30 s; 19 % on mains; dev and `none` on battery 20 min at 5 % → no poweroff before 15 min, one at 15 min; none after mains returned, the new cut counted from its own start; poweroff at once at 19 % on battery, none on mains; never in dev or `none`; start, end and shutdown with reason in `booth-mode.log`'
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-p
+  verifies:
+  - FR-16b.19
+  contract: Stub system (as FR-16b.18) · each case of FR-16b.18; `booth-mode event` with the service stopped → the state file after each step (mains/battery, start of the cut, charge, shutdown time), readable by the web server user; the self-check names "Stromüberwachung"
+  tier: unit
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-16b-q
+  verifies:
+  - FR-16b.17, 16b.18
+  contract: Laptop in event mode, kiosk on the start page · unplug 1 min, plug in; unplug 3 min, plug in; unplug and wait; another day, run on battery down to 19 % → nothing; red with the countdown, normal again after plugging in; shut down 15 min after unplugging; shut down at 19 %; the cuts and shutdowns in `booth-mode.log`
+  tier: bench
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
