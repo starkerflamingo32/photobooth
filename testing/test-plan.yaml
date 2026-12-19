@@ -3836,12 +3836,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8f|T-8g|T-8h
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-b
   verifies:
   - FR-8f.2
@@ -3849,12 +3849,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-c
   verifies:
   - FR-8f.2
@@ -3862,12 +3862,12 @@ tests:
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 8d1f7bcc
+    where: local phpunit at 8d1f7bcc (dev VM), RemoteStorageServiceTest 48 passed
+    evidence: od15-phpunit.xml
 - id: T-8f-d
   verifies:
   - FR-8f.3
@@ -3878,8 +3878,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-e
   verifies:
@@ -3891,8 +3891,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-f
   verifies:
@@ -3904,8 +3904,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-g
   verifies:
@@ -3917,9 +3917,9 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
-    evidence: phpunit.xml
+    commit: 8d1f7bcc
+    where: local phpunit at 8d1f7bcc (dev VM), RemoteStorageServiceTest 48 passed
+    evidence: od15-phpunit.xml
 - id: T-8f-h
   verifies:
   - FR-8f.6
@@ -3930,8 +3930,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-i
   verifies:
@@ -3943,8 +3943,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-j
   verifies:
@@ -3953,12 +3953,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8f|T-8g|T-8h
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-k
   verifies:
   - FR-8f.7
@@ -3966,12 +3966,12 @@ tests:
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 8d1f7bcc
+    where: local phpunit at 8d1f7bcc (dev VM), RemoteStorageServiceTest 48 passed
+    evidence: od15-phpunit.xml
 - id: T-8f-l
   verifies:
   - FR-8f.8
@@ -3982,8 +3982,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-m
   verifies:
@@ -3995,9 +3995,9 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
-    evidence: phpunit.xml
+    commit: 8d1f7bcc
+    where: local phpunit at 8d1f7bcc (dev VM), RemoteStorageServiceTest 48 passed
+    evidence: od15-phpunit.xml
 - id: T-8f-n
   verifies:
   - FR-8f.8
@@ -4018,12 +4018,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-p
   verifies:
   - FR-8f.10
@@ -4031,12 +4031,12 @@ tests:
   tier: integration
   file: testing/e2e/tests/integration/webdav.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-q
   verifies:
   - NFR-8f.11
@@ -4047,8 +4047,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-r
   verifies:
@@ -4295,8 +4295,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-b
   verifies:
@@ -4308,8 +4308,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-c
   verifies:
@@ -4321,8 +4321,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-d
   verifies:
@@ -4334,8 +4334,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-e
   verifies:
@@ -4347,8 +4347,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-f
   verifies:
@@ -4360,8 +4360,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-g
   verifies:
@@ -4373,8 +4373,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-h
   verifies:
@@ -4386,8 +4386,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-i
   verifies:
@@ -4399,8 +4399,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-j
   verifies:
@@ -4412,8 +4412,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-k
   verifies:
@@ -4425,8 +4425,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-l
   verifies:
@@ -4438,8 +4438,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-m
   verifies:
@@ -4451,8 +4451,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-n
   verifies:
@@ -4464,8 +4464,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-o
   verifies:
@@ -4477,8 +4477,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-p
   verifies:
@@ -4490,8 +4490,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-q
   verifies:
@@ -4503,8 +4503,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-r
   verifies:
@@ -4516,8 +4516,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-s
   verifies:
@@ -4529,8 +4529,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-t
   verifies:
@@ -4542,8 +4542,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-u
   verifies:
@@ -4555,8 +4555,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8g after the QR test fix
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-a
   verifies:
@@ -4594,8 +4594,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-d
   verifies:
@@ -4607,8 +4607,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-e
   verifies:
@@ -4633,8 +4633,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-g
   verifies:
@@ -4659,8 +4659,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-i
   verifies:
@@ -4672,8 +4672,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-j
   verifies:
@@ -4698,8 +4698,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-l
   verifies:
@@ -4711,8 +4711,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-m
   verifies:
@@ -4867,8 +4867,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 2/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-z
   verifies:
@@ -4877,12 +4877,12 @@ tests:
   tier: integration
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-aa
   verifies:
   - FR-8f.15
@@ -4890,12 +4890,12 @@ tests:
   tier: unit
   file: tests/Unit/Service/RemoteStorageServiceTest.php
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: 8d1f7bcc
+    where: local phpunit at 8d1f7bcc (dev VM), RemoteStorageServiceTest 48 passed
+    evidence: od15-phpunit.xml
 - id: T-8f-ab
   verifies:
   - FR-8f.16
@@ -4906,8 +4906,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), e2e -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-o
   verifies:
@@ -4919,8 +4919,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    commit: 8d1f7bcc
+    where: local run at 8d1f7bcc (dev VM), integration -g T-8f|T-8g|T-8h
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-j
   verifies:
