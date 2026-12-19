@@ -1,6 +1,10 @@
 // The print log (FR-14.1, FR-14.2) and the operator login (FR-12b.14, FR-12b.33,
 // NFR-15.2) against booth-printd, real CUPS and the simulated SELPHY. Test IDs
 // are the test plan's.
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
@@ -27,6 +31,21 @@ function countFromLog(log: LogEntry[]) {
     };
 }
 
+/**
+ * The same counts by the User Manual's own recipe (§7 "After the event"): its ```sh block that starts with
+ * `jq -s`, run as written with jq, in a folder holding these lines as data/booth-print/print.log (staff run it
+ * in the Photobooth folder). A change of the log format or of the recipe that breaks it fails T-14-b.
+ */
+function countByManual(log: LogEntry[]) {
+    const manual = readFileSync('/work/User-Manual.md', 'utf8');
+    const recipe = [...manual.matchAll(/^```sh\n(jq -s [\s\S]*?)^```$/gm)].map((m) => m[1]);
+    expect(recipe, "one jq recipe in the User Manual's §7").toHaveLength(1);
+    const dir = mkdtempSync(join(tmpdir(), 'manual-count-'));
+    mkdirSync(join(dir, 'data/booth-print'), { recursive: true });
+    writeFileSync(join(dir, 'data/booth-print/print.log'), log.map((e) => JSON.stringify(e)).join('\n') + '\n');
+    return JSON.parse(execFileSync('sh', ['-c', recipe[0]], { cwd: dir, encoding: 'utf8' }));
+}
+
 async function printCopies(booth: Page, copies: number) {
     await openBooth(booth);
     await takePhoto(booth);
@@ -42,7 +61,7 @@ async function operatorState(page: Page): Promise<{ operator: boolean }> {
     return (await page.evaluate(`(async () => (await fetch('/api/booth/state.php')).json())()`)) as { operator: boolean };
 }
 
-test('T-14-a, T-14-b 2 copies, copy 1 Paper Feed (02), "Foto fehlt" from phone A, phone B 1 s later, then one clean print and a restart → every event logged with time, job, copy k/N and source; counts from the log alone: 3 requested, 3 printed, 1 failed (FR-14.1, FR-14.2)', async ({ booth, operator, operator2, admin }) => {
+test('T-14-a, T-14-b 2 copies, copy 1 Paper Feed (02), "Foto fehlt" from phone A, phone B 1 s later, then one clean print and a restart → every event logged with time, job, copy k/N and source; counts from the log alone, also by the User Manual\'s jq recipe: 3 requested, 3 printed, 1 failed (FR-14.1, FR-14.2)', async ({ booth, operator, operator2, admin }) => {
     test.setTimeout(300_000);
     await sim.scenario('empty-tray');
     await openPrinterPage(operator);
@@ -108,6 +127,7 @@ test('T-14-a, T-14-b 2 copies, copy 1 Paper Feed (02), "Foto fehlt" from phone A
     const all = await boothPrint.log();
     expect(all.some((e) => e.event === 'service-start'), 'the restart is in the log').toBe(true);
     expect(countFromLog(all)).toEqual({ requested: 3, printed: 3, failed: 1 });
+    expect(countByManual(all), "the User Manual's jq recipe").toEqual({ requested: 3, printed: 3, failed: 1 });
 });
 
 test('T-12b-d logged in · 24 h later (session file and cookie aged), open the printer status page → page shown, still logged in; at 49 h upstream\'s 48 h limit logs out (FR-12b.14)', async ({ admin, operator }) => {

@@ -13,6 +13,7 @@ on:
       - '!**/*.md'
       - '!testing/test-plan.yaml'
       - 'docs/Functionality/fsd.md'
+      - 'docs/UserDocumentation/User-Manual.md'
   workflow_dispatch:
 
 jobs:

@@ -37,47 +37,32 @@ Installation is done with the private `photobooth-setup` repository:
 
 ### The print stack on the event laptop
 
-On the laptop, in `photobooth-setup/native/`, with the printer connected and switched on:
+The exact commands are in one place, the file `LAPTOP.md` of the photobooth-setup repository (checked
+automatically against the install scripts and the laptop itself); copy them from there as they are:
 
-1. `sudo ./setup-printer.sh`: CUPS, Gutenprint, the `selphy` queue, `FAST_RETURN 0`.
-2. Install the sudoers drop-in **by hand**. It gives the print service its five fixed root commands and nothing
-   else:
+- First installation on a laptop: `LAPTOP.md` → "First installation on a new laptop". In short: the printer setup
+  (CUPS, Gutenprint, the `selphy` queue, `FAST_RETURN 0`), the two sudoers files **installed by hand** (they
+  give the print service its five fixed root commands and the touch lock its on/off and button commands, nothing
+  else), then `install-booth.sh`. That one switches Photobooth to the booth fork, rebuilds it (several minutes),
+  and starts the print service `booth-printd`. It saves `config/` to `/var/backups/photobooth-config/` (readable
+  by root only) first, moves old config copies (`*.bak*`) out of the web folder to there, and stops if the
+  Photobooth folder has local changes. It also sets up the web server so that the configuration, its copies,
+  the source code and folder listings are never handed out to the network. If it stops with "local changes" and
+  the listed files are only ones the previous install's build rewrote (formatting), the FORCE variant (`LAPTOP.md`
+  → "Install or update the booth software") resets only files the fork tracks; settings, photos and your own
+  files in the Photobooth folder stay. Its `--check` must say `ok` on every line; a `MISSING` line names what to fix.
+- Turn on the admin login in the admin panel, with a password, if it is not on yet.
+- Kiosk: the kiosk account (`photobooth_user`, no admin rights) gets its own copy of the kiosk files
+  (`LAPTOP.md` → "Kiosk files for the kiosk user"). It installs the kiosk (Ctrl+Alt+P) and keeps the desktop
+  from taking the camera; without that, photos and the live view fail with "Could not claim the USB device" in
+  Photobooth's log.
+- Open `http://<laptop address>/printer/` on the phone, log in, print a test photo and watch it on the phone.
 
-   ```sh
-   sudo visudo -cf booth-print.sudoers        # expect: parsed OK
-   sudo install -m 0440 -o root -g root booth-print.sudoers /etc/sudoers.d/booth-print
-   ```
+When something is wrong with the print service (is it running, its last messages, restart it; a copy in
+progress waits for the staff's decision after a restart): `LAPTOP.md` → "Print service problems".
 
-3. `sudo ./install-booth.sh`: switches Photobooth to the booth fork, rebuilds it (several minutes), and starts the
-   print service `booth-printd`. It saves `config/` to `/var/backups/photobooth-config/` (readable by root only)
-   first, moves old config copies (`*.bak*`) out of the web folder to there, and stops if the Photobooth folder
-   has local changes. It also sets up the web server so that the configuration, its copies, the source code and
-   folder listings are never handed out to the network.
-   If it stops with "local changes" and the listed files are only ones the previous install's build rewrote
-   (formatting), run `sudo FORCE=1 ./install-booth.sh`: it resets only files the fork tracks; settings, photos
-   and your own files in the Photobooth folder stay.
-4. Turn on the admin login in the admin panel, with a password, if it is not on yet.
-5. `sudo ./install-booth.sh --check`: every line must say `ok`. A `MISSING` line names what to fix.
-6. Kiosk: log in on the laptop as the kiosk account (`photobooth_user`, no admin rights) and run
-   `native/kiosk/install-kiosk.sh` from a copy of the `kiosk` folder (not with sudo). It installs the kiosk
-   (Ctrl+Alt+P) and keeps the desktop from taking the camera; without that, photos and the live view fail with
-   "Could not claim the USB device" in Photobooth's log.
-7. Open `http://<laptop address>/printer/` on the phone, log in, print a test photo and watch it on the phone.
-
-When something is wrong with the print service:
-
-```sh
-systemctl status booth-printd                 # running?
-journalctl -u booth-printd -n 50              # its messages
-sudo systemctl restart booth-printd           # a copy in progress waits for the staff's decision afterwards
-```
-
-Printer check after any installation or CUPS update: `FAST_RETURN 0` must be set in `/etc/cups/cups-files.conf`.
-A `SetEnv` line in `cupsd.conf` is ignored by CUPS 2.4.
-
-```sh
-grep FAST_RETURN /etc/cups/cups-files.conf    # expect: SetEnv FAST_RETURN 0
-```
+Printer check after any installation or CUPS update: `FAST_RETURN 0` must be set in `/etc/cups/cups-files.conf`
+(`LAPTOP.md` → "Print stack (pinned: never update it)", last command). A `SetEnv` line in `cupsd.conf` is ignored by CUPS 2.4.
 
 `selphy-autoresume` stays disabled; it re-enables the printer queue on its own and causes duplicate prints.
 
@@ -238,7 +223,8 @@ out more than a minute late starts with **Gesendet verspätet um hh:mm:ss**. Mai
 ## 7. After the event: what was printed
 
 The booth logs every print in `data/booth-print/print.log` in the Photobooth folder, one JSON
-object per line, and keeps it across restarts. Count from that file alone:
+object per line, and keeps it across restarts. Count from that file alone (in the Photobooth folder,
+`/var/www/html` on the laptop; the recipe below is run as written by the test T-14-b on every test run):
 
 - **requested**: the `copies` of every line with `"event":"request"`
 - **printed**: every line with `"to":"DONE"` (a copy finished: CUPS reported it complete, or staff confirmed

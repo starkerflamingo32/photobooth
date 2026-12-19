@@ -2003,9 +2003,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-19'
+    commit: 59216dd7+wip
+    where: 'local run on booth 59216dd7 + T-14-b manual recipe (dev VM), integration -g T-14-b: 1 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-14-b
   verifies:
@@ -2016,9 +2016,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-17'
-    commit: 3ee3b8d4
-    where: 'local run at 3ee3b8d4 (dev VM), full integration --parallel 2: 169 passed, T-7-j race fixed then green alone'
+    date: '2026-12-19'
+    commit: 59216dd7+wip
+    where: 'local run on booth 59216dd7 + T-14-b manual recipe (dev VM), integration -g T-14-b: 1 passed'
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-a
   verifies:

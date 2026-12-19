@@ -197,6 +197,8 @@ services:
       - ./scenarios:/work/scenarios:ro
       # Appendix B / C texts for the wording walks (lib/wording.ts).
       - ../docs/Functionality/fsd.md:/work/fsd.md:ro
+      # The User Manual's print count recipe (§7), run by T-14-b.
+      - ../docs/UserDocumentation/User-Manual.md:/work/User-Manual.md:ro
       # Upstream's gallery page, to compare with the WebDAV upload's copy (FR-8f.10).
       - ../resources/template/index.php:/work/template-index.php:ro
       - ../test-results:/work/test-results
