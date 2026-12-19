@@ -3811,13 +3811,13 @@ tests:
   tier: bench
   file: null
   scenario: null
-  status: failing
+  status: planned
   last_run:
-    date: '2026-12-18'
-    commit: d936d83d
-    where: 'laptop bench by the owner 2026-12-18 (fork d936d83d, setup 90313f1): booth-mode event self-check all ok except ''FEHLER Nicht gesetzt: Loglevel'' at every admin loglevel'
-    evidence: owner's report; docs/Method/project/booth.md, Laptop bench
-  note: 'defect fixed in abf5d5db (status reported 0: loglevel 1 is the default and not in the config file; covered by T-16b-k); bench re-run on the laptop pending; case (b) not run'
+    date: '2026-12-19'
+    commit: e1347d0a
+    where: 'laptop bench by the owner 2026-12-19 (fork e1347d0a, setup de47d32): booth-mode event self-check all ok incl. "Alle Event-Einstellungen gesetzt", except "FEHLER Drucker nicht per USB verbunden" (printer not plugged in); then dev ok'
+    evidence: owner's report; laptop /var/log/booth-mode.log entry 2026-12-19 18:42:08
+  note: 'loglevel defect fixed (abf5d5db, T-16b-k) and confirmed on the laptop 2026-12-19; still to run: (a) with the printer connected (every item ok), (b) printer off + fake 9 GB'
 - id: T-16b-k
   verifies:
   - FR-16b.14
