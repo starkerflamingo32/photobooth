@@ -89,6 +89,14 @@ Printer check after any installation or CUPS update: `FAST_RETURN 0` must be set
 
 Without the phone or Wi-Fi, the same printer page opens on the booth laptop: admin login → menu → **Drucker**.
 
+### Power cut (event mode, FSD FR-16b.17–16b.18, v0.92)
+
+If the laptop runs on battery for 2 min, the booth screen turns red: **Stromausfall – Bitte Stromversorgung
+wiederherstellen**, with a countdown and the battery level. Guests cannot use the booth meanwhile; the printer and
+admin pages stay normal. Plug the power back in: the booth is back within about 10 s. Shorter cuts are ignored.
+After 15 min on battery, or at once below 20 % battery, the laptop shuts down; press the power button to start it
+again. No mail is sent (the LTE router has no UPS). Every cut is in `/var/log/booth-mode.log`.
+
 ### Photo upload to a WebDAV server (FSD §8f, v0.88)
 
 Besides the FTP upload, every new photo can go to a WebDAV server (Nextcloud, ownCloud, a NAS, a webspace).

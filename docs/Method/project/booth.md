@@ -281,3 +281,13 @@ Owner's checks right after the install; recorded in the test plan 2026-12-19 whe
 - Not tested: desktop icons (T-16b-c), `end-event` (T-16b-i), settings privacy (T-15-m), phone requests of T-15-i, T-15-b.
 - Every `install-booth.sh` run opened the welcome page: upstream's `npm run build` ends with `clean:skipwelcome` (deletes `welcome/.skip_welcome`). Fixed in setup e751e21 (touch after the build, `--check` line); not yet on the laptop (one-off: `sudo -u "$(stat -c %U /var/www/html)" touch /var/www/html/welcome/.skip_welcome`).
 - Laptop paths (for commands given to the owner): fork checkout `/var/www/html`, setup checkout `~photobooth_admin/photobooth-setup`; there is no `~/photobooth`.
+
+## Laptop bench 2026-12-19 (fork 135fa622, setup 7aad555)
+
+Recorded in the test plan (T-16b-e, T-15-j passing; T-16b-h (a), T-16b-q partly).
+
+- Dev and event mode with the v0.90 fixed values: pass. A blanked screen wakes on a key, not on a touch (the Acer's Elan touchscreen sends nothing GNOME counts as activity while blanked): accepted by the owner, FR-16b.9 wording changed in v0.92.
+- Bluetooth: every `bluetooth` entry of `/sys/class/rfkill` soft-blocked (`1`), Wi-Fi `0`, phone does not find the laptop: pass (booth-mode writes sysfs since the laptop has no `rfkill` command).
+- Power cut 3 min: red after 2 min, normal again after plugging in: pass, but with `T_power_poll` 30 s the red message stayed up to 30 s after plugging in, which staff found unintuitive → 10 s in v0.92 (`PowerCut::T_STALE` 30 s = 3 readings). Still to run: 1 min cut, the 15 min shutdown, 19 % battery, self-check (b).
+- `/sys/class/power_supply` on the Acer: `ADP1` (Mains), `BAT0` (Battery) and the touchscreen pen `hid-0018:04F3:24FE.0001-battery` (type Battery, `scope` Device, capacity always 1): a power watch must skip `scope` Device, or it shuts the laptop down at once on battery.
+
