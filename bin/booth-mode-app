@@ -3,9 +3,8 @@
 
 // booth-mode-app: the app's part of photobooth-setup's `booth-mode` (FSD §16b).
 // Run as the web server user (sudo -u www-data) after the mode file is written:
-//   booth-mode-app event   dev.loglevel 1 (FR-16b.12); "E-Mail bei Druckerproblemen"
-//                          back to its value before the last switch to dev (FR-16b.13)
-//   booth-mode-app dev     dev.loglevel 2; that switch off, its value kept for event
+//   booth-mode-app event   dev.loglevel 1 (FR-16b.12); "E-Mail bei Druckerproblemen" on (FR-16b.13)
+//   booth-mode-app dev     dev.loglevel 2; that switch off (switchable by hand)
 //   booth-mode-app status  one JSON line: loglevel, mail_alerts
 // Exit 0 done (one JSON line); 1 bad arguments; 2 booth-printd not reachable
 // (loglevel still set); 3 config not saved.
@@ -26,6 +25,8 @@ if (!in_array($mode, ['event', 'dev', 'status'], true)) {
     exit(1);
 }
 $userFile = $root . '/config/my.config.inc.php';
+// Before FSD v0.90 dev mode kept the switch's old value here for event mode; now each mode
+// sets a fixed value (OD16), and the file is deleted.
 $saved = $root . '/data/booth-print/mode-mail-alerts.json';
 
 $alerts = function (?bool $set = null): ?bool {
@@ -61,25 +62,12 @@ try {
     exit(3);
 }
 
-// FR-16b.13: off in dev mode (by hand switchable), back to the old value in event mode.
-if ($mode === 'dev') {
-    $before = $alerts();
-    if ($before === null) {
-        fwrite(STDERR, "booth-printd not reachable\n");
-        exit(2);
-    }
-    if (!is_file($saved)) {
-        file_put_contents($saved, json_encode(['mail_alerts' => $before]));
-    }
-    $now = $alerts(false);
-} else {
-    $old = is_file($saved) ? json_decode((string) file_get_contents($saved), true) : null;
-    $now = is_array($old) ? $alerts((bool) ($old['mail_alerts'] ?? true)) : $alerts();
-    if ($now === null) {
-        fwrite(STDERR, "booth-printd not reachable\n");
-        exit(2);
-    }
-    @unlink($saved);
+// FR-16b.13: on in event mode, off in dev mode (switchable by hand there).
+$now = $alerts($mode === 'event');
+if ($now === null) {
+    fwrite(STDERR, "booth-printd not reachable\n");
+    exit(2);
 }
+@unlink($saved);
 echo json_encode(['mode' => $mode, 'loglevel' => $user['dev']['loglevel'], 'mail_alerts' => $now]) . "\n";
 exit(0);

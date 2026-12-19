@@ -91,23 +91,26 @@ test('T-16b-k booth-mode-app status after event / dev · loglevel 1 / 2, as the 
     expect((await testOp('mode-status')).status.loglevel).toBe(1);
 });
 
-test('T-16b-g switch off before · dev: switch off, switchable on by hand; event: back to off (its value before dev); changes logged as booth-mode (FR-16b.13)', async ({ operator }) => {
+test('T-16b-g switch off before · event: on; dev: off, switchable on by hand; event: on again; changes logged as booth-mode (FR-16b.13)', async ({ operator }) => {
+    // Fixed values per mode since FSD v0.90 (OD16): nothing from before a switch is kept.
     await openPrinterPage(operator);
-    await setMailAlerts(operator, true);
+    await setMailAlerts(operator, false);
+    expect((await setMode('event', true)).app.exit).toBe(0);
+    await expect(bp(operator, 'mail-alerts')).toHaveText('E-Mail bei Druckerproblemen: an', { timeout: T_UI + 1_000 });
+
     expect((await setMode('dev', true)).app.exit).toBe(0);
     await expect(bp(operator, 'mail-alerts')).toHaveText('E-Mail bei Druckerproblemen: aus', { timeout: T_UI + 1_000 });
     await setMailAlerts(operator, true);
     expect((await boothPrint.state()).mail?.on).toBe(true);
-    expect((await setMode('event', true)).app.exit).toBe(0);
-    await expect(bp(operator, 'mail-alerts')).toHaveText('E-Mail bei Druckerproblemen: an', { timeout: T_UI + 1_000 });
 
-    // Second round, from off: dev keeps it off, event gives off back.
+    // From off in dev mode too: event sets on, whatever it was.
     await setMailAlerts(operator, false);
-    expect((await setMode('dev', true)).app.exit).toBe(0);
-    await setMailAlerts(operator, true);
     expect((await setMode('event', true)).app.exit).toBe(0);
+    expect((await boothPrint.state()).mail?.on).toBe(true);
+    // A second dev switch sets off again, also after it was switched on by hand.
+    expect((await setMode('dev', true)).app.exit).toBe(0);
     expect((await boothPrint.state()).mail?.on).toBe(false);
     const changes = (await boothPrint.log()).filter((e) => e.event === 'mail-alerts' && String(e.browser) === 'booth-mode');
-    expect(changes.length, 'changes by booth-mode logged').toBeGreaterThanOrEqual(3);
+    expect(changes.length, 'changes by booth-mode logged').toBeGreaterThanOrEqual(4);
     await setMailAlerts(operator, true);
 });

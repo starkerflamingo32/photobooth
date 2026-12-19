@@ -3715,7 +3715,7 @@ tests:
 - id: T-16b-a
   verifies:
   - FR-16b.1
-  contract: Laptop, mode `none` · `install-booth.sh`; `booth-mode event`; reboot; `booth-mode status`; `install-kiosk-system.sh` (dev mode first); `booth-mode dev` → `none` after the install; `event` after reboot; still `dev` after the kiosk install; after `dev` every setting back to its value before `event` (compared with a snapshot)
+  contract: Laptop, mode `none` · `install-booth.sh`; `booth-mode event`; reboot; `booth-mode status`; `install-kiosk-system.sh` (dev mode first); `booth-mode dev` → `none` after the install; `event` after reboot; still `dev` after the kiosk install; after `dev` every setting at dev mode's value (FR-16b.4–16b.16)
   tier: bench
   file: null
   scenario: null
@@ -3729,16 +3729,16 @@ tests:
 - id: T-16b-b
   verifies:
   - FR-16b.1
-  contract: 'Stub system (setup test: gsettings, systemctl, nmcli, powerprofilesctl as recording stubs) · event, event, dev → the second `event` changes nothing more; `dev` restores the recorded values only'
+  contract: 'Stub system (setup test: gsettings, systemctl, nmcli, powerprofilesctl as recording stubs, `/sys/class/rfkill` as files) · from `none` with odd values before (other power profile, suspend, blanking, Bluetooth on): event, event, dev; dev, dev, event; an old `saved/` folder → the second switch changes nothing more; after each switch every value is that mode''s, the same whichever mode came before; a key no mode sets never written; `saved/` gone'
   tier: unit
   file: photobooth-setup ci/test-booth-mode.sh
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-17'
-    commit: photobooth-setup c7c5003
-    where: photobooth-setup ci/check.sh (dev VM) and GitHub Actions check 50099604381
-    evidence: Actions log of the check run (no artifacts)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-16b-c
   verifies:
   - FR-16b.2
@@ -3794,16 +3794,16 @@ tests:
 - id: T-16b-g
   verifies:
   - FR-16b.13
-  contract: Test stack, switch on · mode switch to `dev` (test hook); cause a printer error; switch on by hand; cause one again; mode `event` → switch off after the dev switch, no mail for the first error; mail for the second; after `event` the switch has its value from before `dev`; changes logged with `booth-mode`
+  contract: Test stack, switch off · mode switch to `event` (test hook); mode `dev`; cause a printer error; switch on by hand; cause one again; mode `event` → on after `event` (also when off before); off after `dev`, no mail for the first error; mail for the second; on after `event` again; changes logged with `booth-mode`
   tier: integration
   file: testing/e2e/tests/integration/laptop-mode.spec.ts
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-16b-h
   verifies:
   - FR-16b.14
@@ -4771,7 +4771,7 @@ tests:
 - id: T-15-j
   verifies:
   - NFR-15.9
-  contract: 'Laptop as set up for an event · `systemctl is-enabled bluetooth`, `systemctl is-active bluetooth`, `rfkill list bluetooth`; scan for the laptop from a phone → `disabled` or `masked`; `inactive`; every adapter `Soft blocked: yes`; the laptop not found'
+  contract: Laptop as set up for an event · `systemctl is-enabled bluetooth`, `systemctl is-active bluetooth`, `grep . /sys/class/rfkill/*/type /sys/class/rfkill/*/soft` (LAPTOP.md, no `rfkill` command on the laptop; v0.90); scan for the laptop from a phone → `disabled` or `masked`; `inactive`; `soft` `1` for every `bluetooth` entry; the laptop not found
   tier: bench
   file: null
   scenario: null
@@ -5006,13 +5006,13 @@ tests:
 - id: T-16b-j
   verifies:
   - FR-16b.16
-  contract: 'Stub system (setup test: systemctl, rfkill as recording stubs) · event, dev; Bluetooth off before event; a radio that stays unblocked → after event: service disabled and inactive, radio blocked; after dev: as before; off before: still off after dev; radio unblocked: the self-check names Bluetooth'
+  contract: 'Stub system (setup test: systemctl as recording stub, `/sys/class/rfkill` as files with a `bluetooth` and a `wlan` entry) · event, dev; Bluetooth on before dev; a radio that stays unblocked → after event and after dev: service disabled and inactive, `bluetooth` soft `1`, `wlan` unchanged; radio unblocked: the self-check names Bluetooth'
   tier: unit
   file: photobooth-setup ci/test-booth-mode.sh
   scenario: null
-  status: passing
+  status: planned
   last_run:
-    date: '2026-12-18'
-    commit: setup 74b841f
-    where: dev VM, photobooth-setup ci/test-booth-mode.sh (T-16b-b run, Bluetooth cases), 39 ok
-    evidence: ci/check.sh output (ALL CHECKS PASSED)
+    date: null
+    commit: null
+    where: null
+    evidence: null
