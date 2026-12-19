@@ -2395,10 +2395,10 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-01'
-    commit: a4f01a21
-    where: event laptop, acceptance A-3 install-booth.sh --check all ok
-    evidence: docs/Method/project/acceptance.md Run A-3
+    date: '2026-12-18'
+    commit: d936d83d
+    where: 'laptop bench by the owner 2026-12-18 (fork d936d83d, setup 90313f1): install-booth.sh --check every line ok'
+    evidence: owner's report; docs/Method/project/booth.md, Laptop bench
 - id: T-6-r
   verifies:
   - FR-6.15
@@ -3725,6 +3725,7 @@ tests:
     commit: null
     where: null
     evidence: null
+  note: '2026-12-18 bench (partial): after a reboot mode still `event` and data saver still on; the full sequence of the contract not run yet'
 - id: T-16b-b
   verifies:
   - FR-16b.1
@@ -3810,12 +3811,13 @@ tests:
   tier: bench
   file: null
   scenario: null
-  status: planned
+  status: failing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-18'
+    commit: d936d83d
+    where: 'laptop bench by the owner 2026-12-18 (fork d936d83d, setup 90313f1): booth-mode event self-check all ok except ''FEHLER Nicht gesetzt: Loglevel'' at every admin loglevel'
+    evidence: owner's report; docs/Method/project/booth.md, Laptop bench
+  note: 'known defect: booth-mode greps `booth-mode-app status` for "loglevel":1 and misses; case (b) not run'
 - id: T-16b-i
   verifies:
   - FR-16b.15
@@ -4721,12 +4723,12 @@ tests:
   tier: bench
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-19'
+    commit: f975a1f9
+    where: 'laptop bench by the owner 2026-12-19 (fork f975a1f9, setup 79c3da2): random 32-hex names; QR scanned with a phone opened the photo (also 2026-12-18)'
+    evidence: owner's report; docs/Method/project/booth.md, Laptop bench
 - id: T-15-j
   verifies:
   - NFR-15.9
@@ -4740,6 +4742,7 @@ tests:
     commit: null
     where: null
     evidence: null
+  note: '2026-12-18 bench: Bluetooth off in event mode and the phone does not find the laptop, but `rfkill` is not installed on the laptop, so the contract''s `rfkill list bluetooth` step could not run; not recorded as passing'
 - id: T-15-k
   verifies:
   - NFR-15.11

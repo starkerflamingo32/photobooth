@@ -248,9 +248,27 @@ they led to are named.
 - The staff label "Für das Personal:" is CSS generated content (`.bp-hint::before`, `.bp-notice::before`), not
   element text: text walks (T-7-q) check it in the page's style rules.
 
+## Laptop bench 2026-12-19 (fork f975a1f9, setup 79c3da2: FSD v0.88, OD15)
+
+Owner's checks after the install (recorded in the test plan 2026-12-19: T-8h-m; the OD15 contracts themselves are
+integration/e2e and passed in CI). Webspace with a download script `photo.php?f=<path/name>`.
+
+- WebDAV section: only enable, Server-URL, Benutzername, Passwort, Verbindung testen, Ordner, QR switch, Webseite,
+  Löschen; the approved German help texts; "Verbindung testen" succeeds: pass.
+- Ordner `2026/Test Ordner`: kept after save; QR loading circle, then the real QR; file at `2026/test-ordner/<f>`;
+  the QR scanned with a phone opens `…/photo.php?f=2026/test-ordner/<f>`: pass.
+- Ordner empty: file in the root folder, QR `…/photo.php?f=<f>`: pass.
+- Print with QR: printed QR = screen QR: pass. Delete on: photo gone from the webspace: pass.
+- Regression: print, photo mail, gallery: pass.
+- Seen and explained, no defect: photos that looked "uploaded again under a new name" after the gallery QR button were
+  separate photos taken in a booth tab on the same PC (Apache access log: every `capture.php` from `/`, the gallery
+  page `/gallery/` only fetched the upload state and the QR; not reproducible on the test stack, retest by the owner
+  ok). The loading circle that shows briefly in the gallery's QR window until the upload state is known is
+  accepted by the owner.
+
 ## Laptop bench 2026-12-18 (fork d936d83d, setup 90313f1 → e751e21)
 
-Owner's checks right after the install; not yet recorded in the test plan (no run file), record them next session.
+Owner's checks right after the install; recorded in the test plan 2026-12-19 where an entry matches (T-13-g, T-8h-m, T-16b-h failing; notes on T-15-j, T-16b-a).
 
 - `install-booth.sh --check`: every line `ok`.
 - Photos and uploads: random 32-hex names, upload without `images/` and without a thumbnail, QR = Webseite + name, loading circle: pass. With WebDAV "Basisordner", "Ordner" and "Titel" set the photo lands at `<origin>/<Basisordner>/<Ordner>/<Titel>/<name>.jpg` (correct) but the QR still points at origin + name: open decision OD15 (FSD §4.4), decided 2026-12-19 in FSD v0.88 (one folder field, QR = Webseite + folder + name). `tcpdump` (T-15-s) not run.
