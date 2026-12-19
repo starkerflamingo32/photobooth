@@ -17,6 +17,7 @@
 // running copy processes with their nice value and I/O class (FSD §8d, FR-8d.5–8d.8).
 // ?op=mode&m=event|dev|none writes the laptop mode file as booth-mode would; with &app=1 it also runs
 // bin/booth-mode-app for that mode (FSD §16b tests; the test image makes the mode folder writable).
+// ?op=mode-status runs bin/booth-mode-app status and answers its JSON line (FR-16b.14 (g) loglevel item).
 // ?op=admin-mail runs bin/booth-print-mail with a test mail as booth-mode event does (no account: admin
 // account first, FR-16b.14, FR-8c.29); answers its exit code and stderr (FSD §8c tests).
 // ?op=print-file&name=F returns the newest print image of photo F (data/print/<F without .jpg>-*.jpg) as a
@@ -61,6 +62,7 @@ $ops = [
     'mail-copy-age' => ['op' => 'test-set'],
     'mail-copy-procs' => ['op' => 'test-set'],
     'mode' => ['op' => 'test-set'],
+    'mode-status' => ['op' => 'test-set'],
     'admin-mail' => ['op' => 'test-set'],
     'print-file' => ['op' => 'test-set'],
     'random-fail' => ['op' => 'test-set'],
@@ -269,6 +271,10 @@ if ($op === 'mode' && ($r['ok'] ?? false)) {
             $r['ok'] = $code === 0;
         }
     }
+}
+if ($op === 'mode-status' && ($r['ok'] ?? false)) {
+    exec('php ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/booth-mode-app') . ' status 2>&1', $out, $code);
+    $r = ['ok' => $code === 0, 'exit' => $code, 'status' => json_decode((string) ($out[0] ?? ''), true), 'out' => $out];
 }
 if ($op === 'admin-mail' && ($r['ok'] ?? false)) {
     $msg = (string) tempnam(sys_get_temp_dir(), 'booth-admin-mail-');

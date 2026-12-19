@@ -3818,6 +3818,20 @@ tests:
     where: 'laptop bench by the owner 2026-12-18 (fork d936d83d, setup 90313f1): booth-mode event self-check all ok except ''FEHLER Nicht gesetzt: Loglevel'' at every admin loglevel'
     evidence: owner's report; docs/Method/project/booth.md, Laptop bench
   note: 'known defect: booth-mode greps `booth-mode-app status` for "loglevel":1 and misses; case (b) not run'
+- id: T-16b-k
+  verifies:
+  - FR-16b.14
+  - FR-16b.12
+  contract: 'Test stack · `booth-mode-app event`, `status`; `dev`, `status`; `event`, `status` → status exit 0 and loglevel 1 / 2 / 1 (the effective value: loglevel 1 is the default and not in the config file), exactly the line the event self-check (g) greps for `"loglevel":1`'
+  tier: integration
+  file: testing/e2e/tests/integration/laptop-mode.spec.ts
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
 - id: T-16b-i
   verifies:
   - FR-16b.15

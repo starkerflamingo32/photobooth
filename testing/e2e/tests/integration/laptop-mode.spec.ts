@@ -77,6 +77,20 @@ test('T-16b-f event mode · loglevel 1, a refused address is logged masked; dev 
     expect(added.some((l) => l.includes(address)), added.join('\n')).toBe(true);
 });
 
+test('T-16b-k booth-mode-app status after event / dev · loglevel 1 / 2, as the event self-check reads it (FR-16b.14 (g), FR-16b.12)', async () => {
+    // Loglevel 1 is the default, so the config file does not hold it after event: status must
+    // report the effective value (the self-check said "Nicht gesetzt: Loglevel", 2026-12-18).
+    expect((await setMode('event', true)).app.exit).toBe(0);
+    let r = await testOp('mode-status');
+    expect(r.exit, r.out.join('\n')).toBe(0);
+    expect(r.out[0]).toContain('"loglevel":1');
+    expect((await setMode('dev', true)).app.exit).toBe(0);
+    r = await testOp('mode-status');
+    expect(r.status.loglevel).toBe(2);
+    expect((await setMode('event', true)).app.exit).toBe(0);
+    expect((await testOp('mode-status')).status.loglevel).toBe(1);
+});
+
 test('T-16b-g switch off before · dev: switch off, switchable on by hand; event: back to off (its value before dev); changes logged as booth-mode (FR-16b.13)', async ({ operator }) => {
     await openPrinterPage(operator);
     await setMailAlerts(operator, true);

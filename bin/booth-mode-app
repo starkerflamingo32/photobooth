@@ -42,12 +42,15 @@ $alerts = function (?bool $set = null): ?bool {
     }
 };
 
-$user = is_file($userFile) ? (include $userFile) : [];
-$user = is_array($user) ? $user : [];
 if ($mode === 'status') {
-    echo json_encode(['loglevel' => (int) ($user['dev']['loglevel'] ?? 0), 'mail_alerts' => $alerts()]) . "\n";
+    // The effective value, defaults included: the config file holds only values that differ from
+    // the defaults, so loglevel 1 (the default) is not in it after `booth-mode-app event`.
+    $config = (new ConfigurationService())->getConfiguration();
+    echo json_encode(['loglevel' => (int) ($config['dev']['loglevel'] ?? 0), 'mail_alerts' => $alerts()]) . "\n";
     exit(0);
 }
+$user = is_file($userFile) ? (include $userFile) : [];
+$user = is_array($user) ? $user : [];
 
 // FR-16b.12: event 1, dev 2.
 $user['dev']['loglevel'] = $mode === 'event' ? 1 : 2;
