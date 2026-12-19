@@ -1235,6 +1235,9 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.15 | Test WebDAV server with, in turn, a self-signed, an expired and an other-host certificate · take a photo each time | TLS handshake ended by the booth; no upload; no login header at the server; WARNING naming the certificate problem; photo flow goes on | an upload or a login sent; a setting that accepts the certificate | integration |
 | NFR-15.16 | Admin panel · enter `http://dav.example`, `dav.example`, ` https://dav.example` (leading space trimmed or refused, never saved as http), save; then `https://dav.example` | the first two refused with "WebDAV-Adresse muss mit https:// beginnen", the old value kept; the https address saved | a non-https address saved | integration |
 | NFR-15.14 | Event laptop with the event's WebDAV server · take a photo; capture the laptop's traffic to the server (`tcpdump` on port 80 and 443) | traffic to the server only on 443, TLS; photo on the server | any packet to port 80 of the server | bench |
+| NFR-15.8, NFR-15.4 | Stub system (setup test `ci/test-install-scripts.sh`: Debian 12 container, install script unchanged, run as the admin user through real sudo with the LAPTOP.md command line; hardware and services are recording stubs; PHP 8.4, git, a two-commit fake fork) · `install-booth.sh` with `BOOTH_REPO`/`BOOTH_REF`; `--check`; `FORCE=1` | checkout at `BOOTH_REF`, build as the checkout's owner with a temporary HOME (removed after), welcome marker back, RemoteStorageService patched, `print.lock` gone, config backup 600 in a 700 folder with old `.bak` copies moved there, Apache rules filled in, enabled and reloaded, booth-printd unit filled in, enabled and restarted, config folder 750 and file 640, every check `ok`, exit 0 each time | the build as root; a config copy left in the web folder; the print service stopped before the download | unit |
+| NFR-15.8 | Stub system (as T-15-t) · `PHOTOBOOTH_DIR` not a checkout; a changed tracked file plus the known RemoteStorageService patch; an unreachable fork; Apache refusing the rules | refused each time: the changed file listed (not the patch), checkout, print service and build untouched; three tries then "nothing changed" with checkout and print service untouched, no build, no Apache rules (acceptance A-4 F-A4-1); the rules switched off again, no reload | a refused run that stopped the print service or changed the checkout | unit |
+| NFR-15.4, NFR-15.7, NFR-15.8, NFR-13.5, FR-6.11, FR-8h.11 | Stub system (as T-15-t), after a good install · break one item at a time, `install-booth.sh --check`, repair: sudoers drop-in missing or without NOPASSWD, a print stack version, FAST_RETURN, queue, CUPS shared, autoresume unit, config served, start page down, config copy in the web folder, config folder 755, admin login off, gallery previews off, welcome marker gone, booth-printd down or its FAST_RETURN check not ok, a `booth-config-check` MISSING or stray line | exit 2 with that item MISSING each time; with all repaired exit 0 and the `booth-config-check` ok lines shown | a broken item reported `ok`; exit 0 with an item MISSING | unit |
 
 ---
 
@@ -1283,6 +1286,9 @@ Terms: **event mode**, **dev mode**; **kiosk user** `photobooth_user`, **admin u
 | FR-16b.14 | Laptop · `booth-mode event` with (a) everything fine, (b) printer off and a fake 9 GB free disk (test variable) | (a) every item `ok`, test mail arrives; (b) `FEHLER` for printer and disk with reasons, mode still `event`; list in `/var/log/booth-mode.log` | the switch refused; a failing item shown `ok` | bench |
 | FR-16b.15 | Laptop with photos · `end-event` without a drive; with a drive too small; with a good drive | stops and changes nothing; stops before copying; copies, all hashes equal, then log addresses replaced, form entries, mail copies and sessions gone, settings saved, photos and originals still on the laptop | guest data deleted without a verified copy; a photo deleted; the mode changed | bench |
 | FR-16b.16 | Stub system (setup test: systemctl, rfkill as recording stubs) · event, dev; Bluetooth off before event; a radio that stays unblocked | after event: service disabled and inactive, radio blocked; after dev: as before; off before: still off after dev; radio unblocked: the self-check names Bluetooth | Bluetooth on in event mode; dev switching on what was off; a silent self-check | unit |
+| FR-16b.14, 16b.12 | Test stack · `booth-mode-app event`, `status`; `dev`, `status`; `event`, `status` | `status` exit 0 with loglevel 1 / 2 / 1 (the effective value: 1 is the default and not in the config file), the line the self-check (g) looks for | `status` reporting a loglevel other than the one in effect | integration |
+| FR-16b.1, 16b.2 | Stub system (setup test `ci/test-install-scripts.sh`: Debian 12 container, install script unchanged, run as the admin user through real sudo with the LAPTOP.md command line; hardware and services are recording stubs) · `install-mode.sh` without sudo; as root without `SUDO_USER`; install; mode file `event` and a `~/Desktop`, install again; `--remove` | both refusals; command 755 with the checkout path filled in, state folder 755, `saved/` 700, the three app-menu entries of the admin user running `sudo booth-mode <n>`, `booth-mode status` `none`; the update keeps `event` and adds the desktop icons; remove deletes the command and the entries and keeps the mode and the saved values | an install changing the mode; an entry for another user | unit |
+| FR-16b.11 | Stub system (setup test `ci/test-install-scripts.sh`: Debian 12 container, install script unchanged, run as the admin user through real sudo with the LAPTOP.md command line; hardware and services are recording stubs; the laptop's original GDM `daemon.conf`) · `install-kiosk-system.sh --check` on a bare system; unknown `KIOSK_USER`; no GDM; install; `booth-touch.sudoers` by hand; `--check`; install again; `--remove` | exit 2 with all 7 items MISSING; both refused with nothing installed; files equal to the repo's, system user `booth-button` without login or home, service enabled and restarted, auto-login lines once in `[daemon]`, original kept, only the two sudo items MISSING; then exit 0 and the kiosk user may not `hold`; the rerun changes nothing; remove restores `daemon.conf` byte for byte and deletes every file and the user | auto-login lines twice; the original overwritten; a file left after remove | unit |
 
 ## 17. Verification & Validation
 
@@ -1694,7 +1700,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.88
+fsd_version: 0.89
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1703,7 +1709,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-12-18
+last_updated: 2026-12-19
 change_history:
   - 2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
   - 2026-11-24 v0.2: custom print stack; exactly-once goal; one print at a time incl. gallery (server-enforced);
@@ -2029,6 +2035,9 @@ change_history:
       gallery page, URL template or thumbnail (FR-8f.1, FR-8f.2, FR-8f.10; FR-8f.12 dropped); delete one path
       (FR-8f.9); FTP unchanged, its rules now in FR-8f.13; FR-8f.14 for WebDAV levels; old values dropped.
       Appendix C: Ordner label/help, WebDAV Webseite, QR switch and delete help; all approved [user] 2026-12-19
+  - 2026-12-19 v0.89: verification rows (no requirement changed) for the loglevel status test (FR-16b.14, integration)
+      and the install script tests of photobooth-setup (FR-16b.1/16b.2, FR-16b.11, NFR-15.4/15.7/15.8, NFR-13.5,
+      FR-6.11, FR-8h.11; unit, setup ci/test-install-scripts.sh); proposed, the owner asked for them 2026-12-19 (goal point 3)
 superseded_requirements:
   # v0.88
   - FR-8f.12 v0.70 (switch `webdav.create_webpage` "Eine Webseite im WebDAV-Ordner erstellen", off by default;
