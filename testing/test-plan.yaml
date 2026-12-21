@@ -3812,13 +3812,13 @@ tests:
   tier: bench
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 135fa622
-    where: 'laptop bench by the owner 2026-12-19 (fork 135fa622, setup 7aad555): (a) printer connected, every item ok incl. "Alle Event-Einstellungen gesetzt" and the test mail'
-    evidence: owner's report 2026-12-19
-  note: '(a) passed 2026-12-19; still to run: (b) printer off + `sudo BOOTH_MODE_DF_GB=9 booth-mode event` (LAPTOP.md "Self-check test")'
+    date: '2026-12-21'
+    commit: 6720f0f5
+    where: 'laptop bench by the owner 2026-12-21 (fork 6720f0f5, setup 86e8724): (b) printer off + `sudo BOOTH_MODE_DF_GB=9 booth-mode event` → FEHLER "Drucker nicht per USB verbunden" and "Nur 9 GB frei (unter 10 GB) – Platz für ca. 1002 Fotos", the other six items ok incl. install check and test mail, "Event-Modus aktiv – 2 Punkt(e) mit FEHLER", mode still event (booth-mode status); (a) 2026-12-19 (fork 135fa622) every item ok'
+    evidence: owner's pasted output 2026-12-21 and 2026-12-19 report; list appended to /var/log/booth-mode.log (read over ssh 2026-12-21)
+  note: '(a) passed 2026-12-19, (b) passed 2026-12-21'
 - id: T-16b-k
   verifies:
   - FR-16b.14, 16b.12
@@ -5065,8 +5065,8 @@ tests:
   scenario: null
   status: planned
   last_run:
-    date: '2026-12-19'
-    commit: 135fa622
-    where: 'laptop bench by the owner 2026-12-19 (fork 135fa622, setup 7aad555): unplug 3 min → red with countdown and charge, normal again after plugging in (up to 30 s with T_power_poll 30 s)'
-    evidence: owner's report 2026-12-19
-  note: 'passed so far: unplug 3 min, plug in; still to run: unplug 1 min, unplug and wait 15 min (shutdown), 19 % battery; owner: red message stayed too long after plugging in → T_power_poll 10 s (v0.92), re-check after the update'
+    date: '2026-12-21'
+    commit: 6720f0f5
+    where: 'laptop bench by the owner 2026-12-21 (fork 6720f0f5, setup 86e8724, T_power_poll 10 s): unplug 171 s, plug in → red, cleared within ~5 s; unplug 60 s → no red. Earlier: 2026-12-20 (fork 135fa622, setup 7aad555, T_power_poll 30 s) unplug and wait → shutdown 15 min 3 s after the cut; 2026-12-19 unplug 3 min → red with countdown and charge, normal again after plugging in (up to 30 s)'
+    evidence: 'owner''s reports 2026-12-19/20/21; /var/log/booth-mode.log: "2026-12-20 15:47:26 Stromausfall (Akku 99 %, Modus event)" → "16:02:29 Abschaltung: 15 min ohne Strom"; "2026-12-21 21:11:32 Stromausfall" → "21:14:23 Strom wieder da nach 171 s"; a 71 s cut 2026-12-21 21:00:47–21:01:58'
+  note: 'passed: unplug 3 min, plug in (10 s poll); unplug and wait 15 min → shutdown (30 s poll; the shutdown rule did not change in v0.92). unplug 1 min → nothing (owner 2026-12-21, log 21:18:45 → 21:19:45 "Strom wieder da nach 60 s"); red cleared within ~5 s of plugging in (owner). Still to run: 19 % battery'
