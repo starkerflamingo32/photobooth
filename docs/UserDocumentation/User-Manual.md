@@ -254,3 +254,13 @@ jq -s '{requested: (map(select(.event=="request").copies) | add),
 ```
 
 The printer page's request list shows the same counts per request until the next restart.
+
+### Deleting the photos
+
+Save the photos first (`booth-mode end-event` copies them to a USB drive). Then in the admin panel, section
+**Zurücksetzen**: switch on "Bilder und Videos löschen" (and, if wanted, the mail address and print database
+switches), then press the **Zurücksetzen** button and confirm. "Speichern" deletes nothing. Leave "Standardeinstellungen
+für Photobooth wiederherstellen" off: it deletes the whole configuration. The reset does not reach the booth's own
+folders and the kiosk browser's cache, which still hold photo copies; remove those with the commands in
+photobooth-setup's `LAPTOP.md`, section "After the event: photo copies the admin reset leaves". The print
+statistics above come from `print.log`, which that section empties: count first.

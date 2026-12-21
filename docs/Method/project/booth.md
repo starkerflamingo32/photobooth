@@ -207,7 +207,11 @@ they led to are named.
   `install-kiosk.sh` masks it for the kiosk user (2026-11-30, first login of `photobooth_user`).
 - **Photobooth's `npm run build` runs `prettier --write` on `assets/js`**: a booth JS file not in Prettier format
   shows up as a local change in the laptop's checkout after the install, and the next `install-booth.sh` stops
-  (FORCE=1 needed). Keep booth JS Prettier-formatted (`booth-printer.js` fixed in 16f005bf).
+  (FORCE=1 needed). Keep booth JS Prettier-formatted (`booth-printer.js` fixed in 16f005bf; `booth-power.js` hit the
+  same trap on the laptop 2026-12-21, fixed in 7482474f). Check a new or changed booth JS file with Prettier
+  3.9.10 (the version in `package-lock.json`) before pushing; CI's `eslint` does not catch it. Upstream's
+  `admin/generator.js`, `remotebuzzer-server.js` and `sync-to-drive.js` also fail `prettier --check`, but the laptop
+  build left them unchanged.
 
 ## Guest print screen behaviour
 
@@ -291,3 +295,24 @@ Recorded in the test plan (T-16b-e, T-15-j passing; T-16b-h (a), T-16b-q partly)
 - Power cut 3 min: red after 2 min, normal again after plugging in: pass, but with `T_power_poll` 30 s the red message stayed up to 30 s after plugging in, which staff found unintuitive → 10 s in v0.92 (`PowerCut::T_STALE` 30 s = 3 readings). Still to run: 1 min cut, the 15 min shutdown, 19 % battery, self-check (b).
 - `/sys/class/power_supply` on the Acer: `ADP1` (Mains), `BAT0` (Battery) and the touchscreen pen `hid-0018:04F3:24FE.0001-battery` (type Battery, `scope` Device, capacity always 1): a power watch must skip `scope` Device, or it shuts the laptop down at once on battery.
 
+## Laptop bench 2026-12-21 (fork 6720f0f5, setup 86e8724)
+
+Recorded in the test plan (T-16b-h passing; T-16b-q all but the 19 % battery case).
+
+- Update: `install-booth.sh` stopped on "local changes: `assets/js/booth-power.js`" (the Prettier trap above); FORCE=1
+  as LAPTOP.md says, then fine. Its `--check` also reported a config backup in the web folder (`config/*.bak-*`):
+  written by a stale copy of `dummy_setup.sh` in the admin's home folder (from before the scripts wrote backups to
+  `/var/backups/photobooth-config`), not by any repo script; the FORCE install moved it, both stale copies deleted,
+  LAPTOP.md now runs `dummy_setup.sh` from the setup clone only.
+- Power watch at 10 s: a 171 s cut turned the kiosk red, gone ~5 s after plugging in; a 60 s cut showed nothing; the
+  15 min shutdown worked the day before (30 s poll: 15 min 3 s after the cut, from `/var/log/booth-mode.log`).
+- Self-check (b): printer off + `BOOTH_MODE_DF_GB=9` → FEHLER for the USB printer and "Nur 9 GB frei", the other six
+  items ok, mode still event.
+- Upstream's admin reset ("Zurücksetzen" section): the switches only choose; "Speichern" deletes nothing, only the
+  **Zurücksetzen** button does (after a confirm dialog). It deletes `*.jpg`, `*.mp4`, `*.gif` in `images`, `thumbs`,
+  `print`, `tmp` (incl. `tmp/deleted`), `test`, `keying`, `qrcodes`, plus `db.txt`, the gallery metadata cache and
+  Photobooth's logs (then logs each deleted file name into the fresh `main.log`); with its switches also
+  `printed.csv`/`print.count` and the mail address file. It never touches the booth's own folders
+  (`data/booth-print/mail-copy`, `print-image`, `print.log`, `data/booth-upload/state`) nor the kiosk Chromium's cache,
+  which held ~480 entries for photo, thumbnail and print URLs. The manual removal of those is in setup LAPTOP.md
+  ("After the event: photo copies the admin reset leaves"); doing it in `booth-mode end-event` would be an FSD change.
