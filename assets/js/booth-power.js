@@ -17,9 +17,20 @@
         box.id = 'booth-power-cut';
         box.setAttribute('role', 'alert');
         box.style.cssText = [
-            'position:fixed', 'inset:0', 'z-index:2147483647', 'background:#c62828', 'color:#fff',
-            'display:none', 'flex-direction:column', 'align-items:center', 'justify-content:center',
-            'text-align:center', 'font-family:inherit', 'padding:5vh 5vw', 'gap:3vh', 'cursor:default'
+            'position:fixed',
+            'inset:0',
+            'z-index:2147483647',
+            'background:#c62828',
+            'color:#fff',
+            'display:none',
+            'flex-direction:column',
+            'align-items:center',
+            'justify-content:center',
+            'text-align:center',
+            'font-family:inherit',
+            'padding:5vh 5vw',
+            'gap:3vh',
+            'cursor:default'
         ].join(';');
         box.innerHTML =
             '<div data-power="title" style="font-size:12vh;font-weight:700;line-height:1.1">Stromausfall</div>' +
