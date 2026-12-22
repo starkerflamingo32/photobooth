@@ -1772,8 +1772,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | `No Ink (07)` `[code]` P-1: ink cassette removed | Farbkassette fehlt | Farbkassette einsetzen – der Drucker druckt das Foto danach selbst. Druckt er nicht innerhalb einer Minute von selbst: Drucktaste am Drucker drücken. Dann am Handy bestätigen, ob das Foto da ist. |
 | `No Paper and Ink (09)` `[code]` | Papier- oder Farbkassette fehlt | Beide Kassetten prüfen und einsetzen – der Drucker druckt das Foto danach selbst. Druckt er nicht innerhalb einer Minute von selbst: Drucktaste am Drucker drücken. Dann am Handy bestätigen, ob das Foto da ist. |
 | `Ink Cassette Empty (06)` `[code]` acceptance A-4 print 24: after the swap the printer printed the held photo by itself | Farbkassette leer | Farbkassette tauschen – der Drucker druckt das Foto danach meist selbst. Dann am Handy bestätigen, ob das Foto da ist. |
-| `Unknown Error (0c)` `[code]` P-1: ink sheet torn / slack; `0x0C` is "Ink jam" in upstream Gutenprint, unnamed in Debian 12 | Problem mit der Farbkassette | Drucker aus- und wieder einschalten, Farbkassette entnehmen, Farbfolie straffen oder Kassette tauschen. Erst wenn der Drucker wieder bereit ist: am Handy *Foto fehlt* bestätigen, dann wird neu gedruckt. *(v0.102, proposed)* |
-| `Paper jam (0b)` `[code]` | Papierstau | Drucker aus- und wieder einschalten, auch wenn die Farbkassette klemmt, und den Anweisungen am Druckerdisplay folgen. Erst wenn der Drucker frei und wieder bereit ist: am Handy *Foto fehlt* bestätigen, dann wird neu gedruckt. *(v0.102, proposed; acceptance A-7, 2026-12-14: the held photo is lost, A4 `[code]`)* |
+| `Unknown Error (0c)` `[code]` P-1: ink sheet torn / slack; `0x0C` is "Ink jam" in upstream Gutenprint, unnamed in Debian 12 | Problem mit der Farbkassette | Drucker aus- und wieder einschalten, Farbkassette entnehmen, Farbfolie straffen oder Kassette tauschen. Erst wenn der Drucker wieder bereit ist: am Handy *Foto fehlt* bestätigen, dann wird neu gedruckt. *(v0.102)* |
+| `Paper jam (0b)` `[code]` | Papierstau | Drucker aus- und wieder einschalten, auch wenn die Farbkassette klemmt, und den Anweisungen am Druckerdisplay folgen. Erst wenn der Drucker frei und wieder bereit ist: am Handy *Foto fehlt* bestätigen, dann wird neu gedruckt. *(v0.102; acceptance A-7, 2026-12-14: the held photo is lost, A4 `[code]`)* |
 | `Incorrect media for job (0a)` `[code]` R9 | Falsche Papier- oder Farbkassette | Papierkassette und Farbkassette für Postkarten einsetzen, dann am Handy *Behoben – nochmal drucken* bestätigen. *(to be checked)* |
 | `Unknown Error (08)` `[code]` — `0x08` is "Incorrect Ink loaded" in upstream Gutenprint; Debian 12 has no text for it. Seen at the 2026-11-22 event | Falsche Farbkassette | Farbkassette für Postkarten einsetzen. Druckt der Drucker danach nicht innerhalb einer Minute von selbst: Drucktaste am Drucker drücken. Dann am Handy bestätigen, ob das Foto da ist. *(to be checked)* |
 | `Incorrect Paper loaded (05)` `[code]` | Falsche Papierkassette | Papierkassette für Postkarten einsetzen. Druckt der Drucker danach nicht innerhalb einer Minute von selbst: Drucktaste am Drucker drücken. Dann am Handy bestätigen, ob das Foto da ist. *(to be checked)* |
@@ -2386,7 +2386,7 @@ change_history:
   - >-
       2026-12-22 v0.102: after `Paper jam (0b)` and `Unknown Error (0c)` auto-resume never applies "Foto fehlt" by
       itself; the operator does once the printer is clear (FR-6.15 (b), R21, finding F-A7-2) [user] 2026-12-22; their
-      Appendix B hints reworded to match, wording proposed
+      Appendix B hints reworded to match, wording approved [user] 2026-12-22
 superseded_requirements:
   # v0.95
   - >-
