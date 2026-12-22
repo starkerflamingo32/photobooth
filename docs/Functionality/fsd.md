@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-19 |
+| Last updated | 2026-12-22 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -738,7 +738,9 @@ Since v0.65 the mail carries a smaller **mail copy** of each picture (at most 30
 
 The guest's mail dialog (upstream's `showMailForm`, opened from the photo view's mail button or from the gallery; it sends at once through `api/sendPic.php`) gives no sign while the mail is on its way and answers in English. At event 1 (acceptance E-1, F-E1-2) guests tapped "Senden" 7–9 times within seconds. The dialog shall show that it is sending, take one send at a time, answer in German, close by itself after a sent mail, and then leave the guest on the photo view or take them to the start screen, as the admin panel says. `[user]` 2026-12-15
 
-Storing addresses for later (`mail.send_all_later`) goes through the same dialog and the same answers ("E-Mail-Adresse gespeichert"). The mail itself, its attachments (§8d) and the SMTP settings are unchanged. `[user]` 2026-12-15
+Storing addresses for later (`mail.send_all_later`) goes through the same dialog and the same answers ("E-Mail-Adresse gespeichert"). The mail itself and its attachments (§8d) are unchanged. `[user]` 2026-12-15
+
+Since v0.94 a second guest mail account can take over when the first cannot send (FR-8e.10–8e.15): at event 1 the only account reached the provider's send limit and guests got no more photo mails. Admin mails keep their own rules (§8c) and do not use the backup account. `[user]` 2026-12-22
 
 ### 8e.2 Requirements
 
@@ -753,6 +755,13 @@ Storing addresses for later (`mail.send_all_later`) goes through the same dialog
 | FR-8e.7 | Must | The admin panel's mail section shall have a switch `mail.back_to_photo`, labelled "Nach dem Senden auf der Fotoansicht bleiben" (German UI), on by default. When the dialog closes after a successful send (FR-8e.3) and was opened from the photo view: with the switch on, the photo view stays and upstream's automatic return to the start screen starts again from then; with it off, the booth shall show the start screen within {{T_ui}}, and browser back and a reload do not bring that photo view back. Opened from the gallery, the gallery stays, whatever the switch. `[user]` 2026-12-15 | approved |
 | FR-8e.8 | Must | The admin panel's mail section shall have a switch `mail.hide_mail_button`, labelled "E-Mail-Knopf nach dem Senden ausblenden" (German UI), on by default. While it is on, after a successful send from the photo view that stays (FR-8e.7) the photo view shall have no mail button, and no mail dialog shall open from it, until that photo view closes; the next photo's view has it again; the print button stays; the gallery keeps its mail button. `[user]` 2026-12-15 (v0.63; replaces hiding the print button after a mail) | approved |
 | FR-8e.9 | Must | The texts of the dialog's layer and answers shall be German and match Appendix B (photo mail dialog) word for word. `[derived]` FR-7.3, FR-7.9 | approved |
+| FR-8e.10 | Must | The admin panel's mail section shall have a block "Ersatzkonto für Gast-Mails" (German UI) with a switch `mail.backup_account` "Ersatzkonto für Gast-Mails verwenden", off by default, and the account's settings `mail.backup_host`, `mail.backup_port` (default 587), `mail.backup_secure` (default `tls`, choices as `mail.secure`), `mail.backup_username`, `mail.backup_password` and `mail.backup_fromAddress`, text fields empty by default; shown after upstream's SMTP settings (the main account) and before the admin mail account (FR-8c.28), in the same admin views. The sender name stays `mail.fromName`. `[user]` 2026-12-22 (second guest mail account as a backup; at event 1 the only account reached the provider's send limit) | proposed |
+| FR-8e.11 | Must | When a guest's photo mail cannot be sent through the main account, for any reason except FR-8e.12, and the backup account is switched on and complete (`mail.backup_host` and `mail.backup_fromAddress` valid and not upstream's example values), the booth shall send it at once through the backup account, from `mail.backup_fromAddress`, within the same request; the guest sees only the sending layer and then "E-Mail gesendet". Only when both fail does the guest see "not sent" (FR-8e.4). While the switch is off or the account is not complete, only the main account is used. `[user]` 2026-12-22; any failure and not only the send limit: `[derived]` (the provider's limit answer was not recorded at event 1, so it cannot be told apart) | proposed |
+| FR-8e.12 | Must | When the main account's server got the whole mail but gave no answer to it, the mail shall not be sent again through the backup account; it counts as not sent (FR-8e.4). `[derived]` (the server may have taken it; the guest would get it twice) | proposed |
+| FR-8e.13 | Must | While the backup account can be used, each wait for the main account's connection and login shall be limited to {{T_mail_connect}} instead of {{T_mail_send}}, and the backup account shall not be started later than {{T_mail_failover}} after the guest's send. `[derived]` FR-8e.5 (the guest's dialog gives up after {{T_mail_wait}}; a mail sent after that would be sent a second time by the guest) | proposed |
+| FR-8e.14 | Must | Every send by a guest shall start with the main account again; no switching back by hand and no stored state. Further recipients of the same send start with the account that sent the first. `[derived]` FR-8e.11 (the main account is used again as soon as its limit is over) | proposed |
+| FR-8e.15 | Must | Each account that failed to send a photo mail shall be logged in the main log with the account, the mail server's own answer (code and text) and the account that sent the mail instead, or none, also with `dev.loglevel` 0; addresses masked in event mode (FR-16b.12). `[derived]` (event 1: the limit's wording was lost, failures were logged at debug level only) | proposed |
+| NFR-8e.16 | Must | `mail.backup_username` and `mail.backup_password` shall not reach guest pages (`api/settings.php` carries `secret` for both) and no mail password shall be written to a log. `[derived]` NFR-8c.34, §15 | proposed |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -772,6 +781,16 @@ Storing addresses for later (`mail.send_all_later`) goes through the same dialog
 | FR-8e.7 | Fresh config · open the admin panel's mail section | switches "Nach dem Senden auf der Fotoansicht bleiben" shown and on, "E-Mail-Knopf nach dem Senden ausblenden" shown and on | a switch missing; other defaults | integration |
 | FR-8e.8 | `mail.hide_mail_button` on (default) · send from the photo view; call upstream's mail button handler on that view; take a new photo; then with the switch off, send again | the photo view without its mail button, the print button there; no dialog opens; the new photo's view has its mail button; with the switch off the mail button stays after the send | the mail button after the send; a dialog from the hidden button; the next photo without its mail button | integration |
 | FR-8e.9 | Walk every layer and answer text (sending, sent, stored, each refusal, not sent, no answer) · collect the dialog's visible text | every string equals its Appendix B row | other wording; English text | e2e |
+| FR-8e.10 | Fresh config · open the admin panel's mail section | block "Ersatzkonto für Gast-Mails" with the switch "Ersatzkonto für Gast-Mails verwenden" off and the six settings; port 587, encryption `tls`, the rest empty; between upstream's SMTP settings and "Konto für Admin-Mails" | a setting missing; another default; the switch on | integration |
+| FR-8e.11 | Backup account on and complete, main account failing (test mail server `fail` for its login) · send from the photo view | "E-Mail gesendet"; one mail, logged in as the backup account, from its sender address, with the same attachments as through the main account | "not sent" shown; no mail; two mails; the main account's sender address | integration |
+| FR-8e.11 | Backup account on and complete, both accounts failing · send | "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; the address kept | a mail; the layer staying | integration |
+| FR-8e.11 | Main account failing · send with the backup account complete but switched off; then switched on without its sender address | not sent both times | a mail through the backup account | integration |
+| FR-8e.12 | Backup account on and complete, the main account's server takes the whole mail and closes without an answer (`drop`) · send | "not sent"; exactly one mail at the test mail server, the main account's | a second mail through the backup account | integration |
+| FR-8e.13 | Backup account on and complete, the main account's server accepts the connection and never answers · send | "E-Mail gesendet" through the backup account between T_mail_connect and T_mail_connect + 5 s after the send | the guest waiting T_mail_send for the main account; "not sent" | integration |
+| FR-8e.13 | Main account fails T_mail_failover − 1 s after the send; T_mail_failover + 1 s after it | backup account started; not started | a backup attempt after T_mail_failover | unit |
+| FR-8e.14 | A mail sent through the backup account (main account failing) · the main account accepts again, send the next photo | the second mail through the main account | the second mail through the backup account | integration |
+| FR-8e.15 | `dev.loglevel` 0, backup account on, main account failing · send | one new line in the main log with the account `main`, the server's answer with its code and `backup` as the account that sent | no line; the server's answer missing | integration |
+| NFR-8e.16 | Backup login set, `dev.loglevel` 2, both accounts failing · load `api/settings.php` as a guest; send | both `secret`; neither mail password in the main log | either password or the backup user name on a page or in the log | integration |
 
 ## 8f. WebDAV Photo Upload
 
@@ -1209,7 +1228,7 @@ Threat model: physical booth at a private event; the operator web UI on the boot
 | NFR-15.4 | Must | The web server user shall have passwordless root rights only for the fixed command lines the print stack needs (the printer status query, `cupsenable selphy`, `cupsdisable selphy`, `cancel -a selphy`, `cat /etc/cups/cups-files.conf`), with no arguments taken from the web side, all listed in one dedicated sudoers drop-in file (`NOPASSWD`) that photobooth-setup provides and the owner installs by hand (no script writes sudoers). Besides it, only upstream Photobooth's own fixed lines from its installer's drop-ins may exist: `/sbin/shutdown -h now`, `/sbin/shutdown -r now` (the admin panel's shut down / restart buttons) and `systemctl start|stop go2rtc.service` (the live preview); no other root rights. `[user]` R14; queue lines 2026-11-28; `cancel -a selphy` v0.44 `[derived]` FR-6.18 (cancelling another user's job is an admin operation); `cat /etc/cups/cups-files.conf` v0.44 `[derived]` NFR-13.4 (the file is root:lp 0640); installed by hand `[user]` 2026-11-29 ; upstream lines kept `[user]` v0.48 (acceptance A-3, T-15-f) | approved |
 | NFR-15.9 | Must | At events, Bluetooth on the laptop shall be off: the `bluetooth` service disabled and not running, and every Bluetooth adapter blocked (`rfkill`). `[derived]` 2026-12-18 (reachable by anyone near the booth without a network; a kernel Bluetooth crash froze the laptop at the 2026-11-22 event, photobooth-setup `event-2026-11-22-findings.md`) | approved |
 | NFR-15.11 | Must | Before each event, the booth router shall run the newest firmware its maker offers for it. `[derived]` 2026-12-18 (the only device of the booth facing the internet) | approved |
-| NFR-15.12 | Must | The configuration the booth sends to pages (`api/settings.php`) shall not contain `mail.password`, `ftp.password`, `login.password`, `login.pin` or `login.rental_pin` (nor `webdav.password` and `mail.admin_password`, `[derived]` v0.82: the booth's own secrets, already kept from pages by NFR-8f.11 and NFR-8c.34), for any caller, logged in or not; pages that need these values (the admin panel's form) get them from the server, never from that configuration. `qr.login_password` (§8g) is sent, because guests are shown it. `[derived]` 2026-12-18 (today the whole configuration is sent to every page, readable by anyone who can load one)  Approved on the condition that it is tested thoroughly on the event laptop before an event (bench row below, acceptance §17.4 item 15). `[user]` 2026-12-18 | approved |
+| NFR-15.12 | Must | The configuration the booth sends to pages (`api/settings.php`) shall not contain `mail.password`, `ftp.password`, `login.password`, `login.pin` or `login.rental_pin` (nor `webdav.password` and `mail.admin_password`, `[derived]` v0.82: the booth's own secrets, already kept from pages by NFR-8f.11 and NFR-8c.34; nor `mail.backup_password`, v0.94, NFR-8e.16), for any caller, logged in or not; pages that need these values (the admin panel's form) get them from the server, never from that configuration. `qr.login_password` (§8g) is sent, because guests are shown it. `[derived]` 2026-12-18 (today the whole configuration is sent to every page, readable by anyone who can load one)  Approved on the condition that it is tested thoroughly on the event laptop before an event (bench row below, acceptance §17.4 item 15). `[user]` 2026-12-18 | approved |
 | NFR-15.13 | Must | At events, photo uploads from the laptop shall use SFTP (`ftp.type` `sftp`). `[derived]` 2026-12-18 (uploads leave over LTE; plain FTP sends its password readable; photobooth-setup `native-setup-plan.md` already plans SFTP. Mail needs no rule: upstream offers only `ssl` and `tls` for `mail.secure`) | approved |
 | NFR-15.14 | Must | Every connection the booth opens to a WebDAV server (photo upload or any later WebDAV use) shall be HTTPS. The booth shall send no request to a WebDAV server over plain HTTP, also not after a redirect from HTTPS to HTTP. A connection refused for this sends nothing (no login, no photo); the upload of that photo fails, a WARNING naming the cause goes to the log, and taking photos, the result, the QR code and printing go on. `[user]` 2026-12-18 (very important); applies to the WebDAV upload of §8f, its connection test (FR-8f.6) and every later WebDAV use. A refused QR upload ends the QR as a failed upload does (FR-8g.14) | approved |
 | NFR-15.15 | Must | For every WebDAV connection the booth shall check the server's certificate against the laptop's trusted certificate authorities and the host name of the address. A self-signed, expired, not yet valid or other-host certificate shall end the connection before any login or photo is sent, with the failure behaviour of NFR-15.14. No setting shall turn this check off. `[user]` 2026-12-18 | approved |
@@ -1573,6 +1592,8 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_power_poll` | max time between two readings of the power supply by `booth-power` (FR-16b.19) | **10 s** `[user]` 2026-12-19 (v0.92; 30 s in v0.91: on the laptop bench the red message stayed up to 30 s after plugging back in, unintuitive for staff) |
 | `T_mail_wait` | how long the mail dialog waits for `api/sendPic.php` before it gives up (FR-8e.5) | **30 s** `[user]` 2026-12-15 |
 | `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10); for the photo mail, each wait for the mail server (FR-8e.6) | **20 s** `[user]` approved 2026-12-03 (v0.50 proposal 30 s) |
+| `T_mail_connect` | max wait for each step of the main account's connection and login while the backup account can take over (FR-8e.13) | **8 s** `[derived]` proposed v0.94 |
+| `T_mail_failover` | latest start of the backup account after the guest's send (FR-8e.13) | **15 s** `[derived]` proposed v0.94 |
 | `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **30 s** `[user]` approved 2026-12-03 (v0.50 proposal 60 s) |
 | `T_mail_keep` | how long a mail alert may wait unsent before it is dropped (FR-8c.12) | **15 min** `[user]` approved 2026-12-03 (v0.50 proposal 2 h; a backstop since FR-8c.20) |
 | `MAIL_OUTBOX_MAX` | most mail alerts waiting at once (not a timing value; FR-8c.13) | **10** `[user]` approved 2026-12-03 (v0.50 proposal 20) |
@@ -1678,6 +1699,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Mail account (FR-8c.32, FR-8c.33) v0.71, approved 2026-12-15 | Versand über Admin-Konto · Versand über Gast-Konto · Admin-Mailkonto unvollständig – Versand über Gast-Konto |
 | Mail recipient (FR-8c.22) v0.55, approved 2026-12-05; v0.71 shown only, approved 2026-12-15 | E-Mail an *(address)* · E-Mail an *(address)* (Absenderadresse) |
 | Admin panel, mail section (FR-8c.28, FR-8c.35) v0.71, approved 2026-12-15 | Konto für Admin-Mails · Separates Mailkonto für Admin-Mails verwenden · Empfänger der Admin-Mails |
+| Admin panel, guest backup account (FR-8e.10) v0.94, proposed | Ersatzkonto für Gast-Mails · Ersatzkonto für Gast-Mails verwenden |
 | Settings section (FR-12b.44) v0.59, approved 2026-12-15 | Einstellungen ▸ *(closed)* · Einstellungen ▾ *(open)* |
 | Low threshold (FR-8.18, FR-8.19) v0.59, approved 2026-12-15 | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 60) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 60 eingeben |
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, approved 2026-12-15 | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
@@ -1713,7 +1735,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.93
+fsd_version: 0.94
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -1722,7 +1744,7 @@ author: booth owner, with Claude
 reviewers: []
 approval_status: not approved
 created: 2026-11-23
-last_updated: 2026-12-21
+last_updated: 2026-12-22
 change_history:
   - >-
       2026-11-23 v0.1: first draft (truthful print status, CUPS + ESP32 sensor unit)
@@ -2167,6 +2189,12 @@ change_history:
       open (R15, A4, A7, §17.3.1, §17.3.2 B-Q4, Appendix B `0b` hint); new risk R21 = finding F-A7-2 (automatic
       resend right after the power cycle blocks clearing a jam), mitigation proposed, not built; A7 for a paper jam
       settled: one ink panel set [user] 2026-12-21; approved [user] 2026-12-21
+  - >-
+      2026-12-22 v0.94: backup account for the guest photo mails [user] 2026-12-22: tried at once when the main
+      account fails (FR-8e.10, FR-8e.11), not after an unanswered whole mail (FR-8e.12), time limits T_mail_connect
+      8 s and T_mail_failover 15 s (FR-8e.13), main account first on every send (FR-8e.14), failures logged with the
+      server's answer on every log level (FR-8e.15), login kept from pages and logs (NFR-8e.16); the requirement
+      texts, both times and the panel labels are proposed
 superseded_requirements:
   # v0.91
   - >-

@@ -33,6 +33,31 @@ export const MAIL_ADMIN_OFF = {
     'mail[admin_fromAddress]': '',
     'mail[admin_to]': '',
 };
+/** The guest backup account's sender address and login (FR-8e.10). Test data only. */
+export const MAIL_BACKUP_FROM = 'backup@mail-sink.test';
+export const MAIL_BACKUP_LOGIN = 'backup-test';
+/** Guest backup account switched on and complete, on the same test mail server. */
+export const MAIL_BACKUP_SETTINGS = {
+    'mail[backup_account]': true,
+    'mail[backup_host]': 'mail-sink',
+    'mail[backup_port]': 587,
+    'mail[backup_secure]': 'tls',
+    'mail[backup_username]': MAIL_BACKUP_LOGIN,
+    'mail[backup_password]': 'test-only-backup-mail',
+    'mail[backup_fromAddress]': MAIL_BACKUP_FROM,
+};
+/** Back to no guest backup account (the defaults). */
+export const MAIL_BACKUP_OFF = {
+    'mail[backup_account]': false,
+    'mail[backup_host]': '',
+    'mail[backup_port]': 587,
+    'mail[backup_secure]': 'tls',
+    'mail[backup_username]': '',
+    'mail[backup_password]': '',
+    'mail[backup_fromAddress]': '',
+};
+/** A port of the test mail server that accepts connections and never answers. */
+export const MAIL_SILENT_PORT = 2525;
 export const MAIL_SETTINGS = {
     'mail[host]': 'mail-sink',
     'mail[port]': 587,
@@ -69,8 +94,8 @@ async function call(method: string, path: string, body?: unknown): Promise<any> 
 
 export const mailSink = {
     reset: () => call('POST', '/reset', {}),
-    /** ok | refuse (421 at connect) | hang (never answers) | fail (451 to MAIL FROM; with login: only for that login) */
-    mode: (mode: 'ok' | 'refuse' | 'hang' | 'fail', login?: string) => call('POST', '/mode', login ? { mode, login } : { mode }),
+    /** ok | refuse (421 at connect) | hang (never answers) | fail (451 to MAIL FROM) | drop (takes the mail, closes without an answer); fail and drop with login: only for that login */
+    mode: (mode: 'ok' | 'refuse' | 'hang' | 'fail' | 'drop', login?: string) => call('POST', '/mode', login ? { mode, login } : { mode }),
     messages: async (): Promise<Mail[]> =>
         ((await call('GET', '/messages')).messages as Mail[]).map((m) => ({ ...m, body: m.body.replace(/\r\n/g, '\n') })),
     /** Wait until n mails have arrived; returns them. */

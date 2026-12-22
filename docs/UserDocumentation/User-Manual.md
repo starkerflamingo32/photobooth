@@ -151,9 +151,19 @@ recipient set on the printer page, or to the sender address itself while none is
 **(Absenderadresse)** while no recipient is set. If it says **E-Mail nicht eingerichtet**, the server or sender is
 missing or still the example value.
 
-**Port and security** must match: port **587** with **tls** (works with IONOS/1&1). Port 465 with tls fails after a
-few seconds with an empty error. Do not use 465 with ssl either: upstream's photo mail does not pass "ssl" on to the
-mail library correctly (booth alerts would work, photo mails not).
+**Port and security** must match: port **587** with **tls** (works with IONOS/1&1) or port **465** with **ssl**.
+Port 465 with tls fails after a few seconds with an empty error.
+
+**Backup account for guest mails** (FSD §8e, v0.94): admin panel → **E-Mail** → **Ersatzkonto für Gast-Mails**. Fill in
+the second account and switch on **Ersatzkonto für Gast-Mails verwenden**. When the main account cannot send a photo
+mail (send limit reached, login refused, server not reachable), the booth sends it through the backup account at once;
+the guest only sees **E-Mail gesendet**. The next mail tries the main account first again. Use an account at another
+provider, so both do not fail together. Printer alerts do not use this account: they have their own (**Konto für
+Admin-Mails**).
+
+*Check it before an event:* note the main account's password, enter a wrong one, save, and send yourself a photo mail.
+It must arrive from the backup account's address. Then put the right password back and send another one. If an account
+fails at an event, the main log has a line **photo mail: account failed** with the mail server's answer.
 
 **Photo mail text**: the text field in the admin panel is one line; a typed `\n` appears as `\n` in the guest's
 mail. For line breaks, turn on HTML mail and write `<br>`, and set the alternative text to a one-line version.

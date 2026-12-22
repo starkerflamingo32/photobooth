@@ -16,6 +16,10 @@ Control API (HTTP, port 8025), for tests only:
                                   "login": only for that login, the others are
                                   accepted (booth FSD FR-8c.31: admin account
                                   failing, guest account working)
+                          drop    take the whole mail, then close without an
+                                  answer (booth FSD FR-8e.12); also per "login"
+Port 2525 accepts connections and never answers, whatever the mode (FR-8e.13:
+one account silent, the other working).
   GET  /health
 Standard library only.
 """
@@ -149,6 +153,8 @@ class Smtp(socketserver.StreamRequestHandler):
                             "attachments": attachments,
                         }
                     )
+                if mode["value"] == "drop" and mode["login"] in (None, login):
+                    return
                 self.send("250 queued")
             elif verb == "RSET":
                 sender, rcpts = None, []
@@ -160,6 +166,11 @@ class Smtp(socketserver.StreamRequestHandler):
                 return
             else:
                 self.send("502 not implemented")
+
+
+class Silent(socketserver.BaseRequestHandler):
+    def handle(self):
+        time.sleep(300)
 
 
 class Control(BaseHTTPRequestHandler):
@@ -197,6 +208,7 @@ class Control(BaseHTTPRequestHandler):
             "refuse",
             "hang",
             "fail",
+            "drop",
         ):
             mode["value"] = body["mode"]
             login = body.get("login")
@@ -215,5 +227,8 @@ if __name__ == "__main__":
     socket.setdefaulttimeout(None)
     threading.Thread(
         target=SmtpServer(("0.0.0.0", 587), Smtp).serve_forever, daemon=True
+    ).start()
+    threading.Thread(
+        target=SmtpServer(("0.0.0.0", 2525), Silent).serve_forever, daemon=True
     ).start()
     ThreadingHTTPServer(("0.0.0.0", 8025), Control).serve_forever()

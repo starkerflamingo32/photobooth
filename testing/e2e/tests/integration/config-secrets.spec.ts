@@ -29,6 +29,7 @@ test('T-15-l passwords and PINs set · not in api/settings.php with or without a
         ftp: await admin.locator('input[name="ftp[password]"]').inputValue(),
         mail: await admin.locator('input[name="mail[password]"]').inputValue(),
         adminMail: 'test-only-admin-mail-4712',
+        backupMail: 'test-only-backup-mail-4713',
     };
     expect(secrets.ftp, 'FTP password set in the test stack').not.toBe('');
     expect(secrets.mail, 'mail password set in the test stack').not.toBe('');
@@ -40,6 +41,7 @@ test('T-15-l passwords and PINs set · not in api/settings.php with or without a
             'login[rental_keypad]': true,
             'login[rental_pin]': RENTAL_PIN,
             'mail[admin_password]': secrets.adminMail,
+            'mail[backup_password]': secrets.backupMail,
             'qr[login_password]': QR_LOGIN,
         });
 
@@ -80,5 +82,5 @@ test('T-15-l passwords and PINs set · not in api/settings.php with or without a
     const settled = await uploadsSettled(await resultPhoto(booth));
     expect(Object.values(settled.sections), 'upload done').toContain('done');
 
-    await adminSet(admin, { 'login[rental_keypad]': false, 'mail[admin_password]': '', 'qr[login_password]': '' });
+    await adminSet(admin, { 'login[rental_keypad]': false, 'mail[admin_password]': '', 'mail[backup_password]': '', 'qr[login_password]': '' });
 });

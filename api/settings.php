@@ -23,6 +23,9 @@ $config['webdav']['password'] = 'secret';
 // Booth (FSD NFR-8c.34): the admin mail account's login.
 $config['mail']['admin_username'] = 'secret';
 $config['mail']['admin_password'] = 'secret';
+// Booth (FSD NFR-8e.16): the guest backup account's login.
+$config['mail']['backup_username'] = 'secret';
+$config['mail']['backup_password'] = 'secret';
 
 if (!empty($config['logo']['path'])) {
     $config['logo']['path'] = PathUtility::getPublicPath($config['logo']['path']);

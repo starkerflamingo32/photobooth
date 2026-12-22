@@ -4,6 +4,9 @@
 
 require_once '../lib/boot.php';
 
+use Photobooth\Booth\Mail\GuestMailAccounts;
+use Photobooth\Booth\Mail\GuestMailAttempt;
+use Photobooth\Booth\Mail\GuestMailFailover;
 use Photobooth\Booth\Mail\MailCopies;
 use Photobooth\Booth\Mode\LaptopMode;
 use Photobooth\Booth\Mail\PhotoAttachments;
@@ -164,24 +167,12 @@ if (glob($copies->dir() . '/*') !== []) {
     MailCopies::startBackground($root, 'sweep');
 }
 
-foreach ($recipients as $recipient) {
-    // Create a new PHPMailer object for each recipient
+// Booth (FSD §8e, FR-8e.11–8e.15): each mail through upstream's account, and at once through the
+// backup account when that one fails.
+$attempt = function (string $recipient, array $account, bool $quick) use ($config, $mailSubject, $mailText, $mailFiles, $path, $postImage, $logger): array {
+    // A new PHPMailer object for each recipient and account
     $mail = new PHPMailer();
-    // FR-8e.6: each wait for the mail server (connect, each reply) at most T_mail_send (Appendix A).
-    // Timeout bounds the connect only; a reply is waited for up to SMTP::Timelimit (default 300 s,
-    // found by T-8e-j with a mail server that never answers). PHPMailer doubles it for the end of DATA.
-    $mail->Timeout = 20;
-    $mail->getSMTPInstance()->Timelimit = 20;
     $mail->setLanguage($config['ui']['language'], '../vendor/PHPMailer/language/');
-    $mail->isSMTP();
-    $mail->Host = $config['mail']['host'];
-    $mail->SMTPAuth = true;
-    $mail->SMTPDebug = 0;
-    $mail->Username = $config['mail']['username'];
-    $mail->Password = $config['mail']['password'];
-    $mail->SMTPSecure = $config['mail']['secure'];
-    $mail->Port = $config['mail']['port'];
-    $mail->setFrom($config['mail']['fromAddress'], $config['mail']['fromName']);
 
     // Add the recipient to this email
     $mail->addAddress($recipient);
@@ -222,11 +213,33 @@ foreach ($recipients as $recipient) {
         exit();
     }
 
-    // Send the email
-    if (!$mail->send()) {
+    /** @var array{host: string, port: int, secure: string, auth: bool, username: string, password: string, from: string} $account */
+    return GuestMailAttempt::send($mail, $account, (string) $config['mail']['fromName'], $quick);
+};
+$failover = new GuestMailFailover(
+    GuestMailAccounts::list($config['mail']),
+    $attempt,
+    (float) ($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true)),
+    fn (): float => microtime(true),
+);
+
+foreach ($recipients as $recipient) {
+    $sentVia = $failover->send($recipient);
+    // FR-8e.15: the mail server's own words, at the level that is logged on every setting.
+    foreach ($failover->failures() as $account => $why) {
+        $logger->error('photo mail: account failed', LaptopMode::forLog([
+            'account' => $account,
+            'error' => $why,
+            'sent_via' => $sentVia ?? 'none',
+        ]));
+    }
+    if ($sentVia === null) {
+        if (GuestMailAccounts::backupIncomplete($config['mail'])) {
+            $logger->error('photo mail: backup account switched on but not complete (host, sender address)');
+        }
         $data = [
             'success' => false,
-            'error' => 'Failed to send email to ' . $recipient . '. Error: ' . $mail->ErrorInfo,
+            'error' => 'Failed to send email to ' . $recipient . '. Error: ' . implode('; ', $failover->failures()),
             'code' => 'send',
         ];
         $logger->debug('message', LaptopMode::forLog($data));

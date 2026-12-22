@@ -56,6 +56,33 @@ final class MailConfiguration
                         })
                         ->end()
                     ->end()
+                // Booth (FSD §8e, FR-8e.10): backup SMTP account for the guest photo mail.
+                ->booleanNode('backup_account')->defaultValue(false)->end()
+                ->scalarNode('backup_host')->defaultValue('')->end()
+                ->integerNode('backup_port')
+                    ->defaultValue(587)
+                    ->beforeNormalization()
+                        ->ifString()
+                        ->then(function (string $value): int {
+                            return intval($value);
+                        })
+                        ->end()
+                    ->end()
+                ->enumNode('backup_secure')
+                    ->values(MailSecurityTypeEnum::cases())
+                    ->defaultValue(MailSecurityTypeEnum::TLS)
+                    ->beforeNormalization()
+                        ->always(function ($value) {
+                            if (is_string($value)) {
+                                $value = MailSecurityTypeEnum::from($value);
+                            }
+                            return $value;
+                        })
+                        ->end()
+                    ->end()
+                ->scalarNode('backup_username')->defaultValue('')->end()
+                ->scalarNode('backup_password')->defaultValue('')->end()
+                ->scalarNode('backup_fromAddress')->defaultValue('')->end()
                 // Booth (FSD §8c, FR-8c.28, FR-8c.35): own SMTP account for the
                 // admin mails (printer alerts, booth-mode test mail) and their recipient.
                 ->booleanNode('admin_account')->defaultValue(false)->end()

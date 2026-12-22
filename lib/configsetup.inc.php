@@ -2556,6 +2556,61 @@ return [
             'name' => 'mail[port]',
             'value' => $config['mail']['port'],
         ],
+        // Booth (FSD §8e, FR-8e.10): backup SMTP account for the guest photo mail.
+        'mail_backup_heading' => [
+            'view' => 'basic',
+            'type' => 'heading',
+            'name' => 'mail[backup_heading]',
+        ],
+        'mail_backup_account' => [
+            'view' => 'basic',
+            'type' => 'checkbox',
+            'name' => 'mail[backup_account]',
+            'value' => $config['mail']['backup_account'],
+        ],
+        'mail_backup_host' => [
+            'view' => 'basic',
+            'type' => 'input',
+            'placeholder' => '',
+            'name' => 'mail[backup_host]',
+            'value' => $config['mail']['backup_host'],
+        ],
+        'mail_backup_username' => [
+            'view' => 'basic',
+            'type' => 'input',
+            'placeholder' => '',
+            'name' => 'mail[backup_username]',
+            'value' => $config['mail']['backup_username'],
+        ],
+        'mail_backup_password' => [
+            'view' => 'basic',
+            'type' => 'input',
+            'placeholder' => '',
+            'name' => 'mail[backup_password]',
+            'value' => htmlentities($config['mail']['backup_password'] ?? ''),
+        ],
+        'mail_backup_fromAddress' => [
+            'view' => 'basic',
+            'type' => 'input',
+            'placeholder' => '',
+            'name' => 'mail[backup_fromAddress]',
+            'value' => $config['mail']['backup_fromAddress'],
+        ],
+        'mail_backup_secure' => [
+            'view' => 'basic',
+            'type' => 'select',
+            'name' => 'mail[backup_secure]',
+            'placeholder' => $defaultConfig['mail']['backup_secure'],
+            'options' => MailSecurityTypeEnum::cases(),
+            'value' => $config['mail']['backup_secure'],
+        ],
+        'mail_backup_port' => [
+            'view' => 'basic',
+            'type' => 'number',
+            'placeholder' => $defaultConfig['mail']['backup_port'],
+            'name' => 'mail[backup_port]',
+            'value' => $config['mail']['backup_port'],
+        ],
         // Booth (FSD §8c, FR-8c.35): recipient of the admin mails, whatever account sends them.
         'mail_admin_to' => [
             'view' => 'basic',
