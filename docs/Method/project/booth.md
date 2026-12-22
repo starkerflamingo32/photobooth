@@ -90,7 +90,8 @@ while busy, and loads the start page with `location.replace` when the request is
   counter in `panel/alarm.json`. The sound: photobooth-setup's `booth-alarm` in the kiosk user's session polls
   `api/booth/alarm.php` for that counter. Push: `PushSender` posts to the ntfy topic in `/etc/photobooth-push`, written by
   photobooth-setup's `native/push/install-push.sh`; without that file there is no push. ntfy.sh only gets a message ID and
-  the hashed topic. Test hook: `?op=push`.
+  the hashed topic. Test hook: `?op=push`. The iPhone app only works when its default server equals ntfy's `base-url`
+  exactly, so that is `http://debian.local:2586` (avahi) on every network; not yet tried on real phones (T-12c-y).
 - **Standalone mode** (§12d): `StaffAccess` (PIN hash in `login.staff_pin`, lock and open key in `panel/staff.json`),
   `api/booth/staff.php` (kiosk only; its key is no login and nothing else accepts it), `assets/js/booth-staff.js`. The
   prompts are shared with the phone in `assets/js/booth-decision.js`. The layer carries `data-booth-staff`, which the

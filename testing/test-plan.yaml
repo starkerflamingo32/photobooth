@@ -4170,8 +4170,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: c0c509a4
-    where: dev VM 2026-12-22, two stacks, mail tests
+    commit: f7b1b4ab
+    where: local (4 targeted tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-aw
   verifies:
@@ -5272,9 +5272,9 @@ tests:
   - FR-12c.1, FR-12c.2
   contract: Logged in, 360×800 viewport · open each tab → five tabs; every function on the tab the table names; every §12b contract still holds
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5285,9 +5285,9 @@ tests:
   - FR-12c.3
   contract: Panel open on each tab, content scrolled to its end · printer error, then none → header visible with all its values; red with the error's text, then green
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5298,9 +5298,9 @@ tests:
   - FR-12c.4
   contract: 'Panel open · on the kiosk: photo, result, QR window, mail dialog, gallery, print, start screen → each named within T_ui'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5311,9 +5311,9 @@ tests:
   - FR-12c.5
   contract: Panel open · close the kiosk page; open it again → message after T_kiosk_gone; gone once it reports
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5324,9 +5324,9 @@ tests:
   - FR-12c.6
   contract: '`ERROR` · open each tab → decision card at the top of each'
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5337,9 +5337,9 @@ tests:
   - FR-12c.7
   contract: Idle · simulated printer leaves the USB bus; comes back → message within T_presence; gone after it
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5350,9 +5350,9 @@ tests:
   - FR-12c.8
   contract: Panel open · change each setting, start screen idle → value stored and in effect on the kiosk; shown on a second panel
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel-settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5363,9 +5363,9 @@ tests:
   - FR-12c.9, FR-12c.10
   contract: 'Result screen left open · change the countdown from 5 s to 8 s; press „new photo“ once (screen; again with the buzzer key) → one press: countdown of 8 s begins within T_apply, one photo taken'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel-settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5376,9 +5376,9 @@ tests:
   - FR-12c.10
   contract: Same, with „new collage“ → the collage starts by itself with the new value
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel-settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5389,9 +5389,9 @@ tests:
   - FR-12c.11
   contract: 'Change a setting during: countdown, processing, collage after shot 1, mail dialog with typed text, QR window, gallery, print screen → nothing reloads; server and kiosk keep the old value; applied at the next safe moment'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel-settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5402,9 +5402,9 @@ tests:
   - FR-12c.12
   contract: Result screen open · change a setting; press „new photo“ → „Wartet auf nächstes Foto“, then „Aktiv seit“ with the time
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel-settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5415,9 +5415,9 @@ tests:
   - FR-12c.13
   contract: Result screen open, a print running · „Drucken erlauben“ off; the same for mail → buttons gone within T_ui; an old page's request refused; the running print finishes
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel-settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5428,9 +5428,9 @@ tests:
   - FR-12c.14
   contract: Kiosk page closed, change held · tap „Trotzdem anwenden“, cancel; then confirm → nothing on cancel; in effect after confirming
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel-settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5441,9 +5441,9 @@ tests:
   - FR-12c.15
   contract: Collage off · switch photo off, cancel; hide the trigger buttons, confirm → confirmation naming the effect; unchanged after cancel
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel-settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5454,9 +5454,9 @@ tests:
   - FR-12c.16
   contract: Result screen open · „Booth pausieren“; press „new photo“; restart the booth; „Weiter“ → result stays; then the pause screen, no photo; still paused; start screen after „Weiter“
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5467,9 +5467,9 @@ tests:
   - FR-12c.17
   contract: Event start stored · change three settings on the panel; „Zurück auf Event-Start“, confirm → all three back at the next safe moment
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5480,9 +5480,9 @@ tests:
   - FR-12c.18
   contract: Idle · each action, cancel; then confirm (reboot and shutdown as recording stubs) → nothing on cancel; exactly that action once after confirming
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5506,9 +5506,9 @@ tests:
   - FR-12c.19
   contract: '`LAYER_2` · each action; then `ERROR` · restart the print service → refused with the reason; allowed in `ERROR`, the copy still waits afterwards'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5519,9 +5519,9 @@ tests:
   - FR-12c.20
   contract: Everything fine; then camera gone and printer off · Event-Check, with and without test photo and test print → all green; then both red with reasons; test photo gone from gallery and disk
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5532,9 +5532,9 @@ tests:
   - FR-12c.21
   contract: Cause each condition, then remove it → warning in the header; gone afterwards
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5545,9 +5545,9 @@ tests:
   - NFR-12c.22
   contract: Photos and guest mails exist · read every panel page and API answer → no photo, guest address or password
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5558,9 +5558,9 @@ tests:
   - FR-12c.23
   contract: Panel open · cut the connection; restore it → all controls disabled within T_ui; enabled after fresh data
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5571,9 +5571,9 @@ tests:
   - FR-12c.24
   contract: Change a setting, pause, restart the print service → three log entries with time, values and browser; shown on the System tab
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/panel.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5597,27 +5597,27 @@ tests:
   - FR-12c.26
   contract: Cause each problem and leave it longer than T_alarm_forget; push and sound off · another problem → one message and one alarm per problem; none while off
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/alarms.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-22'
+    commit: f7b1b4ab
+    where: local (4 targeted tests)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-aa
   verifies:
   - FR-12c.27
   contract: 'Push on, outgoing traffic recorded · printer error during a guest''s print → outside: only a message ID and hashed topic; no guest data in the message'
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/alarms.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-22'
+    commit: f7b1b4ab
+    where: local (4 targeted tests)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-ab
   verifies:
   - FR-12c.28
@@ -5636,9 +5636,9 @@ tests:
   - FR-12d.1, FR-12d.2
   contract: Standalone off, then on, then restart · empty tray → no „Personal“ button; button and number pad; still on after the restart
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/standalone.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5649,9 +5649,9 @@ tests:
   - FR-12d.3
   contract: No PIN set · switch on; PIN set · read every page, API answer and the config file → refused with the reason; only a hash, only in the config file; an entry that is not 6 digits is refused in the admin panel
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/standalone.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5662,9 +5662,9 @@ tests:
   - FR-12d.4
   contract: PIN entered · look at the staff view; open the panel and admin pages in the same browser → only the problem's functions; login page
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/standalone.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5675,22 +5675,22 @@ tests:
   - FR-12d.5
   contract: Phone off, empty tray · PIN, „Papier nachgefüllt“, „Foto ist da“; again with „Foto fehlt“ → count set; exactly one photo each; result or start screen afterwards
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/standalone.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-22'
+    commit: 8ee52cf1
+    where: local (standalone.spec.ts)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12d-e
   verifies:
   - FR-12d.6
   contract: Problem open · 5 wrong PINs, reload, right PIN; after T_pin_lock the right PIN → refused with the waiting time; then accepted
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/standalone.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5701,9 +5701,9 @@ tests:
   - FR-12d.7
   contract: Number pad open; staff view open · no input → each closed after T_staff_idle, problem unchanged
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/standalone.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5714,9 +5714,9 @@ tests:
   - FR-12d.8
   contract: Staff view and phone open · decide on both → the first applied, both show it
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/standalone.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5727,9 +5727,9 @@ tests:
   - FR-12d.9
   contract: One wrong PIN, the right one, a decision → three log entries with source
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/standalone.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5740,9 +5740,9 @@ tests:
   - FR-12b.44
   contract: Panel open · tab Drucker; tab System → threshold entry on Drucker only; both switches on System only
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5753,9 +5753,9 @@ tests:
   - FR-12b.45
   contract: Tab Drucker, threshold entry open with a typed value · a print runs (page updates for its stages); then reload → tab, entry and typed value unchanged after the print; tab Drucker after the reload
   tier: e2e
-  file: null
+  file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: planned
+  status: written
   last_run:
     date: null
     commit: null
@@ -5766,11 +5766,11 @@ tests:
   - FR-12d.10
   contract: Another primary and secondary colour set in the admin panel · open number pad and staff view → „Personal“ and the action buttons in the primary, „Abbrechen“ and „Schließen“ in the secondary colour, their text in the button text colour
   tier: integration
-  file: null
+  file: testing/e2e/tests/integration/standalone.spec.ts
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-22'
+    commit: f7b1b4ab
+    where: local (4 targeted tests)
+    evidence: test-results/ (Playwright report, traces, stack logs)
