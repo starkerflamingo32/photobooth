@@ -1182,7 +1182,7 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 
 ### 12c.1 Purpose
 
-The printer page grows into the one page the operator needs at the event; everything else is set up beforehand in the admin panel. `[user]` 2026-12-22 One operator, no helpers, so the admin login is enough; phone: iPhone, with an Android phone as spare. `[user]` 2026-12-22 It is built after v0.95 runs on the laptop.
+The printer page grows into the one page the operator needs at the event; everything else is set up beforehand in the admin panel. `[user]` 2026-12-22 One operator, no helpers, so the admin login is enough; phone: iPhone, with an Android phone as spare. `[user]` 2026-12-22 
 
 Guests often leave the result screen open and the next guest presses "new photo" there, so the booth may not see its start screen for hours `[user]` 2026-12-22. That is why a press for a new photo is a safe moment too (FR-12c.9).
 
@@ -1204,7 +1204,7 @@ Once built, this chapter changes: FR-7.24 (settings saved on the panel follow FR
 | FR-12c.10 | Must | When held changes take effect at a press, the kiosk shall load them and start the pressed photo or collage by itself, its countdown beginning within {{T_apply}} of the press, without a second press. `[user]` 2026-12-22 | approved |
 | FR-12c.11 | Must | A held change shall never take effect during a countdown, a photo or its processing, between the shots of a collage, in an open mail dialog, QR window or gallery, or during the guest print screen. `[user]` 2026-12-22 | approved |
 | FR-12c.12 | Must | Each changed setting shall show „Wartet auf nächstes Foto“ while held, then „Aktiv seit hh:mm“. `[user]` 2026-12-22 | approved |
-| FR-12c.13 | Must | „Drucken erlauben“ off and „E-Mail aktivieren“ off shall refuse new requests at once and remove the kiosk's buttons within {{T_ui}}; a print or mail already accepted is finished. `[user]` 2026-12-22 | approved |
+| FR-12c.13 | Must | „Drucken erlauben“ off and „E-Mail aktivieren“ off shall refuse new requests from every page (result screen and gallery) at once and remove the kiosk's buttons within {{T_ui}}; a print or mail already accepted is finished. `[user]` 2026-12-22 | approved |
 | FR-12c.14 | Must | While the kiosk does not answer (FR-12c.5), the panel shall offer to apply held changes anyway, after a confirmation. `[derived]` FR-12c.9 | approved |
 | FR-12c.15 | Must | A change that leaves guests no way to start a photo (photo and collage both off; or the trigger buttons hidden) shall be sent only after a confirmation naming that effect. `[derived]` FR-12c.8 | approved |
 | FR-12c.16 | Must | „Booth pausieren“ shall show the guests „Gleich geht's weiter“ from the next safe moment (FR-12c.9) and refuse new photos until „Weiter“; the pause survives a restart. `[user]` 2026-12-22 | approved |
@@ -1226,7 +1226,7 @@ Once built, this chapter changes: FR-7.24 (settings saved on the panel follow FR
 | Tab | Content | Settings (upstream label) |
 |---|---|---|
 | Übersicht | section „Booth“: pause and standalone mode; today's photos and prints, time of the last photo, Event-Check, latest events | Standalone-Modus *(at once)* (§12d) |
-| Drucker | §12b's printer functions: counters, queue, evidence, request list, auto-resume, low threshold | Drucken erlauben *(at once)* · Drucken von Ergebnisseite erlauben (`print.from_result`) · Kopien höchstens (`print.max_multi`) |
+| Drucker | §12b's printer functions: counters, queue, evidence, request list, auto-resume, low threshold | Drucken erlauben *(at once)* · Drucken von Ergebnisseite erlauben (`print.from_result`) · Drucken von Galerie erlauben (`print.from_gallery`) · Kopien höchstens (`print.max_multi`) |
 | Aufnahme | none | Fotoaufnahme erlauben (`picture.enabled`) · Foto-Collage erlauben (`collage.enabled`) · Bild mit Rahmen aufnehmen (`picture.take_frame`) · Countdown Timer (`picture.cntdwn_time`) · Auslöse-Taste(n) verstecken (`button.force_buzzer`) · Bildschirmschoner aktiv (`screensaver.enabled`) · Ergebnisseite schließen nach (`picture.time_to_live`) |
 | Teilen | waiting uploads and mails | QR-Codes aktivieren (`qr.enabled`) · E-Mail aktivieren (`mail.enabled`, off *at once*) · Original-Foto zusätzlich anhängen (`mail.attach_original`) · FTP Upload einschalten (`ftp.enabled`) · WebDAV Upload einschalten (`webdav.enabled`) · USB-Sync aktivieren (`synctodrive.enabled`) |
 | System | power, internet, disk, camera, alarms (push, sound, the mail switches of §8c), Zurück auf Event-Start, action log | Actions: Booth-Seite neu laden · Druckdienst neu starten · Neustart · Herunterfahren |
@@ -2338,7 +2338,8 @@ change_history:
       and values await approval
   - >-
       2026-12-22 v0.97: §12c, §12d and their Appendix A values approved [user] 2026-12-22, with one change: the
-      standalone switch is on the Übersicht tab, section "Booth" (FR-12d.1)
+      standalone switch is on the Übersicht tab, section "Booth" (FR-12d.1); "Drucken von Galerie erlauben" added to
+      the Drucker tab, and the panel is built at once, before the laptop runs v0.95 [user] 2026-12-22
 superseded_requirements:
   # v0.95
   - >-
