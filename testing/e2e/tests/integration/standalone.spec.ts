@@ -152,7 +152,9 @@ test('T-12d-g, T-12d-h staff view and phone open, one wrong PIN before · decide
     await openTab(operator, 'drucker');
     await choice(operator, 'foto-da').click();
     await expect(bp(operator, 'confirm')).toBeVisible();
-    const before = (await panelState(operator)).log.length;
+    // The alarm for the waiting copy is logged too (FR-12c.26), at any point in between.
+    const entries = async () => ((await panelState(operator)).log as Record<string, unknown>[]).filter((e) => e.what !== 'alarm');
+    const before = (await entries()).length;
     await decide(booth, 'foto-da');
     const s = await boothPrint.waitFor((x) => (copyOf(x)?.decision ?? null) !== null || x.request === null || x.request.phase === 'finished', 'decided');
     expect(s).toBeTruthy();
@@ -161,7 +163,7 @@ test('T-12d-g, T-12d-h staff view and phone open, one wrong PIN before · decide
     await operator.evaluate(`boothPrinter.post('decide.php', { decision: 'foto-fehlt', copy: 1, via: 'power-cycle' })`);
     await sleep(2_000);
     const decisions = (await boothPrint.log()).filter((e) => e.event === 'decision' || e.event === 'decided');
-    const log = (await panelState(operator)).log as Record<string, unknown>[];
+    const log = await entries();
     expect(log.length).toBe(before + 1);
     expect(log.slice(0, 3).map((e) => [e.what, e.browser])).toEqual([
         ['staff-decision', 'Booth-Bildschirm'],
