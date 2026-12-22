@@ -2668,9 +2668,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-b
   verifies:
@@ -2694,9 +2694,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-d
   verifies:
@@ -2707,9 +2707,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-e
   verifies:
@@ -2720,9 +2720,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-f
   verifies:
@@ -2746,9 +2746,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-h
   verifies:
@@ -2785,9 +2785,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-k
   verifies:
@@ -2798,9 +2798,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-l
   verifies:
@@ -2811,9 +2811,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-m
   verifies:
@@ -2824,9 +2824,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-n
   verifies:
@@ -2863,9 +2863,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-q
   verifies:
@@ -2876,9 +2876,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-r
   verifies:
@@ -2902,9 +2902,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-t
   verifies:
@@ -2941,9 +2941,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-w
   verifies:
@@ -2980,9 +2980,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-z
   verifies:
@@ -3032,9 +3032,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-b
   verifies:
@@ -3058,9 +3058,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-d
   verifies:
@@ -3071,9 +3071,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-e
   verifies:
@@ -3084,9 +3084,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-v
   verifies:
@@ -3201,9 +3201,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ae
   verifies:
@@ -3500,9 +3500,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-f
   verifies:
@@ -3526,9 +3526,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-h
   verifies:
@@ -3539,9 +3539,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-i
   verifies:
@@ -3565,9 +3565,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-k
   verifies:
@@ -3578,9 +3578,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-l
   verifies:
@@ -3591,9 +3591,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-m
   verifies:
@@ -3604,9 +3604,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-n
   verifies:
@@ -3617,9 +3617,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-o
   verifies:
@@ -3630,9 +3630,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-p
   verifies:
@@ -3656,9 +3656,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-g
   verifies:
@@ -3682,9 +3682,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-i
   verifies:
@@ -3695,9 +3695,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-j
   verifies:
@@ -3708,9 +3708,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-a
   verifies:
@@ -3818,7 +3818,7 @@ tests:
     commit: 6720f0f5
     where: 'laptop bench by the owner 2026-12-21 (fork 6720f0f5, setup 86e8724): (b) printer off + `sudo BOOTH_MODE_DF_GB=9 booth-mode event` → FEHLER "Drucker nicht per USB verbunden" and "Nur 9 GB frei (unter 10 GB) – Platz für ca. 1002 Fotos", the other six items ok incl. install check and test mail, "Event-Modus aktiv – 2 Punkt(e) mit FEHLER", mode still event (booth-mode status); (a) 2026-12-19 (fork 135fa622) every item ok'
     evidence: owner's pasted output 2026-12-21 and 2026-12-19 report; list appended to /var/log/booth-mode.log (read over ssh 2026-12-21)
-  note: '(a) passed 2026-12-19, (b) passed 2026-12-21'
+  note: (a) passed 2026-12-19, (b) passed 2026-12-21
 - id: T-16b-k
   verifies:
   - FR-16b.14, 16b.12
@@ -4115,9 +4115,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-as
   verifies:
@@ -4141,9 +4141,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-au
   verifies:
@@ -4167,9 +4167,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-aw
   verifies:
@@ -4180,9 +4180,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ax
   verifies:
@@ -4193,9 +4193,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ay
   verifies:
@@ -4206,9 +4206,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-az
   verifies:
@@ -4219,9 +4219,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ba
   verifies:
@@ -4805,9 +4805,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (integration shard 1/2)
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-m
   verifies:
@@ -5070,3 +5070,133 @@ tests:
     where: 'laptop bench by the owner 2026-12-21 (fork 6720f0f5, setup 86e8724, T_power_poll 10 s): unplug 171 s, plug in → red, cleared within ~5 s; unplug 60 s → no red. Earlier: 2026-12-20 (fork 135fa622, setup 7aad555, T_power_poll 30 s) unplug and wait → shutdown 15 min 3 s after the cut; 2026-12-19 unplug 3 min → red with countdown and charge, normal again after plugging in (up to 30 s)'
     evidence: 'owner''s reports 2026-12-19/20/21; /var/log/booth-mode.log: "2026-12-20 15:47:26 Stromausfall (Akku 99 %, Modus event)" → "16:02:29 Abschaltung: 15 min ohne Strom"; "2026-12-21 21:11:32 Stromausfall" → "21:14:23 Strom wieder da nach 171 s"; a 71 s cut 2026-12-21 21:00:47–21:01:58'
   note: 'passed: unplug 3 min, plug in (10 s poll); unplug and wait 15 min → shutdown (30 s poll; the shutdown rule did not change in v0.92). unplug 1 min → nothing (owner 2026-12-21, log 21:18:45 → 21:19:45 "Strom wieder da nach 60 s"); red cleared within ~5 s of plugging in (owner). Still to run: 19 % battery'
+- id: T-8e-q
+  verifies:
+  - FR-8e.10
+  contract: Fresh config · open the admin panel's mail section → block "Ersatzkonto für Gast-Mails" with the switch "Ersatzkonto für Gast-Mails verwenden" off and the six settings; port 587, encryption `tls`, the rest empty; between upstream's SMTP settings and "Konto für Admin-Mails"
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8e-r
+  verifies:
+  - FR-8e.11
+  contract: Backup account on and complete, main account failing (test mail server `fail` for its login) · send from the photo view → "E-Mail gesendet"; one mail, logged in as the backup account, from its sender address, with the same attachments as through the main account
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8e-s
+  verifies:
+  - FR-8e.11
+  contract: Backup account on and complete, both accounts failing · send → "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; the address kept
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8e-t
+  verifies:
+  - FR-8e.11
+  contract: Main account failing · send with the backup account complete but switched off; then switched on without its sender address → not sent both times
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8e-u
+  verifies:
+  - FR-8e.12
+  contract: Backup account on and complete, the main account's server takes the whole mail and closes without an answer (`drop`) · send → "not sent"; exactly one mail at the test mail server, the main account's
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8e-v
+  verifies:
+  - FR-8e.13
+  contract: Backup account on and complete, the main account's server accepts the connection and never answers · send → "E-Mail gesendet" through the backup account between T_mail_connect and T_mail_connect + 5 s after the send
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8e-w
+  verifies:
+  - FR-8e.13
+  contract: Main account fails T_mail_failover − 1 s after the send; T_mail_failover + 1 s after it → backup account started; not started
+  tier: unit
+  file: tests/Unit/Booth/Mail/GuestMailAccountsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, PHPUnit
+    evidence: unit.xml
+- id: T-8e-x
+  verifies:
+  - FR-8e.14
+  contract: A mail sent through the backup account (main account failing) · the main account accepts again, send the next photo → the second mail through the main account
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8e-y
+  verifies:
+  - FR-8e.15
+  contract: '`dev.loglevel` 0, backup account on, main account failing · send → one new line in the main log with the account `main`, the server''s answer with its code and `backup` as the account that sent'
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8e-z
+  verifies:
+  - NFR-8e.16
+  contract: Backup login set, `dev.loglevel` 2, both accounts failing · load `api/settings.php` as a guest; send → both `secret`; neither mail password in the main log
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: 1ed2ded4
+    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
