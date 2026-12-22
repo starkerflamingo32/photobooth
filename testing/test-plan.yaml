@@ -167,9 +167,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-5-b
   verifies:
@@ -193,9 +193,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-5-d
   verifies:
@@ -206,9 +206,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-5-e
   verifies:
@@ -219,9 +219,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-5-f
   verifies:
@@ -232,9 +232,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-5-g
   verifies:
@@ -245,9 +245,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-5-h
   verifies:
@@ -258,9 +258,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-5-i
   verifies:
@@ -310,9 +310,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-5-m
   verifies:
@@ -559,9 +559,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-6-o
   verifies:
@@ -572,9 +572,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-a
   verifies:
@@ -715,9 +715,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-l
   verifies:
@@ -728,9 +728,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-m
   verifies:
@@ -755,9 +755,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-o
   verifies:
@@ -768,9 +768,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-p
   verifies:
@@ -807,9 +807,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-s
   verifies:
@@ -846,9 +846,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8-a
   verifies:
@@ -976,9 +976,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8-k
   verifies:
@@ -1002,9 +1002,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8-m
   verifies:
@@ -1067,9 +1067,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8-r
   verifies:
@@ -1223,9 +1223,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-9-e
   verifies:
@@ -1275,9 +1275,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-9-i
   verifies:
@@ -1327,9 +1327,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-9-m
   verifies:
@@ -1340,9 +1340,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-9-n
   verifies:
@@ -1353,9 +1353,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-9-o
   verifies:
@@ -1366,9 +1366,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-9-p
   verifies:
@@ -1379,9 +1379,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-12b-a
   verifies:
@@ -1561,9 +1561,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-12b-o
   verifies:
@@ -1795,9 +1795,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-12b-ag
   verifies:
@@ -2291,9 +2291,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-v
   verifies:
@@ -2304,9 +2304,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-6-p
   verifies:
@@ -2434,9 +2434,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-15-g
   verifies:
@@ -2486,9 +2486,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-x
   verifies:
@@ -2512,9 +2512,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-6-t
   verifies:
@@ -2538,9 +2538,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-9-s
   verifies:
@@ -2551,9 +2551,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-9-t
   verifies:
@@ -2616,9 +2616,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-ac
   verifies:
@@ -2629,9 +2629,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-7-ad
   verifies:
@@ -2669,8 +2669,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-b
   verifies:
@@ -2681,9 +2681,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-c
   verifies:
@@ -2695,8 +2695,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-d
   verifies:
@@ -2708,8 +2708,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-e
   verifies:
@@ -2721,8 +2721,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-f
   verifies:
@@ -2733,9 +2733,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-g
   verifies:
@@ -2747,8 +2747,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-h
   verifies:
@@ -2759,9 +2759,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-i
   verifies:
@@ -2772,9 +2772,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-j
   verifies:
@@ -2786,8 +2786,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-k
   verifies:
@@ -2799,8 +2799,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-l
   verifies:
@@ -2812,8 +2812,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-m
   verifies:
@@ -2825,8 +2825,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-n
   verifies:
@@ -2837,9 +2837,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-o
   verifies:
@@ -2850,9 +2850,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-p
   verifies:
@@ -2864,8 +2864,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-q
   verifies:
@@ -2877,8 +2877,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-r
   verifies:
@@ -2889,9 +2889,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-s
   verifies:
@@ -2903,8 +2903,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-t
   verifies:
@@ -2915,9 +2915,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-u
   verifies:
@@ -2928,9 +2928,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-v
   verifies:
@@ -2942,8 +2942,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-w
   verifies:
@@ -2954,9 +2954,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-x
   verifies:
@@ -2967,9 +2967,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-y
   verifies:
@@ -2981,8 +2981,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-z
   verifies:
@@ -3033,8 +3033,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-b
   verifies:
@@ -3045,9 +3045,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8d-c
   verifies:
@@ -3059,8 +3059,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-d
   verifies:
@@ -3072,8 +3072,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-e
   verifies:
@@ -3085,8 +3085,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-v
   verifies:
@@ -3097,9 +3097,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8-w
   verifies:
@@ -3123,9 +3123,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8-y
   verifies:
@@ -3149,9 +3149,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8-aa
   verifies:
@@ -3175,9 +3175,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-ac
   verifies:
@@ -3188,9 +3188,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-ad
   verifies:
@@ -3202,8 +3202,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ae
   verifies:
@@ -3214,9 +3214,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-af
   verifies:
@@ -3227,9 +3227,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-ag
   verifies:
@@ -3240,9 +3240,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ah
   verifies:
@@ -3253,9 +3253,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-ai
   verifies:
@@ -3266,9 +3266,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-aj
   verifies:
@@ -3279,9 +3279,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ax
   verifies:
@@ -3448,9 +3448,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-b
   verifies:
@@ -3461,9 +3461,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-c
   verifies:
@@ -3474,9 +3474,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-d
   verifies:
@@ -3487,9 +3487,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-e
   verifies:
@@ -3501,8 +3501,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-f
   verifies:
@@ -3513,9 +3513,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-g
   verifies:
@@ -3527,8 +3527,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-h
   verifies:
@@ -3540,8 +3540,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-i
   verifies:
@@ -3552,9 +3552,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-j
   verifies:
@@ -3566,8 +3566,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-k
   verifies:
@@ -3579,8 +3579,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-l
   verifies:
@@ -3592,8 +3592,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-m
   verifies:
@@ -3605,8 +3605,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-n
   verifies:
@@ -3618,8 +3618,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-o
   verifies:
@@ -3631,8 +3631,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-p
   verifies:
@@ -3643,9 +3643,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-f
   verifies:
@@ -3657,8 +3657,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-g
   verifies:
@@ -3669,9 +3669,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8d-h
   verifies:
@@ -3683,8 +3683,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-i
   verifies:
@@ -3696,8 +3696,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-j
   verifies:
@@ -3709,8 +3709,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-a
   verifies:
@@ -3788,9 +3788,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-16b-g
   verifies:
@@ -4116,8 +4116,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-as
   verifies:
@@ -4128,9 +4128,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-at
   verifies:
@@ -4142,8 +4142,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-au
   verifies:
@@ -4154,9 +4154,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-av
   verifies:
@@ -4168,8 +4168,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-aw
   verifies:
@@ -4181,8 +4181,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ax
   verifies:
@@ -4194,8 +4194,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ay
   verifies:
@@ -4207,8 +4207,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-az
   verifies:
@@ -4220,8 +4220,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ba
   verifies:
@@ -4232,9 +4232,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8c-bb
   verifies:
@@ -4245,9 +4245,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-bc
   verifies:
@@ -4258,9 +4258,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-bd
   verifies:
@@ -4271,9 +4271,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bc
   verifies:
@@ -4609,9 +4609,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8h-b
   verifies:
@@ -4622,9 +4622,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8h-c
   verifies:
@@ -4661,9 +4661,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8h-f
   verifies:
@@ -4687,9 +4687,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8h-h
   verifies:
@@ -4726,9 +4726,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459974 at 381b9b89 (phpunit)
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
     evidence: phpunit.xml
 - id: T-8h-k
   verifies:
@@ -4806,8 +4806,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-m
   verifies:
@@ -5080,8 +5080,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-r
   verifies:
@@ -5093,8 +5093,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-s
   verifies:
@@ -5106,8 +5106,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-t
   verifies:
@@ -5119,8 +5119,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-u
   verifies:
@@ -5132,21 +5132,21 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-v
   verifies:
   - FR-8e.13
-  contract: Backup account on and complete, the main account's server accepts the connection and never answers · send → "E-Mail gesendet" through the backup account between T_mail_connect and T_mail_connect + 5 s after the send
+  contract: Backup account on and complete, the main account's server accepts the connection and never answers · send; send the next photo → "E-Mail gesendet" through the backup account between T_mail_connect and T_mail_connect + 5 s after the send; the second mail through it without that wait
   tier: integration
   file: testing/e2e/tests/integration/mail-backup.spec.ts
   scenario: null
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-w
   verifies:
@@ -5158,21 +5158,21 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
+    commit: c0c509a4
     where: dev VM 2026-12-22, PHPUnit
-    evidence: unit.xml
+    evidence: phpunit.xml
 - id: T-8e-x
   verifies:
   - FR-8e.14
-  contract: A mail sent through the backup account (main account failing) · the main account accepts again, send the next photo → the second mail through the main account
+  contract: A mail sent through the backup account (main account at its send limit) · the main account accepts again; send the next photo; then again T_mail_pause after the switch → the second mail through the backup account, the third through the main account
   tier: integration
   file: testing/e2e/tests/integration/mail-backup.spec.ts
   scenario: null
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-y
   verifies:
@@ -5184,8 +5184,8 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-z
   verifies:
@@ -5197,6 +5197,71 @@ tests:
   status: passing
   last_run:
     date: '2026-12-22'
-    commit: 1ed2ded4
-    where: dev VM 2026-12-22, run.sh --parallel 2, mail and secrets tests
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
     evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8c-ak
+  verifies:
+  - FR-8c.36
+  contract: Admin and backup account on and complete, admin and guest account refusing · one alert; then a guest photo mail → alert sent through the backup account within 4 s of the first failure, in the order admin, guest, backup; the photo mail straight through the backup account
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8c-al
+  verifies:
+  - FR-8c.36
+  contract: All three accounts refusing · one alert; the guest account paused meanwhile → admin, guest, backup at once, then T_mail_retry apart going round; without the guest account while it pauses
+  tier: unit
+  file: tests/Unit/Booth/Print/MailServiceTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
+    evidence: phpunit.xml
+- id: T-8e-aa
+  verifies:
+  - FR-8e.11
+  contract: Backup account on and complete, the main account's server refuses the guest's address as unknown · send → "not sent", the address kept; no attempt through the backup account; the next mail to a good address goes through the main account
+  tier: integration
+  file: testing/e2e/tests/integration/mail-backup.spec.ts
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, two stacks, mail tests
+    evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-8e-ab
+  verifies:
+  - FR-8e.11
+  contract: 'Server answers: IONOS''s and other providers'' texts for a send limit, unknown address, full mailbox, refused login, refused sender, blocked server, no answer → each classified as its cause; "mailbox unavailable" with a limit text as the limit'
+  tier: unit
+  file: tests/Unit/Booth/Mail/GuestMailAccountsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
+    evidence: phpunit.xml
+- id: T-8e-ac
+  verifies:
+  - FR-8e.14
+  contract: Main and backup account unreachable (no internet); then both reachable · send twice → first mail not sent, no pause; the second through the main account
+  tier: unit
+  file: tests/Unit/Booth/Mail/GuestMailAccountsTest.php
+  scenario: null
+  status: passing
+  last_run:
+    date: '2026-12-22'
+    commit: c0c509a4
+    where: dev VM 2026-12-22, PHPUnit
+    evidence: phpunit.xml
