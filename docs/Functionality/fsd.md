@@ -1186,47 +1186,47 @@ The printer page grows into the one page the operator needs at the event; everyt
 
 Guests often leave the result screen open and the next guest presses "new photo" there, so the booth may not see its start screen for hours `[user]` 2026-12-22. That is why a press for a new photo is a safe moment too (FR-12c.9).
 
-On approval this chapter changes: FR-7.24 (settings saved on the panel follow FR-12c.9), FR-12b.12 (the actions of FR-12c.18 are allowed; cancelling jobs and enabling the queue directly stay excluded), FR-12b.44 and FR-12b.45 (the section "Einstellungen" moves into the tabs).
+Once built, this chapter changes: FR-7.24 (settings saved on the panel follow FR-12c.9), FR-12b.12 (the actions of FR-12c.18 are allowed; cancelling jobs and enabling the queue directly stay excluded), FR-12b.44 and FR-12b.45 (the section "Einstellungen" moves into the tabs).
 
 ### 12c.2 Requirements
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
-| FR-12c.1 | Must | The printer status page (§12b) shall become the **operator panel**: one page with everything the operator needs during an event. All functions of §12b stay, with their access rule (FR-12b.2). `[user]` 2026-12-22 | proposed |
-| FR-12c.2 | Must | The panel shall have five tabs in a bar at the bottom of the screen: Übersicht, Drucker, Aufnahme, Teilen, System; each function is on the tab the table below names. `[user]` 2026-12-22 | proposed |
-| FR-12c.3 | Must | A status header shall stay visible on every tab, with: the overall state (green „Alles in Ordnung“, else the most urgent problem in amber or red), what the booth shows now (FR-12c.4), printer, paper and ink counts, power, internet, laptop mode and uptime. `[user]` 2026-12-22 | proposed |
-| FR-12c.4 | Must | The panel shall name the kiosk's current screen within {{T_ui}} of a change: start screen, screensaver, countdown, photo being taken, photo being processed, result, QR code, mail dialog, gallery, print screen with its stage (FR-12b.3), pause screen, error. `[user]` 2026-12-22 | proposed |
-| FR-12c.5 | Must | When the kiosk has not reported for {{T_kiosk_gone}}, the panel shall show „Booth-Bildschirm antwortet nicht“ in red instead of its last screen. `[derived]` FR-12c.4 | proposed |
-| FR-12c.6 | Must | While a copy needs a decision, the decision card (FR-12b.4, FR-12b.25) shall be shown above the content of every tab. `[derived]` FR-12b.4 | proposed |
-| FR-12c.7 | Must | While no print runs, the panel shall show „Drucker aus oder nicht verbunden“ within {{T_presence}} of the printer leaving the USB bus, without sending the printer a query. `[user]` 2026-12-22 | proposed |
-| FR-12c.8 | Must | The panel shall offer the settings of the table below, each showing the value in effect. `[user]` 2026-12-22 | proposed |
-| FR-12c.9 | Must | A changed setting not marked *at once* shall be held by the booth and take effect only at a **safe moment**: the idle start screen, or a guest's press that starts a new photo or collage (screen, key or buzzer) from the start or result screen. Until then server and kiosk both use the old value. `[user]` 2026-12-22 | proposed |
-| FR-12c.10 | Must | When held changes take effect at a press, the kiosk shall load them and start the pressed photo or collage by itself, its countdown beginning within {{T_apply}} of the press, without a second press. `[user]` 2026-12-22 | proposed |
-| FR-12c.11 | Must | A held change shall never take effect during a countdown, a photo or its processing, between the shots of a collage, in an open mail dialog, QR window or gallery, or during the guest print screen. `[user]` 2026-12-22 | proposed |
-| FR-12c.12 | Must | Each changed setting shall show „Wartet auf nächstes Foto“ while held, then „Aktiv seit hh:mm“. `[user]` 2026-12-22 | proposed |
-| FR-12c.13 | Must | „Drucken erlauben“ off and „E-Mail aktivieren“ off shall refuse new requests at once and remove the kiosk's buttons within {{T_ui}}; a print or mail already accepted is finished. `[user]` 2026-12-22 | proposed |
-| FR-12c.14 | Must | While the kiosk does not answer (FR-12c.5), the panel shall offer to apply held changes anyway, after a confirmation. `[derived]` FR-12c.9 | proposed |
-| FR-12c.15 | Must | A change that leaves guests no way to start a photo (photo and collage both off; or the trigger buttons hidden) shall be sent only after a confirmation naming that effect. `[derived]` FR-12c.8 | proposed |
-| FR-12c.16 | Must | „Booth pausieren“ shall show the guests „Gleich geht's weiter“ from the next safe moment (FR-12c.9) and refuse new photos until „Weiter“; the pause survives a restart. `[user]` 2026-12-22 | proposed |
-| FR-12c.17 | Must | Switching to event mode (§16b) shall store the settings of FR-12c.8 as the event start; „Zurück auf Event-Start“ shall restore all of them after a confirmation, under FR-12c.9. `[user]` 2026-12-22 | proposed |
-| FR-12c.18 | Must | The panel shall offer, each after a confirmation: reload the booth page, restart the print service, restart the laptop, shut down the laptop. `[user]` 2026-12-22 | proposed |
-| FR-12c.19 | Must | The actions of FR-12c.18 shall be refused with a reason while a copy is being sent or printed; they are allowed while a copy waits for a decision. `[user]` 2026-12-22 | proposed |
-| FR-12c.20 | Must | „Event-Check“ shall list, each green or red with its reason: camera, printer, paper and ink, internet, mail account, uploads switched on, free disk space, power. A test photo and a test print run only when chosen; the test photo is deleted afterwards. `[user]` 2026-12-22 | proposed |
-| FR-12c.21 | Must | The panel shall warn when: paper or ink is low (FR-8.2), free disk space is below 10 GB, the internet is unreachable, an upload or mail has waited longer than {{T_stuck}}, the camera is not connected, or the laptop runs on battery. `[user]` 2026-12-22 | proposed |
-| NFR-12c.22 | Must | The panel and its API answers shall contain no guest photo, no mail address of a guest and no password. `[user]` 2026-12-22 | proposed |
-| FR-12c.23 | Must | While the connection is lost (FR-12b.7), every switch, entry and action of the panel shall be disabled. `[user]` 2026-12-22 | proposed |
-| FR-12c.24 | Must | Every change and action on the panel shall be logged with time, old and new value, and browser; the System tab shows those since the event start. `[user]` 2026-12-22 | proposed |
-| FR-12c.25 | Should | The booth shall send a push message through a notification server on the laptop, readable by an Android phone on the booth Wi-Fi without internet, and by an iPhone while laptop and phone have internet. `[user]` 2026-12-22 | proposed |
-| FR-12c.26 | Must | Push messages and the alarm sound shall be sent for: printer error or copy waiting for a decision, paper or ink low or empty, power cut in event mode, kiosk not answering, camera missing; once per problem. `[user]` 2026-12-22 | proposed |
-| FR-12c.27 | Must | A push message shall contain no guest data, and nothing readable about the problem shall leave the booth network. `[derived]` NFR-12c.22 | proposed |
-| FR-12c.28 | Must | The laptop shall play an alarm sound for the problems of FR-12c.26, switched on or off on the panel. `[user]` 2026-12-22 | proposed |
+| FR-12c.1 | Must | The printer status page (§12b) shall become the **operator panel**: one page with everything the operator needs during an event. All functions of §12b stay, with their access rule (FR-12b.2). `[user]` 2026-12-22 | approved |
+| FR-12c.2 | Must | The panel shall have five tabs in a bar at the bottom of the screen: Übersicht, Drucker, Aufnahme, Teilen, System; each function is on the tab the table below names. `[user]` 2026-12-22 | approved |
+| FR-12c.3 | Must | A status header shall stay visible on every tab, with: the overall state (green „Alles in Ordnung“, else the most urgent problem in amber or red), what the booth shows now (FR-12c.4), printer, paper and ink counts, power, internet, laptop mode and uptime. `[user]` 2026-12-22 | approved |
+| FR-12c.4 | Must | The panel shall name the kiosk's current screen within {{T_ui}} of a change: start screen, screensaver, countdown, photo being taken, photo being processed, result, QR code, mail dialog, gallery, print screen with its stage (FR-12b.3), pause screen, error. `[user]` 2026-12-22 | approved |
+| FR-12c.5 | Must | When the kiosk has not reported for {{T_kiosk_gone}}, the panel shall show „Booth-Bildschirm antwortet nicht“ in red instead of its last screen. `[derived]` FR-12c.4 | approved |
+| FR-12c.6 | Must | While a copy needs a decision, the decision card (FR-12b.4, FR-12b.25) shall be shown above the content of every tab. `[derived]` FR-12b.4 | approved |
+| FR-12c.7 | Must | While no print runs, the panel shall show „Drucker aus oder nicht verbunden“ within {{T_presence}} of the printer leaving the USB bus, without sending the printer a query. `[user]` 2026-12-22 | approved |
+| FR-12c.8 | Must | The panel shall offer the settings of the table below, each showing the value in effect. `[user]` 2026-12-22 | approved |
+| FR-12c.9 | Must | A changed setting not marked *at once* shall be held by the booth and take effect only at a **safe moment**: the idle start screen, or a guest's press that starts a new photo or collage (screen, key or buzzer) from the start or result screen. Until then server and kiosk both use the old value. `[user]` 2026-12-22 | approved |
+| FR-12c.10 | Must | When held changes take effect at a press, the kiosk shall load them and start the pressed photo or collage by itself, its countdown beginning within {{T_apply}} of the press, without a second press. `[user]` 2026-12-22 | approved |
+| FR-12c.11 | Must | A held change shall never take effect during a countdown, a photo or its processing, between the shots of a collage, in an open mail dialog, QR window or gallery, or during the guest print screen. `[user]` 2026-12-22 | approved |
+| FR-12c.12 | Must | Each changed setting shall show „Wartet auf nächstes Foto“ while held, then „Aktiv seit hh:mm“. `[user]` 2026-12-22 | approved |
+| FR-12c.13 | Must | „Drucken erlauben“ off and „E-Mail aktivieren“ off shall refuse new requests at once and remove the kiosk's buttons within {{T_ui}}; a print or mail already accepted is finished. `[user]` 2026-12-22 | approved |
+| FR-12c.14 | Must | While the kiosk does not answer (FR-12c.5), the panel shall offer to apply held changes anyway, after a confirmation. `[derived]` FR-12c.9 | approved |
+| FR-12c.15 | Must | A change that leaves guests no way to start a photo (photo and collage both off; or the trigger buttons hidden) shall be sent only after a confirmation naming that effect. `[derived]` FR-12c.8 | approved |
+| FR-12c.16 | Must | „Booth pausieren“ shall show the guests „Gleich geht's weiter“ from the next safe moment (FR-12c.9) and refuse new photos until „Weiter“; the pause survives a restart. `[user]` 2026-12-22 | approved |
+| FR-12c.17 | Must | Switching to event mode (§16b) shall store the settings of FR-12c.8 as the event start; „Zurück auf Event-Start“ shall restore all of them after a confirmation, under FR-12c.9. `[user]` 2026-12-22 | approved |
+| FR-12c.18 | Must | The panel shall offer, each after a confirmation: reload the booth page, restart the print service, restart the laptop, shut down the laptop. `[user]` 2026-12-22 | approved |
+| FR-12c.19 | Must | The actions of FR-12c.18 shall be refused with a reason while a copy is being sent or printed; they are allowed while a copy waits for a decision. `[user]` 2026-12-22 | approved |
+| FR-12c.20 | Must | „Event-Check“ shall list, each green or red with its reason: camera, printer, paper and ink, internet, mail account, uploads switched on, free disk space, power. A test photo and a test print run only when chosen; the test photo is deleted afterwards. `[user]` 2026-12-22 | approved |
+| FR-12c.21 | Must | The panel shall warn when: paper or ink is low (FR-8.2), free disk space is below 10 GB, the internet is unreachable, an upload or mail has waited longer than {{T_stuck}}, the camera is not connected, or the laptop runs on battery. `[user]` 2026-12-22 | approved |
+| NFR-12c.22 | Must | The panel and its API answers shall contain no guest photo, no mail address of a guest and no password. `[user]` 2026-12-22 | approved |
+| FR-12c.23 | Must | While the connection is lost (FR-12b.7), every switch, entry and action of the panel shall be disabled. `[user]` 2026-12-22 | approved |
+| FR-12c.24 | Must | Every change and action on the panel shall be logged with time, old and new value, and browser; the System tab shows those since the event start. `[user]` 2026-12-22 | approved |
+| FR-12c.25 | Should | The booth shall send a push message through a notification server on the laptop, readable by an Android phone on the booth Wi-Fi without internet, and by an iPhone while laptop and phone have internet. `[user]` 2026-12-22 | approved |
+| FR-12c.26 | Must | Push messages and the alarm sound shall be sent for: printer error or copy waiting for a decision, paper or ink low or empty, power cut in event mode, kiosk not answering, camera missing; once per problem. `[user]` 2026-12-22 | approved |
+| FR-12c.27 | Must | A push message shall contain no guest data, and nothing readable about the problem shall leave the booth network. `[derived]` NFR-12c.22 | approved |
+| FR-12c.28 | Must | The laptop shall play an alarm sound for the problems of FR-12c.26, switched on or off on the panel. `[user]` 2026-12-22 | approved |
 
 **Tabs (FR-12c.2, FR-12c.8).**
 
 | Tab | Content | Settings (upstream label) |
 |---|---|---|
-| Übersicht | pause, today's photos and prints, time of the last photo, Event-Check, latest events | none |
-| Drucker | §12b's printer functions: counters, queue, evidence, request list, auto-resume, low threshold | Drucken erlauben *(at once)* · Drucken von Ergebnisseite erlauben (`print.from_result`) · Kopien höchstens (`print.max_multi`) · Standalone-Modus (§12d) |
+| Übersicht | section „Booth“: pause and standalone mode; today's photos and prints, time of the last photo, Event-Check, latest events | Standalone-Modus *(at once)* (§12d) |
+| Drucker | §12b's printer functions: counters, queue, evidence, request list, auto-resume, low threshold | Drucken erlauben *(at once)* · Drucken von Ergebnisseite erlauben (`print.from_result`) · Kopien höchstens (`print.max_multi`) |
 | Aufnahme | none | Fotoaufnahme erlauben (`picture.enabled`) · Foto-Collage erlauben (`collage.enabled`) · Bild mit Rahmen aufnehmen (`picture.take_frame`) · Countdown Timer (`picture.cntdwn_time`) · Auslöse-Taste(n) verstecken (`button.force_buzzer`) · Bildschirmschoner aktiv (`screensaver.enabled`) · Ergebnisseite schließen nach (`picture.time_to_live`) |
 | Teilen | waiting uploads and mails | QR-Codes aktivieren (`qr.enabled`) · E-Mail aktivieren (`mail.enabled`, off *at once*) · Original-Foto zusätzlich anhängen (`mail.attach_original`) · FTP Upload einschalten (`ftp.enabled`) · WebDAV Upload einschalten (`webdav.enabled`) · USB-Sync aktivieren (`synctodrive.enabled`) |
 | System | power, internet, disk, camera, alarms (push, sound, the mail switches of §8c), Zurück auf Event-Start, action log | Actions: Booth-Seite neu laden · Druckdienst neu starten · Neustart · Herunterfahren |
@@ -1270,21 +1270,21 @@ On approval this chapter changes: FR-7.24 (settings saved on the panel follow FR
 
 Standalone mode lets staff resolve a printer problem (paper or ink empty, and the like) at the booth screen with a number PIN, without a phone. `[user]` 2026-12-22 It is built after the operator panel. `[user]` 2026-12-22
 
-On approval this chapter changes FR-12b.20 and OD12 (no separate staff screen): the staff view exists while standalone mode is on, opened by a visible button.
+Once built, this chapter changes FR-12b.20 and OD12 (no separate staff screen): the staff view exists while standalone mode is on, opened by a visible button.
 
 ### 12d.2 Requirements
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
-| FR-12d.1 | Must | A switch „Standalone-Modus“ on the panel's Drucker tab shall let printer problems be resolved on the booth screen without a phone; off by default, kept across restarts. `[user]` 2026-12-22 | proposed |
-| FR-12d.2 | Must | While standalone mode is on and a copy waits for a decision or the queue is stopped, the guest print screen shall show a „Personal“ button that opens a number pad. `[user]` 2026-12-22 | proposed |
-| FR-12d.3 | Must | The standalone PIN shall have 6 digits, be set in the admin panel, be stored only as a hash and appear on no page; standalone mode cannot be switched on without it. `[derived]` FR-12d.2, NFR-15.12 | proposed |
-| FR-12d.4 | Must | The PIN shall open only the problem at hand: its cause and staff hint, „Papier nachgefüllt“ / „Farbkassette gewechselt“, and the decisions of FR-12b.4 with the prompts of FR-12b.22 and FR-12b.40; it gives no access to the panel, the admin panel or any setting. `[derived]` FR-12d.2 | proposed |
-| FR-12d.5 | Must | After the decision, printing shall continue as after the same decision on the phone (§5.4), and the booth shall return to the guest screens by itself. `[user]` 2026-12-22 | proposed |
-| FR-12d.6 | Must | After 5 wrong PINs in a row the number pad shall refuse every entry for {{T_pin_lock}}, also after a page reload. `[derived]` FR-12d.3 | proposed |
-| FR-12d.7 | Must | The number pad and the staff view shall close after {{T_staff_idle}} without input, leaving the problem as it is. `[derived]` guests at the screen | proposed |
-| FR-12d.8 | Must | The phone panel shall keep working in standalone mode; the first decision wins (FR-12b.18). `[derived]` FR-12b.18 | proposed |
-| FR-12d.9 | Must | PIN entries (right or wrong, never the digits) and standalone decisions shall be logged with the time and the source „Booth-Bildschirm“. `[derived]` FR-14.1 | proposed |
+| FR-12d.1 | Must | A switch „Standalone-Modus“ on the panel's Übersicht tab, in the section „Booth“, shall let printer problems be resolved on the booth screen without a phone; off by default, kept across restarts. `[user]` 2026-12-22 | approved |
+| FR-12d.2 | Must | While standalone mode is on and a copy waits for a decision or the queue is stopped, the guest print screen shall show a „Personal“ button that opens a number pad. `[user]` 2026-12-22 | approved |
+| FR-12d.3 | Must | The standalone PIN shall have 6 digits, be set in the admin panel, be stored only as a hash and appear on no page; standalone mode cannot be switched on without it. `[derived]` FR-12d.2, NFR-15.12 | approved |
+| FR-12d.4 | Must | The PIN shall open only the problem at hand: its cause and staff hint, „Papier nachgefüllt“ / „Farbkassette gewechselt“, and the decisions of FR-12b.4 with the prompts of FR-12b.22 and FR-12b.40; it gives no access to the panel, the admin panel or any setting. `[derived]` FR-12d.2 | approved |
+| FR-12d.5 | Must | After the decision, printing shall continue as after the same decision on the phone (§5.4), and the booth shall return to the guest screens by itself. `[user]` 2026-12-22 | approved |
+| FR-12d.6 | Must | After 5 wrong PINs in a row the number pad shall refuse every entry for {{T_pin_lock}}, also after a page reload. `[derived]` FR-12d.3 | approved |
+| FR-12d.7 | Must | The number pad and the staff view shall close after {{T_staff_idle}} without input, leaving the problem as it is. `[derived]` guests at the screen | approved |
+| FR-12d.8 | Must | The phone panel shall keep working in standalone mode; the first decision wins (FR-12b.18). `[derived]` FR-12b.18 | approved |
+| FR-12d.9 | Must | PIN entries (right or wrong, never the digits) and standalone decisions shall be logged with the time and the source „Booth-Bildschirm“. `[derived]` FR-14.1 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1725,12 +1725,12 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **30 s** `[user]` approved 2026-12-03 (v0.50 proposal 60 s) |
 | `T_mail_keep` | how long a mail alert may wait unsent before it is dropped (FR-8c.12) | **15 min** `[user]` approved 2026-12-03 (v0.50 proposal 2 h; a backstop since FR-8c.20) |
 | `MAIL_OUTBOX_MAX` | most mail alerts waiting at once (not a timing value; FR-8c.13) | **10** `[user]` approved 2026-12-03 (v0.50 proposal 20) |
-| `T_kiosk_gone` | time without a report from the kiosk before the panel calls it not answering (FR-12c.5) | **15 s** `proposed` |
-| `T_presence` | max delay until a printer missing from the USB bus is shown (FR-12c.7) | **10 s** `proposed` |
-| `T_apply` | max time from a guest's press to the countdown when held settings are loaded first (FR-12c.10) | **4 s** `proposed` |
-| `T_stuck` | age from which a waiting upload or mail is a warning (FR-12c.21) | **10 min** `proposed` |
-| `T_pin_lock` | lock of the number pad after 5 wrong PINs (FR-12d.6) | **5 min** `proposed` |
-| `T_staff_idle` | time without input until number pad and staff view close (FR-12d.7) | **60 s** `proposed` |
+| `T_kiosk_gone` | time without a report from the kiosk before the panel calls it not answering (FR-12c.5) | **15 s** `[user]` approved 2026-12-22 |
+| `T_presence` | max delay until a printer missing from the USB bus is shown (FR-12c.7) | **10 s** `[user]` approved 2026-12-22 |
+| `T_apply` | max time from a guest's press to the countdown when held settings are loaded first (FR-12c.10) | **4 s** `[user]` approved 2026-12-22 |
+| `T_stuck` | age from which a waiting upload or mail is a warning (FR-12c.21) | **10 min** `[user]` approved 2026-12-22 |
+| `T_pin_lock` | lock of the number pad after 5 wrong PINs (FR-12d.6) | **5 min** `[user]` approved 2026-12-22 |
+| `T_staff_idle` | time without input until number pad and staff view close (FR-12d.7) | **60 s** `[user]` approved 2026-12-22 |
 | `T_cups_completed` | send → CUPS *completed*: ~17 s observed with fast return on `[code]`; with `FAST_RETURN=0` | observation, not a limit: **56.6–57.1 s** with `FAST_RETURN=0` (B-1, 3 prints; 1.2–1.3 s after the eject); fast return on: 10.4 s (P-1) |
 
 Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (replaced by the layer-message limits above), `T_rear_block`, `T_eject_settle`, `T_debounce`, `F_raw`, `T_fault`, `T_output_wait`, `T_confirm`, `T_alive`.
@@ -1869,7 +1869,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.96
+fsd_version: 0.97
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2336,6 +2336,9 @@ change_history:
       2026-12-22 v0.96 (PROPOSED): operator panel for the phone (§12c, FR-12c.1-12c.28) and standalone mode at the
       booth screen (§12d, FR-12d.1-12d.9), six Appendix A values; asked for by the owner [user] 2026-12-22, texts
       and values await approval
+  - >-
+      2026-12-22 v0.97: §12c, §12d and their Appendix A values approved [user] 2026-12-22, with one change: the
+      standalone switch is on the Übersicht tab, section "Booth" (FR-12d.1)
 superseded_requirements:
   # v0.95
   - >-
