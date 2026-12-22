@@ -4,6 +4,7 @@
 
 require_once '../lib/boot.php';
 
+use Photobooth\Booth\Panel\Panel;
 use Photobooth\Enum\FolderEnum;
 use Photobooth\Image;
 use Photobooth\PhotoboothCapture;
@@ -19,6 +20,11 @@ $logger->debug(basename($_SERVER['PHP_SELF']));
 try {
     if (!isset($_POST['style'])) {
         throw new \Exception('No style provided');
+    }
+
+    // Booth (FSD FR-12c.16): no photo while the operator paused the booth.
+    if (Panel::create($config)->paused()) {
+        throw new \Exception('Gleich geht\'s weiter');
     }
 
     if (isset($_POST['collageLimit'])) {

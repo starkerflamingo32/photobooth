@@ -15,6 +15,7 @@ $root = dirname(__DIR__);
 chdir($root);
 require $root . '/vendor/autoload.php';
 
+use Photobooth\Booth\Panel\Panel;
 use Photobooth\Booth\Print\Web\ServiceClient;
 use Photobooth\Booth\Print\Web\ServiceUnavailable;
 use Photobooth\Service\ConfigurationService;
@@ -60,6 +61,11 @@ try {
 } catch (\Throwable $e) {
     fwrite(STDERR, 'config not saved: ' . $e->getMessage() . "\n");
     exit(3);
+}
+
+// FSD FR-12c.17: the operator panel's settings as they are now are the event start.
+if ($mode === 'event') {
+    Panel::create((new ConfigurationService())->getConfiguration())->storeEventStart(microtime(true));
 }
 
 // FR-16b.13: on in event mode, off in dev mode (switchable by hand there).

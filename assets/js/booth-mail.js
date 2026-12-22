@@ -19,6 +19,7 @@ const boothMail = (function () {
         saved: 'E-Mail-Adresse gespeichert',
         empty: 'Bitte E-Mail-Adresse eingeben',
         invalid: 'Ungültige E-Mail-Adresse – bitte prüfen',
+        off: 'E-Mail ist gerade nicht möglich',
         rate: 'Zu viele E-Mails – bitte in einer Minute noch einmal versuchen',
         failed: 'E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen'
     };
@@ -220,7 +221,7 @@ const boothMail = (function () {
                 }
                 const code = data ? data.code : null;
                 photoboothTools.console.log('photo mail refused: ' + (data ? data.error : 'no answer'));
-                failed(['empty', 'invalid', 'rate'].includes(code) ? TEXT[code] : TEXT.failed);
+                failed(['empty', 'invalid', 'rate', 'off'].includes(code) ? TEXT[code] : TEXT.failed);
             })
             .catch((e) => {
                 clearTimeout(timer);

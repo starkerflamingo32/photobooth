@@ -11,6 +11,8 @@ use Photobooth\Booth\Print\Cups\FastReturnCheck;
 use Photobooth\Booth\Print\Image\PrintImage;
 use Photobooth\Booth\Mail\GuestAccountPause;
 use Photobooth\Booth\Mail\SmtpFailure;
+use Photobooth\Booth\Panel\Actions;
+use Photobooth\Booth\Panel\PanelWatch;
 use Photobooth\Booth\Print\Notify\MailAlerts;
 use Photobooth\Booth\Print\Notify\MailSettings;
 use Photobooth\Booth\Print\Notify\MailTransport;
@@ -119,6 +121,7 @@ final class PrintService
         private readonly ?FastReturnCheck $fastReturnCheck = null,
         private readonly ?MailTransport $mail = null,
         private readonly ?GuestAccountPause $guestPause = null,
+        private readonly ?PanelWatch $watch = null,
     ) {
         $this->baseTiming = $timing;
         $this->tracker = new Tracker($timing);
@@ -166,6 +169,7 @@ final class PrintService
             new FastReturnCheck(getenv('BOOTH_PRINT_CUPS_FILES_CONF') ?: null, self::adminPrefix()),
             ProcessMailTransport::forBooth(StateStore::defaultDir()),
             GuestAccountPause::forBooth(),
+            PanelWatch::fromEnvironment(),
         );
     }
 
@@ -289,6 +293,7 @@ final class PrintService
             'sheet' => $this->opSheet($req, $now),
             'state' => ['ok' => true, 'state' => $this->state($now)],
             'refused' => $this->opRefused($req, $now),
+            'restart' => $this->opRestart($req, $now),
             'test-reset' => $this->opTestReset($now),
             'test-set' => $this->opTestSet($req),
             'test-restart' => $this->opTestRestart(),
@@ -805,6 +810,7 @@ final class PrintService
         $this->saveOutbox();
         $this->store->writeSettings([]);
         $this->lastPoll = null;
+        $this->watch?->reset();
         $this->note($now, 'test-reset');
         $this->poll($now);
         // What lasts from before the reset (a queue the last test left
@@ -839,6 +845,16 @@ final class PrintService
     }
 
     /** Test stack only: leave the run loop; supervisor starts booth-printd again (FR-8.5, FR-5.13 tests). */
+    private function opRestart(array $req, float $now): array
+    {
+        if (Actions::printing($this->state($now))) {
+            return ['ok' => false, 'error' => 'printing'];
+        }
+        $this->note($now, 'restart-asked', ['browser' => (string) ($req['browser'] ?? '')]);
+        $this->running = false;
+        return ['ok' => true];
+    }
+
     private function opTestRestart(): array
     {
         if (getenv('BOOTH_PRINT_TEST_HOOKS') !== '1') {
@@ -861,6 +877,9 @@ final class PrintService
         }
         if (isset($req['prepare_delay'])) {
             $this->testPrepareDelay = max(0.0, min(30.0, (float) $req['prepare_delay']));
+        }
+        if (isset($req['net_probe'])) {
+            $this->watch?->probe->targets((string) $req['net_probe']);
         }
         if (isset($req['image_delay'])) {
             $this->testImageDelay = max(0.0, min(30.0, (float) $req['image_delay']));
@@ -899,6 +918,7 @@ final class PrintService
         }
         $this->runQuery($now);
         $this->runMail($now);
+        $this->watch?->step($now);
         $this->flush($now);
     }
 

@@ -4,6 +4,7 @@
 
 require_once '../lib/boot.php';
 
+use Photobooth\Booth\Panel\Panel;
 use Photobooth\Booth\Print\Web\PrintEntry;
 use Photobooth\Enum\FolderEnum;
 use Photobooth\Image;
@@ -46,6 +47,11 @@ try {
 
     if (empty($_GET['filename'])) {
         throw new \Exception('No file provided!');
+    }
+
+    // Booth (FSD FR-12c.13): „Drucken erlauben“ off on the operator panel.
+    if (!Panel::create($config)->printAllowed()) {
+        throw new \Exception('Drucken ist gerade nicht möglich');
     }
 
     $printManager = PrintManagerService::getInstance();

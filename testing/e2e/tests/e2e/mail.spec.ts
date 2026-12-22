@@ -21,7 +21,7 @@ async function queueStop() {
 
 test('T-8c-r switch on by default; switched off on the page → a printer error sends no mail, logged as skipped (off) (FR-8c.16)', async ({ operator, admin }) => {
     await mailReady(admin);
-    await openPrinterPage(operator);
+    await openPrinterPage(operator, 'system');
     const sw = bp(operator, 'mail-alerts');
     await expect(sw).toHaveText('E-Mail bei Druckerproblemen: an');
     await expect(sw).toHaveAttribute('aria-pressed', 'true');
@@ -43,7 +43,7 @@ test('T-8c-t mail.host = smtp.example.com → page shows "E-Mail nicht eingerich
     try {
         await adminSet(admin, { 'mail[host]': 'smtp.example.com' });
         await boothPrint.waitFor((s) => s.mail?.configured === false, 'settings read as not set up', 10_000);
-        await openPrinterPage(operator);
+        await openPrinterPage(operator, 'system');
         await expect(bp(operator, 'mail-setup')).toHaveText('E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen');
         await expect(bp(operator, 'mail-to')).toBeHidden();
         await queueStop();
@@ -60,7 +60,7 @@ test('T-8c-t mail.host = smtp.example.com → page shows "E-Mail nicht eingerich
 test('T-8c-u server refusing → page shows the address, "Nicht gesendet: 1 – neuer Versuch hh:mm:ss" and the error; server accepts → "Zuletzt gesendet: hh:mm:ss" (FR-8c.19)', async ({ operator, admin }) => {
     await mailReady(admin);
     await mailSink.mode('refuse');
-    await openPrinterPage(operator);
+    await openPrinterPage(operator, 'system');
     await expect(bp(operator, 'mail-to')).toHaveText('E-Mail an ' + MAIL_FROM + ' (Absenderadresse)');
     await expect(bp(operator, 'mail-setup')).toBeHidden();
     await queueStop();
@@ -77,7 +77,7 @@ test('T-8c-as recipient set in the admin panel · open the printer status page �
     await mailReady(admin);
     await setMailTo(admin, MAIL_STAFF);
     await boothPrint.waitFor((s) => s.mail?.to === MAIL_STAFF && s.mail.to_set === true, 'recipient read by booth-printd', 10_000);
-    await openPrinterPage(operator);
+    await openPrinterPage(operator, 'system');
     await expect(bp(operator, 'mail-to')).toHaveText('E-Mail an ' + MAIL_STAFF);
     await expect(operator.getByText('Empfänger ändern')).toHaveCount(0);
     await expect(operator.locator('input[type="email"], [data-bp^="mail-to-"]')).toHaveCount(0);
@@ -111,7 +111,7 @@ test('T-8c-bb switch on, admin sender empty; then photobooth@example.com · prin
     try {
         await adminSet(admin, { ...MAIL_ADMIN_SETTINGS, 'mail[admin_fromAddress]': '' });
         await boothPrint.waitFor((s) => s.mail?.admin_incomplete === true, 'admin account incomplete', 10_000);
-        await openPrinterPage(operator);
+        await openPrinterPage(operator, 'system');
         await expect(bp(operator, 'mail-admin-incomplete')).toHaveText('Admin-Mailkonto unvollständig – Versand über Gast-Konto');
         await expect(bp(operator, 'mail-account')).toHaveText('Versand über Gast-Konto');
         await queueStop();
@@ -119,7 +119,7 @@ test('T-8c-bb switch on, admin sender empty; then photobooth@example.com · prin
         expect([first.login, first.envelope_from]).toEqual(['booth-test', MAIL_FROM]);
 
         await adminSet(admin, { 'mail[admin_fromAddress]': 'photobooth@example.com' });
-        await openPrinterPage(operator);
+        await openPrinterPage(operator, 'system');
         await expect(bp(operator, 'mail-admin-incomplete')).toHaveText('Admin-Mailkonto unvollständig – Versand über Gast-Konto');
         expect((await postRelease(operator)).body.ok).toBe(true);
         await boothPrint.waitFor((s) => !s.cups.queue_stopped, 'queue released');
@@ -129,7 +129,7 @@ test('T-8c-bb switch on, admin sender empty; then photobooth@example.com · prin
 
         await adminSet(admin, { 'mail[host]': 'smtp.example.com' });
         await boothPrint.waitFor((s) => s.mail?.configured === false, 'neither account can send', 10_000);
-        await openPrinterPage(operator);
+        await openPrinterPage(operator, 'system');
         await expect(bp(operator, 'mail-setup')).toHaveText(/^E-Mail nicht eingerichtet/);
         await expect(bp(operator, 'mail-admin-incomplete')).toBeHidden();
         expect((await postRelease(operator)).body.ok).toBe(true);
@@ -148,7 +148,7 @@ test('T-8c-bc switch on, account complete; then switch off · printer status pag
     await mailReady(admin);
     await adminSet(admin, MAIL_ADMIN_SETTINGS);
     await boothPrint.waitFor((s) => s.mail?.account === 'admin', 'admin account', 10_000);
-    await openPrinterPage(operator);
+    await openPrinterPage(operator, 'system');
     await expect(bp(operator, 'mail-account')).toHaveText('Versand über Admin-Konto');
     await expect(bp(operator, 'mail-admin-incomplete')).toBeHidden();
     await adminSet(admin, { 'mail[admin_account]': false });
@@ -194,7 +194,7 @@ test('T-8c-bd admin browser · "Empfänger der Admin-Mails" R, save, alert; "nop
     await fill('');
     await save();
     await boothPrint.waitFor((s) => s.mail?.to === MAIL_FROM && s.mail.to_set === false, 'recipient cleared', 10_000);
-    await openPrinterPage(operator);
+    await openPrinterPage(operator, 'system');
     expect((await postRelease(operator)).body.ok).toBe(true);
     await boothPrint.waitFor((s) => !s.cups.queue_stopped, 'queue released');
     await sim.lp();

@@ -7,7 +7,7 @@ import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint, type BoothState } from '../../lib/booth-print';
 import { openBooth, printFromResult, takePhoto } from '../../lib/booth';
-import { bp, choice, openPrinterPage, setAutoResume, setSupplies } from '../../lib/printer-page';
+import { bp, choice, openPrinterPage, openTab, setAutoResume, setSupplies, type Tab } from '../../lib/printer-page';
 import { mailReady, mailSink } from '../../lib/mail';
 
 type Scheme = 'light' | 'dark';
@@ -70,7 +70,7 @@ async function errorState(booth: Page, operator: Page, admin: Page) {
     await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR' && s.cups.queue_stopped, 'ERROR, queue stopped');
     await expect(choice(operator, 'foto-da')).toBeVisible();
     await expect(bp(operator, 'supply-warnings')).toBeVisible();
-    await expect(bp(operator, 'mail-error')).toBeVisible({ timeout: 20_000 });
+    await expect(bp(operator, 'mail-error')).toHaveText(/^Fehler: /, { timeout: 20_000 });
 }
 
 test('T-12b-bc colour setting dark · printer page with ERROR, supply warning, settings open → dark palette, inputs dark; light → light palette; no palette switch on the page (FR-12b.46)', async ({ booth, operator, admin }) => {
@@ -79,11 +79,10 @@ test('T-12b-bc colour setting dark · printer page with ERROR, supply warning, s
         const p = PALETTE[scheme];
         await operator.emulateMedia({ colorScheme: scheme });
         await openPrinterPage(operator);
-        await bp(operator, 'settings-toggle').click();
         await bp(operator, 'threshold-change').click();
         await expect(bp(operator, 'threshold-value')).toBeVisible();
         expect(await css(operator, 'body', 'background-color'), scheme + ' page').toBe(rgb(p.bg));
-        expect(await css(operator, '[data-bp="mail-card"]', 'background-color'), scheme + ' card').toBe(rgb(p.card));
+        expect(await css(operator, '[data-bp="supplies"]', 'background-color'), scheme + ' card').toBe(rgb(p.card));
         expect(await css(operator, 'body', 'color'), scheme + ' text').toBe(rgb(p.text));
         expect(await css(operator, '[data-bp="threshold-value"]', 'background-color'), scheme + ' input').toBe(rgb(p.card));
         expect(await css(operator, '[data-bp="threshold-value"]', 'color'), scheme + ' input text').toBe(rgb(p.text));
@@ -94,7 +93,6 @@ test('T-12b-bc colour setting dark · printer page with ERROR, supply warning, s
 test('T-12b-bd page open light, settings and threshold entry open with a typed value · colour setting → dark → dark within T_ui, no reload, entry still open with the value (FR-12b.47)', async ({ operator }) => {
     await operator.emulateMedia({ colorScheme: 'light' });
     await openPrinterPage(operator);
-    await bp(operator, 'settings-toggle').click();
     await bp(operator, 'threshold-change').click();
     await bp(operator, 'threshold-value').fill('7');
     let loads = 0;
@@ -102,7 +100,7 @@ test('T-12b-bd page open light, settings and threshold entry open with a typed v
     await operator.emulateMedia({ colorScheme: 'dark' });
     await expect.poll(() => css(operator, 'body', 'background-color'), { timeout: T_UI }).toBe(rgb(PALETTE.dark.bg));
     expect(loads, 'no page load').toBe(0);
-    await expect(bp(operator, 'settings')).toBeVisible();
+    await expect(bp(operator, 'threshold-value')).toBeVisible();
     await expect(bp(operator, 'threshold-value')).toHaveValue('7');
 });
 
@@ -112,7 +110,10 @@ test('T-12b-be, T-12b-bf each palette · idle, supply warning, ERROR with decisi
     const contrast = async (what: string) => {
         for (const scheme of ['light', 'dark'] as Scheme[]) {
             await operator.emulateMedia({ colorScheme: scheme });
-            low.push(...(await lowContrast(operator)).map((x) => `${scheme} · ${what}: ${x}`));
+            for (const tab of ['uebersicht', 'aufnahme', 'teilen', 'system', 'drucker'] as Tab[]) {
+                await openTab(operator, tab);
+                low.push(...(await lowContrast(operator)).map((x) => `${scheme} · ${what} · ${tab}: ${x}`));
+            }
         }
     };
     await operator.emulateMedia({ colorScheme: 'light' });
@@ -145,7 +146,6 @@ test('T-12b-be, T-12b-bf each palette · idle, supply warning, ERROR with decisi
     await expect(bp(operator, 'confirm')).toBeVisible();
     await contrast('confirmation');
     await bp(operator, 'confirm-no').click();
-    await bp(operator, 'settings-toggle').click();
     await bp(operator, 'threshold-change').click();
     await bp(operator, 'threshold-value').fill('99');
     await bp(operator, 'threshold-save').click();

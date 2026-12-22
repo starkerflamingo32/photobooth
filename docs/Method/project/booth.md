@@ -80,12 +80,24 @@ while busy, and loads the start page with `location.replace` when the request is
   warnings are worded once in `ScreenText::supplyNotices` and shown on the page and as a staff notice on the print
   screen. booth-printd checks "Foto fehlt" against the prompt the evidence needs (power-cycle > wait > confirm,
   FR-12b.22, FR-12b.40), so a stale page cannot skip one. `state.php` gives the full state only with operator access.
+- **Operator panel** (§12c): the same page, in tabs. `src/Booth/Panel/` holds it: `PanelSettings` (the settings a phone may
+  change, and only those), `Panel` (held changes, pause, event start, log), `KioskScreen` (what the kiosk reported),
+  `PanelWatch` (runs inside `booth-printd`: USB bus from sysfs, internet probe, no printer query), `PanelStatus`
+  (problems in order of urgency), `PanelAnswer` (the operator's part of `state.php`), `Today` (counts; prints from the
+  `DONE` lines of `print.log`), `Actions`, `EventCheck`. Files in `data/booth-print/panel/`. Endpoints
+  `api/booth/{panel,action,check}.php` (operator access, CSRF) and `kiosk.php` (only from the kiosk itself).
+- **Held settings** (FR-12c.9): `my.config.inc.php` keeps the old value until the kiosk calls `kiosk.php` with
+  `op: safe`; `assets/js/booth-kiosk.js` does that on the idle start screen and on a press for a new photo, then
+  reloads and starts the remembered photo (`sessionStorage`). So page and server never run with different settings. The
+  panel is the only other writer of the configuration besides the admin panel.
 - **Upstream hooks** stay minimal: `api/print.php` hands the request to the service; one `<script>` line each in
   `index.php`, `gallery/index.php` and `chroma/index.php`; the "Drucker" button in `login/menu.php`.
 - **Running it**: systemd unit on the laptop (installed by photobooth-setup); in the Docker images a supervisor
   program next to Apache/PHP.
 - **Tests**: unit tests in `tests/Unit/Booth/Print/` (PHPUnit, the Tracker and the classifiers without I/O);
   integration and e2e tests against the virtual test setup ([test infrastructure](test-infrastructure.md)).
+  For §12c: `?op=usb`, `net-probe`, `upload-age`, `panel-config` and `panel-commands` fake the laptop's devices, set the
+  panel's settings and record reboot/shutdown; `BOOTH_KIOSK_ADDR=*` lets the test browser report as the kiosk.
   `api/booth/test.php` (only with `BOOTH_PRINT_TEST_HOOKS=1`) resets the service and sets test-only values: a delay
   before image preparation, and the tracker's time scale for a simulator clock other than `SIM_TIME_SCALE`; returns
   the service log (`?op=log`); and restarts the service (`?op=restart`: it leaves its loop and supervisor starts it

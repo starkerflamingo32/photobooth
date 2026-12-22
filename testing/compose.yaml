@@ -143,6 +143,12 @@ services:
       BOOTH_PRINT_TEST_HOOKS: "1"
       # As in photobooth-setup's compose.yaml: the cups service's cups-files.conf.
       BOOTH_PRINT_CUPS_FILES_CONF: /run/booth-cups/cups-files.conf
+      # Operator panel (§12c): every test browser may be the kiosk; the USB bus is a folder the test hook
+      # api/booth/test.php?op=usb writes; the internet is the test web server; reboot without sudo.
+      BOOTH_KIOSK_ADDR: "*"
+      BOOTH_USB_DIR: /run/booth-power/usb
+      BOOTH_NET_PROBE: webdav:80
+      BOOTH_PANEL_SUDO: "0"
       # The test mail server's own CA, so the mail alert sender verifies it (§8c).
       BOOTH_PRINT_MAIL_CAFILE: /run/mail-ca/ca.pem
     volumes:

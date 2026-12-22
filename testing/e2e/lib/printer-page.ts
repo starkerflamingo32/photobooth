@@ -5,10 +5,22 @@ import { expect, type Page } from '@playwright/test';
 export const bp = (page: Page, name: string) => page.locator(`[data-bp="${name}"]`);
 export const choice = (page: Page, decision: 'foto-da' | 'foto-fehlt' | 'behoben') => page.locator(`[data-choice="${decision}"]`);
 
-/** Open the printer status page directly (login is off in the test stack unless a test turns it on). */
-export async function openPrinterPage(page: Page) {
+export type Tab = 'uebersicht' | 'drucker' | 'aufnahme' | 'teilen' | 'system';
+
+/** Tap a tab of the operator panel (FR-12c.2). */
+export async function openTab(page: Page, tab: Tab) {
+    await page.locator(`[data-tab-link="${tab}"]`).click();
+    await expect(page.locator(`[data-tab-link="${tab}"]`)).toHaveAttribute('aria-current', 'page');
+}
+
+/**
+ * Open the operator panel on a tab, by default Drucker, where the printer status page (§12b) is
+ * (login is off in the test stack unless a test turns it on). Always a fresh page load.
+ */
+export async function openPrinterPage(page: Page, tab: Tab = 'drucker') {
     await page.goto('/printer/');
     await expect(bp(page, 'stage')).not.toHaveText('…');
+    await openTab(page, tab);
 }
 
 /**

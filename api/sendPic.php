@@ -11,6 +11,7 @@ use Photobooth\Booth\Mail\GuestMailFailover;
 use Photobooth\Booth\Mail\MailCopies;
 use Photobooth\Booth\Mode\LaptopMode;
 use Photobooth\Booth\Mail\PhotoAttachments;
+use Photobooth\Booth\Panel\Panel;
 use Photobooth\Enum\FolderEnum;
 use Photobooth\Service\DatabaseManagerService;
 use Photobooth\Service\LanguageService;
@@ -24,6 +25,12 @@ $logger = LoggerService::getInstance()->getLogger('main');
 $logger->debug(basename($_SERVER['PHP_SELF']));
 
 checkCsrfOrFail($_POST);
+
+// Booth (FSD FR-12c.13): „E-Mail aktivieren“ off, on the operator panel or in the admin panel.
+if (!Panel::create($config)->mailAllowed()) {
+    echo json_encode(['success' => false, 'error' => 'E-Mail ist gerade nicht möglich', 'code' => 'off']);
+    exit();
+}
 
 // Simple per-session rate limiting to curb abuse (unauthenticated use)
 $windowSeconds = 60; // 1 minute

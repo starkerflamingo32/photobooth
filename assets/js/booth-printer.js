@@ -64,8 +64,6 @@
         // The queue release confirmation is open (FR-12b.43).
         releaseConfirm: false,
         // The mail recipient entry is open (FR-8c.22).
-        // The settings section is open (FR-12b.44); closed on every load (FR-12b.45).
-        settings: false,
         // The threshold entry is open (FR-8.18).
         thresholdEntry: false,
         notices: []
@@ -443,13 +441,9 @@
         renderSettings(s);
     }
 
-    // Settings section (FR-12b.44, FR-12b.45): threshold (FR-8.18) and the
-    // supply mail switches (FR-8c.25, FR-8c.26); Appendix C.
+    // Threshold (FR-8.18, tab Drucker) and the supply mail switches (FR-8c.25, FR-8c.26, tab System);
+    // Appendix C.
     function renderSettings(s) {
-        const toggle = $('settings-toggle');
-        toggle.setAttribute('aria-expanded', page.settings ? 'true' : 'false');
-        toggle.textContent = page.settings ? 'Einstellungen ▾' : 'Einstellungen ▸';
-        $('settings').hidden = !page.settings;
         const sup = s.supplies || {};
         if (Number.isInteger(sup.low_threshold)) {
             $('threshold').textContent = 'Warnung „fast leer“ ab ' + sup.low_threshold + ' (Papier und Farbe)';
@@ -579,12 +573,15 @@
             const label = { event: 'Event-Modus', dev: 'Dev-Modus' }[data.mode] || '';
             mode.textContent = label;
             mode.hidden = label === '';
+            page.answer = data;
         } catch {
             page.connected = false;
         } finally {
             clearTimeout(timer);
         }
         render();
+        // The rest of the operator panel (booth-panel.js, FSD §12c).
+        document.dispatchEvent(new CustomEvent('booth-panel', { detail: page }));
     }
 
     document
@@ -639,13 +636,6 @@
         await post('mail-alerts.php', { on: !page.state.mail.on });
         await poll();
     });
-    $('settings-toggle').addEventListener('click', () => {
-        page.settings = !page.settings;
-        if (!page.settings) {
-            page.thresholdEntry = false;
-        }
-        render();
-    });
     $('threshold-change').addEventListener('click', () => {
         const sup = (page.state && page.state.supplies) || {};
         page.thresholdEntry = true;
@@ -699,6 +689,7 @@
         await poll();
     });
 
+    window.boothPrinter = { post, poll, hms };
     poll();
     let busy = false;
     setInterval(async () => {

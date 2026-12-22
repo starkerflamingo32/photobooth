@@ -437,7 +437,7 @@ Decides whether the booth accepts a new print request. There is no print queue: 
 | FR-7.14 | Must | While a print request is unfinished, the print screen shall offer no way to leave it, including during `ERROR` and `AWAIT_OPERATOR`; no photo can be started until it closes. `[user]` (Staff opening the admin login on the laptop, FR-12b.20, is not a guest way out.) | approved |
 | FR-7.15 | Must | When the print screen closes after the last copy is `DONE`, the booth shall show the guest start screen within {{T_ui}}, unless FR-7.30 brings back the photo view. `[user]`; exception FR-7.30 `[user]` 2026-12-15 | approved |
 | FR-7.22 | Must | After the print screen closes, the result view of that photo, with its print button, shall not be shown again, except once by FR-7.30, and then with its print button only while FR-7.31 is off; browser back and a reload never bring it back. `[user]` (split from FR-7.15 v0.36); exception FR-7.30/7.31 `[user]` 2026-12-15 | approved |
-| FR-7.24 | Must | Settings saved in the admin panel shall reach an open booth page by itself: the page reloads within {{T_ui}} once it is on the idle start screen, never during a photo, the result view, a dialog or the print screen. `[user]` 2026-11-29 (acceptance A-1, F-A1-5: `print.max_multi` raised to 3, the booth offered no copies until reloaded; at the 2026-11-19 event the opposite — copies turned off, still offered, printing failed) | approved |
+| FR-7.24 | Must | Settings saved in the admin panel shall reach an open booth page by itself: the page reloads within {{T_ui}} once it is on the idle start screen, never during a photo, the result view, a dialog or the print screen. A press for a new photo or collage on the result view loads them too and starts it by itself (FR-12c.10); settings changed on the operator panel follow FR-12c.9 (v0.98). `[user]` 2026-11-29 (acceptance A-1, F-A1-5: `print.max_multi` raised to 3, the booth offered no copies until reloaded; at the 2026-11-19 event the opposite — copies turned off, still offered, printing failed) | approved |
 | FR-7.23 | Must | While the print screen is open, upstream's automatic return to the start screen (result view timeout `picture.time_to_live`) and other upstream page reloads shall not reload the page; a reload held back this way happens only if the screen closes without a finished request (refused request). `[derived]` FR-7.14 v0.46 (acceptance A-1, F-A1-1: with `time_to_live` 60 s the start screen flashed up during the last layer of a ~67 s print) | approved |
 | FR-7.18 | Must | After the last copy of a request is `DONE` (single or multi-copy), the print screen shall show "Fertig – bitte Foto entnehmen" for {{T_take_hint}} and then close. `[user]` | approved |
 | FR-7.19 | Must | Between copies of a multi-copy request, the print screen shall show "Kopie k von N fertig – bitte Foto entnehmen" for {{T_take_hint}} and then send copy k+1, whether or not the photo has been taken. `[user]` A8 | approved |
@@ -531,7 +531,7 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 | FR-8.15 | Must | "Ja" shall lower *paper left* by one, and *prints left* by one if `LAYER_1` (`Printing YELLOW`) was reported for that copy (the ink panels are then assumed used, A7). `[user]` (split from FR-8.10 v0.36) | approved |
 | FR-8.16 | Must | "Nein", or no answer before the request finishes, shall leave both counts unchanged. `[user]` (split from FR-8.10 v0.36) | approved |
 | FR-8.17 | Must | The resend of the copy (FR-5.12) shall not wait for the answer to "Blatt verbraucht?". `[user]` (split from FR-8.10 v0.36) | approved |
-| FR-8.18 | Must | In the settings section of the printer status page (FR-12b.44) the operator shall be able to set {{LOW_THRESHOLD}}, one whole number for both *paper left* and *prints left*, from 2 to 60; until it is set, it is 3 (Appendix A). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5); upper bound 60 `[user]` 2026-12-15 | approved |
+| FR-8.18 | Must | On the operator panel (FR-12b.44) the operator shall be able to set {{LOW_THRESHOLD}}, one whole number for both *paper left* and *prints left*, from 2 to 60; until it is set, it is 3 (Appendix A). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5); upper bound 60 `[user]` 2026-12-15 | approved |
 | FR-8.19 | Must | An entry that is not a whole number from 2 to 60 shall be refused with "Ungültiger Wert – bitte 2 bis 60 eingeben" (Appendix C) and the threshold left unchanged. `[derived]` FR-8.18 | approved |
 | FR-8.20 | Must | The threshold shall survive a booth restart; each change shall be logged with the old and new value and the browser, each refused entry with the browser (FR-14.1). `[derived]` as FR-8.12, FR-8c.23 | approved |
 | FR-8.21 | Must | Every open printer status page shall show the warnings of FR-8.2 by a changed threshold, and the threshold itself, within {{T_ui}} of the change, without a reload. `[derived]` as FR-12b.39 | approved |
@@ -634,7 +634,7 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.22 | Must | The printer status page shall show where admin mails go (the recipient of FR-8c.35, FR-8c.19) without a way to change it there; "Empfänger ändern" is gone. `[user]` 2026-12-15 (v0.71; replaces the entry on the printer page) | approved |
 | FR-8c.23 | Must | A recipient changed in the admin panel shall apply from the next send attempt, also to alerts already waiting, without a booth restart. `[derived]` FR-8c.35 (v0.71; replaces the printer page's storage and log) | approved |
 | FR-8c.24 | Must | When the booth lowers *paper left* or *prints left* (FR-8.1, FR-8.15) from 2 or more to 1, it shall queue one last alert for that count ("Papier – nur noch 1 Blatt" / "Farbkassette – nur noch 1 Druck", Appendix C). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §4) | approved |
-| FR-8c.25 | Must | The settings section of the printer status page (FR-12b.44) shall have a switch "E-Mail bei fast leer" on / off, on by default; while it is off, no low alert (FR-8c.4) is queued, and each one not queued is logged as `mail-skipped` with cause `low-off`. The warnings on the printer status page (FR-8.2, FR-8.4) and the last and empty alerts (FR-8c.24, FR-8c.5) do not depend on it. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | approved |
+| FR-8c.25 | Must | The operator panel (FR-12b.44) shall have a switch "E-Mail bei fast leer" on / off, on by default; while it is off, no low alert (FR-8c.4) is queued, and each one not queued is logged as `mail-skipped` with cause `low-off`. The warnings on the printer status page (FR-8.2, FR-8.4) and the last and empty alerts (FR-8c.24, FR-8c.5) do not depend on it. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | approved |
 | FR-8c.26 | Must | The settings section shall have a switch "E-Mail bei letztem Blatt / Druck" on / off, on by default; while it is off, no last alert (FR-8c.24) is queued, and each one not queued is logged as `mail-skipped` with cause `last-off`. `[user]` 2026-12-15 (the last alert switchable too) | approved |
 | FR-8c.27 | Must | The switches of FR-8c.25 and FR-8c.26 shall survive a booth restart and apply from the next alert; each change shall be logged with time and browser, and every open printer status page shall show the current setting within {{T_ui}}. `[derived]` as FR-8c.17, FR-12b.39 | approved |
 | FR-8c.28 | Must | The admin panel's mail section shall have a block "Konto für Admin-Mails" (German UI) with a switch `mail.admin_account` "Separates Mailkonto für Admin-Mails verwenden", off by default, and the account's settings `mail.admin_host`, `mail.admin_port` (default 587), `mail.admin_secure` (default `tls`, choices as `mail.secure`), `mail.admin_username`, `mail.admin_password` and `mail.admin_fromAddress`, text fields empty by default; shown in the same admin views as upstream's SMTP settings. Admin mails are the alerts of §8c and the test mail of `booth-mode event` (FR-16b.14). `[user]` 2026-12-15 (spread the sending over two accounts so one account's count rises less) | approved |
@@ -1076,7 +1076,7 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.32 | Must | Every button, link and switch shall be at least 48×48 CSS px. `[user]` (split from FR-12b.9 v0.36) | approved |
 | FR-12b.10 | Should | Shall list the print requests since the booth service last started: requested, printed and failed copies, and each operator decision; older requests are found in the logs (FR-14.2). `[user]` (boundary v0.33) | approved |
 | FR-12b.11 | Must | The supply counter functions of §8 (counts and warnings FR-8.2, 8.4, 8.9; entry FR-8.3, 8.11; "Blatt verbraucht?" FR-8.10) shall be on the printer status page itself. `[user]` (v0.36: stated as one obligation, the functions are in §8) | approved |
-| FR-12b.12 | Must | Shall not offer actions beyond those in this section (no cancelling jobs, no re-enabling the queue directly, FR-6.11). `[derived]` R3 | approved |
+| FR-12b.12 | Must | Shall not offer actions beyond those in this section and FR-12c.18 (no cancelling jobs, no re-enabling the queue directly, FR-6.11). `[derived]` R3 | approved |
 | FR-12b.20 | Must | The printer status page shall also be usable on the booth laptop itself, reached the same way as on the phone (admin login → menu → "Drucker"), with the same content, decisions and confirmation step; no hidden gesture or separate staff screen. `[user]` OD12 | approved |
 | FR-12b.19 | Should | Shall show a warning when the startup check finds `FAST_RETURN=0` missing (NFR-13.4): "Druckstatus unzuverlässig – FAST_RETURN nicht gesetzt". `[derived]` R2 | approved |
 | FR-12b.43 | Must | While a queue release is possible (FR-6.18) the printer status page shall offer "Warteschlange freigeben" with the stopped-queue line (FR-12b.29); the release is sent only after a confirmation (as FR-12b.25). `[user]` 2026-11-28 | approved |
@@ -1091,10 +1091,10 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.40 | Must | When the operator chooses "Foto fehlt", the latest printer status query result is *Idle* with no printer error, *printing* has not been seen since the copy's error, and the printer has not been unreachable (switched off) since, the printer status page shall show the wait prompt (Appendix C), which asks whether the photo really did not print and suggests waiting {{T_selfprint_wait}}, instead of the normal confirmation. `[user]` 2026-11-28, R18 (after a paper or ink fix the printer is *Idle* for up to ~16 s before it prints the held photo by itself, B-1; the simulator models this) | approved |
 | FR-12b.41 | Must | The wait prompt shall offer "Abbrechen und warten", which closes it, sends nothing and leaves the copy in its state, and "Trotzdem senden", which applies "Foto fehlt" at once without a further confirmation step. `[user]` 2026-11-28 | approved |
 | FR-12b.42 | Must | A "Foto fehlt" applied through the wait prompt shall be logged as sent through it (FR-14.1). `[derived]` FR-12b.24 | approved |
-| FR-12b.44 | Must | The printer status page shall have a section "Einstellungen" holding the threshold entry (FR-8.18) and the switches of FR-8c.25 and FR-8c.26; a button "Einstellungen" opens the section and closes it again. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) (kept out of sight so the page stays clear) | approved |
-| FR-12b.45 | Must | The settings section shall be closed whenever the page is loaded or reloaded, and shall stay open or closed as the operator left it while the page updates (FR-12b.6). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | approved |
+| FR-12b.44 | Must | The threshold entry (FR-8.18) shall be on the tab Drucker and the switches of FR-8c.25 and FR-8c.26 on the tab System of the operator panel (§12c); the section "Einstellungen" is gone. `[user]` 2026-12-15 (event 1), tabs `[user]` 2026-12-22 | approved |
+| FR-12b.45 | Must | The chosen tab and an open entry shall stay as the operator left them while the page updates (FR-12b.6); the chosen tab stays after a reload. `[user]` 2026-12-15 (event 1), tabs `[user]` 2026-12-22 | approved |
 | FR-12b.46 | Must | The printer status page shall follow the browser's colour setting: while the browser reports `prefers-color-scheme: dark` (the phone's or laptop's system setting) it shall use the dark palette of the table below, otherwise the light palette; its input fields, switches and buttons use the same palette. The page shall have no switch of its own for the palette. `[user]` 2026-12-15 (system setting, no toggle); palette `[user]` 2026-12-16 (neutral dark greys; upstream has no dark theme) | approved |
-| FR-12b.47 | Must | A change of the colour setting while the page is open shall apply within {{T_ui}}, without reloading the page and without closing the settings section or an open entry (FR-12b.45). `[derived]` FR-12b.46, FR-12b.45 | approved |
+| FR-12b.47 | Must | A change of the colour setting while the page is open shall apply within {{T_ui}}, without reloading the page and without changing the tab or closing an open entry (FR-12b.45). `[derived]` FR-12b.46, FR-12b.45 | approved |
 | FR-12b.48 | Must | In both palettes the same elements shall carry the same state colour: green for ok, amber for a warning, red for an error. `[derived]` FR-12b.46 | approved |
 | NFR-12b.49 | Must | In both palettes every text on the page shall have a contrast ratio of at least **4.5 : 1** against the colour directly behind it (WCAG 2.1 AA, normal text). `[derived]` FR-12b.46; threshold WCAG AA `[user]` 2026-12-16 (with the light grey fixed: `#6b7280` measured 4.39 : 1 on the page background) | approved |
 
@@ -1156,8 +1156,8 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.41 | Wait prompt shown · "Abbrechen und warten"; the printer then prints the held photo | nothing sent; copy stays in `ERROR`; evidence "Drucker hat gedruckt"; exactly one photo | copy resent; duplicate photo | integration |
 | FR-12b.41 | Wait prompt shown · "Trotzdem senden" | "Foto fehlt" applied at once, copy resent once | another confirmation step; decision not applied | integration |
 | FR-12b.42 | "Trotzdem senden" | log entry for the decision marks the wait prompt, with time and browser | decision logged without it | unit |
-| FR-12b.44 | Printer page loaded · tap "Einstellungen"; tap it again | threshold entry and both switches hidden on load; shown after the first tap; hidden after the second | settings visible on load; button does not close them | e2e |
-| FR-12b.45 | Settings open · a print runs (page updates for its stages); then reload | section still open after the print; closed after the reload | closed by an update; open after a reload | e2e |
+| FR-12b.44 | Panel open · tab Drucker; tab System | threshold entry on Drucker only; both switches on System only | either missing, on both, or behind a further button | e2e |
+| FR-12b.45 | Tab Drucker, threshold entry open with a typed value · a print runs (page updates for its stages); then reload | tab, entry and typed value unchanged after the print; tab Drucker after the reload | another tab; typed value lost by an update | e2e |
 | FR-12b.46 | Browser colour setting dark (Playwright `colorScheme: 'dark'`) · open the printer status page with an `ERROR` copy, a supply warning and the settings section open; the same with `light` | dark: page background, card and text colours of the dark column, input fields dark; light: the light column | the light palette while dark is set; a palette switch on the page | e2e |
 | FR-12b.47 | Page open, light, settings and threshold entry open with a typed value · colour setting changed to dark | dark palette within T_ui; no page load; settings section and entry still open with the typed value | a reload; entry or section closed; still light | e2e |
 | FR-12b.48 | Each palette · states idle, supply warning, `ERROR` with decision buttons | the same elements green, amber and red in both palettes | a state colour missing, swapped or grey in one palette | e2e |
@@ -1186,7 +1186,7 @@ The printer page grows into the one page the operator needs at the event; everyt
 
 Guests often leave the result screen open and the next guest presses "new photo" there, so the booth may not see its start screen for hours `[user]` 2026-12-22. That is why a press for a new photo is a safe moment too (FR-12c.9).
 
-Once built, this chapter changes: FR-7.24 (settings saved on the panel follow FR-12c.9), FR-12b.12 (the actions of FR-12c.18 are allowed; cancelling jobs and enabling the queue directly stay excluded), FR-12b.44 and FR-12b.45 (the section "Einstellungen" moves into the tabs).
+Built in v0.98; this chapter changed FR-7.24, FR-12b.12, FR-12b.44 and FR-12b.45. The page keeps its address `/printer/` and its menu entry "Drucker"; `#uebersicht`, `#drucker`, `#aufnahme`, `#teilen` and `#system` open a tab.
 
 ### 12c.2 Requirements
 
@@ -1795,6 +1795,14 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Too many mails (FR-8e.4; upstream's limit, 10 per minute per browser) | Zu viele E-Mails – bitte in einer Minute noch einmal versuchen |
 | Not sent (FR-8e.4, FR-8e.5) | E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen |
 
+**Operator panel, seen by guests (FR-12c.13, FR-12c.16)** v0.98, proposed
+
+| Situation | Text |
+|---|---|
+| Booth paused | Gleich geht’s weiter |
+| Print refused, "Drucken erlauben" off | Drucken ist gerade nicht möglich |
+| Mail refused, "E-Mail aktivieren" off | E-Mail ist gerade nicht möglich |
+
 ## Appendix C — Operator texts (German; wording approved `[user]` v0.24)
 
 **Web UI (phone, §12b)** — shows the full Appendix B texts, the raw CUPS message and the evidence list.
@@ -1834,7 +1842,14 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Mail recipient (FR-8c.22) v0.55, approved 2026-12-05; v0.71 shown only, approved 2026-12-15 | E-Mail an *(address)* · E-Mail an *(address)* (Absenderadresse) |
 | Admin panel, mail section (FR-8c.28, FR-8c.35) v0.71, approved 2026-12-15 | Konto für Admin-Mails · Separates Mailkonto für Admin-Mails verwenden · Empfänger der Admin-Mails |
 | Admin panel, guest backup account (FR-8e.10) v0.94, approved 2026-12-22 | Ersatzkonto für Gast-Mails · Ersatzkonto für Gast-Mails verwenden |
-| Settings section (FR-12b.44) v0.59, approved 2026-12-15 | Einstellungen ▸ *(closed)* · Einstellungen ▾ *(open)* |
+| Panel header (FR-12c.3–12c.7) v0.98, proposed | Fotobox · Übersicht · Drucker · Aufnahme · Teilen · System · an seit h h min min · Alles in Ordnung · Booth zeigt: Startseite / Bildschirmschoner / Countdown läuft / Foto wird aufgenommen / Collage: nächstes Foto / Foto wird verarbeitet / Ergebnisseite / QR-Code / E-Mail-Eingabe / Galerie / Druckanzeige / Pause – „Gleich geht's weiter“ / Fehlermeldung / Andere Seite · Booth-Bildschirm antwortet nicht · Papier/Farbe · Strom · Internet · bereit · druckt · wartet · aus · angehalten · gesperrt · Netz · Akku n % · ok · keins |
+| Panel warnings (FR-12c.7, FR-12c.21) v0.98, proposed | Hinweise · Drucker aus oder nicht verbunden · Kamera nicht verbunden · Akkubetrieb – n % · Kein Internet · Druckdienst antwortet nicht · Upload wartet seit n min · E-Mail wartet seit n min · Wenig Speicherplatz: n GB frei · Booth pausiert |
+| Panel, tab Übersicht (FR-12c.16, FR-12c.20) v0.98, proposed | Booth · Booth pausieren · Pause · Weiter · Gäste sehen „Gleich geht’s weiter“ · Heute · Seit Event-Start · Fotos · Drucke · Letztes Foto · Event-Check · Mit Testfoto (wird gelöscht) · Mit Testdruck (1 Blatt) · Prüfen · Wird geprüft … · Letzte Ereignisse |
+| Panel settings (FR-12c.8, FR-12c.12) v0.98, proposed | Drucken · Drucken erlauben · Drucken von Ergebnisseite erlauben · Drucken von Galerie erlauben · Kopien höchstens · Fotos und Bildschirm · Fotoaufnahme erlauben · Foto-Collage erlauben · Bild mit Rahmen aufnehmen · Countdown Timer · Auslöse-Taste(n) verstecken · Bildschirmschoner aktiv · Ergebnisseite schließen nach · Teilen und Kopien · QR-Codes aktivieren · E-Mail aktivieren · Original-Foto zusätzlich anhängen · FTP Upload einschalten · WebDAV Upload einschalten · USB-Sync aktivieren · Warnschwelle · n s · Wartet auf nächstes Foto · Aktiv seit hh:mm |
+| Panel, waiting changes (FR-12c.14, FR-12c.15) v0.98, proposed | Änderungen warten · Der Booth-Bildschirm antwortet nicht. Die Änderungen gelten sonst erst, wenn er wieder da ist. · Trotzdem anwenden · Änderungen trotzdem anwenden? · Sie gelten dann sofort, auch wenn der Booth-Bildschirm gerade ein Foto zeigt. · Gäste können dann kein Foto und keine Collage mehr starten. · Gäste sehen dann keine Auslöse-Taste mehr. Fotos gehen nur noch mit Buzzer oder Tastatur. |
+| Panel, tab Teilen (FR-12c.21) v0.98, proposed | Wartet · Uploads · E-Mails |
+| Panel, tab System (FR-12c.17, FR-12c.24) v0.98, proposed | Laptop · Speicher frei · n GB · Kamera · Läuft seit · verbunden · nicht verbunden · nicht erreichbar · wird geprüft · nicht lesbar · Alarme · Einstellungen · Zurück auf Event-Start · Zurücksetzen · Stand von hh:mm · Noch kein Event-Start gespeichert · Zurück auf Event-Start? · Alle Einstellungen dieser Seite werden auf den Stand vom Event-Start gesetzt. · Protokoll |
+| Panel actions (FR-12c.18, FR-12c.19) v0.98, proposed | Hilfe bei Störungen · Booth-Seite neu laden · Druckdienst neu starten · Neustart · Herunterfahren · Booth-Seite neu laden? · Ein laufendes Foto wird abgebrochen. Dauert wenige Sekunden. · Druckdienst neu starten? · Dauert wenige Sekunden. Ein wartender Druck bleibt erhalten. · Laptop neu starten? · Die Fotobox ist einige Minuten nicht nutzbar. · Laptop herunterfahren? · Danach nur am Gerät wieder einschaltbar. · Nicht möglich: gerade wird gedruckt · Druckdienst nicht erreichbar · Kein Befehl eingerichtet (Admin-Panel, Befehle) · Der Befehl ist fehlgeschlagen · Nicht möglich |
 | Low threshold (FR-8.18, FR-8.19) v0.59, approved 2026-12-15 | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 60) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 60 eingeben |
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, approved 2026-12-15 | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
@@ -1869,7 +1884,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.97
+fsd_version: 0.98
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2340,6 +2355,10 @@ change_history:
       2026-12-22 v0.97: §12c, §12d and their Appendix A values approved [user] 2026-12-22, with one change: the
       standalone switch is on the Übersicht tab, section "Booth" (FR-12d.1); "Drucken von Galerie erlauben" added to
       the Drucker tab, and the panel is built at once, before the laptop runs v0.95 [user] 2026-12-22
+  - >-
+      2026-12-22 v0.98: operator panel built (§12c): FR-7.24, FR-12b.12, FR-12b.44, FR-12b.45, FR-12b.47, FR-8.18,
+      FR-8c.25 changed as §12c.1 said (settings section replaced by the tabs), page address and tab addresses
+      named; panel texts in Appendix B and C, proposed
 superseded_requirements:
   # v0.95
   - >-

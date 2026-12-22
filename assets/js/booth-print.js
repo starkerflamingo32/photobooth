@@ -1,5 +1,5 @@
 /* eslint n/no-unsupported-features/node-builtins: "off" */
-/* globals photoBooth photoboothTools csrf onStandaloneGalleryView */
+/* globals photoBooth photoboothTools csrf onStandaloneGalleryView boothKiosk */
 /* exported boothPrint */
 
 // Booth print screen (FSD §7) and print buttons (FR-6.9, FR-6.16, FR-6.17).
@@ -247,23 +247,35 @@ const boothPrint = (function () {
             }
         }
         markButtons();
+        // FSD §12c: the operator panel's part of the answer (booth-kiosk.js).
+        document.dispatchEvent(new CustomEvent('booth-state', { detail: answer }));
         reloadForNewSettings();
     }
 
     // FR-7.24: settings saved in the admin panel reach an open booth page by a
     // reload, only on the idle start screen: never during a photo, the result
     // view, a dialog or a print (upstream reads the settings once, at load).
-    function reloadForNewSettings() {
-        if (!api.configChanged || api.pending || api.shown || api.isOpen()) {
-            return;
+    api.idleStart = function () {
+        if (api.pending || api.shown || api.isOpen()) {
+            return false;
         }
         if (!document.querySelector('.stage[data-stage="start"].stage--active')) {
-            return;
+            return false;
         }
         if (typeof photoBooth !== 'undefined' && photoBooth.takingPic) {
+            return false;
+        }
+        return !document.querySelector(
+            'dialog[open], .modal, .gallery--open, .pswp--open, #collageSelectorModal:not(.hidden)'
+        );
+    };
+
+    function reloadForNewSettings() {
+        if (!api.configChanged || !api.idleStart()) {
             return;
         }
-        if (document.querySelector('dialog[open], .modal, .gallery--open, .pswp--open')) {
+        // FR-12c.10: a press is being dealt with; booth-kiosk.js loads the page and starts the photo.
+        if (typeof boothKiosk !== 'undefined' && boothKiosk.starting) {
             return;
         }
         api.configChanged = false;

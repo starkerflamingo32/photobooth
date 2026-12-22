@@ -31,6 +31,13 @@
 // config file as an edit by hand would, past the admin panel's https rule (NFR-15.14 tests); ?op=webdav-old
 // adds the WebDAV settings of a version before v0.88 (baseFolder old-base, folder, title, urlTemplate,
 // create_webpage on, template_location) to the config file as written, unprocessed (FR-8f.10 test).
+// ?op=usb&printer=1&camera=0 puts the devices on the test stack's USB bus (a folder like
+// /sys/bus/usb/devices), without parameters the bus cannot be read; ?op=net-probe&to=127.0.0.1:9 changes
+// where the internet check connects to until the next reset; ?op=upload-age&s=900 queues an upload job
+// s seconds old, &s=0 removes it; ?op=panel-config (body: {"section.name": value}) writes settings into the
+// configuration at once, as the admin panel's save does; answers the panel's settings as they are then
+// (FSD §12c tests). ?op=panel-commands&on=1 puts recording stubs in place of the reboot and shutdown
+// commands, &on=0 takes them away; answers what they recorded.
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -74,6 +81,11 @@ $ops = [
     'config-check' => ['op' => 'test-set'],
     'webdav-url' => ['op' => 'test-set'],
     'webdav-old' => ['op' => 'test-set'],
+    'usb' => ['op' => 'test-set'],
+    'net-probe' => ['op' => 'test-set', 'net_probe' => (string) ($_GET['to'] ?? '')],
+    'upload-age' => ['op' => 'test-set'],
+    'panel-config' => ['op' => 'test-set'],
+    'panel-commands' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -140,6 +152,78 @@ if ($op === 'webdav-old' && ($r['ok'] ?? false)) {
     $done = file_put_contents($userFile, "<?php\n\nreturn " . \Photobooth\Utility\ArrayUtility::export($user) . ";\n") !== false;
     \Photobooth\Helper::clearCache($userFile);
     $r = ['ok' => $done, 'webdav' => $user['webdav']];
+}
+if (($op === 'usb' || $op === 'reset') && ($r['ok'] ?? false)) {
+    $dir = (string) getenv('BOOTH_USB_DIR');
+    if (str_starts_with($dir, '/run/')) {
+        exec('rm -rf ' . escapeshellarg($dir));
+    }
+    // vendor, interface class: the SELPHY CP1300 and a Canon camera (PTP).
+    $devices = ['printer' => ['1-2', '04a9', '07'], 'camera' => ['1-3', '04a9', '06']];
+    foreach ($op === 'usb' ? $devices : [] as $name => [$port, $vendor, $class]) {
+        if (!isset($_GET[$name])) {
+            continue;
+        }
+        @mkdir($dir, 0775, true);
+        if ($_GET[$name] === '1') {
+            mkdir($dir . '/' . $port);
+            file_put_contents($dir . '/' . $port . '/idVendor', $vendor . "\n");
+            mkdir($dir . '/' . $port . ':1.0');
+            file_put_contents($dir . '/' . $port . ':1.0/bInterfaceClass', $class . "\n");
+        }
+    }
+    if ($op === 'usb') {
+        $r = ['ok' => true, 'usb' => \Photobooth\Booth\Panel\LaptopStatus::usb()];
+    }
+}
+if ($op === 'panel-config' && ($r['ok'] ?? false)) {
+    require_once '../../lib/boot.php';
+    $userFile = dirname(__DIR__, 2) . '/config/my.config.inc.php';
+    $user = is_file($userFile) ? (include $userFile) : [];
+    $user = is_array($user) ? $user : [];
+    $values = json_decode((string) file_get_contents('php://input'), true);
+    foreach (is_array($values) ? $values : [] as $key => $value) {
+        $user = \Photobooth\Booth\Panel\PanelSettings::intoConfig((string) $key, $value, $user);
+    }
+    $service = new \Photobooth\Service\ConfigurationService();
+    if (is_array($values) && $values !== []) {
+        $service->update($user);
+        $service = new \Photobooth\Service\ConfigurationService();
+    }
+    $now = [];
+    foreach (array_keys(\Photobooth\Booth\Panel\PanelSettings::ALL) as $key) {
+        $now[$key] = \Photobooth\Booth\Panel\PanelSettings::fromConfig($key, $service->getConfiguration());
+    }
+    $r = ['ok' => true, 'settings' => $now];
+}
+if ($op === 'panel-commands' && ($r['ok'] ?? false)) {
+    require_once '../../lib/boot.php';
+    $record = '/run/booth-power/commands';
+    if (isset($_GET['on'])) {
+        $userFile = dirname(__DIR__, 2) . '/config/my.config.inc.php';
+        $user = is_file($userFile) ? (include $userFile) : [];
+        $user = is_array($user) ? $user : [];
+        foreach (['reboot', 'shutdown'] as $name) {
+            if ($_GET['on'] === '1') {
+                $user['commands'][$name] = 'echo ' . $name . ' >> ' . $record;
+            } else {
+                unset($user['commands'][$name]);
+            }
+        }
+        (new \Photobooth\Service\ConfigurationService())->update($user);
+        @unlink($record);
+    }
+    $r = ['ok' => true, 'ran' => @file($record, FILE_IGNORE_NEW_LINES) ?: []];
+}
+if ($op === 'upload-age' && ($r['ok'] ?? false)) {
+    $job = dirname(__DIR__, 2) . '/data/booth-upload/jobs/000000000000-test-age.jpg';
+    $s = (int) ($_GET['s'] ?? 0);
+    if ($s > 0) {
+        @mkdir($job, 0775, true);
+        $r = ['ok' => touch($job, time() - $s)];
+    } else {
+        $r = ['ok' => !is_dir($job) || rmdir($job)];
+    }
 }
 if ($op === 'config-check' && ($r['ok'] ?? false)) {
     exec('php ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/booth-config-check') . ' 2>&1', $out, $code);

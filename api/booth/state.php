@@ -7,6 +7,9 @@
 require_once '../../lib/boot.php';
 
 use Photobooth\Booth\Mode\LaptopMode;
+use Photobooth\Booth\Panel\KioskScreen;
+use Photobooth\Booth\Panel\Panel;
+use Photobooth\Booth\Panel\PanelAnswer;
 use Photobooth\Booth\Print\Web\OperatorAccess;
 use Photobooth\Booth\Print\Web\ScreenText;
 use Photobooth\Booth\Print\Web\ServiceClient;
@@ -15,7 +18,9 @@ use Photobooth\Service\ConfigurationService;
 header('Content-Type: application/json');
 header('Cache-Control: no-store');
 
-$operator = OperatorAccess::allowed(ConfigurationService::getInstance()->getConfiguration(), $_SESSION);
+$config = ConfigurationService::getInstance()->getConfiguration();
+$operator = OperatorAccess::allowed($config, $_SESSION);
+$panel = Panel::create($config);
 // Polled often: do not hold the session lock (print.php may hold it while it prepares an image).
 session_write_close();
 $state = ServiceClient::create()->readState();
@@ -34,8 +39,11 @@ $out = [
     'config' => $configVersion,
     // FSD §16b, FR-16b.3: the laptop's mode for the printer page.
     'mode' => LaptopMode::current(),
+    // FSD §12c: held changes, pause, printing and mail switched off; whether this browser is the kiosk.
+    'panel' => $panel->forKiosk() + ['kiosk' => KioskScreen::isKiosk($_SERVER)],
 ];
 if ($operator) {
     $out['state'] = $state;
+    $out['operator_panel'] = PanelAnswer::build($panel, $state, $out['screen'], $out['supply_notices'], $out['now']);
 }
 echo json_encode($out, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);

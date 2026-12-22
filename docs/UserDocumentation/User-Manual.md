@@ -89,6 +89,43 @@ Printer check after any installation or CUPS update: `FAST_RETURN 0` must be set
 
 Without the phone or Wi-Fi, the same printer page opens on the booth laptop: admin login → menu → **Drucker**.
 
+### The operator panel (FSD §12c, v0.98)
+
+**Drucker** in the menu opens the panel: everything needed at the event on one page, made for the phone. On an iPhone,
+Safari → Teilen → **Zum Home-Bildschirm** puts it next to the other apps.
+
+**At the top, on every tab**: one line that says **Alles in Ordnung** (green) or the most urgent problem (amber or
+red), what the booth screen shows right now, and printer, paper/ink, power and internet. When a print needs your
+decision, its card is at the top of every tab.
+
+| Tab | What is there |
+|---|---|
+| **Übersicht** | **Booth pausieren**, photos and prints since the event start (since midnight outside an event), Event-Check, latest events |
+| **Drucker** | the current print, paper and ink counts, print switches, copies, threshold, print list |
+| **Aufnahme** | photo and collage on/off, frame, countdown, trigger buttons, screensaver, how long the result screen stays |
+| **Teilen** | QR codes, mail, original photo, uploads, USB copy; how many uploads and mails wait |
+| **System** | power, internet, disk, camera, mail alerts, **Zurück auf Event-Start**, help actions, log |
+
+**Settings are safe while guests use the booth.** A change waits until the booth is idle on its start screen, or until
+a guest starts the next photo, also from a result screen somebody left open: the booth loads the change and then starts
+that photo by itself. The row says **Wartet auf nächstes Foto**, then **Aktiv seit hh:mm**. Two switches act at once:
+**Drucken erlauben** and **E-Mail aktivieren** (off).
+
+- **Drucken erlauben** off stops every new print, from the result screen and the gallery; a running print finishes.
+  **Drucken von Ergebnisseite** and **von Galerie** only show or hide the button there.
+- **Booth pausieren**: guests see **Gleich geht’s weiter** after the current photo, until **Weiter**. It survives a
+  restart.
+- **Event-Check**: green or red for camera, printer, paper and ink, internet, mail account, uploads, disk space and
+  power. A test photo (deleted at once) and a test print run only when switched on for that check. The check reads
+  whether the devices are connected; only the test photo and the test print prove that they work.
+- **Zurück auf Event-Start** puts all settings of the panel back to how they were at `booth-mode event`.
+- **Hilfe bei Störungen**: reload the booth page, restart the print service, restart or shut down the laptop. All are
+  refused while a photo is being printed. After **Herunterfahren** the laptop can only be switched on by hand.
+- **Booth-Bildschirm antwortet nicht**: the booth page has not reported for 15 s. Try **Booth-Seite neu laden**, then
+  **Neustart**. Waiting changes can be applied with **Trotzdem anwenden**.
+
+When the phone loses the booth, the page says **Keine Verbindung zur Booth** and all its controls are off.
+
 ### Power cut (event mode, FSD FR-16b.17–16b.18, v0.92)
 
 If the laptop runs on battery for 2 min, the booth screen turns red: **Stromausfall – Bitte Stromversorgung
@@ -214,8 +251,8 @@ counter (*Papier fast leer – noch 3 Blatt*, *Papier laut Zähler leer – bitt
 count, not from the printer, and ask you to enter the new count after refilling; a mail about a printer error quotes
 the printer's message. Decide on the printer page, not in the mail.
 
-**Settings section** (FSD v0.59): at the bottom of the printer page, **Einstellungen ▸** opens a section
-that is closed again on every page load:
+**Threshold and mail switches** (FSD v0.98: threshold on the tab **Drucker**, mail switches on the tab **System**
+under **Alarme**):
 
 - **Warnung „fast leer“ ab n (Papier und Farbe)** — **Ändern**, enter a whole number from 2 to 60, **Speichern**
   (3 until changed; one value for paper and ink). The warning on the printer page and the *fast leer* mail start at
