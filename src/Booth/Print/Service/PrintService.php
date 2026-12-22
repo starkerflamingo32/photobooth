@@ -1092,6 +1092,11 @@ final class PrintService
         if ($decision === null) {
             return;
         }
+        // FR-6.15 (b), R21: after a jam the operator says when the printer is
+        // clear; a resend right after power-on would start it again.
+        if ($decision === Tracker::FOTO_FEHLT && BackendMessage::isJam($copy->error)) {
+            return;
+        }
         $reason = $decision === Tracker::FOTO_DA ? 'Drucker hat gedruckt' : 'Drucker meldet keinen Druck';
         $this->apply($this->tracker->decide($decision, Tracker::SRC_QUERY, $now, ['reason' => $reason]), $now);
     }

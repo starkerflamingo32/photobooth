@@ -63,6 +63,16 @@ final class BackendMessageTest extends TestCase
         $this->assertFalse(BackendMessage::isNotConnected(null));
     }
 
+    /** FR-6.15 (b), R21: only a paper jam and a torn ink sheet keep the resend for the operator. */
+    public function testJam(): void
+    {
+        $this->assertTrue(BackendMessage::isJam('Paper jam (0b)'));
+        $this->assertTrue(BackendMessage::isJam('Unknown Error (0c)'));
+        foreach (['Paper Feed (02)', 'No Ink (07)', 'Incorrect media (0a)', 'Unknown Error', null] as $other) {
+            $this->assertFalse(BackendMessage::isJam($other), (string) $other);
+        }
+    }
+
     /** T-9-h, FR-9.14: a message not in the list is unknown, never a stage. */
     public function testUnknown(): void
     {

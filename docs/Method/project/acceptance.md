@@ -622,6 +622,7 @@ Evidence: laptop `data/booth-print/print.log`, read over ssh; owner's report. Ti
   power-on and the jam could be cleared. Proposal (owner decides, FSD change): no automatic resend after `0b`
   (and `0c`, torn ink sheet); the copy waits for the operator's "Foto fehlt" on the phone after the printer has
   been cleared. Also check the Appendix B staff hint for `0b` (still marked "to be checked").
+  **Decided by the owner 2026-12-22, built in FSD v0.102** (FR-6.15 (b), R21); not yet seen on the real printer.
 - Note: printing on already printed sheets / a rewound cassette is not a supported use; it caused the jam.
 
 ## E-1 — event observation (FSD §17.6), first event

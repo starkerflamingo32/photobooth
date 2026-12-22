@@ -84,6 +84,16 @@ final class BackendMessage
         return $error !== null && (bool) preg_match('/libusb error -4\b/', $error);
     }
 
+    /**
+     * FR-6.15 (b), R21: a paper jam (0b) or a torn ink sheet (0c). The printer
+     * must be switched on with the jammed cassette still in, so nothing may be
+     * sent to it before the operator has cleared it (acceptance A-7, F-A7-2).
+     */
+    public static function isJam(?string $error): bool
+    {
+        return $error !== null && (bool) preg_match('/\((0b|0c)\)\s*$/i', $error);
+    }
+
     /** Backend cancel because job and loaded media do not match (R9, FR-5.18). */
     public function isMediaMismatch(): bool
     {

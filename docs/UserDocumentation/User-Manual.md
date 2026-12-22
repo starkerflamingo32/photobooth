@@ -198,6 +198,10 @@ When the printer starts printing the held photo again after the fix, the booth s
 while the phone still shows the error and its buttons. Wait until the photo is out, then confirm on the phone (with
 **Automatisch fortsetzen** on, the booth usually confirms by itself).
 
+After **Papierstau** or **Problem mit der Farbkassette** the booth never prints again by itself, even with
+**Automatisch fortsetzen** on: switch the printer off and on (also with the cassette still stuck), clear it, and only
+then confirm **Foto fehlt** on the phone. The photo is then printed again.
+
 **Drucker nicht verbunden** (USB cable pulled or the printer switched off while it prints): plug the cable back in or
 switch the printer on, then look at the printer. The SELPHY often finishes the photo without the cable. The booth
 never decides this error by itself, even with **Automatisch fortsetzen** on, and holds the queue until you do:

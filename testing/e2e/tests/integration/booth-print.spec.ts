@@ -242,23 +242,59 @@ test('T-9-t, T-6-u cable pulled while printing: ERROR "Drucker nicht verbunden",
     expect(x.received).toHaveLength(1);
 });
 
-test('T-6-m auto-resume: ink sheet error, power cycle, "Foto fehlt" applied, copy printed once (FR-6.15)', async ({ booth }) => {
+// R21, finding F-A7-2: a resend right after power-on starts the printer before a
+// jammed cassette can be released, so only the operator resends.
+for (const [scenario, error] of [
+    ['ink-sheet-0c', 'Unknown Error (0c)'],
+    ['paper-jam-0b', 'Paper jam (0b)']
+] as const) {
+    test(`T-6-m auto-resume on, ${error}, power cycle: nothing sent until the operator's "Foto fehlt", then one photo (FR-6.15, R21)`, async ({ booth, operator }) => {
+        test.setTimeout(120_000);
+        await openPrinterPage(operator);
+        await sim.scenario(scenario);
+        const name = await photo(booth);
+        expect((await apiPrint(booth, name)).status).toBe('ok');
+        const err = await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR');
+        expect(copyOf(err)?.error).toBe(error);
+        await sim.action('fix');
+        // Switched off: the query cannot find the printer; then on again, Idle, held photo lost.
+        await sim.action('unplug');
+        await boothPrint.waitFor((s) => (copyOf(s)?.evidence ?? []).some((e) => e.text.includes('printer not found')), 'unreachable seen');
+        await sim.action('power_cycle');
+        await sim.action('plug');
+        await boothPrint.waitFor((s) => s.query.prompt === 'confirm', 'Idle after the power cycle');
+        // Longer than two more queries: still nothing decided or sent.
+        const queries = (await sim.state()).queries.length;
+        await sim.waitFor((x) => x.queries.length >= queries + 2, 'two more queries');
+        const waiting = copyOf(await boothPrint.state())!;
+        expect(waiting.stage).toBe('ERROR');
+        expect(waiting.decision ?? null).toBeNull();
+        expect((await sim.state()).received).toHaveLength(1);
+        const r = await postDecision(operator, { decision: 'foto-fehlt', request: err.request!.id, copy: 1, via: 'confirm' });
+        expect(r.body.ok, JSON.stringify(r.body)).toBe(true);
+        const s = await boothPrint.waitFor(finished, 'request finished after the resend', 90_000);
+        expect(copyOf(s)!.decision).toBe('foto-fehlt');
+        expect(copyOf(s)!.decision_source).not.toBe('printer-query');
+        const x = await sim.waitFor((x) => x.state === 'idle' && x.outputs.length === 1, 'one photo out');
+        expect(x.outputs).toHaveLength(1);
+        expect(x.received).toHaveLength(2);
+    });
+}
+
+test('T-6-v auto-resume: paper error, printer off and on, "Foto fehlt" applied, copy printed once (FR-6.15)', async ({ booth }) => {
     test.setTimeout(120_000);
-    await sim.scenario('ink-sheet-0c');
+    await sim.scenario('empty-tray');
     const name = await photo(booth);
     expect((await apiPrint(booth, name)).status).toBe('ok');
     await boothPrint.waitFor((s) => copyOf(s)?.stage === 'ERROR', 'ERROR');
-    expect(copyOf(await boothPrint.state())?.error).toBe('Unknown Error (0c)');
-    await sim.action('fix');
-    // Switched off: the query cannot find the printer; then on again, Idle, held photo lost.
     await sim.action('unplug');
     await boothPrint.waitFor((s) => (copyOf(s)?.evidence ?? []).some((e) => e.text.includes('printer not found')), 'unreachable seen');
     await sim.action('power_cycle');
+    await sim.action('refill_paper');
     await sim.action('plug');
     const s = await boothPrint.waitFor(finished, 'request finished after the resend', 90_000);
-    const copy = copyOf(s)!;
-    expect(copy.decision).toBe('foto-fehlt');
-    expect(copy.decision_source).toBe('printer-query');
+    expect(copyOf(s)!.decision).toBe('foto-fehlt');
+    expect(copyOf(s)!.decision_source).toBe('printer-query');
     const x = await sim.waitFor((x) => x.state === 'idle' && x.outputs.length === 1, 'one photo out');
     expect(x.outputs).toHaveLength(1);
 });
