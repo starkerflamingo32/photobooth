@@ -37,7 +37,7 @@ switch ((string) ($input['op'] ?? '')) {
     case 'set':
         $changes = is_array($input['changes'] ?? null) ? $input['changes'] : [];
         $reason = $panel->change($changes, $confirmed, $browser, $now);
-        $r = $reason === null ? ['ok' => true] : ['ok' => false, ($reason === 'invalid' ? 'error' : 'confirm') => $reason];
+        $r = $reason === null ? ['ok' => true] : ['ok' => false, (in_array($reason, ['invalid', 'no-pin'], true) ? 'error' : 'confirm') => $reason];
         break;
     case 'pause':
         $panel->pause((bool) ($input['on'] ?? true), $browser, $now);

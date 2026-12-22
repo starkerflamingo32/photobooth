@@ -87,8 +87,8 @@ final class Panel
     // --- changes ---------------------------------------------------------------------------
 
     /**
-     * Changes settings (FR-12c.8). Returns the reason when nothing was changed: `invalid`, or, without
-     * $confirmed, `no-photo` / `no-buttons` (FR-12c.15).
+     * Changes settings (FR-12c.8). Returns the reason when nothing was changed: `invalid`, `no-pin`
+     * (standalone mode without a PIN, FR-12d.3), or, without $confirmed, `no-photo` / `no-buttons` (FR-12c.15).
      *
      * @param array<mixed> $changes setting => value
      */
@@ -105,6 +105,9 @@ final class Panel
         if ($values === []) {
             return 'invalid';
         }
+        if (($values[PanelSettings::STANDALONE] ?? false) && !(new StaffAccess($this->store, $this->config))->pinSet()) {
+            return 'no-pin';
+        }
         return $this->store->update(function (array &$p) use ($values, $confirmed, $browser, $now, $what): ?string {
             $wanted = $this->wanted($p);
             $reason = PanelSettings::noPhotoReason($wanted, $values);
@@ -116,8 +119,8 @@ final class Panel
                     continue;
                 }
                 $this->store->log(['t' => $now, 'what' => $what, 'key' => $key, 'old' => $wanted[$key], 'new' => $value, 'browser' => $browser]);
-                if ($key === PanelSettings::PRINT_ALLOWED) {
-                    $p['print_off'] = !$value;
+                if (in_array($key, PanelSettings::OWN, true)) {
+                    $key === PanelSettings::PRINT_ALLOWED ? $p['print_off'] = !$value : $p['standalone'] = $value;
                     $p['applied'][$key] = $now;
                     continue;
                 }
@@ -213,6 +216,10 @@ final class Panel
             return false;
         }
         $known = array_filter($values, static fn (mixed $v, string|int $k): bool => PanelSettings::valid((string) $k, $v) !== null, ARRAY_FILTER_USE_BOTH);
+        if (!(new StaffAccess($this->store, $this->config))->pinSet()) {
+            // The PIN was removed since: standalone mode stays off, everything else goes back.
+            unset($known[PanelSettings::STANDALONE]);
+        }
         return $this->change($known, true, $browser, $now, 'event-start-restore') === null;
     }
 
@@ -230,7 +237,7 @@ final class Panel
         $settings = [];
         foreach (PanelSettings::ALL as $key => $def) {
             $held = $p['held'][$key] ?? null;
-            $value = $key === PanelSettings::PRINT_ALLOWED ? self::printOn($p) : PanelSettings::fromConfig($key, $this->config);
+            $value = self::own($p, $key) ?? PanelSettings::fromConfig($key, $this->config);
             if ($key === PanelSettings::MAIL && ($p['mail_off'] ?? false)) {
                 // Mails are refused already; that the configuration follows later is nothing to wait for.
                 [$value, $held] = [false, null];
@@ -261,11 +268,23 @@ final class Panel
     {
         $out = [];
         foreach (array_keys(PanelSettings::ALL) as $key) {
-            $out[$key] = $key === PanelSettings::PRINT_ALLOWED
-                ? self::printOn($p)
-                : ($p['held'][$key] ?? PanelSettings::fromConfig($key, $this->config));
+            $out[$key] = self::own($p, $key) ?? $p['held'][$key] ?? PanelSettings::fromConfig($key, $this->config);
         }
         return $out;
+    }
+
+    /**
+     * One of the booth's own switches; null for a setting of the configuration.
+     *
+     * @param array<string, mixed> $p
+     */
+    private static function own(array $p, string $key): ?bool
+    {
+        return match ($key) {
+            PanelSettings::PRINT_ALLOWED => self::printOn($p),
+            PanelSettings::STANDALONE => (bool) ($p['standalone'] ?? false),
+            default => null,
+        };
     }
 
     /** @param array<string, mixed> $p */

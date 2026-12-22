@@ -135,9 +135,34 @@ $(function () {
         return bad;
     };
 
+    // Booth (FSD FR-12d.3): a staff PIN that is not 6 digits is not saved; the setting says why.
+    const staffPinInvalid = function () {
+        const input = document.querySelector('[name="login[staff_pin]"]');
+        if (!input) {
+            return false;
+        }
+        const card = input.closest('.adminSettingCard');
+        const bad = input.value !== '' && !/^\d{6}$/.test(input.value);
+        let note = card ? card.querySelector('.booth-staff-pin') : null;
+        if (bad && card && !note) {
+            note = document.createElement('p');
+            note.className = 'booth-staff-pin mt-2 text-sm font-bold text-red-600';
+            note.setAttribute('role', 'alert');
+            note.textContent = photoboothTools.getTranslation('authentication:staff_pin_digits');
+            card.appendChild(note);
+        }
+        note?.classList.toggle('hidden', !bad);
+        card?.classList.toggle('required', bad);
+        if (bad) {
+            input.scrollIntoView({ block: 'center' });
+            input.focus();
+        }
+        return bad;
+    };
+
     $('#save-admin-btn').on('click', function (e) {
         e.preventDefault();
-        if (adminToInvalid() || websiteInvalid() || webdavUrlInvalid()) {
+        if (adminToInvalid() || websiteInvalid() || webdavUrlInvalid() || staffPinInvalid()) {
             return;
         }
 

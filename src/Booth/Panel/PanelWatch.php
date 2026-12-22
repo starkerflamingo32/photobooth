@@ -38,7 +38,7 @@ final class PanelWatch
     /** Test stack only: forget everything, as after a fresh installation. */
     public function reset(): void
     {
-        foreach (['panel.json', 'kiosk.json', 'laptop.json', 'log.jsonl'] as $file) {
+        foreach (['panel.json', 'staff.json', 'kiosk.json', 'laptop.json', 'log.jsonl'] as $file) {
             @unlink($this->store->dir . '/' . $file);
         }
         $this->looked = -INF;

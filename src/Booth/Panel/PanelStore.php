@@ -11,6 +11,7 @@ use Photobooth\Booth\Print\Service\StateStore;
  * nothing below data/booth-print/, NFR-15.8):
  *   panel.json    held changes, "Aktiv seit" times, pause, at-once switches, event start
  *   kiosk.json    the kiosk's last report (KioskScreen)
+ *   staff.json    standalone mode: wrong PINs, lock, open key (StaffAccess)
  *   laptop.json   what booth-printd's PanelWatch last saw (LaptopStatus)
  *   log.jsonl     changes and actions of the panel (FR-12c.24)
  */
@@ -46,14 +47,14 @@ final class PanelStore
     }
 
     /**
-     * Runs $change on panel.json while no other request does: read, change, write.
+     * Runs $change on one file (panel.json) while no other request does: read, change, write.
      * Written only when something changed.
      *
      * @template T
      * @param callable(array<string, mixed>&): T $change
      * @return T
      */
-    public function update(callable $change): mixed
+    public function update(callable $change, string $name = 'panel'): mixed
     {
         $this->ensureDir();
         $lock = fopen($this->dir . '/panel.lock', 'c');
@@ -61,11 +62,11 @@ final class PanelStore
             throw new \RuntimeException('cannot lock ' . $this->dir . '/panel.lock');
         }
         try {
-            $before = $this->read('panel');
+            $before = $this->read($name);
             $data = $before;
             $result = $change($data);
             if ($data !== $before) {
-                $this->write('panel', $data);
+                $this->write($name, $data);
             }
             return $result;
         } finally {

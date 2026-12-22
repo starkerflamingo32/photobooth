@@ -154,6 +154,7 @@ namespace Photobooth\Tests\Unit\Booth\Naming {
                 'api/booth/check.php' => ['microtime('],
                 'api/booth/kiosk.php' => ['microtime('],
                 'api/booth/panel.php' => ['microtime('],
+                'api/booth/staff.php' => ['microtime('],
                 'api/booth/power.php' => ['time()'], // the power cut countdown (FR-16b.17)
                 'api/sendPic.php' => ['time()', 'microtime('], // the guest's waiting time (FR-8e.13)
                 'api/controller.php' => ['time()'],

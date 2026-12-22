@@ -136,6 +136,8 @@ $tabs = [
             <div class="bp-row__text"><div data-bp="pause-text">Booth pausieren</div><div class="bp-note" data-bp="pause-note" hidden></div></div>
             <button type="button" class="bp-btn bp-btn--small" data-bp="pause">Pause</button>
         </div>
+        <?php $settingRows('uebersicht'); ?>
+        <div class="bp-note" data-bp="standalone-note" hidden></div>
     </section>
 
     <section class="bp-card" data-tab="uebersicht">
@@ -302,6 +304,7 @@ $tabs = [
 <script>
     const boothPrinterConfig = <?=json_encode($boothPrinter, JSON_UNESCAPED_SLASHES)?>;
 </script>
+<script src="<?=$assetService->getUrl('resources/js/booth-decision.js')?>"></script>
 <script src="<?=$assetService->getUrl('resources/js/booth-printer.js')?>"></script>
 <script src="<?=$assetService->getUrl('resources/js/booth-panel.js')?>"></script>
 </body>

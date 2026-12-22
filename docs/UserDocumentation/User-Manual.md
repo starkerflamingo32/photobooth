@@ -87,7 +87,8 @@ Printer check after any installation or CUPS update: `FAST_RETURN 0` must be set
    after a power cycle it does not. Then confirm on the phone: **Foto ist da** or **Foto fehlt**. The booth
    continues by itself.
 
-Without the phone or Wi-Fi, the same printer page opens on the booth laptop: admin login → menu → **Drucker**.
+Without the phone or Wi-Fi, the same printer page opens on the booth laptop: admin login → menu → **Drucker**; or use
+standalone mode (below).
 
 ### The operator panel (FSD §12c, v0.98)
 
@@ -123,6 +124,17 @@ that photo by itself. The row says **Wartet auf nächstes Foto**, then **Aktiv s
   refused while a photo is being printed. After **Herunterfahren** the laptop can only be switched on by hand.
 - **Booth-Bildschirm antwortet nicht**: the booth page has not reported for 15 s. Try **Booth-Seite neu laden**, then
   **Neustart**. Waiting changes can be applied with **Trotzdem anwenden**.
+
+**Standalone mode** (FSD §12d, v0.99): printer problems without a phone, at the booth screen.
+
+1. Once: admin panel → **Login** → **Personal-PIN**, exactly 6 digits. It is never shown again; a new one replaces it.
+2. On the panel, tab **Übersicht**, section **Booth**: switch on **Standalone-Modus**.
+3. When paper or ink runs out during a print, the booth screen shows **Personal** at the bottom right. Tap it, enter the
+   PIN, fix the printer, enter the new count (**Papier nachgefüllt** or **Farbkassette gewechselt**), then
+   **Foto ist da** or **Foto fehlt**, with the same questions as on the phone. The booth goes on by itself.
+
+The PIN opens only this problem, no settings. After 5 wrong PINs the number pad is locked for 5 minutes. It closes after
+60 seconds without a touch. The phone keeps working; whoever decides first wins.
 
 When the phone loses the booth, the page says **Keine Verbindung zur Booth** and all its controls are off.
 

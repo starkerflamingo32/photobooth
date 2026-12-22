@@ -8,6 +8,7 @@ const BASE = process.env.BOOTH_URL ?? 'http://host.docker.internal:18080';
 const QR_LOGIN = 'qr-guest-login-4711';
 const PIN = '7351';
 const RENTAL_PIN = '8642';
+const STAFF_PIN = '730264';
 // Any password_hash() output (bcrypt, argon2): a 4-digit PIN's hash is found again offline in seconds.
 const HASH = /\$(2[aby]|argon2i|argon2id)\$/;
 
@@ -40,6 +41,7 @@ test('T-15-l passwords and PINs set · not in api/settings.php with or without a
             'login[pin]': PIN,
             'login[rental_keypad]': true,
             'login[rental_pin]': RENTAL_PIN,
+            'login[staff_pin]': STAFF_PIN,
             'mail[admin_password]': secrets.adminMail,
             'mail[backup_password]': secrets.backupMail,
             'qr[login_password]': QR_LOGIN,
@@ -56,6 +58,8 @@ test('T-15-l passwords and PINs set · not in api/settings.php with or without a
             expect(config.login.password, who).toBe('secret');
             expect(config.login.pin, who).toBe('secret');
             expect(config.login.rental_pin, who).toBe('secret');
+            expect(config.login.staff_pin, who).toBe('secret');
+            expect(raw.includes(STAFF_PIN), `${who}: staff PIN not sent`).toBe(false);
             expect(config.mail.password, who).toBe('secret');
             expect(config.ftp.password, who).toBe('secret');
             expect(config.qr.login_password, `${who}: QR login is for guests`).toBe(QR_LOGIN);

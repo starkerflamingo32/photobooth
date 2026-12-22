@@ -26,7 +26,7 @@ test.beforeEach(async () => {
     await testOp('panel-config', {}, START);
 });
 test.afterEach(async () => {
-    const { 'print.allowed': _own, ...config } = before;
+    const { 'print.allowed': _print, 'booth.standalone': _staff, ...config } = before;
     await testOp('panel-config', {}, config);
 });
 

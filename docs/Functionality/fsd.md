@@ -226,7 +226,7 @@ Decided in v0.25: OD6 — a backend cancel with `0x0A` is a printer error, not a
 
 Decided in v0.21: OD3 (defaults 18 sheets / 56 prints, FR-8.3), OD4 (print screen restored after a reload, FR-7.12), OD5 (busy notice, FR-6.10). `[user]`
 
-Decided in v0.17: OD11 (a photo left on the tray does no harm; take-photo message for {{T_take_hint}}, FR-7.19) and OD12 (fallback is the printer status page on the booth laptop, FR-12b.20). `[user]`
+Decided in v0.17: OD11 (a photo left on the tray does no harm; take-photo message for {{T_take_hint}}, FR-7.19) and OD12 (fallback is the printer status page on the booth laptop, FR-12b.20). `[user]` Since v0.99 standalone mode (§12d) is a second way without the phone. `[user]` 2026-12-22
 
 ---
 
@@ -1077,7 +1077,7 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.10 | Should | Shall list the print requests since the booth service last started: requested, printed and failed copies, and each operator decision; older requests are found in the logs (FR-14.2). `[user]` (boundary v0.33) | approved |
 | FR-12b.11 | Must | The supply counter functions of §8 (counts and warnings FR-8.2, 8.4, 8.9; entry FR-8.3, 8.11; "Blatt verbraucht?" FR-8.10) shall be on the printer status page itself. `[user]` (v0.36: stated as one obligation, the functions are in §8) | approved |
 | FR-12b.12 | Must | Shall not offer actions beyond those in this section and FR-12c.18 (no cancelling jobs, no re-enabling the queue directly, FR-6.11). `[derived]` R3 | approved |
-| FR-12b.20 | Must | The printer status page shall also be usable on the booth laptop itself, reached the same way as on the phone (admin login → menu → "Drucker"), with the same content, decisions and confirmation step; no hidden gesture or separate staff screen. `[user]` OD12 | approved |
+| FR-12b.20 | Must | The printer status page shall also be usable on the booth laptop itself, reached the same way as on the phone (admin login → menu → "Drucker"), with the same content, decisions and confirmation step; no hidden gesture. Besides it, standalone mode (§12d) offers a staff view for the printer problem at hand, opened by a visible button and a PIN (v0.99). `[user]` OD12 | approved |
 | FR-12b.19 | Should | Shall show a warning when the startup check finds `FAST_RETURN=0` missing (NFR-13.4): "Druckstatus unzuverlässig – FAST_RETURN nicht gesetzt". `[derived]` R2 | approved |
 | FR-12b.43 | Must | While a queue release is possible (FR-6.18) the printer status page shall offer "Warteschlange freigeben" with the stopped-queue line (FR-12b.29); the release is sent only after a confirmation (as FR-12b.25). `[user]` 2026-11-28 | approved |
 | FR-12b.21 | Must | The printer status page shall have a switch "Automatisch fortsetzen" (auto-resume, FR-6.15) on / off (manual resume), on by default. `[user]` OD13 | approved |
@@ -1270,14 +1270,14 @@ Built in v0.98; this chapter changed FR-7.24, FR-12b.12, FR-12b.44 and FR-12b.45
 
 Standalone mode lets staff resolve a printer problem (paper or ink empty, and the like) at the booth screen with a number PIN, without a phone. `[user]` 2026-12-22 It is built after the operator panel. `[user]` 2026-12-22
 
-Once built, this chapter changes FR-12b.20 and OD12 (no separate staff screen): the staff view exists while standalone mode is on, opened by a visible button.
+Built in v0.99; this chapter changed FR-12b.20 and OD12: the staff view exists while standalone mode is on, opened by a visible button.
 
 ### 12d.2 Requirements
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
 | FR-12d.1 | Must | A switch „Standalone-Modus“ on the panel's Übersicht tab, in the section „Booth“, shall let printer problems be resolved on the booth screen without a phone; off by default, kept across restarts. `[user]` 2026-12-22 | approved |
-| FR-12d.2 | Must | While standalone mode is on and a copy waits for a decision or the queue is stopped, the guest print screen shall show a „Personal“ button that opens a number pad. `[user]` 2026-12-22 | approved |
+| FR-12d.2 | Must | While standalone mode is on and a copy waits for a decision or the queue is stopped, the guest print screen shall show a „Personal“ button that opens a number pad. A stopped queue that no copy waits on shows no print screen (FR-6.18); the button is then on the idle start screen, and the staff view offers „Warteschlange freigeben“ (FR-12b.43) (v0.99, proposed). `[user]` 2026-12-22 | approved |
 | FR-12d.3 | Must | The standalone PIN shall have 6 digits, be set in the admin panel, be stored only as a hash and appear on no page; standalone mode cannot be switched on without it. `[derived]` FR-12d.2, NFR-15.12 | approved |
 | FR-12d.4 | Must | The PIN shall open only the problem at hand: its cause and staff hint, „Papier nachgefüllt“ / „Farbkassette gewechselt“, and the decisions of FR-12b.4 with the prompts of FR-12b.22 and FR-12b.40; it gives no access to the panel, the admin panel or any setting. `[derived]` FR-12d.2 | approved |
 | FR-12d.5 | Must | After the decision, printing shall continue as after the same decision on the phone (§5.4), and the booth shall return to the guest screens by itself. `[user]` 2026-12-22 | approved |
@@ -1285,17 +1285,19 @@ Once built, this chapter changes FR-12b.20 and OD12 (no separate staff screen): 
 | FR-12d.7 | Must | The number pad and the staff view shall close after {{T_staff_idle}} without input, leaving the problem as it is. `[derived]` guests at the screen | approved |
 | FR-12d.8 | Must | The phone panel shall keep working in standalone mode; the first decision wins (FR-12b.18). `[derived]` FR-12b.18 | approved |
 | FR-12d.9 | Must | PIN entries (right or wrong, never the digits) and standalone decisions shall be logged with the time and the source „Booth-Bildschirm“. `[derived]` FR-14.1 | approved |
+| FR-12d.10 | Must | The „Personal“ button, the number pad and the staff view shall use the theme colours set in the admin panel, as the booth's dialogs do. `[user]` 2026-12-22 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
 | FR-12d.1, FR-12d.2 | Standalone off, then on, then restart · empty tray | no „Personal“ button; button and number pad; still on after the restart | the button while off; the button without a problem | integration |
-| FR-12d.3 | No PIN set · switch on; PIN set · read every page, API answer and the config file | refused with the reason; only a hash, only in the config file | the PIN or its hash on a page | integration |
+| FR-12d.3 | No PIN set · switch on; PIN set · read every page, API answer and the config file | refused with the reason; only a hash, only in the config file; an entry that is not 6 digits is refused in the admin panel | the PIN or its hash on a page | integration |
 | FR-12d.4 | PIN entered · look at the staff view; open the panel and admin pages in the same browser | only the problem's functions; login page | a session with more rights | integration |
 | FR-12d.5 | Phone off, empty tray · PIN, „Papier nachgefüllt“, „Foto ist da“; again with „Foto fehlt“ | count set; exactly one photo each; result or start screen afterwards | a second photo; a phone needed | e2e |
 | FR-12d.6 | Problem open · 5 wrong PINs, reload, right PIN; after T_pin_lock the right PIN | refused with the waiting time; then accepted | the lock lifted by the reload | integration |
 | FR-12d.7 | Number pad open; staff view open · no input | each closed after T_staff_idle, problem unchanged | a decision; the staff view left open | integration |
 | FR-12d.8 | Staff view and phone open · decide on both | the first applied, both show it | both applied | integration |
 | FR-12d.9 | One wrong PIN, the right one, a decision | three log entries with source | digits in the log | integration |
+| FR-12d.10 | Another primary and secondary colour set in the admin panel · open number pad and staff view | „Personal“ and the action buttons in the primary, „Abbrechen“ and „Schließen“ in the secondary colour, their text in the button text colour | fixed colours of their own | integration |
 
 ---
 
@@ -1802,6 +1804,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Booth paused | Gleich geht’s weiter |
 | Print refused, "Drucken erlauben" off | Drucken ist gerade nicht möglich |
 | Mail refused, "E-Mail aktivieren" off | E-Mail ist gerade nicht möglich |
+| Standalone mode, number pad (FR-12d.2, FR-12d.6) v0.99, proposed | Personal · PIN eingeben · Abbrechen · Löschen · Falsche PIN · Gesperrt – noch n min |
+| Standalone mode, staff view (FR-12d.4) v0.99, proposed | the problem's text and staff hint (with „hier“ for „am Handy“), the decisions and their confirmations as on the phone (Appendix C) · Papier nachgefüllt · Farbkassette gewechselt · Blatt im Papierfach · Drucke auf der Farbkassette · Speichern · Abbrechen · Warteschlange freigeben · Schließen · Nicht möglich |
 
 ## Appendix C — Operator texts (German; wording approved `[user]` v0.24)
 
@@ -1850,6 +1854,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Panel, tab Teilen (FR-12c.21) v0.98, proposed | Wartet · Uploads · E-Mails |
 | Panel, tab System (FR-12c.17, FR-12c.24) v0.98, proposed | Laptop · Speicher frei · n GB · Kamera · Läuft seit · verbunden · nicht verbunden · nicht erreichbar · wird geprüft · nicht lesbar · Alarme · Einstellungen · Zurück auf Event-Start · Zurücksetzen · Stand von hh:mm · Noch kein Event-Start gespeichert · Zurück auf Event-Start? · Alle Einstellungen dieser Seite werden auf den Stand vom Event-Start gesetzt. · Protokoll |
 | Panel actions (FR-12c.18, FR-12c.19) v0.98, proposed | Hilfe bei Störungen · Booth-Seite neu laden · Druckdienst neu starten · Neustart · Herunterfahren · Booth-Seite neu laden? · Ein laufendes Foto wird abgebrochen. Dauert wenige Sekunden. · Druckdienst neu starten? · Dauert wenige Sekunden. Ein wartender Druck bleibt erhalten. · Laptop neu starten? · Die Fotobox ist einige Minuten nicht nutzbar. · Laptop herunterfahren? · Danach nur am Gerät wieder einschaltbar. · Nicht möglich: gerade wird gedruckt · Druckdienst nicht erreichbar · Kein Befehl eingerichtet (Admin-Panel, Befehle) · Der Befehl ist fehlgeschlagen · Nicht möglich |
+| Standalone mode on the panel (FR-12d.1, FR-12d.3, FR-12d.9) v0.99, proposed | Standalone-Modus · Erst im Admin-Panel unter Login die Personal-PIN setzen (6 Ziffern) · PIN richtig · Falsche PIN · PIN-Eingabe gesperrt · Papier nachgefüllt: n · Farbkassette gewechselt: n · Entschieden: Foto ist da / Foto fehlt / Behoben – nochmal drucken · Warteschlange freigegeben · Booth-Bildschirm |
+| Admin panel, staff PIN (FR-12d.3) v0.99, proposed | Personal-PIN · Die Personal-PIN muss aus genau 6 Ziffern bestehen — translation keys `authentication:login_staff_pin`, `authentication:staff_pin_digits`; help `manual:authentication:login_staff_pin` |
 | Low threshold (FR-8.18, FR-8.19) v0.59, approved 2026-12-15 | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 60) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 60 eingeben |
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, approved 2026-12-15 | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
 | Admin panel switches (FR-7.30, FR-7.31, FR-8e.7, FR-8e.8) v0.60, approved 2026-12-15 | Nach dem Druck zur Fotoansicht zurückkehren · Drucken-Knopf nach dem Druck ausblenden · Nach dem Senden auf der Fotoansicht bleiben |
@@ -1884,7 +1890,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.98
+fsd_version: 0.99
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2359,6 +2365,10 @@ change_history:
       2026-12-22 v0.98: operator panel built (§12c): FR-7.24, FR-12b.12, FR-12b.44, FR-12b.45, FR-12b.47, FR-8.18,
       FR-8c.25 changed as §12c.1 said (settings section replaced by the tabs), page address and tab addresses
       named; panel texts in Appendix B and C, proposed
+  - >-
+      2026-12-22 v0.99: standalone mode built (§12d): FR-12b.20 and OD12 changed as §12d.1 said; the stopped queue
+      without a waiting copy gets its button on the start screen (FR-12d.2), proposed; theme colours at the booth screen
+      (FR-12d.10) [user] 2026-12-22; texts in Appendix B and C, proposed
 superseded_requirements:
   # v0.95
   - >-

@@ -187,6 +187,12 @@ if ($action === 'reset') {
     $newConfig['login']['pin']        = $keepExistingSecret('pin', $newConfig['login']['pin'] ?? null, $config);
     $newConfig['login']['rental_pin'] = $keepExistingSecret('rental_pin', $newConfig['login']['rental_pin'] ?? null, $config);
 
+    // Booth (FSD FR-12d.3): 6 digits, stored as a hash only; anything else keeps the PIN there is.
+    $staffPin = (string) ($newConfig['login']['staff_pin'] ?? '');
+    $newConfig['login']['staff_pin'] = preg_match('/^\d{6}$/D', $staffPin) === 1
+        ? password_hash($staffPin, PASSWORD_DEFAULT)
+        : ($config['login']['staff_pin'] ?? null);
+
     // Hash password early when a new value is provided
     if (!empty($newConfig['login']['password']) && $newConfig['login']['password'] !== ($config['login']['password'] ?? null)) {
         $newConfig['login']['password'] = password_hash($newConfig['login']['password'], PASSWORD_DEFAULT);

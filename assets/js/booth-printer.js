@@ -1,5 +1,5 @@
 /* eslint n/no-unsupported-features/node-builtins: "off" */
-/* globals boothPrinterConfig */
+/* globals boothPrinterConfig boothDecision */
 
 // Printer status page (FSD §12b): polls booth-printd's state, shows it in
 // full and sends the operator's decisions. Texts: Appendix B (from the
@@ -10,46 +10,8 @@
     const cfg = boothPrinterConfig;
     const $ = (name) => document.querySelector('[data-bp="' + name + '"]');
 
-    const DECISION_TEXT = {
-        'foto-da': 'Foto ist da',
-        'foto-fehlt': 'Foto fehlt',
-        behoben: 'Behoben – nochmal drucken'
-    };
-
-    const PROMPTS = {
-        'foto-da': (c) => ({
-            text: c + ': Foto ist da – bestätigen?',
-            yes: 'Bestätigen',
-            no: 'Abbrechen',
-            via: 'confirm'
-        }),
-        behoben: (c) => ({
-            text: c + ': Behoben – nochmal drucken?',
-            yes: 'Bestätigen',
-            no: 'Abbrechen',
-            via: 'confirm'
-        }),
-        confirm: (c) => ({
-            text: c + ': Foto fehlt – nochmal drucken?',
-            yes: 'Bestätigen',
-            no: 'Abbrechen',
-            via: 'confirm'
-        }),
-        // FR-12b.22, FR-12b.23
-        'power-cycle': () => ({
-            text: 'Der Drucker hat das Foto vielleicht noch und druckt es nach dem Beheben. Bitte Drucker aus- und wieder einschalten.',
-            yes: 'Drucker wurde aus- und eingeschaltet – Foto fehlt bestätigen',
-            no: 'Abbrechen',
-            via: 'power-cycle'
-        }),
-        // FR-12b.40, FR-12b.41
-        wait: () => ({
-            text: 'Hat der Drucker wirklich nicht gedruckt? Nach dem Beheben druckt er das Foto oft erst nach bis zu 20 Sekunden von selbst. Bitte 20 Sekunden warten.',
-            yes: 'Trotzdem senden',
-            no: 'Abbrechen und warten',
-            via: 'wait'
-        })
-    };
+    const DECISION_TEXT = boothDecision.TEXT;
+    const PROMPTS = boothDecision.PROMPTS;
 
     const page = {
         connected: false,

@@ -1,5 +1,5 @@
 /* eslint n/no-unsupported-features/node-builtins: "off" */
-/* globals boothPrinter */
+/* globals boothDecision boothPrinter */
 
 // Operator panel (FSD §12c, printer/index.php): tabs, status header, settings, pause, actions,
 // Event-Check and log. The poll and the printer's own cards are booth-printer.js; every answer comes
@@ -50,6 +50,10 @@
         apply: 'Änderungen trotzdem angewendet',
         check: 'Event-Check',
         reload: 'Booth-Seite neu geladen',
+        'staff-pin-ok': 'PIN richtig',
+        'staff-pin-wrong': 'Falsche PIN',
+        'staff-pin-locked': 'PIN-Eingabe gesperrt',
+        'staff-release': 'Warteschlange freigegeben',
         printd: 'Druckdienst neu gestartet',
         reboot: 'Neustart',
         shutdown: 'Herunterfahren'
@@ -68,6 +72,12 @@
         }
         if (e.what === 'pause') {
             return e.new ? 'Booth pausiert' : 'Pause beendet';
+        }
+        if (e.what === 'staff-supply') {
+            return (e.key === 'paper' ? 'Papier nachgefüllt: ' : 'Farbkassette gewechselt: ') + e.new;
+        }
+        if (e.what === 'staff-decision') {
+            return 'Entschieden: ' + (boothDecision.TEXT[e.new] || e.new);
         }
         return LOG_TEXT[e.what] || e.what;
     }
@@ -141,6 +151,8 @@
             shown = 'Booth zeigt: ' + shown;
         }
         $('kiosk').textContent = shown;
+        // Said once when it is the most urgent problem itself.
+        $('kiosk').classList.toggle('bp-away', Boolean(worst && worst.text === shown));
         $('kiosk').dataset.gone = d.kiosk.gone ? '1' : '';
 
         const l = d.laptop;
@@ -189,7 +201,7 @@
 
     // Rebuilt only when the texts change, so a poll does not disturb scrolling or a screen reader.
     function list(el, items, text) {
-        const texts = items.map(text);
+        const texts = items.length ? items.map(text) : ['Noch keine'];
         const key = texts.join('\n');
         if (el.dataset.key === key) {
             return;
@@ -254,6 +266,14 @@
         } finally {
             delete panel.mine[key];
             await boothPrinter.poll();
+        }
+        if (key === 'booth.standalone') {
+            // FR-12d.3
+            const missing = Boolean(r && r.error === 'no-pin');
+            $('standalone-note').textContent = missing
+                ? 'Erst im Admin-Panel unter Login die Personal-PIN setzen (6 Ziffern)'
+                : '';
+            $('standalone-note').hidden = !missing;
         }
         if (r && r.confirm) {
             ask(label(key) + ': ' + valueText(value) + '?', EFFECT[r.confirm] || '', () => send(key, value, true));

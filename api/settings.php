@@ -16,6 +16,8 @@ $config['login']['pin'] = 'secret';
 // Booth (FSD NFR-15.12): the rental keypad PIN too; its hash went to every page, and a 4-digit PIN's hash is
 // found again offline in seconds.
 $config['login']['rental_pin'] = 'secret';
+// Booth (FSD FR-12d.3): the staff PIN of standalone mode.
+$config['login']['staff_pin'] = 'secret';
 $config['ftp']['username'] = 'secret';
 $config['ftp']['password'] = 'secret';
 $config['webdav']['username'] = 'secret';

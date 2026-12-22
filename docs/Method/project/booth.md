@@ -86,6 +86,10 @@ while busy, and loads the start page with `location.replace` when the request is
   (problems in order of urgency), `PanelAnswer` (the operator's part of `state.php`), `Today` (counts; prints from the
   `DONE` lines of `print.log`), `Actions`, `EventCheck`. Files in `data/booth-print/panel/`. Endpoints
   `api/booth/{panel,action,check}.php` (operator access, CSRF) and `kiosk.php` (only from the kiosk itself).
+- **Standalone mode** (§12d): `StaffAccess` (PIN hash in `login.staff_pin`, lock and open key in `panel/staff.json`),
+  `api/booth/staff.php` (kiosk only; its key is no login and nothing else accepts it), `assets/js/booth-staff.js`. The
+  prompts are shared with the phone in `assets/js/booth-decision.js`. The layer carries `data-booth-staff`, which the
+  print screen's input block lets through.
 - **Held settings** (FR-12c.9): `my.config.inc.php` keeps the old value until the kiosk calls `kiosk.php` with
   `op: safe`; `assets/js/booth-kiosk.js` does that on the idle start screen and on a press for a new photo, then
   reloads and starts the remembered photo (`sessionStorage`). So page and server never run with different settings. The

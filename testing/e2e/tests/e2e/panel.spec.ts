@@ -88,7 +88,8 @@ test('T-12c-b, T-12c-e on every tab, scrolled to its end: header with all values
         })()`);
         expect(above, 'nothing of the tab above the card').toBe(0);
     }
-    await sim.action('fill-tray').catch(() => undefined);
+    await sim.action('refill_paper');
+    await expect.poll(async () => (await sim.state()).outputs.length, { timeout: 60_000 }).toBe(1);
     await choice(operator, 'foto-da').click();
     await bp(operator, 'confirm-yes').click();
     await boothPrint.waitFor((s) => s.request === null || s.request.phase === 'finished', 'over', 60_000);

@@ -34,6 +34,16 @@ final class LoginConfiguration
                         ->end()
                     ->end()
                 ->booleanNode('rental_keypad')->defaultValue(false)->end()
+                // Booth (FSD FR-12d.3): the 6-digit staff PIN of standalone mode, stored as a hash.
+                ->scalarNode('staff_pin')
+                    ->defaultNull()
+                    ->beforeNormalization()
+                        ->ifString()
+                        ->then(function (string $value): ?string {
+                            return strlen(trim($value)) === 0 ? null : $value;
+                        })
+                        ->end()
+                    ->end()
                 ->scalarNode('rental_pin')
                     ->defaultNull()
                     ->beforeNormalization()

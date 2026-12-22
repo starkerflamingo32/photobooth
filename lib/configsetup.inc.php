@@ -3111,6 +3111,20 @@ return [
                 'pattern'   => '[0-9]*',
             ],
         ],
+        // Booth (FSD FR-12d.3): never shown, only a new one can be entered.
+        'login_staff_pin' => [
+            'view' => 'basic',
+            'type'       => 'input',
+            'placeholder' => '6 Ziffern',
+            'name' => 'login[staff_pin]',
+            'value'      => '',
+            'attributes' => [
+                'inputmode' => 'numeric',
+                'pattern'   => '[0-9]{6}',
+                'maxlength' => '6',
+                'autocomplete' => 'off',
+            ],
+        ],
         'protect_admin' => [
             'view' => 'advanced',
             'type' => 'checkbox',

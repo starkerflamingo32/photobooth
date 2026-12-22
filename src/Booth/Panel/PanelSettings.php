@@ -7,11 +7,14 @@ namespace Photobooth\Booth\Panel;
 /**
  * The settings of the operator panel (FSD §12c.2, table "Tabs"): where each one is in
  * Photobooth's configuration, on which tab it is shown and which values it takes.
- * `print.allowed` is the booth's own main switch; it has no place in the configuration.
+ * `print.allowed` and `booth.standalone` are the booth's own switches (OWN): they act at once and have
+ * no place in the configuration.
  */
 final class PanelSettings
 {
     public const PRINT_ALLOWED = 'print.allowed';
+    public const STANDALONE = 'booth.standalone';
+    public const OWN = [self::PRINT_ALLOWED, self::STANDALONE];
     public const MAIL = 'mail.enabled';
     public const PHOTO = 'picture.enabled';
     public const COLLAGE = 'collage.enabled';
@@ -19,6 +22,7 @@ final class PanelSettings
 
     /** @var array<string, array{tab: string, label: string, min?: int, max?: int, unit?: string}> */
     public const ALL = [
+        self::STANDALONE => ['tab' => 'uebersicht', 'label' => 'Standalone-Modus'],
         self::PRINT_ALLOWED => ['tab' => 'drucker', 'label' => 'Drucken erlauben'],
         'print.from_result' => ['tab' => 'drucker', 'label' => 'Drucken von Ergebnisseite erlauben'],
         'print.from_gallery' => ['tab' => 'drucker', 'label' => 'Drucken von Galerie erlauben'],
@@ -52,13 +56,13 @@ final class PanelSettings
     }
 
     /**
-     * The value in effect in $config (defaults merged); null for `print.allowed`.
+     * The value in effect in $config (defaults merged); null for the booth's own switches.
      *
      * @param array<string, mixed> $config
      */
     public static function fromConfig(string $key, array $config): bool|int|null
     {
-        if ($key === self::PRINT_ALLOWED) {
+        if (in_array($key, self::OWN, true)) {
             return null;
         }
         [$section, $name] = explode('.', $key, 2);

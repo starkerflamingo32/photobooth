@@ -105,6 +105,9 @@ if ($config['ui']['selfie_mode']) {
     <script src="<?=$assetService->getUrl('resources/js/booth-mail.js')?>"></script>
     <!-- booth: operator panel, booth side (FSD §12c); after the two above, it wraps their thrill -->
     <script src="<?=$assetService->getUrl('resources/js/booth-kiosk.js')?>"></script>
+    <!-- Booth (FSD §12d): printer problems resolved at the booth screen with a PIN -->
+    <script src="<?=$assetService->getUrl('resources/js/booth-decision.js')?>"></script>
+    <script src="<?=$assetService->getUrl('resources/js/booth-staff.js')?>"></script>
     <!-- booth: power cut message in event mode (FSD FR-16b.17) -->
     <script src="<?=$assetService->getUrl('resources/js/booth-power.js')?>"></script>
 

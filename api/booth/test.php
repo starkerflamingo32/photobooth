@@ -37,7 +37,8 @@
 // s seconds old, &s=0 removes it; ?op=panel-config (body: {"section.name": value}) writes settings into the
 // configuration at once, as the admin panel's save does; answers the panel's settings as they are then
 // (FSD §12c tests). ?op=panel-commands&on=1 puts recording stubs in place of the reboot and shutdown
-// commands, &on=0 takes them away; answers what they recorded.
+// commands, &on=0 takes them away; answers what they recorded. ?op=staff-age&s= lets s seconds pass for the PIN
+// lock and the open staff view; ?op=staff-pin-remove takes the PIN out of the configuration (FSD §12d tests).
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -86,6 +87,8 @@ $ops = [
     'upload-age' => ['op' => 'test-set'],
     'panel-config' => ['op' => 'test-set'],
     'panel-commands' => ['op' => 'test-set'],
+    'staff-age' => ['op' => 'test-set'],
+    'staff-pin-remove' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST' || !isset($ops[$op])) {
@@ -214,6 +217,24 @@ if ($op === 'panel-commands' && ($r['ok'] ?? false)) {
         @unlink($record);
     }
     $r = ['ok' => true, 'ran' => @file($record, FILE_IGNORE_NEW_LINES) ?: []];
+}
+if ($op === 'staff-pin-remove' && ($r['ok'] ?? false)) {
+    require_once '../../lib/boot.php';
+    $userFile = dirname(__DIR__, 2) . '/config/my.config.inc.php';
+    $user = is_file($userFile) ? (include $userFile) : [];
+    $user = is_array($user) ? $user : [];
+    unset($user['login']['staff_pin']);
+    (new \Photobooth\Service\ConfigurationService())->update($user);
+}
+if ($op === 'staff-age' && ($r['ok'] ?? false)) {
+    require_once '../../lib/boot.php';
+    \Photobooth\Booth\Panel\PanelStore::create()->update(static function (array &$s): void {
+        foreach (['locked_until', 'input'] as $key) {
+            if (isset($s[$key])) {
+                $s[$key] -= (float) ($_GET['s'] ?? 0);
+            }
+        }
+    }, 'staff');
 }
 if ($op === 'upload-age' && ($r['ok'] ?? false)) {
     $job = dirname(__DIR__, 2) . '/data/booth-upload/jobs/000000000000-test-age.jpg';

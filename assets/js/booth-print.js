@@ -153,7 +153,9 @@ const boothPrint = (function () {
 
     // FR-7.14: while the screen is open, no input reaches the page.
     function block(ev) {
-        if (api.element && !api.element.hidden) {
+        // The staff layer lies above the print screen (FSD §12d, booth-staff.js).
+        const staff = ev.target instanceof Element && ev.target.closest('[data-booth-staff]');
+        if (api.element && !api.element.hidden && !staff) {
             ev.preventDefault();
             ev.stopImmediatePropagation();
         }
@@ -266,7 +268,7 @@ const boothPrint = (function () {
             return false;
         }
         return !document.querySelector(
-            'dialog[open], .modal, .gallery--open, .pswp--open, #collageSelectorModal:not(.hidden)'
+            'dialog[open], .modal, .gallery--open, .pswp--open, #collageSelectorModal:not(.hidden), #booth-staff:not([hidden])'
         );
     };
 

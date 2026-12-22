@@ -10,6 +10,7 @@ use Photobooth\Booth\Mode\LaptopMode;
 use Photobooth\Booth\Panel\KioskScreen;
 use Photobooth\Booth\Panel\Panel;
 use Photobooth\Booth\Panel\PanelAnswer;
+use Photobooth\Booth\Panel\StaffAccess;
 use Photobooth\Booth\Print\Web\OperatorAccess;
 use Photobooth\Booth\Print\Web\ScreenText;
 use Photobooth\Booth\Print\Web\ServiceClient;
@@ -40,7 +41,11 @@ $out = [
     // FSD §16b, FR-16b.3: the laptop's mode for the printer page.
     'mode' => LaptopMode::current(),
     // FSD §12c: held changes, pause, printing and mail switched off; whether this browser is the kiosk.
-    'panel' => $panel->forKiosk() + ['kiosk' => KioskScreen::isKiosk($_SERVER)],
+    'panel' => $panel->forKiosk() + [
+        'kiosk' => KioskScreen::isKiosk($_SERVER),
+        // FSD §12d: the problem staff can resolve at the booth screen, with standalone mode on.
+        'staff' => StaffAccess::create($config)->offer($state),
+    ],
 ];
 if ($operator) {
     $out['state'] = $state;
