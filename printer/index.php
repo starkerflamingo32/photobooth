@@ -226,6 +226,8 @@ $tabs = [
 
     <section class="bp-card" data-bp="mail-card" data-tab="system">
         <h2>Alarme</h2>
+        <?php $settingRows('system'); ?>
+        <div class="bp-note" data-bp="push-note" hidden>Kein Push-Dienst auf dem Laptop eingerichtet</div>
         <button type="button" class="bp-switch" data-bp="mail-alerts" aria-pressed="true">E-Mail bei Druckerproblemen: an</button>
         <button type="button" class="bp-switch" data-bp="mail-low" aria-pressed="true">E-Mail bei fast leer: an</button>
         <button type="button" class="bp-switch" data-bp="mail-last" aria-pressed="true">E-Mail bei letztem Blatt / Druck: an</button>

@@ -26,8 +26,8 @@ test.beforeEach(async () => {
     await testOp('panel-config', {}, START);
 });
 test.afterEach(async () => {
-    const { 'print.allowed': _print, 'booth.standalone': _staff, ...config } = before;
-    await testOp('panel-config', {}, config);
+    // The booth's own switches are not in the configuration.
+    await testOp('panel-config', {}, Object.fromEntries(Object.entries(before).filter(([key, value]) => key !== 'print.allowed' && !key.startsWith('booth.') && value !== null)));
 });
 
 test('T-12c-c the panel names what the booth shows: start, countdown, result, QR window, mail dialog, print, start again, gallery (FR-12c.4)', async ({ booth, operator, admin }) => {

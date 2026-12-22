@@ -32,6 +32,7 @@ final class PanelAnswer
             'printing' => Actions::printing($state),
             'kiosk' => $kiosk,
             'laptop' => $laptop,
+            'push_ready' => (bool) ($store->read('laptop')['push'] ?? false),
             'problems' => PanelStatus::problems([
                 'kiosk' => $kiosk,
                 'screen' => $screen,

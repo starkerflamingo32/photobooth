@@ -120,7 +120,7 @@ final class Panel
                 }
                 $this->store->log(['t' => $now, 'what' => $what, 'key' => $key, 'old' => $wanted[$key], 'new' => $value, 'browser' => $browser]);
                 if (in_array($key, PanelSettings::OWN, true)) {
-                    $key === PanelSettings::PRINT_ALLOWED ? $p['print_off'] = !$value : $p['standalone'] = $value;
+                    $key === PanelSettings::PRINT_ALLOWED ? $p['print_off'] = !$value : $p[explode('.', $key)[1]] = $value;
                     $p['applied'][$key] = $now;
                     continue;
                 }
@@ -283,6 +283,8 @@ final class Panel
         return match ($key) {
             PanelSettings::PRINT_ALLOWED => self::printOn($p),
             PanelSettings::STANDALONE => (bool) ($p['standalone'] ?? false),
+            PanelSettings::ALARM_SOUND => (bool) ($p['alarm_sound'] ?? true),
+            PanelSettings::PUSH => (bool) ($p['push'] ?? true),
             default => null,
         };
     }

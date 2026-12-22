@@ -5595,7 +5595,7 @@ tests:
 - id: T-12c-z
   verifies:
   - FR-12c.26
-  contract: Cause each problem and leave it 5 min → one message and one alarm per problem
+  contract: Cause each problem and leave it longer than T_alarm_forget; push and sound off · another problem → one message and one alarm per problem; none while off
   tier: integration
   file: null
   scenario: null

@@ -73,6 +73,9 @@
         if (e.what === 'pause') {
             return e.new ? 'Booth pausiert' : 'Pause beendet';
         }
+        if (e.what === 'alarm') {
+            return 'Alarm: ' + e.new + (e.push ? ' (Push gesendet)' : '');
+        }
         if (e.what === 'staff-supply') {
             return (e.key === 'paper' ? 'Papier nachgefüllt: ' : 'Farbkassette gewechselt: ') + e.new;
         }
@@ -322,6 +325,7 @@
         $('pause-note').textContent = d.paused ? 'Gäste sehen „Gleich geht’s weiter“' : 'Wartet auf nächstes Foto';
         $('pause-note').dataset.held = d.paused ? '' : '1';
 
+        $('push-note').hidden = d.push_ready;
         const t = d.today;
         $('today-title').textContent = d.event_start ? 'Seit Event-Start' : 'Heute';
         $('today-photos').textContent = t.photos;

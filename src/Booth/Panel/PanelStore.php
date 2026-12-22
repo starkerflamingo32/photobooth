@@ -13,6 +13,7 @@ use Photobooth\Booth\Print\Service\StateStore;
  *   kiosk.json    the kiosk's last report (KioskScreen)
  *   staff.json    standalone mode: wrong PINs, lock, open key (StaffAccess)
  *   laptop.json   what booth-printd's PanelWatch last saw (LaptopStatus)
+ *   alarm.json    alarms so far (its count `n` plays the sound) and the problems already told (Alarms)
  *   log.jsonl     changes and actions of the panel (FR-12c.24)
  */
 final class PanelStore

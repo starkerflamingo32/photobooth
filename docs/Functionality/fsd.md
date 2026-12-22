@@ -1217,7 +1217,7 @@ Built in v0.98; this chapter changed FR-7.24, FR-12b.12, FR-12b.44 and FR-12b.45
 | FR-12c.23 | Must | While the connection is lost (FR-12b.7), every switch, entry and action of the panel shall be disabled. `[user]` 2026-12-22 | approved |
 | FR-12c.24 | Must | Every change and action on the panel shall be logged with time, old and new value, and browser; the System tab shows those since the event start. `[user]` 2026-12-22 | approved |
 | FR-12c.25 | Should | The booth shall send a push message through a notification server on the laptop, readable by an Android phone on the booth Wi-Fi without internet, and by an iPhone while laptop and phone have internet. `[user]` 2026-12-22 | approved |
-| FR-12c.26 | Must | Push messages and the alarm sound shall be sent for: printer error or copy waiting for a decision, paper or ink low or empty, power cut in event mode, kiosk not answering, camera missing; once per problem. `[user]` 2026-12-22 | approved |
+| FR-12c.26 | Must | Push messages and the alarm sound shall be sent for: printer error or copy waiting for a decision, paper or ink low or empty, power cut in event mode, kiosk not answering, camera missing; once per problem. A problem that comes back within {{T_alarm_forget}} is the same one; camera and power count after {{T_alarm_persist}}; kiosk and camera not during the first {{T_alarm_boot}} after the laptop's start. `[user]` 2026-12-22, times `[derived]` | approved, times proposed |
 | FR-12c.27 | Must | A push message shall contain no guest data, and nothing readable about the problem shall leave the booth network. `[derived]` NFR-12c.22 | approved |
 | FR-12c.28 | Must | The laptop shall play an alarm sound for the problems of FR-12c.26, switched on or off on the panel. `[user]` 2026-12-22 | approved |
 
@@ -1229,7 +1229,7 @@ Built in v0.98; this chapter changed FR-7.24, FR-12b.12, FR-12b.44 and FR-12b.45
 | Drucker | §12b's printer functions: counters, queue, evidence, request list, auto-resume, low threshold | Drucken erlauben *(at once)* · Drucken von Ergebnisseite erlauben (`print.from_result`) · Drucken von Galerie erlauben (`print.from_gallery`) · Kopien höchstens (`print.max_multi`) |
 | Aufnahme | none | Fotoaufnahme erlauben (`picture.enabled`) · Foto-Collage erlauben (`collage.enabled`) · Bild mit Rahmen aufnehmen (`picture.take_frame`) · Countdown Timer (`picture.cntdwn_time`) · Auslöse-Taste(n) verstecken (`button.force_buzzer`) · Bildschirmschoner aktiv (`screensaver.enabled`) · Ergebnisseite schließen nach (`picture.time_to_live`) |
 | Teilen | waiting uploads and mails | QR-Codes aktivieren (`qr.enabled`) · E-Mail aktivieren (`mail.enabled`, off *at once*) · Original-Foto zusätzlich anhängen (`mail.attach_original`) · FTP Upload einschalten (`ftp.enabled`) · WebDAV Upload einschalten (`webdav.enabled`) · USB-Sync aktivieren (`synctodrive.enabled`) |
-| System | power, internet, disk, camera, alarms (push, sound, the mail switches of §8c), Zurück auf Event-Start, action log | Actions: Booth-Seite neu laden · Druckdienst neu starten · Neustart · Herunterfahren |
+| System | power, internet, disk, camera, alarms (the mail switches of §8c), Zurück auf Event-Start, action log | Alarmton am Laptop *(at once)* · Push-Nachrichten *(at once)* (FR-12c.26) · Actions: Booth-Seite neu laden · Druckdienst neu starten · Neustart · Herunterfahren |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -1258,7 +1258,7 @@ Built in v0.98; this chapter changed FR-7.24, FR-12b.12, FR-12b.44 and FR-12b.45
 | FR-12c.23 | Panel open · cut the connection; restore it | all controls disabled within T_ui; enabled after fresh data | a change sent from a stale page | integration |
 | FR-12c.24 | Change a setting, pause, restart the print service | three log entries with time, values and browser; shown on the System tab | one missing | integration |
 | FR-12c.25 | Android phone locked, on the booth Wi-Fi, router without internet · printer error; iPhone locked, with internet · printer error | message on each within 1 min | message only after unlocking | bench |
-| FR-12c.26 | Cause each problem and leave it 5 min | one message and one alarm per problem | none; repeats for the same problem | integration |
+| FR-12c.26 | Cause each problem and leave it longer than T_alarm_forget; push and sound off · another problem | one message and one alarm per problem; none while off | none; repeats for the same problem | integration |
 | FR-12c.27 | Push on, outgoing traffic recorded · printer error during a guest's print | outside: only a message ID and hashed topic; no guest data in the message | the problem's text outside the network | integration |
 | FR-12c.28 | Sound on · printer error; sound off · printer error | audible at the booth; silent | sound while off | bench |
 
@@ -1731,6 +1731,9 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_presence` | max delay until a printer missing from the USB bus is shown (FR-12c.7) | **10 s** `[user]` approved 2026-12-22 |
 | `T_apply` | max time from a guest's press to the countdown when held settings are loaded first (FR-12c.10) | **4 s** `[user]` approved 2026-12-22 |
 | `T_stuck` | age from which a waiting upload or mail is a warning (FR-12c.21) | **10 min** `[user]` approved 2026-12-22 |
+| `T_alarm_forget` | time a problem must be gone before its return is a new alarm (FR-12c.26) | **30 s** proposed 2026-12-22 |
+| `T_alarm_persist` | time a missing camera or mains power must last before the alarm (FR-12c.26) | **10 s** proposed 2026-12-22 |
+| `T_alarm_boot` | time after the laptop's start without alarms for kiosk and camera (FR-12c.26) | **180 s** proposed 2026-12-22 |
 | `T_pin_lock` | lock of the number pad after 5 wrong PINs (FR-12d.6) | **5 min** `[user]` approved 2026-12-22 |
 | `T_staff_idle` | time without input until number pad and staff view close (FR-12d.7) | **60 s** `[user]` approved 2026-12-22 |
 | `T_cups_completed` | send → CUPS *completed*: ~17 s observed with fast return on `[code]`; with `FAST_RETURN=0` | observation, not a limit: **56.6–57.1 s** with `FAST_RETURN=0` (B-1, 3 prints; 1.2–1.3 s after the eject); fast return on: 10.4 s (P-1) |
@@ -1853,6 +1856,8 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Panel, waiting changes (FR-12c.14, FR-12c.15) v0.98, proposed | Änderungen warten · Der Booth-Bildschirm antwortet nicht. Die Änderungen gelten sonst erst, wenn er wieder da ist. · Trotzdem anwenden · Änderungen trotzdem anwenden? · Sie gelten dann sofort, auch wenn der Booth-Bildschirm gerade ein Foto zeigt. · Gäste können dann kein Foto und keine Collage mehr starten. · Gäste sehen dann keine Auslöse-Taste mehr. Fotos gehen nur noch mit Buzzer oder Tastatur. |
 | Panel, tab Teilen (FR-12c.21) v0.98, proposed | Wartet · Uploads · E-Mails |
 | Panel, tab System (FR-12c.17, FR-12c.24) v0.98, proposed | Laptop · Speicher frei · n GB · Kamera · Läuft seit · verbunden · nicht verbunden · nicht erreichbar · wird geprüft · nicht lesbar · Alarme · Einstellungen · Zurück auf Event-Start · Zurücksetzen · Stand von hh:mm · Noch kein Event-Start gespeichert · Zurück auf Event-Start? · Alle Einstellungen dieser Seite werden auf den Stand vom Event-Start gesetzt. · Protokoll |
+| Panel, alarms (FR-12c.25–12c.28) v0.100, proposed | Alarmton am Laptop · Push-Nachrichten · Kein Push-Dienst auf dem Laptop eingerichtet · Alarm: … (Push gesendet) |
+| Push message (FR-12c.26, FR-12c.27) v0.100, proposed | title Fotobox; text: the problem as the panel shows it · Druck wartet auf Entscheidung · Druckwarteschlange angehalten · Papier fast leer – noch n Blatt · Farbkassette fast leer – noch n Druck(e) · Papier / Farbkassette laut Zähler leer · Stromausfall · Booth-Bildschirm antwortet nicht · Kamera nicht verbunden |
 | Panel actions (FR-12c.18, FR-12c.19) v0.98, proposed | Hilfe bei Störungen · Booth-Seite neu laden · Druckdienst neu starten · Neustart · Herunterfahren · Booth-Seite neu laden? · Ein laufendes Foto wird abgebrochen. Dauert wenige Sekunden. · Druckdienst neu starten? · Dauert wenige Sekunden. Ein wartender Druck bleibt erhalten. · Laptop neu starten? · Die Fotobox ist einige Minuten nicht nutzbar. · Laptop herunterfahren? · Danach nur am Gerät wieder einschaltbar. · Nicht möglich: gerade wird gedruckt · Druckdienst nicht erreichbar · Kein Befehl eingerichtet (Admin-Panel, Befehle) · Der Befehl ist fehlgeschlagen · Nicht möglich |
 | Standalone mode on the panel (FR-12d.1, FR-12d.3, FR-12d.9) v0.99, proposed | Standalone-Modus · Erst im Admin-Panel unter Login die Personal-PIN setzen (6 Ziffern) · PIN richtig · Falsche PIN · PIN-Eingabe gesperrt · Papier nachgefüllt: n · Farbkassette gewechselt: n · Entschieden: Foto ist da / Foto fehlt / Behoben – nochmal drucken · Warteschlange freigegeben · Booth-Bildschirm |
 | Admin panel, staff PIN (FR-12d.3) v0.99, proposed | Personal-PIN · Die Personal-PIN muss aus genau 6 Ziffern bestehen — translation keys `authentication:login_staff_pin`, `authentication:staff_pin_digits`; help `manual:authentication:login_staff_pin` |
@@ -1890,7 +1895,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.99
+fsd_version: 0.100
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2369,6 +2374,10 @@ change_history:
       2026-12-22 v0.99: standalone mode built (§12d): FR-12b.20 and OD12 changed as §12d.1 said; the stopped queue
       without a waiting copy gets its button on the start screen (FR-12d.2), proposed; theme colours at the booth screen
       (FR-12d.10) [user] 2026-12-22; texts in Appendix B and C, proposed
+  - >-
+      2026-12-22 v0.100: alarm sound and push messages built (FR-12c.25-12c.28): their switches on the System tab,
+      T_alarm_forget, T_alarm_persist, T_alarm_boot and texts proposed; contract of FR-12c.26 names T_alarm_forget
+      instead of 5 min and covers the switches
 superseded_requirements:
   # v0.95
   - >-

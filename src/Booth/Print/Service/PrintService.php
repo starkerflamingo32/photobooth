@@ -918,7 +918,7 @@ final class PrintService
         }
         $this->runQuery($now);
         $this->runMail($now);
-        $this->watch?->step($now);
+        $this->watch?->step($now, fn (): array => $this->state($now));
         $this->flush($now);
     }
 

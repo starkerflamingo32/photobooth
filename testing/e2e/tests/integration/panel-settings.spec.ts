@@ -27,8 +27,8 @@ test.beforeEach(async () => {
     await testOp('panel-config', {}, START);
 });
 test.afterEach(async () => {
-    const { 'print.allowed': _print, 'booth.standalone': _staff, ...config } = before;
-    await testOp('panel-config', {}, config);
+    // The booth's own switches are not in the configuration.
+    await testOp('panel-config', {}, Object.fromEntries(Object.entries(before).filter(([key, value]) => key !== 'print.allowed' && !key.startsWith('booth.') && value !== null)));
 });
 
 test('T-12c-g start screen idle · every setting changed → stored, in effect on the kiosk, shown on a second panel (FR-12c.8)', async ({ booth, operator, operator2 }) => {

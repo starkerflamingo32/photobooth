@@ -70,6 +70,8 @@ test('T-8c-av guest account A, admin account B, switch on, recipient R · one al
     const [sent] = await waitLog('mail-sent', 1, 'alert sent');
     expect([sent.account, sent.to]).toEqual(['admin', MAIL_STAFF]);
 
+    // A photo mail is refused while "E-Mail aktivieren" is off (FR-12c.13).
+    await adminSet(admin, { 'mail[enabled]': true });
     await sim.scenario('normal');
     await openBooth(booth);
     await takePhoto(booth);

@@ -149,6 +149,8 @@ services:
       BOOTH_USB_DIR: /run/booth-power/usb
       BOOTH_NET_PROBE: webdav:80
       BOOTH_PANEL_SUDO: "0"
+      # Written by api/booth/test.php?op=push&on=1: messages go to its own sink.
+      BOOTH_PUSH_FILE: /run/booth-power/push
       # The test mail server's own CA, so the mail alert sender verifies it (§8c).
       BOOTH_PRINT_MAIL_CAFILE: /run/mail-ca/ca.pem
     volumes:

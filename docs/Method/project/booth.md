@@ -86,6 +86,11 @@ while busy, and loads the start page with `location.replace` when the request is
   (problems in order of urgency), `PanelAnswer` (the operator's part of `state.php`), `Today` (counts; prints from the
   `DONE` lines of `print.log`), `Actions`, `EventCheck`. Files in `data/booth-print/panel/`. Endpoints
   `api/booth/{panel,action,check}.php` (operator access, CSRF) and `kiosk.php` (only from the kiosk itself).
+- **Alarms** (FR-12c.25–28): `Alarms` (pure: which problems, told once) runs in `PanelWatch` and keeps its memory and a
+  counter in `panel/alarm.json`. The sound: photobooth-setup's `booth-alarm` in the kiosk user's session polls
+  `api/booth/alarm.php` for that counter. Push: `PushSender` posts to the ntfy topic in `/etc/photobooth-push`, written by
+  photobooth-setup's `native/push/install-push.sh`; without that file there is no push. ntfy.sh only gets a message ID and
+  the hashed topic. Test hook: `?op=push`.
 - **Standalone mode** (§12d): `StaffAccess` (PIN hash in `login.staff_pin`, lock and open key in `panel/staff.json`),
   `api/booth/staff.php` (kiosk only; its key is no login and nothing else accepts it), `assets/js/booth-staff.js`. The
   prompts are shared with the phone in `assets/js/booth-decision.js`. The layer carries `data-booth-staff`, which the

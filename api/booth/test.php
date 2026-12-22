@@ -39,6 +39,7 @@
 // (FSD §12c tests). ?op=panel-commands&on=1 puts recording stubs in place of the reboot and shutdown
 // commands, &on=0 takes them away; answers what they recorded. ?op=staff-age&s= lets s seconds pass for the PIN
 // lock and the open staff view; ?op=staff-pin-remove takes the PIN out of the configuration (FSD §12d tests).
+// ?op=push&on=1 sets up a notification server that is ?op=push-sink here, &on=0 takes it away; answers the messages.
 // booth-printd refuses unless it runs with BOOTH_PRINT_TEST_HOOKS=1 (testing/compose.yaml).
 
 require_once '../../vendor/autoload.php';
@@ -88,6 +89,8 @@ $ops = [
     'panel-config' => ['op' => 'test-set'],
     'panel-commands' => ['op' => 'test-set'],
     'staff-age' => ['op' => 'test-set'],
+    'push' => ['op' => 'test-set'],
+    'push-sink' => ['op' => 'test-set'],
     'staff-pin-remove' => ['op' => 'test-set'],
 ];
 $op = (string) ($_GET['op'] ?? '');
@@ -217,6 +220,19 @@ if ($op === 'panel-commands' && ($r['ok'] ?? false)) {
         @unlink($record);
     }
     $r = ['ok' => true, 'ran' => @file($record, FILE_IGNORE_NEW_LINES) ?: []];
+}
+if (($op === 'push' || $op === 'push-sink') && ($r['ok'] ?? false)) {
+    $sink = '/run/booth-power/push-messages';
+    if ($op === 'push-sink') {
+        $message = ['title' => $_SERVER['HTTP_TITLE'] ?? '', 'body' => (string) file_get_contents('php://input')];
+        file_put_contents($sink, json_encode($message, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+    } elseif (isset($_GET['on'])) {
+        @unlink($sink);
+        $_GET['on'] === '1'
+            ? file_put_contents('/run/booth-power/push', 'http://127.0.0.1/api/booth/test.php?op=push-sink')
+            : @unlink('/run/booth-power/push');
+    }
+    $r = ['ok' => true, 'messages' => array_map(static fn (string $l): mixed => json_decode($l, true), @file($sink, FILE_IGNORE_NEW_LINES) ?: [])];
 }
 if ($op === 'staff-pin-remove' && ($r['ok'] ?? false)) {
     require_once '../../lib/boot.php';

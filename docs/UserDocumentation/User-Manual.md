@@ -105,7 +105,7 @@ decision, its card is at the top of every tab.
 | **Drucker** | the current print, paper and ink counts, print switches, copies, threshold, print list |
 | **Aufnahme** | photo and collage on/off, frame, countdown, trigger buttons, screensaver, how long the result screen stays |
 | **Teilen** | QR codes, mail, original photo, uploads, USB copy; how many uploads and mails wait |
-| **System** | power, internet, disk, camera, mail alerts, **Zurück auf Event-Start**, help actions, log |
+| **System** | power, internet, disk, camera, alarms (sound, push, mail), **Zurück auf Event-Start**, help actions, log |
 
 **Settings are safe while guests use the booth.** A change waits until the booth is idle on its start screen, or until
 a guest starts the next photo, also from a result screen somebody left open: the booth loads the change and then starts
@@ -124,6 +124,21 @@ that photo by itself. The row says **Wartet auf nächstes Foto**, then **Aktiv s
   refused while a photo is being printed. After **Herunterfahren** the laptop can only be switched on by hand.
 - **Booth-Bildschirm antwortet nicht**: the booth page has not reported for 15 s. Try **Booth-Seite neu laden**, then
   **Neustart**. Waiting changes can be applied with **Trotzdem anwenden**.
+
+**Alarm sound and push messages** (FSD v0.100), tab **System**, **Alarme**: for a printer error, a print waiting for your
+decision, paper or ink low or empty, a power cut (event mode), a booth screen that does not answer and a missing camera.
+Once per problem, not again while it lasts.
+
+- **Alarmton am Laptop**: the laptop plays it at full volume, whatever volume is set.
+- **Push-Nachrichten**: on the phone, also when it is locked, with the free app **ntfy**. The message names only the
+  problem, never a photo or guest. Set up once: install the push server on the laptop (photobooth-setup `LAPTOP.md`,
+  "Push messages and alarm sound"); it prints a server address and a topic. Treat the topic like a password.
+  - **iPhone**: in the ntfy app, Settings → **Default server** = the printed address, exactly as printed. Then add the
+    topic. Laptop and phone both need internet, because only Apple can wake the app; without internet use the sound.
+  - **Android** (spare): add the topic with **Use another server** = the printed address, allow it to run in the
+    background. Works in the booth Wi-Fi without internet. If the address is not found, use the laptop's IP address
+    instead of `debian.local`.
+- **Kein Push-Dienst auf dem Laptop eingerichtet**: the push server is not installed; the sound works without it.
 
 **Standalone mode** (FSD §12d, v0.99): printer problems without a phone, at the booth screen.
 

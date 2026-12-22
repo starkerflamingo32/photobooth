@@ -36,7 +36,7 @@ test('T-12c-a 360×800 · open each tab → five tabs, every setting and functio
             settings: ['qr.enabled', 'mail.enabled', 'mail.attach_original', 'ftp.enabled', 'webdav.enabled', 'synctodrive.enabled'],
             items: ['waiting-uploads', 'waiting-mails'],
         },
-        system: { settings: [], items: ['sys-power', 'sys-internet', 'sys-disk', 'sys-camera', 'mail-alerts', 'restore', 'log'] },
+        system: { settings: ['booth.alarm_sound', 'booth.push'], items: ['sys-power', 'sys-internet', 'sys-disk', 'sys-camera', 'mail-alerts', 'restore', 'log'] },
     };
     await openPrinterPage(operator, 'uebersicht');
     await expect(operator.locator('[data-tab-link]')).toHaveText(['Übersicht', 'Drucker', 'Aufnahme', 'Teilen', 'System']);

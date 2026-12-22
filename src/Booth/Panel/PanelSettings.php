@@ -7,14 +7,16 @@ namespace Photobooth\Booth\Panel;
 /**
  * The settings of the operator panel (FSD §12c.2, table "Tabs"): where each one is in
  * Photobooth's configuration, on which tab it is shown and which values it takes.
- * `print.allowed` and `booth.standalone` are the booth's own switches (OWN): they act at once and have
+ * `print.allowed` and the `booth.` ones are the booth's own switches (OWN): they act at once and have
  * no place in the configuration.
  */
 final class PanelSettings
 {
     public const PRINT_ALLOWED = 'print.allowed';
     public const STANDALONE = 'booth.standalone';
-    public const OWN = [self::PRINT_ALLOWED, self::STANDALONE];
+    public const ALARM_SOUND = 'booth.alarm_sound';
+    public const PUSH = 'booth.push';
+    public const OWN = [self::PRINT_ALLOWED, self::STANDALONE, self::ALARM_SOUND, self::PUSH];
     public const MAIL = 'mail.enabled';
     public const PHOTO = 'picture.enabled';
     public const COLLAGE = 'collage.enabled';
@@ -40,6 +42,8 @@ final class PanelSettings
         'ftp.enabled' => ['tab' => 'teilen', 'label' => 'FTP Upload einschalten'],
         'webdav.enabled' => ['tab' => 'teilen', 'label' => 'WebDAV Upload einschalten'],
         'synctodrive.enabled' => ['tab' => 'teilen', 'label' => 'USB-Sync aktivieren'],
+        self::ALARM_SOUND => ['tab' => 'system', 'label' => 'Alarmton am Laptop'],
+        self::PUSH => ['tab' => 'system', 'label' => 'Push-Nachrichten'],
     ];
 
     /** The value as the setting takes it, or null when it does not take it. */
