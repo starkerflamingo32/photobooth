@@ -17,7 +17,7 @@ final class ProcessMailTransport implements MailTransport
 {
     private ?Process $process = null;
     private ?string $configStamp = null;
-    /** @var array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string} */
+    /** @var array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, backup: bool, backup_from: ?string, to: ?string} */
     private array $settings = MailSettings::NONE;
 
     /**
@@ -70,6 +70,7 @@ final class ProcessMailTransport implements MailTransport
         }
         $exit = (int) $this->process->exit();
         $err = trim($this->process->stderr());
+        $kind = preg_match('/^failed \w+ ([\w-]+)$/m', $this->process->stdout(), $m) === 1 ? $m[1] : '';
         $this->process = null;
         @unlink($this->messageFile);
         if ($exit === 0) {
@@ -77,7 +78,7 @@ final class ProcessMailTransport implements MailTransport
         }
         $lines = preg_split('/\R/', $err) ?: [];
         $last = trim((string) end($lines));
-        return ['ok' => false, 'error' => $last !== '' ? $last : 'exit ' . $exit];
+        return ['ok' => false, 'error' => $last !== '' ? $last : 'exit ' . $exit, 'kind' => $kind];
     }
 
     public function stop(): void

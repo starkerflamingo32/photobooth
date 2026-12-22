@@ -9,6 +9,8 @@ use Photobooth\Booth\Print\Cups\CupsClient;
 use Photobooth\Booth\Print\Cups\CupsPort;
 use Photobooth\Booth\Print\Cups\FastReturnCheck;
 use Photobooth\Booth\Print\Image\PrintImage;
+use Photobooth\Booth\Mail\GuestAccountPause;
+use Photobooth\Booth\Mail\SmtpFailure;
 use Photobooth\Booth\Print\Notify\MailAlerts;
 use Photobooth\Booth\Print\Notify\MailSettings;
 use Photobooth\Booth\Print\Notify\MailTransport;
@@ -83,7 +85,7 @@ final class PrintService
     /** The alert being sent now, and when its attempt started (FR-8c.10). */
     private ?string $mailSending = null;
     private float $mailStartedAt = 0.0;
-    /** @var array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string}|null last mail settings seen (FR-8c.18, FR-8c.28–8c.35) */
+    /** @var array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, backup: bool, backup_from: ?string, to: ?string}|null last mail settings seen (FR-8c.18, FR-8c.28–8c.35) */
     private ?array $mailSettings = null;
     /** FR-8.18: {{LOW_THRESHOLD}} as the operator set it, one value for paper and ink. */
     private int $lowThreshold = Supplies::LOW_THRESHOLD;
@@ -94,6 +96,10 @@ final class PrintService
     private ?string $mailSendingTo = null;
     /** FR-8c.29, FR-8c.31: the account of the attempt running now. */
     private ?string $mailSendingAccount = null;
+    /** @var array<string, list<array{account: string, kind: string, t: float}>> failed attempts of the waiting alerts, by id (FR-8c.31, FR-8c.36) */
+    private array $mailTried = [];
+    /** FR-8e.14: the guest account pauses (last seen). */
+    private bool $guestPaused = false;
     /** Test stack only: {{T_mail_keep}} for the next alerts (T-8c-n runs it at unit level; integration uses it for speed). */
     private ?float $testMailKeep = null;
     /** Test stack only: {{T_mail_send}} for the next attempts (T-8c-k holds an attempt through a whole print). */
@@ -112,6 +118,7 @@ final class PrintService
         private readonly ?array $imageCommand = null,
         private readonly ?FastReturnCheck $fastReturnCheck = null,
         private readonly ?MailTransport $mail = null,
+        private readonly ?GuestAccountPause $guestPause = null,
     ) {
         $this->baseTiming = $timing;
         $this->tracker = new Tracker($timing);
@@ -158,6 +165,7 @@ final class PrintService
             self::defaultImageCommand(),
             new FastReturnCheck(getenv('BOOTH_PRINT_CUPS_FILES_CONF') ?: null, self::adminPrefix()),
             ProcessMailTransport::forBooth(StateStore::defaultDir()),
+            GuestAccountPause::forBooth(),
         );
     }
 
@@ -520,7 +528,7 @@ final class PrintService
     private function mailRecipient(?string $account): ?string
     {
         $settings = $this->mailSettings();
-        return $settings['to'] ?? ($account === 'admin' ? $settings['admin_from'] : $settings['guest_from']);
+        return $settings['to'] ?? $settings[in_array($account, ['admin', 'backup'], true) ? $account . '_from' : 'guest_from'];
     }
 
     /**
@@ -627,7 +635,7 @@ final class PrintService
         $this->saveOutbox();
     }
 
-    /** @return array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string} */
+    /** @return array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, backup: bool, backup_from: ?string, to: ?string} */
     private function mailSettings(): array
     {
         $settings = $this->mail?->settings() ?? MailSettings::NONE;
@@ -638,10 +646,19 @@ final class PrintService
         return $settings;
     }
 
-    /** @return array<string, mixed>|null */
-    private function outboxItem(string $id): ?array
+    /**
+     * FR-8c.29–8c.32, FR-8c.36: the accounts an alert can go through now.
+     *
+     * @return list<string>
+     */
+    private function mailAccounts(float $now): array
     {
-        return $this->outbox->item($id);
+        $paused = $this->guestPause?->active($now) ?? false;
+        if ($paused !== $this->guestPaused) {
+            $this->guestPaused = $paused;
+            $this->dirty = true;
+        }
+        return MailSettings::usable($this->mailSettings(), $paused);
     }
 
     private function saveOutbox(): void
@@ -656,7 +673,7 @@ final class PrintService
         if ($this->mail === null) {
             return;
         }
-        $this->mailSettings();
+        $this->mailAccounts($now);
         $remembered = $this->alerts->toArray();
         $state = $this->state($now);
         foreach ($this->alerts->observe($state, $now) as $alert) {
@@ -688,22 +705,24 @@ final class PrintService
                 }
                 // FR-8c.10: stopped after T_mail_send, a failed attempt.
                 $this->mail->stop();
-                $result = ['ok' => false, 'error' => sprintf('no answer after %.0f s', $limit)];
+                $result = ['ok' => false, 'error' => sprintf('no answer after %.0f s', $limit), 'kind' => SmtpFailure::UNREACHABLE];
             }
             $this->mailSending = null;
             if ($result['ok']) {
                 $item = $this->outbox->sent($id, $now);
                 $this->note($now, 'mail-sent', ['id' => $id, 'kind' => $item['kind'] ?? null, 'subject' => $item['subject'] ?? null, 'attempts' => $item['attempts'] ?? null, 'to' => $this->mailSendingTo, 'account' => $this->mailSendingAccount, 's' => round($now - $this->mailStartedAt, 2)]);
+                $this->pauseGuestAccount($id, $now);
             } else {
-                // FR-8c.31: the first attempt through the admin account failed:
-                // the guest account at once; later attempts T_mail_retry apart.
-                $attempt = (int) ($this->outboxItem($id)['attempts'] ?? 0);
-                $atOnce = $attempt === 0 && $this->mailSendingAccount === 'admin'
-                    && MailSettings::accountFor($this->mailSettings(), 1) === 'guest';
+                // FR-8c.31, FR-8c.36: each account that can send once, at once; later
+                // attempts T_mail_retry apart, going round.
+                $this->mailTried[$id][] = ['account' => (string) $this->mailSendingAccount, 'kind' => $result['kind'] ?? '', 't' => $now];
+                $next = MailSettings::next($this->mailAccounts($now), $this->mailSendingAccount);
+                $atOnce = $next !== null && !in_array($next, array_column($this->mailTried[$id], 'account'), true);
                 $item = $this->outbox->failed($id, $result['error'], $now, $atOnce ? 0.0 : $this->timing->mailRetry);
                 $this->note($now, 'mail-failed', ['level' => 'warning', 'id' => $id, 'kind' => $item['kind'] ?? null, 'attempts' => $item['attempts'] ?? null, 'account' => $this->mailSendingAccount, 'error' => $result['error'], 'next' => $item !== null ? round($item['next'], 3) : null]);
             }
             $this->mailSendingAccount = null;
+            $this->mailTried = array_filter($this->mailTried, fn (string $i): bool => $this->outbox->has($i), ARRAY_FILTER_USE_KEY);
             $this->saveOutbox();
         }
         $due = $this->outbox->due($now);
@@ -713,11 +732,32 @@ final class PrintService
             // FR-8c.21: a late alert says when it was sent.
             $late = MailAlerts::lateLine((float) $due['queued'], $now);
             $body = ($late !== null ? $late . "\n" : '') . (string) $due['body'];
-            // FR-8c.29, FR-8c.31: admin account first, then the guest account, then alternating.
-            $this->mailSendingAccount = MailSettings::accountFor($this->mailSettings(), (int) $due['attempts']) ?? 'guest';
+            // FR-8c.29, FR-8c.31, FR-8c.36: admin account first, then the guest account, then the backup account.
+            $tried = array_column($this->mailTried[$this->mailSending] ?? [], 'account');
+            $this->mailSendingAccount = MailSettings::next($this->mailAccounts($now), $tried === [] ? null : end($tried)) ?? 'guest';
             $this->mailSendingTo = (string) $this->mailRecipient($this->mailSendingAccount);
             $this->mail->start(['subject' => (string) $due['subject'], 'body' => $body, 'to' => $this->mailSendingTo, 'account' => $this->mailSendingAccount]);
             $this->dirty = true;
+        }
+    }
+
+    /**
+     * FR-8e.14, FR-8c.36: the backup account sent an alert the guest account could
+     * not: the guest account pauses, for the photo mails too.
+     */
+    private function pauseGuestAccount(string $id, float $now): void
+    {
+        if ($this->mailSendingAccount !== 'backup' || $this->guestPause === null) {
+            return;
+        }
+        foreach (array_reverse($this->mailTried[$id] ?? []) as $try) {
+            if ($try['account'] === 'guest') {
+                if ($try['kind'] !== SmtpFailure::RECIPIENT) {
+                    $this->guestPause->start($try['t']);
+                    $this->note($now, 'mail-guest-paused', ['s' => GuestAccountPause::PAUSE_S, 'cause' => $try['kind']]);
+                }
+                return;
+            }
         }
     }
 
@@ -750,6 +790,8 @@ final class PrintService
         $this->supplies = new Supplies();
         $this->testPrepareDelay = 0.0;
         $this->mail?->stop();
+        $this->guestPause?->clear();
+        $this->mailTried = [];
         $this->mailSending = null;
         $this->mailSendingAccount = null;
         $this->mailOn = true;
@@ -1269,7 +1311,8 @@ final class PrintService
     private function mailState(): array
     {
         $settings = $this->mailSettings ?? MailSettings::NONE;
-        $account = MailSettings::accountFor($settings, 0);
+        $account = MailSettings::usable($settings, $this->guestPaused)[0] ?? null;
+        $from = $account !== null ? $settings[$account . '_from'] : $settings['guest_from'];
         return [
             'available' => $this->mail !== null,
             'on' => $this->mailOn,
@@ -1279,8 +1322,8 @@ final class PrintService
             'configured' => $settings['configured'],
             // FR-8c.19, FR-8c.22, FR-8c.35: where admin mails go (shown only), the sender address of
             // the first account, whether the admin panel names a recipient.
-            'to' => $settings['to'] ?? ($account === 'admin' ? $settings['admin_from'] : $settings['guest_from']),
-            'from' => $account === 'admin' ? $settings['admin_from'] : $settings['guest_from'],
+            'to' => $settings['to'] ?? $from,
+            'from' => $from,
             'to_set' => $settings['to'] !== null,
             // FR-8c.32, FR-8c.33: the account that sends first; the admin account switched on but not complete.
             'account' => $account,

@@ -485,10 +485,12 @@
         show('mail-setup', m.configured ? '' : $('mail-setup').dataset.text);
         // FR-8c.22: where admin mails go, shown only (set in the admin panel, FR-8c.35).
         show('mail-to', m.configured && m.to ? 'E-Mail an ' + m.to + (m.to_set ? '' : ' (Absenderadresse)') : '');
-        // FR-8c.33: the account that sends; FR-8c.32: admin account switched on but not complete.
+        // FR-8c.33, FR-8c.36: the account that sends; FR-8c.32: admin account switched on but not complete.
         show(
             'mail-account',
-            m.configured && m.account ? 'Versand über ' + (m.account === 'admin' ? 'Admin-Konto' : 'Gast-Konto') : ''
+            m.configured && m.account
+                ? 'Versand über ' + { admin: 'Admin-Konto', guest: 'Gast-Konto', backup: 'Ersatzkonto' }[m.account]
+                : ''
         );
         show(
             'mail-admin-incomplete',

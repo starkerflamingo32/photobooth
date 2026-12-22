@@ -18,6 +18,9 @@ Control API (HTTP, port 8025), for tests only:
                                   failing, guest account working)
                           drop    take the whole mail, then close without an
                                   answer (booth FSD FR-8e.12); also per "login"
+                          unknown "550 5.1.1" to RCPT TO (no such address); also per "login"
+                          limit   "450" to RCPT TO with IONOS's words for a used-up
+                                  send limit; also per "login"
 Port 2525 accepts connections and never answers, whatever the mode (FR-8e.13:
 one account silent, the other working).
   GET  /health
@@ -42,6 +45,13 @@ KEY = "/etc/mail-sink/server.key"
 lock = threading.Lock()
 messages = []
 mode = {"value": "ok", "login": None}
+
+
+REFUSALS = {
+    "unknown": "550 5.1.1 User unknown",
+    "limit": "450 Requested mail action not taken: mailbox unavailable. "
+    "Mail send limit exceeded.",
+}
 
 
 class Smtp(socketserver.StreamRequestHandler):
@@ -111,6 +121,9 @@ class Smtp(socketserver.StreamRequestHandler):
                 rcpts = []
                 self.send("250 ok")
             elif verb == "RCPT":
+                if mode["login"] in (None, login) and mode["value"] in REFUSALS:
+                    self.send(REFUSALS[mode["value"]])
+                    continue
                 rcpts.append(arg.split(":", 1)[1].strip().strip("<>"))
                 self.send("250 ok")
             elif verb == "DATA":
@@ -209,6 +222,7 @@ class Control(BaseHTTPRequestHandler):
             "hang",
             "fail",
             "drop",
+            *REFUSALS,
         ):
             mode["value"] = body["mode"]
             login = body.get("login")

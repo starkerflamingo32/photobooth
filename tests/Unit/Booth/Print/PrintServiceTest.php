@@ -488,7 +488,7 @@ final class PrintServiceTest extends TestCase
         [$first, $second] = $this->queryEvidence();
         $this->assertSame('no-answer', $first['result']);
         $ran = $first['ended'] - $first['started'];
-        $this->assertGreaterThanOrEqual(0.3, $ran, 'not stopped before T_query_hang');
+        $this->assertGreaterThanOrEqual(0.299, $ran, 'not stopped before T_query_hang'); // 0.3 s less float rounding
         $this->assertLessThan(0.3 + 0.2, $ran, 'stopped soon after T_query_hang');
         $gap = $second['started'] - $first['ended'];
         $this->assertGreaterThanOrEqual(0.6 - 0.001, $gap, 'next query T_printer_poll later');

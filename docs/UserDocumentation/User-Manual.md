@@ -156,13 +156,15 @@ Port 465 with tls fails after a few seconds with an empty error.
 
 **Backup account for guest mails** (FSD §8e, v0.94): admin panel → **E-Mail** → **Ersatzkonto für Gast-Mails**. Fill in
 the second account and switch on **Ersatzkonto für Gast-Mails verwenden**. When the main account cannot send a photo
-mail (send limit reached, login refused, server not reachable), the booth sends it through the backup account at once;
-the guest only sees **E-Mail gesendet**. The next mail tries the main account first again. Use an account at another
-provider, so both do not fail together. Printer alerts do not use this account: they have their own (**Konto für
-Admin-Mails**).
+mail (send limit reached, login refused, mail server not reachable, any other error), the booth sends it through the
+backup account at once; the guest only sees **E-Mail gesendet**. For the next **15 minutes** all mails go straight to
+the backup account; the first mail after that tries the main account again. Saving the admin panel ends the 15 minutes.
+Not used when the guest's address does not exist, or without internet. Printer alerts use it too, after the admin
+account and the guest account. Use an account at another provider, so both do not fail together.
 
 *Check it before an event:* note the main account's password, enter a wrong one, save, and send yourself a photo mail.
-It must arrive from the backup account's address. Then put the right password back and send another one. If an account
+It must arrive from the backup account's address. Then put the right password back, save, and send another one: it comes
+from the main account again. If an account
 fails at an event, the main log has a line **photo mail: account failed** with the mail server's answer.
 
 **Photo mail text**: the text field in the admin panel is one line; a typed `\n` appears as `\n` in the guest's

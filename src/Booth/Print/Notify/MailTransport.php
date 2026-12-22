@@ -14,20 +14,22 @@ interface MailTransport
      * Which accounts can send an admin mail and to whom (FR-8c.18, FR-8c.28–8c.32,
      * FR-8c.35; MailSettings::accounts()).
      *
-     * @return array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string}
+     * @return array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, backup: bool, backup_from: ?string, to: ?string}
      */
     public function settings(): array;
 
     /**
      * @param array{subject: string, body: string, to: string, account: string} $mail
-     *        `to`: the recipient (FR-8c.35); `account`: "admin" or "guest" (FR-8c.29, FR-8c.31)
+     *        `to`: the recipient (FR-8c.35); `account`: "admin", "guest" or "backup" (FR-8c.29, FR-8c.31, FR-8c.36)
      */
     public function start(array $mail): void;
 
     /**
      * Null while the attempt runs; its result once it has ended.
      *
-     * @return array{ok: bool, error: string}|null
+     * `kind`: why it failed (SmtpFailure), where the sender said so.
+     *
+     * @return array{ok: bool, error: string, kind?: string}|null
      */
     public function poll(): ?array;
 

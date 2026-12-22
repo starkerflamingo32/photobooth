@@ -5,33 +5,33 @@ declare(strict_types=1);
 namespace Photobooth\Booth\Mail;
 
 /**
- * Sends the photo mails of one guest request through the guest accounts in order
- * (FSD §8e, FR-8e.11–8e.13): the next account is tried at once after a failure, unless the
- * failed one may have taken the mail or too much of the guest's waiting time is used up.
- * One object per request: every request starts with the main account again (FR-8e.14).
+ * Sends the photo mails of one guest request (FSD §8e, FR-8e.11–8e.14): through the main
+ * account, and at once through the backup account when that failed for a cause another account
+ * can help with. Then the main account pauses, and mails go straight to the backup account.
  *
  * @phpstan-import-type Account from GuestMailAccounts
- * @phpstan-type Result array{sent: bool, maybe_sent: bool, error: string}
+ * @phpstan-type Result array{sent: bool, kind: string, error: string}
  */
 final class GuestMailFailover
 {
-    /** T_mail_connect: each wait for an account's connection and login while another account is left. */
+    /** T_mail_connect: each wait for an account's connection and login while two accounts are tried. */
     public const CONNECT_S = 8;
-    /** T_mail_failover: no further account is started later than this after the guest's send. */
+    /** T_mail_failover: the backup account is not started later than this after the guest's send. */
     public const FAILOVER_S = 15;
 
-    /** @var array<string, string> account => reason, of the last send() */
+    /** @var array<string, array{kind: string, error: string}> by account, of the last send() */
     private array $failures = [];
 
     /**
      * @param array<string, Account> $accounts GuestMailAccounts::list()
-     * @param \Closure(string, Account, bool): Result $attempt one attempt: recipient, account, another account left
+     * @param \Closure(string, Account, bool): Result $attempt one attempt: recipient, account, short waits
      * @param float $start when the guest's request came in
      * @param \Closure(): float $clock
      */
     public function __construct(
-        private array $accounts,
+        private readonly array $accounts,
         private readonly \Closure $attempt,
+        private readonly GuestAccountPause $pause,
         private readonly float $start,
         private readonly \Closure $clock,
     ) {
@@ -41,27 +41,33 @@ final class GuestMailFailover
     public function send(string $recipient): ?string
     {
         $this->failures = [];
-        $left = count($this->accounts);
-        foreach ($this->accounts as $name => $account) {
-            if ($this->failures !== [] && ($this->clock)() - $this->start > self::FAILOVER_S) {
+        $order = $this->accounts;
+        if (isset($order['backup']) && $this->pause->active(($this->clock)())) {
+            unset($order['main']);
+        }
+        $mainFailedAt = null;
+        foreach ($order as $name => $account) {
+            if ($mainFailedAt !== null && $mainFailedAt - $this->start > self::FAILOVER_S) {
                 break;
             }
-            $left--;
-            $result = ($this->attempt)($recipient, $account, $left > 0);
+            $result = ($this->attempt)($recipient, $account, count($order) > 1);
             if ($result['sent']) {
-                // The request's other recipients start with the account that works.
-                $this->accounts = [$name => $account] + $this->accounts;
+                if ($mainFailedAt !== null) {
+                    // Only now: without internet both fail, and the main account is not to blame.
+                    $this->pause->start($mainFailedAt);
+                }
                 return $name;
             }
-            $this->failures[$name] = $result['error'];
-            if ($result['maybe_sent']) {
+            $this->failures[$name] = ['kind' => $result['kind'], 'error' => $result['error']];
+            if (in_array($result['kind'], [SmtpFailure::RECIPIENT, SmtpFailure::MAYBE_SENT], true)) {
                 break;
             }
+            $mainFailedAt = ($this->clock)();
         }
         return null;
     }
 
-    /** @return array<string, string> account => reason, of the last send() */
+    /** @return array<string, array{kind: string, error: string}> by account, of the last send() */
     public function failures(): array
     {
         return $this->failures;

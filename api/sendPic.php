@@ -4,6 +4,7 @@
 
 require_once '../lib/boot.php';
 
+use Photobooth\Booth\Mail\GuestAccountPause;
 use Photobooth\Booth\Mail\GuestMailAccounts;
 use Photobooth\Booth\Mail\GuestMailAttempt;
 use Photobooth\Booth\Mail\GuestMailFailover;
@@ -168,7 +169,7 @@ if (glob($copies->dir() . '/*') !== []) {
 }
 
 // Booth (FSD §8e, FR-8e.11–8e.15): each mail through upstream's account, and at once through the
-// backup account when that one fails.
+// backup account when that one fails for a cause another account can help with.
 $attempt = function (string $recipient, array $account, bool $quick) use ($config, $mailSubject, $mailText, $mailFiles, $path, $postImage, $logger): array {
     // A new PHPMailer object for each recipient and account
     $mail = new PHPMailer();
@@ -219,6 +220,7 @@ $attempt = function (string $recipient, array $account, bool $quick) use ($confi
 $failover = new GuestMailFailover(
     GuestMailAccounts::list($config['mail']),
     $attempt,
+    GuestAccountPause::forBooth(),
     (float) ($_SERVER['REQUEST_TIME_FLOAT'] ?? microtime(true)),
     fn (): float => microtime(true),
 );
@@ -226,10 +228,11 @@ $failover = new GuestMailFailover(
 foreach ($recipients as $recipient) {
     $sentVia = $failover->send($recipient);
     // FR-8e.15: the mail server's own words, at the level that is logged on every setting.
-    foreach ($failover->failures() as $account => $why) {
+    foreach ($failover->failures() as $account => $failure) {
         $logger->error('photo mail: account failed', LaptopMode::forLog([
             'account' => $account,
-            'error' => $why,
+            'cause' => $failure['kind'],
+            'error' => $failure['error'],
             'sent_via' => $sentVia ?? 'none',
         ]));
     }
@@ -239,7 +242,7 @@ foreach ($recipients as $recipient) {
         }
         $data = [
             'success' => false,
-            'error' => 'Failed to send email to ' . $recipient . '. Error: ' . implode('; ', $failover->failures()),
+            'error' => 'Failed to send email to ' . $recipient . '. Error: ' . implode('; ', array_column($failover->failures(), 'error')),
             'code' => 'send',
         ];
         $logger->debug('message', LaptopMode::forLog($data));

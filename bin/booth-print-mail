@@ -4,15 +4,17 @@
 // or the test mail of booth-mode event, FR-16b.14).
 // Run as: booth-print-mail <message.json>
 // JSON {subject, body, account?, to?}:
-//   account "admin" | "guest": send through that account only (booth-printd
-//     picks it per attempt, FR-8c.29, FR-8c.31);
+//   account "admin" | "guest" | "backup": send through that account only
+//     (booth-printd picks it per attempt, FR-8c.29, FR-8c.31, FR-8c.36);
 //   no account: the admin account if it can send (switch on and complete,
 //     FR-8c.29), and on failure at once the guest account (FR-8c.31); else the
-//     guest account (FR-8c.30, FR-8c.32);
+//     guest account (FR-8c.30, FR-8c.32); then the guest backup account
+//     (FR-8c.36), and the guest account pauses (FR-8e.14);
 //   to: the recipient; without it the admin panel's "Empfänger der
 //     Admin-Mails" (FR-8c.35), else the sender address of the account used.
 // Exit 0 sent; 2 send failed; 3 mail not set up (FR-8c.18, FR-8c.32); 4 bad
-// message. The reason goes to stderr (last line); passwords never.
+// message. The reason goes to stderr (last line); passwords never. stdout: one
+// line "failed <account> <cause>" (SmtpFailure) per failed account.
 //
 // BOOTH_PRINT_MAIL_CAFILE (test stack only): a CA file to verify the SMTP
 // server's certificate with, for the test mail server's own CA.
@@ -21,6 +23,10 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
+use Photobooth\Booth\Mail\GuestAccountPause;
+use Photobooth\Booth\Mail\GuestMailAttempt;
+use Photobooth\Booth\Mail\RecordingSmtp;
+use Photobooth\Booth\Mail\SmtpFailure;
 use Photobooth\Booth\Print\Notify\MailSettings;
 use Photobooth\Service\ConfigurationService;
 use PHPMailer\PHPMailer\PHPMailer;
@@ -36,7 +42,7 @@ if (!is_array($msg) || !is_string($msg['subject'] ?? null) || !is_string($msg['b
     $fail(4, 'bad message file');
 }
 $account = $msg['account'] ?? null;
-if ($account !== null && !in_array($account, ['admin', 'guest'], true)) {
+if ($account !== null && !in_array($account, ['admin', 'guest', 'backup'], true)) {
     $fail(4, 'bad account');
 }
 
@@ -44,13 +50,14 @@ $config = (new ConfigurationService())->getConfiguration();
 $mailConfig = is_array($config['mail'] ?? null) ? $config['mail'] : [];
 $accounts = MailSettings::accounts($mailConfig);
 
+$pause = GuestAccountPause::forBooth();
 if ($account !== null) {
     if (!$accounts[$account]) {
         $fail(3, $account . ' account not set up');
     }
     $plan = [$account];
 } else {
-    $plan = array_values(array_unique(array_filter([MailSettings::accountFor($accounts, 0), MailSettings::accountFor($accounts, 1)])));
+    $plan = MailSettings::usable($accounts, $pause->active(microtime(true)));
     if ($plan === []) {
         $fail(3, 'mail not set up (admin panel: mail host and sender address)');
     }
@@ -62,16 +69,19 @@ if ($account !== null) {
  * @param array<string, mixed> $mailConfig
  * @param array<string, mixed> $accounts
  * @param array<string, mixed> $msg
+ * @return array{kind: string, error: string}|null
  */
-$send = function (string $which, array $mailConfig, array $accounts, array $msg): ?string {
-    $p = $which === 'admin' ? 'admin_' : '';
-    $from = (string) ($which === 'admin' ? $accounts['admin_from'] : $accounts['guest_from']);
+$send = function (string $which, array $mailConfig, array $accounts, array $msg): ?array {
+    $p = $which === 'guest' ? '' : $which . '_';
+    $from = (string) $accounts[$which . '_from'];
     $to = is_string($msg['to'] ?? null) && MailSettings::validRecipient(trim($msg['to'])) ? trim($msg['to']) : ($accounts['to'] ?? $from);
     $secure = $mailConfig[$p . 'secure'] ?? 'tls';
     $secure = $secure instanceof \BackedEnum ? (string) $secure->value : (string) $secure;
     $username = (string) ($mailConfig[$p . 'username'] ?? '');
 
     $mail = new PHPMailer(true);
+    $smtp = new RecordingSmtp();
+    $mail->setSMTPInstance($smtp);
     try {
         $mail->isSMTP();
         $mail->Host = trim((string) $mailConfig[$p . 'host']);
@@ -83,7 +93,7 @@ $send = function (string $which, array $mailConfig, array $accounts, array $msg)
         // booth-printd stops the attempt after T_mail_send (FR-8c.10); this
         // longer limit only ends an attempt whose booth-printd is gone.
         $mail->Timeout = 120;
-        $mail->getSMTPInstance()->Timelimit = 120;
+        $smtp->Timelimit = 120;
         $mail->CharSet = PHPMailer::CHARSET_UTF8;
         $ca = getenv('BOOTH_PRINT_MAIL_CAFILE');
         if (is_string($ca) && $ca !== '') {
@@ -104,24 +114,32 @@ $send = function (string $which, array $mailConfig, array $accounts, array $msg)
         $why = (string) preg_replace('/[^\x20-\x7E\x{A0}-\x{FFFF}]+/u', ' ', mb_scrub($why, 'UTF-8'));
         $why = trim((string) preg_replace('/\s+/', ' ', $why));
         // NFR-8c.34: a password never reaches a log, also not inside an error text.
-        foreach (['password', 'admin_password'] as $key) {
+        foreach (['password', 'admin_password', 'backup_password'] as $key) {
             $secret = (string) ($mailConfig[$key] ?? '');
             if ($secret !== '') {
                 $why = str_replace($secret, '***', $why);
             }
         }
-        return mb_substr($why, 0, 200);
+        fwrite(STDOUT, 'failed ' . $which . ' ' . GuestMailAttempt::kind($smtp) . "\n");
+        return ['kind' => GuestMailAttempt::kind($smtp), 'error' => mb_substr($why, 0, 200)];
     }
 };
 
 $errors = [];
+$guestFailed = null;
 foreach ($plan as $which) {
     $why = $send($which, $mailConfig, $accounts, $msg);
     if ($why === null) {
         // Which account sent, for booth-mode's self-check line.
+        if ($which === 'backup' && $guestFailed !== null) {
+            $pause->start($guestFailed);
+        }
         fwrite(STDOUT, 'sent via ' . $which . "\n");
         exit(0);
     }
-    $errors[] = count($plan) > 1 ? $which . ': ' . $why : $why;
+    if ($which === 'guest' && $why['kind'] !== SmtpFailure::RECIPIENT) {
+        $guestFailed = microtime(true);
+    }
+    $errors[] = count($plan) > 1 ? $which . ': ' . $why['error'] : $why['error'];
 }
 $fail(2, implode('; ', $errors));

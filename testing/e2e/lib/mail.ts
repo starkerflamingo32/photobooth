@@ -94,8 +94,8 @@ async function call(method: string, path: string, body?: unknown): Promise<any> 
 
 export const mailSink = {
     reset: () => call('POST', '/reset', {}),
-    /** ok | refuse (421 at connect) | hang (never answers) | fail (451 to MAIL FROM) | drop (takes the mail, closes without an answer); fail and drop with login: only for that login */
-    mode: (mode: 'ok' | 'refuse' | 'hang' | 'fail' | 'drop', login?: string) => call('POST', '/mode', login ? { mode, login } : { mode }),
+    /** ok | refuse (421 at connect) | hang (never answers) | fail (451 to MAIL FROM) | drop (takes the mail, closes without an answer); unknown (550 user unknown) | limit (450 send limit); the last four with login: only for that login */
+    mode: (mode: 'ok' | 'refuse' | 'hang' | 'fail' | 'drop' | 'unknown' | 'limit', login?: string) => call('POST', '/mode', login ? { mode, login } : { mode }),
     messages: async (): Promise<Mail[]> =>
         ((await call('GET', '/messages')).messages as Mail[]).map((m) => ({ ...m, body: m.body.replace(/\r\n/g, '\n') })),
     /** Wait until n mails have arrived; returns them. */
@@ -138,4 +138,12 @@ export async function mailKeep(seconds: number) {
 export async function mailSend(seconds: number) {
     const r = await fetch((process.env.BOOTH_URL ?? 'http://host.docker.internal:18080') + '/api/booth/test.php?op=mail-send&s=' + seconds, { method: 'POST' });
     expect(r.status, 'booth-printd mail send limit: ' + (await r.text())).toBe(200);
+}
+
+/** Makes the guest account's pause (FR-8e.14) `seconds` older; whether there was one and whether it still holds. */
+export async function mailPause(seconds = 0): Promise<{ found: boolean; active: boolean }> {
+    const r = await fetch((process.env.BOOTH_URL ?? 'http://host.docker.internal:18080') + '/api/booth/test.php?op=mail-pause&s=' + seconds, { method: 'POST' });
+    const body = await r.json();
+    expect(r.status, 'guest mail pause: ' + JSON.stringify(body)).toBe(200);
+    return body;
 }

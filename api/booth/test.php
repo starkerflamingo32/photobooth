@@ -20,6 +20,8 @@
 // ?op=mode-status runs bin/booth-mode-app status and answers its JSON line (FR-16b.14 (g) loglevel item).
 // ?op=admin-mail runs bin/booth-print-mail with a test mail as booth-mode event does (no account: admin
 // account first, FR-16b.14, FR-8c.29); answers its exit code and stderr (FSD §8c tests).
+// ?op=mail-pause&s=900 makes the guest mail account's pause s seconds older (FR-8e.14); answers whether it
+// was there and whether it still holds.
 // ?op=print-file&name=F returns the newest print image of photo F (data/print/<F without .jpg>-*.jpg) as a
 // base64 PNG, for reading its QR code (FSD §8g tests, FR-8g.17).
 // ?op=random-fail&on=1|0 makes the secure random source of photo names fail or work again; ?op=reset also
@@ -65,6 +67,7 @@ $ops = [
     'mode-status' => ['op' => 'test-set'],
     'power' => ['op' => 'test-set'],
     'admin-mail' => ['op' => 'test-set'],
+    'mail-pause' => ['op' => 'test-set'],
     'print-file' => ['op' => 'test-set'],
     'random-fail' => ['op' => 'test-set'],
     'photo-list' => ['op' => 'test-set'],
@@ -297,6 +300,10 @@ if ($op === 'power' && ($r['ok'] ?? false)) {
 if ($op === 'mode-status' && ($r['ok'] ?? false)) {
     exec('php ' . escapeshellarg(dirname(__DIR__, 2) . '/bin/booth-mode-app') . ' status 2>&1', $out, $code);
     $r = ['ok' => $code === 0, 'exit' => $code, 'status' => json_decode((string) ($out[0] ?? ''), true), 'out' => $out];
+}
+if ($op === 'mail-pause' && ($r['ok'] ?? false)) {
+    $pause = \Photobooth\Booth\Mail\GuestAccountPause::forBooth();
+    $r = ['ok' => true, 'found' => $pause->age((float) ($_GET['s'] ?? 0)), 'active' => $pause->active((float) time())];
 }
 if ($op === 'admin-mail' && ($r['ok'] ?? false)) {
     $msg = (string) tempnam(sys_get_temp_dir(), 'booth-admin-mail-');

@@ -17,7 +17,7 @@ final class MailSettings
     public const EXAMPLE_ADDRESS = 'photobooth@example.com';
 
     /** No account can send (settings unreadable). */
-    public const NONE = ['configured' => false, 'guest' => false, 'admin' => false, 'admin_on' => false, 'admin_incomplete' => false, 'guest_from' => null, 'admin_from' => null, 'to' => null];
+    public const NONE = ['configured' => false, 'guest' => false, 'admin' => false, 'admin_on' => false, 'admin_incomplete' => false, 'guest_from' => null, 'admin_from' => null, 'backup' => false, 'backup_from' => null, 'to' => null];
 
     /**
      * @param array<string, mixed> $mail the `mail` section of the configuration
@@ -41,7 +41,7 @@ final class MailSettings
      * valid (then each attempt goes to its account's sender address).
      *
      * @param array<string, mixed> $mail the `mail` section of the configuration
-     * @return array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string}
+     * @return array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, backup: bool, backup_from: ?string, to: ?string}
      */
     public static function accounts(array $mail): array
     {
@@ -49,32 +49,55 @@ final class MailSettings
         $on = (bool) ($mail['admin_account'] ?? false);
         $admin = self::check(['host' => $mail['admin_host'] ?? '', 'fromAddress' => $mail['admin_fromAddress'] ?? '']);
         $adminOk = $on && $admin['configured'];
+        // FR-8c.36: the guest photo mails' backup account (FR-8e.10).
+        $backup = self::check(['host' => $mail['backup_host'] ?? '', 'fromAddress' => $mail['backup_fromAddress'] ?? '']);
+        $backupOk = (bool) ($mail['backup_account'] ?? false) && $backup['configured'];
         $to = trim((string) ($mail['admin_to'] ?? ''));
         return [
-            'configured' => $guest['configured'] || $adminOk,
+            'configured' => $guest['configured'] || $adminOk || $backupOk,
             'guest' => $guest['configured'],
             'admin' => $adminOk,
             'admin_on' => $on,
             'admin_incomplete' => $on && !$admin['configured'],
             'guest_from' => $guest['to'],
             'admin_from' => $adminOk ? $admin['to'] : null,
+            'backup' => $backupOk,
+            'backup_from' => $backupOk ? $backup['to'] : null,
             'to' => self::validRecipient($to) ? $to : null,
         ];
     }
 
     /**
-     * FR-8c.29, FR-8c.31: the account of attempt $n (0 = the first) of an
-     * admin mail: the admin account first, then the guest account, then
-     * alternating; only the one that can send while the other cannot.
+     * FR-8c.29–8c.32, FR-8c.36: the accounts that can send an admin mail now, in
+     * order: admin, guest, backup. The guest account is left out while it pauses
+     * (FR-8e.14) and the backup account can stand in.
      *
-     * @param array{guest: bool, admin: bool} $accounts
+     * @param array{guest: bool, admin: bool, backup: bool} $accounts
+     * @return list<string>
      */
-    public static function accountFor(array $accounts, int $n): ?string
+    public static function usable(array $accounts, bool $guestPaused = false): array
     {
-        if ($accounts['admin'] && $accounts['guest']) {
-            return $n % 2 === 0 ? 'admin' : 'guest';
+        $guest = $accounts['guest'] && !($guestPaused && $accounts['backup']);
+        return array_keys(array_filter(['admin' => $accounts['admin'], 'guest' => $guest, 'backup' => $accounts['backup']]));
+    }
+
+    /**
+     * FR-8c.31, FR-8c.36: the account after $last (null: none tried yet), going
+     * round in the order admin, guest, backup; only usable ones.
+     *
+     * @param list<string> $usable usable()
+     */
+    public static function next(array $usable, ?string $last): ?string
+    {
+        $ring = ['admin', 'guest', 'backup'];
+        $at = $last === null ? -1 : (int) array_search($last, $ring, true);
+        for ($i = 1; $i <= 3; $i++) {
+            $which = $ring[($at + $i) % 3];
+            if (in_array($which, $usable, true)) {
+                return $which;
+            }
         }
-        return $accounts['admin'] ? 'admin' : ($accounts['guest'] ? 'guest' : null);
+        return null;
     }
 
     /**

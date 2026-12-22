@@ -645,6 +645,7 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.33 | Should | The printer status page's mail status shall name the account that sends: "Versand über Admin-Konto" or "Versand über Gast-Konto" (Appendix C). `[derived]` FR-8c.19 | approved |
 | NFR-8c.34 | Must | `mail.admin_username` and `mail.admin_password` shall not reach guest pages (`api/settings.php` carries `secret` for both, as for upstream's mail login) and no password shall be written to a log. `[derived]` §15 | approved |
 | FR-8c.35 | Must | The recipient of admin mails shall be set in the admin panel's mail section: `mail.admin_to` "Empfänger der Admin-Mails" (German UI), empty by default, used whatever `mail.admin_account` is; empty means the sender address of the account the attempt goes through. An address that is not valid or upstream's example value shall not be saved and the admin panel shall mark the setting. `[user]` 2026-12-15 | approved |
+| FR-8c.36 | Must | While the guest backup account (FR-8e.10) is switched on and complete, it shall be the last account of an admin mail: admin account, guest account, backup account. In the first round each account that can send is tried once, at once after the failure before (extends FR-8c.31); each further attempt follows {{T_mail_retry}} later through the next account in that order, going round. While the guest account pauses (FR-8e.14) it is left out, and when the backup account sends an alert that the guest account could not, that pause starts, for the photo mails too. The printer status page names it "Versand über Ersatzkonto" while it is the first account (FR-8c.33). `[user]` 2026-12-22 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -694,6 +695,8 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.33 | Switch on, account complete; then switch off · open the printer status page | "Versand über Admin-Konto"; then "Versand über Gast-Konto" | no account named; the wrong one | e2e |
 | NFR-8c.34 | Admin login set, `dev.loglevel` 2 · load `api/settings.php` as a guest; send an alert with B refusing | both `secret`; B's password in no log file | the real login in the page; the password in a log | integration |
 | FR-8c.35 | Admin browser · set "Empfänger der Admin-Mails" to R, save, alert; set "nope", save; clear, save, alert through A | alert to R; "nope" not saved and the setting marked; cleared → alert to A's sender address | mail to another address; invalid address saved | e2e |
+| FR-8c.36 | Admin and backup account on and complete, admin and guest account refusing · one alert; then a guest photo mail | alert sent through the backup account within 4 s of the first failure, in the order admin, guest, backup; the photo mail straight through the backup account | the alert waiting T_mail_retry before the backup account; the guest account tried for the photo mail | integration |
+| FR-8c.36 | All three accounts refusing · one alert; the guest account paused meanwhile | admin, guest, backup at once, then T_mail_retry apart going round; without the guest account while it pauses | an account skipped or tried twice in a row while others can send; attempts sooner than T_mail_retry after the first round | unit |
 
 ## 8d. Photo Mail Attachments
 
@@ -740,7 +743,7 @@ The guest's mail dialog (upstream's `showMailForm`, opened from the photo view's
 
 Storing addresses for later (`mail.send_all_later`) goes through the same dialog and the same answers ("E-Mail-Adresse gespeichert"). The mail itself and its attachments (§8d) are unchanged. `[user]` 2026-12-15
 
-Since v0.94 a second guest mail account can take over when the first cannot send (FR-8e.10–8e.15): at event 1 the only account reached the provider's send limit and guests got no more photo mails. Admin mails keep their own rules (§8c) and do not use the backup account. `[user]` 2026-12-22
+Since v0.94 a second guest mail account can take over when the first cannot send (FR-8e.10–8e.15): at event 1 the only account reached the provider's send limit and guests got no more photo mails. The mail alerts use it as their last account (FR-8c.36). `[user]` 2026-12-22
 
 ### 8e.2 Requirements
 
@@ -755,13 +758,13 @@ Since v0.94 a second guest mail account can take over when the first cannot send
 | FR-8e.7 | Must | The admin panel's mail section shall have a switch `mail.back_to_photo`, labelled "Nach dem Senden auf der Fotoansicht bleiben" (German UI), on by default. When the dialog closes after a successful send (FR-8e.3) and was opened from the photo view: with the switch on, the photo view stays and upstream's automatic return to the start screen starts again from then; with it off, the booth shall show the start screen within {{T_ui}}, and browser back and a reload do not bring that photo view back. Opened from the gallery, the gallery stays, whatever the switch. `[user]` 2026-12-15 | approved |
 | FR-8e.8 | Must | The admin panel's mail section shall have a switch `mail.hide_mail_button`, labelled "E-Mail-Knopf nach dem Senden ausblenden" (German UI), on by default. While it is on, after a successful send from the photo view that stays (FR-8e.7) the photo view shall have no mail button, and no mail dialog shall open from it, until that photo view closes; the next photo's view has it again; the print button stays; the gallery keeps its mail button. `[user]` 2026-12-15 (v0.63; replaces hiding the print button after a mail) | approved |
 | FR-8e.9 | Must | The texts of the dialog's layer and answers shall be German and match Appendix B (photo mail dialog) word for word. `[derived]` FR-7.3, FR-7.9 | approved |
-| FR-8e.10 | Must | The admin panel's mail section shall have a block "Ersatzkonto für Gast-Mails" (German UI) with a switch `mail.backup_account` "Ersatzkonto für Gast-Mails verwenden", off by default, and the account's settings `mail.backup_host`, `mail.backup_port` (default 587), `mail.backup_secure` (default `tls`, choices as `mail.secure`), `mail.backup_username`, `mail.backup_password` and `mail.backup_fromAddress`, text fields empty by default; shown after upstream's SMTP settings (the main account) and before the admin mail account (FR-8c.28), in the same admin views. The sender name stays `mail.fromName`. `[user]` 2026-12-22 (second guest mail account as a backup; at event 1 the only account reached the provider's send limit) | proposed |
-| FR-8e.11 | Must | When a guest's photo mail cannot be sent through the main account, for any reason except FR-8e.12, and the backup account is switched on and complete (`mail.backup_host` and `mail.backup_fromAddress` valid and not upstream's example values), the booth shall send it at once through the backup account, from `mail.backup_fromAddress`, within the same request; the guest sees only the sending layer and then "E-Mail gesendet". Only when both fail does the guest see "not sent" (FR-8e.4). While the switch is off or the account is not complete, only the main account is used. `[user]` 2026-12-22; any failure and not only the send limit: `[derived]` (the provider's limit answer was not recorded at event 1, so it cannot be told apart) | proposed |
-| FR-8e.12 | Must | When the main account's server got the whole mail but gave no answer to it, the mail shall not be sent again through the backup account; it counts as not sent (FR-8e.4). `[derived]` (the server may have taken it; the guest would get it twice) | proposed |
-| FR-8e.13 | Must | While the backup account can be used, each wait for the main account's connection and login shall be limited to {{T_mail_connect}} instead of {{T_mail_send}}, and the backup account shall not be started later than {{T_mail_failover}} after the guest's send. `[derived]` FR-8e.5 (the guest's dialog gives up after {{T_mail_wait}}; a mail sent after that would be sent a second time by the guest) | proposed |
-| FR-8e.14 | Must | Every send by a guest shall start with the main account again; no switching back by hand and no stored state. Further recipients of the same send start with the account that sent the first. `[derived]` FR-8e.11 (the main account is used again as soon as its limit is over) | proposed |
-| FR-8e.15 | Must | Each account that failed to send a photo mail shall be logged in the main log with the account, the mail server's own answer (code and text) and the account that sent the mail instead, or none, also with `dev.loglevel` 0; addresses masked in event mode (FR-16b.12). `[derived]` (event 1: the limit's wording was lost, failures were logged at debug level only) | proposed |
-| NFR-8e.16 | Must | `mail.backup_username` and `mail.backup_password` shall not reach guest pages (`api/settings.php` carries `secret` for both) and no mail password shall be written to a log. `[derived]` NFR-8c.34, §15 | proposed |
+| FR-8e.10 | Must | The admin panel's mail section shall have a block "Ersatzkonto für Gast-Mails" (German UI) with a switch `mail.backup_account` "Ersatzkonto für Gast-Mails verwenden", off by default, and the account's settings `mail.backup_host`, `mail.backup_port` (default 587), `mail.backup_secure` (default `tls`, choices as `mail.secure`), `mail.backup_username`, `mail.backup_password` and `mail.backup_fromAddress`, text fields empty by default; shown after upstream's SMTP settings (the main account) and before the admin mail account (FR-8c.28), in the same admin views. The sender name stays `mail.fromName`. `[user]` 2026-12-22 (second guest mail account as a backup; at event 1 the only account reached the provider's send limit) | approved |
+| FR-8e.11 | Must | When a guest's photo mail cannot be sent through the main account and the backup account is switched on and complete (`mail.backup_host` and `mail.backup_fromAddress` valid and not upstream's example values), the booth shall send it at once through the backup account, from `mail.backup_fromAddress`, within the same request; the guest sees only the sending layer and then "E-Mail gesendet". This holds for the provider's send limit, a refused login or sender address, a main mail server that cannot be reached, and any other error, but not when the server refuses the guest's address (unknown, invalid, mailbox full) or in the case of FR-8e.12: then the mail counts as not sent (FR-8e.4). The cause is taken from the server's words before its code (IONOS answers "mailbox unavailable" to an unknown address and to a used-up limit). Without internet neither account can be reached: not sent, and the backup account does not take over (FR-8e.14). While the switch is off or the account is not complete, only the main account is used. `[user]` 2026-12-22 | approved |
+| FR-8e.12 | Must | When the main account's server got the whole mail but gave no answer to it, the mail shall not be sent again through the backup account; it counts as not sent (FR-8e.4). `[derived]` (the server may have taken it; the guest would get it twice) | approved |
+| FR-8e.13 | Must | While both accounts are tried, each wait for an account's connection and login shall be limited to {{T_mail_connect}} instead of {{T_mail_send}}, and the backup account shall not be started later than {{T_mail_failover}} after the guest's send. `[derived]` FR-8e.5 (the guest's dialog gives up after {{T_mail_wait}}; a mail sent after that would be sent a second time by the guest) | approved |
+| FR-8e.14 | Must | After the backup account sent a mail that the main account could not, the main account shall pause for {{T_mail_pause}}, counted from its failure: guest mails go straight to the backup account and the main account is not tried, also when the backup account fails. The first guest mail after the pause tries the main account again; when that fails and the backup account sends it, the next pause starts. No test mails are sent. No pause starts when the backup account did not send either. Saving the admin panel ends the pause (the account may have been repaired, `[derived]`); a restart does not. `[user]` 2026-12-22 (not on every mail, a fixed interval) | approved |
+| FR-8e.15 | Must | Each account that failed to send a photo mail shall be logged in the main log with the account, the cause (FR-8e.11), the mail server's own answer (code and text) and the account that sent the mail instead, or none, also with `dev.loglevel` 0; addresses masked in event mode (FR-16b.12). `[derived]` (event 1: the limit's wording was lost, failures were logged at debug level only) | approved |
+| NFR-8e.16 | Must | `mail.backup_username` and `mail.backup_password` shall not reach guest pages (`api/settings.php` carries `secret` for both) and no mail password shall be written to a log. `[derived]` NFR-8c.34, §15 | approved |
 
 | ID | Precondition · stimulus | Expected observation | Must NOT happen | Tier |
 |---|---|---|---|---|
@@ -786,11 +789,14 @@ Since v0.94 a second guest mail account can take over when the first cannot send
 | FR-8e.11 | Backup account on and complete, both accounts failing · send | "E-Mail konnte nicht gesendet werden – bitte später noch einmal versuchen"; the address kept | a mail; the layer staying | integration |
 | FR-8e.11 | Main account failing · send with the backup account complete but switched off; then switched on without its sender address | not sent both times | a mail through the backup account | integration |
 | FR-8e.12 | Backup account on and complete, the main account's server takes the whole mail and closes without an answer (`drop`) · send | "not sent"; exactly one mail at the test mail server, the main account's | a second mail through the backup account | integration |
-| FR-8e.13 | Backup account on and complete, the main account's server accepts the connection and never answers · send | "E-Mail gesendet" through the backup account between T_mail_connect and T_mail_connect + 5 s after the send | the guest waiting T_mail_send for the main account; "not sent" | integration |
+| FR-8e.13 | Backup account on and complete, the main account's server accepts the connection and never answers · send; send the next photo | "E-Mail gesendet" through the backup account between T_mail_connect and T_mail_connect + 5 s after the send; the second mail through it without that wait | the guest waiting T_mail_send for the main account; "not sent"; the wait again for the second mail | integration |
 | FR-8e.13 | Main account fails T_mail_failover − 1 s after the send; T_mail_failover + 1 s after it | backup account started; not started | a backup attempt after T_mail_failover | unit |
-| FR-8e.14 | A mail sent through the backup account (main account failing) · the main account accepts again, send the next photo | the second mail through the main account | the second mail through the backup account | integration |
+| FR-8e.14 | A mail sent through the backup account (main account at its send limit) · the main account accepts again; send the next photo; then again T_mail_pause after the switch | the second mail through the backup account, the third through the main account | the main account tried during the pause; the third mail through the backup account | integration |
 | FR-8e.15 | `dev.loglevel` 0, backup account on, main account failing · send | one new line in the main log with the account `main`, the server's answer with its code and `backup` as the account that sent | no line; the server's answer missing | integration |
 | NFR-8e.16 | Backup login set, `dev.loglevel` 2, both accounts failing · load `api/settings.php` as a guest; send | both `secret`; neither mail password in the main log | either password or the backup user name on a page or in the log | integration |
+| FR-8e.11 | Backup account on and complete, the main account's server refuses the guest's address as unknown · send | "not sent", the address kept; no attempt through the backup account; the next mail to a good address goes through the main account | a mail or an attempt through the backup account; a pause of the main account | integration |
+| FR-8e.11 | Server answers: IONOS's and other providers' texts for a send limit, unknown address, full mailbox, refused login, refused sender, blocked server, no answer | each classified as its cause; "mailbox unavailable" with a limit text as the limit | an unknown address taken for another cause; a limit taken for an unknown address | unit |
+| FR-8e.14 | Main and backup account unreachable (no internet); then both reachable · send twice | first mail not sent, no pause; the second through the main account | a pause after an outage of both | unit |
 
 ## 8f. WebDAV Photo Upload
 
@@ -1592,8 +1598,9 @@ How reliable the printer status query and auto-resume (FR-6.15) are gets checked
 | `T_power_poll` | max time between two readings of the power supply by `booth-power` (FR-16b.19) | **10 s** `[user]` 2026-12-19 (v0.92; 30 s in v0.91: on the laptop bench the red message stayed up to 30 s after plugging back in, unintuitive for staff) |
 | `T_mail_wait` | how long the mail dialog waits for `api/sendPic.php` before it gives up (FR-8e.5) | **30 s** `[user]` 2026-12-15 |
 | `T_mail_send` | max duration of one mail send attempt before it is stopped as failed (FR-8c.10); for the photo mail, each wait for the mail server (FR-8e.6) | **20 s** `[user]` approved 2026-12-03 (v0.50 proposal 30 s) |
-| `T_mail_connect` | max wait for each step of the main account's connection and login while the backup account can take over (FR-8e.13) | **8 s** `[derived]` proposed v0.94 |
-| `T_mail_failover` | latest start of the backup account after the guest's send (FR-8e.13) | **15 s** `[derived]` proposed v0.94 |
+| `T_mail_connect` | max wait for each step of an account's connection and login while main and backup account are both tried (FR-8e.13) | **8 s** `[user]` approved 2026-12-22 |
+| `T_mail_failover` | latest start of the backup account after the guest's send (FR-8e.13) | **15 s** `[user]` approved 2026-12-22 |
+| `T_mail_pause` | how long the main guest account pauses after the backup account took over (FR-8e.14) | **15 min** `[user]` 2026-12-22 |
 | `T_mail_retry` | pause after a failed send attempt before the next (FR-8c.11) | **30 s** `[user]` approved 2026-12-03 (v0.50 proposal 60 s) |
 | `T_mail_keep` | how long a mail alert may wait unsent before it is dropped (FR-8c.12) | **15 min** `[user]` approved 2026-12-03 (v0.50 proposal 2 h; a backstop since FR-8c.20) |
 | `MAIL_OUTBOX_MAX` | most mail alerts waiting at once (not a timing value; FR-8c.13) | **10** `[user]` approved 2026-12-03 (v0.50 proposal 20) |
@@ -1696,10 +1703,10 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Counter warnings, singular (FR-8.2) v0.43, approved 2026-11-28 | Farbkassette fast leer – noch 1 Druck *(instead of "1 Drucke")* |
 | Mail switch (FR-8c.16) v0.50, approved 2026-12-03 | E-Mail bei Druckerproblemen: an / aus |
 | Mail status (FR-8c.18, FR-8c.19) v0.50, approved 2026-12-03 | E-Mail an *(address)* · Zuletzt gesendet: hh:mm:ss · Nicht gesendet: n – neuer Versuch hh:mm:ss · Fehler: *(SMTP error)* · E-Mail nicht eingerichtet – SMTP-Server und Absender im Admin-Panel unter E-Mail eintragen |
-| Mail account (FR-8c.32, FR-8c.33) v0.71, approved 2026-12-15 | Versand über Admin-Konto · Versand über Gast-Konto · Admin-Mailkonto unvollständig – Versand über Gast-Konto |
+| Mail account (FR-8c.32, FR-8c.33) v0.71, approved 2026-12-15 | Versand über Admin-Konto · Versand über Gast-Konto · Versand über Ersatzkonto *(v0.95, FR-8c.36)* · Admin-Mailkonto unvollständig – Versand über Gast-Konto |
 | Mail recipient (FR-8c.22) v0.55, approved 2026-12-05; v0.71 shown only, approved 2026-12-15 | E-Mail an *(address)* · E-Mail an *(address)* (Absenderadresse) |
 | Admin panel, mail section (FR-8c.28, FR-8c.35) v0.71, approved 2026-12-15 | Konto für Admin-Mails · Separates Mailkonto für Admin-Mails verwenden · Empfänger der Admin-Mails |
-| Admin panel, guest backup account (FR-8e.10) v0.94, proposed | Ersatzkonto für Gast-Mails · Ersatzkonto für Gast-Mails verwenden |
+| Admin panel, guest backup account (FR-8e.10) v0.94, approved 2026-12-22 | Ersatzkonto für Gast-Mails · Ersatzkonto für Gast-Mails verwenden |
 | Settings section (FR-12b.44) v0.59, approved 2026-12-15 | Einstellungen ▸ *(closed)* · Einstellungen ▾ *(open)* |
 | Low threshold (FR-8.18, FR-8.19) v0.59, approved 2026-12-15 | Warnung „fast leer“ ab n (Papier und Farbe) · Ändern · Warnung „fast leer“ ab (2 bis 60) · Speichern · Abbrechen · Ungültiger Wert – bitte 2 bis 60 eingeben |
 | Supply mail switches (FR-8c.25, FR-8c.26) v0.59, approved 2026-12-15 | E-Mail bei fast leer: an / aus · E-Mail bei letztem Blatt / Druck: an / aus |
@@ -1735,7 +1742,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.94
+fsd_version: 0.95
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2193,9 +2200,15 @@ change_history:
       2026-12-22 v0.94: backup account for the guest photo mails [user] 2026-12-22: tried at once when the main
       account fails (FR-8e.10, FR-8e.11), not after an unanswered whole mail (FR-8e.12), time limits T_mail_connect
       8 s and T_mail_failover 15 s (FR-8e.13), main account first on every send (FR-8e.14), failures logged with the
-      server's answer on every log level (FR-8e.15), login kept from pages and logs (NFR-8e.16); the requirement
-      texts, both times and the panel labels are proposed
+      server's answer on every log level (FR-8e.15), login kept from pages and logs (NFR-8e.16)
+  - >-
+      2026-12-22 v0.95: v0.94 revised and approved [user] 2026-12-22: no backup for a refused guest address and
+      none taking over without internet (FR-8e.11), the main account pauses T_mail_pause 15 min after a switch
+      instead of being tried on every mail (FR-8e.14), admin mails use the backup account last (FR-8c.36)
 superseded_requirements:
+  # v0.95
+  - >-
+      FR-8e.11 v0.94 (backup after any failure), FR-8e.14 v0.94 (main account first on every send) [user] 2026-12-22
   # v0.91
   - >-
       FR-16b.8 v0.90 (suspend after 15 min on battery in both modes) — event mode never suspends, the power

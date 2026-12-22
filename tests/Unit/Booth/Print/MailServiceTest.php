@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Photobooth\Tests\Unit\Booth\Print;
 
+use Photobooth\Booth\Mail\GuestAccountPause;
 use Photobooth\Booth\Print\Notify\MailSettings;
 use Photobooth\Booth\Print\Notify\MailTransport;
 use Photobooth\Booth\Print\Service\PrintService;
@@ -40,11 +41,11 @@ final class MailServiceTest extends TestCase
         rmdir($this->dir);
     }
 
-    private function service(float $mailSend = 30.0): PrintService
+    private function service(float $mailSend = 30.0, ?GuestAccountPause $pause = null): PrintService
     {
         $timing = new Timing(cupsPoll: 0.0, printerPoll: 0.0, queryHang: 5.0, mailSend: $mailSend, mailRetry: 60.0);
         $lines = 'INFO: Printer state: Idle';
-        return new PrintService($this->cups, new StateStore($this->dir), $timing, ['sh', '-c', 'printf "' . $lines . '\n" >&2'], null, null, $this->mail);
+        return new PrintService($this->cups, new StateStore($this->dir), $timing, ['sh', '-c', 'printf "' . $lines . '\n" >&2'], null, null, $this->mail, $pause);
     }
 
     /** @return list<array<string, mixed>> */
@@ -171,16 +172,61 @@ final class MailServiceTest extends TestCase
     }
 
     /**
-     * FR-8c.29, FR-8c.31: both accounts: admin first, then guest,
-     * then alternating; only one account that can send: always that one.
+     * FR-8c.29, FR-8c.31, FR-8c.36: the accounts in order, going round; only
+     * those that can send; the guest account left out while it pauses.
      */
-    public function testAccountFor(): void
+    public function testAccountOrder(): void
     {
-        $both = ['guest' => true, 'admin' => true];
-        $this->assertSame(['admin', 'guest', 'admin', 'guest'], array_map(fn ($n) => MailSettings::accountFor($both, $n), [0, 1, 2, 3]));
-        $this->assertSame(['admin', 'admin'], array_map(fn ($n) => MailSettings::accountFor(['guest' => false, 'admin' => true], $n), [0, 1]));
-        $this->assertSame(['guest', 'guest'], array_map(fn ($n) => MailSettings::accountFor(['guest' => true, 'admin' => false], $n), [0, 1]));
-        $this->assertNull(MailSettings::accountFor(['guest' => false, 'admin' => false], 0));
+        $round = function (array $usable, int $n): array {
+            $out = [];
+            for ($i = 0, $last = null; $i < $n; $i++) {
+                $out[] = $last = MailSettings::next($usable, $last);
+            }
+            return $out;
+        };
+        $of = fn (bool $admin, bool $guest, bool $backup, bool $paused = false): array => MailSettings::usable(['admin' => $admin, 'guest' => $guest, 'backup' => $backup], $paused);
+        $this->assertSame(['admin', 'guest', 'admin', 'guest'], $round($of(true, true, false), 4));
+        $this->assertSame(['admin', 'admin'], $round($of(true, false, false), 2));
+        $this->assertSame(['guest', 'guest'], $round($of(false, true, false), 2));
+        $this->assertSame(['admin', 'guest', 'backup', 'admin'], $round($of(true, true, true), 4));
+        $this->assertSame(['admin', 'backup', 'admin'], $round($of(true, true, true, true), 3));
+        $this->assertSame(['guest', 'guest'], $round($of(false, true, false, true), 2), 'paused, but nobody else can send');
+        $this->assertSame('backup', MailSettings::next($of(true, true, true, true), 'guest'), 'the pause started after the guest attempt');
+        $this->assertNull(MailSettings::next([], null));
+    }
+
+    /**
+     * T-8c-al, FR-8c.36: all three refusing: each once at once, then T_mail_retry apart
+     * going round, without the guest account while it pauses; the pause starts when the
+     * backup account sends what the guest account could not.
+     */
+    public function testBackupIsTheLastAccount(): void
+    {
+        $this->mail->settings = ['admin' => true, 'admin_on' => true, 'admin_from' => 'admin@mail.test', 'backup' => true, 'backup_from' => 'backup@mail.test'] + $this->mail->settings;
+        $fail = ['ok' => false, 'error' => '450 limit', 'kind' => 'limit'];
+        $this->mail->results = [$fail, $fail, $fail, $fail, $fail, ['ok' => true, 'error' => '']];
+        $pause = new GuestAccountPause($this->dir . '/pause.json', $this->dir . '/no-config');
+        $s = $this->service(pause: $pause);
+        $t = 1000.0;
+        $this->cups->stop('Printer error: No Paper (03)');
+        $t = $this->steps($s, 4, $t);
+        $this->assertSame([['admin', 'admin@mail.test'], ['guest', 'booth@mail.test'], ['backup', 'backup@mail.test']], array_map(fn ($m) => [$m['account'], $m['to']], $this->mail->started));
+        $this->assertFalse($pause->active($t), 'the backup account did not send either');
+        $t = $this->steps($s, 55, $t);
+        $this->assertCount(3, $this->mail->started, 'nothing sooner than T_mail_retry after the first round');
+        $t = $this->steps($s, 4 * 61, $t);
+        $this->assertSame(['admin', 'guest', 'backup'], array_slice(array_column($this->mail->started, 'account'), 3, 3));
+        $this->assertTrue($pause->active($t));
+        $this->assertSame('backup', $this->log('mail-sent')[0]['account'] ?? null);
+        $this->assertCount(1, $this->log('mail-guest-paused'));
+
+        // The next alert, while the guest account pauses: admin, then backup.
+        $this->mail->results = [$fail, ['ok' => true, 'error' => '']];
+        $this->cups->enable();
+        $t = $this->steps($s, 2, $t);
+        $this->cups->stop('Printer error: No Paper (03)');
+        $this->steps($s, 4, $t);
+        $this->assertSame(['admin', 'backup'], array_slice(array_column($this->mail->started, 'account'), 6));
     }
 
     /**
@@ -200,6 +246,10 @@ final class MailServiceTest extends TestCase
         $none = MailSettings::accounts(['admin_fromAddress' => ''] + $admin);
         $this->assertFalse($none['configured'], 'FR-8c.32: neither account can send');
         $this->assertTrue(MailSettings::accounts($admin)['configured'], 'admin account alone can send');
+        $backup = ['backup_account' => true, 'backup_host' => 'two.test', 'backup_fromAddress' => 'b@two.test'];
+        $b = MailSettings::accounts($backup);
+        $this->assertSame([true, true, 'b@two.test', false], [$b['configured'], $b['backup'], $b['backup_from'], $b['guest']], 'FR-8c.36');
+        $this->assertFalse(MailSettings::accounts(['backup_account' => false] + $backup)['backup']);
         $long = fn (int $n): string => str_repeat('a', 64) . '@' . str_repeat('b', 63) . '.' . str_repeat('c', 63) . '.' . str_repeat('d', $n - 64 - 1 - 64 - 64 - 5) . '.test';
         foreach (['not an address', 'photobooth@example.com', $long(255)] as $bad) {
             $this->assertNull(MailSettings::accounts($guest + ['admin_to' => $bad])['to'], substr($bad, 0, 40));
@@ -430,11 +480,11 @@ final class MailServiceTest extends TestCase
 
 final class FakeMail implements MailTransport
 {
-    /** @var array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, to: ?string} */
-    public array $settings = ['configured' => true, 'guest' => true, 'admin' => false, 'admin_on' => false, 'admin_incomplete' => false, 'guest_from' => 'booth@mail.test', 'admin_from' => null, 'to' => null];
-    /** @var list<array{ok: bool, error: string}|null>|null per attempt in order (overrides $result while not empty) */
+    /** @var array{configured: bool, guest: bool, admin: bool, admin_on: bool, admin_incomplete: bool, guest_from: ?string, admin_from: ?string, backup: bool, backup_from: ?string, to: ?string} */
+    public array $settings = ['configured' => true, 'guest' => true, 'admin' => false, 'admin_on' => false, 'admin_incomplete' => false, 'guest_from' => 'booth@mail.test', 'admin_from' => null, 'backup' => false, 'backup_from' => null, 'to' => null];
+    /** @var list<array{ok: bool, error: string, kind?: string}|null>|null per attempt in order (overrides $result while not empty) */
     public ?array $results = null;
-    /** @var array{ok: bool, error: string}|null result of every attempt; null hangs */
+    /** @var array{ok: bool, error: string, kind?: string}|null result of every attempt; null hangs */
     public ?array $result = ['ok' => true, 'error' => ''];
     /** @var list<array{subject: string, body: string, to: string, account: string}> */
     public array $started = [];
