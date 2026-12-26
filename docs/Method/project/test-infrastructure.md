@@ -179,7 +179,7 @@ All workflows run in the fork. `[user]`
 | `ci.yml` | every push / PR to `booth` except docs-only ones | upstream build and checks (cgl, lint, PHPStan, PHPUnit, ESLint), test plan coverage in the run summary, shellcheck of `testing/` scripts | ~3 min |
 | `e2e.yml` | every push to `booth` except docs-only ones, by hand | three jobs (integration shard 1 and 2, e2e), each building the virtual stack (above; the `cups-base` and Photobooth images through the Actions layer cache) and running its part on 2 stacks; upload Playwright report, traces and logs as artifacts `e2e-evidence-integration-1`, `-integration-2`, `-e2e` (each with its own `results-<suite>.json` for `test_plan.py record`); failed tests listed in the run summary | see below |
 | `upstream-characterisation.yml` | by hand, inputs: refs (default upstream `dev` 49b09a94, `76d76e36^`, and `booth`), grep (optional test-title filter, e.g. `S4`) | run the FSD §17.5 suite against each ref; publish the L-Q answers as the run summary and an artifact | ~17 min for all of S1–S5; artifacts ~315 MB per ref |
-| `upstream-drift.yml` | weekly | merge upstream `dev` into a scratch branch, run `ci.yml` + `e2e.yml`; open an issue if anything breaks | |
+| `upstream-drift.yml` | monthly (the 1st), by hand | merge upstream `dev` into a scratch branch, run `ci.yml` + `e2e.yml`; open an issue if anything breaks | |
 | `package.yml` (existing, adapted) | tag | prebuilt release package so the laptop needs no npm/gulp build | |
 | shellcheck | in photobooth-setup, on push | `native/*.sh` | |
 
