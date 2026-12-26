@@ -39,17 +39,32 @@ class AdminInput
     public static function renderInput(array $setting, string $label): string
     {
         $attributes = self::buildAttributes($setting);
+        $type = htmlspecialchars((string) ($setting['type'] ?? 'text'), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $name = htmlspecialchars((string) ($setting['name'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $value = htmlspecialchars((string) ($setting['value'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
+        $placeholder = htmlspecialchars((string) ($setting['placeholder'] ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
 
         return self::renderHeadline($label) . '
             <input
                 class="w-full h-10 border-2 border-solid border-gray-300 focus:border-brand-1 rounded-md px-3 mt-auto"
-                type="' . $setting['type'] . '"
-                name="' . $setting['name'] . '"
-                value="' . $setting['value'] . '"
-                placeholder="' . $setting['placeholder'] . '"
+                type="' . $type . '"
+                name="' . $name . '"
+                value="' . $value . '"
+                placeholder="' . $placeholder . '"
 				' . $attributes . '
             />
         ';
+    }
+
+    public static function renderTextarea(array $setting, string $label): string
+    {
+        $id = $label . '-input';
+
+        return self::renderHeadline($label, $id) . '
+            <textarea id="' . $id . '"
+                class="w-full border-2 border-solid border-gray-300 focus:border-brand-1 rounded-md p-3 font-mono"
+                name="' . $setting['name'] . '" rows="8" spellcheck="false" ' . self::buildAttributes($setting) . '>
+' . htmlspecialchars($setting['value'], ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '</textarea>';
     }
 
     public static function renderHidden(array $setting): string
@@ -225,14 +240,15 @@ class AdminInput
             }
 
             $selected = '';
-            if ((is_array($setting['value']) && in_array($optionValue, $setting['value'])) || $optionValue === $setting['value']) {
+            if ((is_array($setting['value']) && in_array($optionValue, $setting['value'])) || $optionValue === $setting['value']
+                || (is_int($optionValue) && is_string($setting['value']) && (string) $optionValue === $setting['value'])) {
                 $selected = ' selected="selected"';
             }
             $styles = '';
             if ($settingName === 'text_font_family') {
                 $styles = 'style="font-family:' . $optionLabel . '"';
             }
-            $options .= '<option ' . $selected . ' value="' . ($optionValue instanceof \BackedEnum ? $optionValue->value : $optionValue) . '"' . $styles . '>' . $optionLabel . '</option>';
+            $options .= '<option ' . $selected . ' value="' . htmlspecialchars((string) ($optionValue instanceof \BackedEnum ? $optionValue->value : $optionValue), ENT_QUOTES) . '"' . $styles . '>' . htmlspecialchars((string) $optionLabel, ENT_QUOTES) . '</option>';
         }
 
         return self::renderHeadline($label) . '
@@ -286,7 +302,8 @@ class AdminInput
                                     onclick="adminImageSelect(this, \'' . $setting['name'] . '\');"
                                     data-origin="' . $relativeImagePathToStore . '"
                                     class="w-full h-full left-0 top-0 absolute object-contain"
-                                    src="' . $publicPath . '"
+                                    data-src="' . $publicPath . '"
+                                    loading="lazy"
                                     title="' . $publicPath . '"
                                 >
                             </div>
@@ -321,7 +338,7 @@ class AdminInput
             <div class="adminImageSelection group">
                 <div class="w-full flex items-start">
                     <div class="w-24 flex mb-3 mr-3 shrink-0 cursor-pointer ' . $hiddenPreview . '" onclick="openAdminImageSelect(this)">
-                        <img class="adminImageSelection-preview object-contain border border-brand-1 hover:shadow-lg" src="' . $selectedImagePublic . '">
+                        <img class="adminImageSelection-preview object-contain border border-brand-1 hover:shadow-lg" src="' . $selectedImagePublic . '" loading="lazy">
                     </div>
                     <div class="w-full flex flex-col">
                         ' . self::renderHeadline($label) . '
@@ -487,6 +504,8 @@ class AdminInput
                     <input
                         id="theme-name"
                         type="text"
+                        value="' . htmlspecialchars($currentTheme, ENT_QUOTES) . '"
+                        autocomplete="off"
                         class="flex-1 min-w-0 h-9 border border-solid border-gray-300 focus:border-brand-1 rounded-md px-2 text-sm"
                         placeholder="' . $languageService->translate('theme_name_placeholder') . '"
                     />
@@ -585,7 +604,7 @@ class AdminInput
                         $videos            .= '
                             <div class="w-full">
                                 <div class="relative h-0 pb-2/3 cursor-pointer hover:shadow-lg">' .
-                                              VideoUtility::getVideoPreview($relativeVideoPath, $videoAttributes) . '
+                                              VideoUtility::getVideoPreview($relativeVideoPath, $videoAttributes, defer: true) . '
                                 </div>
                                 <div class="w-full text-center text-xs text-gray-700 truncate">
                                     ' . $filename . '
@@ -609,7 +628,7 @@ class AdminInput
             <div class="adminVideoSelection group">
                 <div class="w-full flex items-start">
                     <div class="w-24 flex mb-3 mr-3 shrink-0 cursor-pointer border border-brand-1  hover:shadow-lg" onclick="openAdminVideoSelect(this)">
-                        ' . VideoUtility::getVideoPreview($selectedVideo, ['class' => 'adminVideoSelection-preview object-contain']) . '
+                        ' . VideoUtility::getVideoPreview($selectedVideo, ['class' => 'adminVideoSelection-preview object-contain'], defer: true) . '
                     </div>
                     <div class="w-full flex flex-col">
                         ' . self::renderHeadline($label) . '
@@ -646,7 +665,7 @@ class AdminInput
         ';
     }
 
-    protected static function renderHeadline(string $label): string
+    protected static function renderHeadline(string $label, string $inputId = ''): string
     {
         $languageService = LanguageService::getInstance();
 
@@ -660,7 +679,7 @@ class AdminInput
 
         return '
             <div class="tooltip adminSettingCard-header mb-3 relative flex items-center justify-between gap-2 pr-10 min-h-[32px]">
-                <label class="peer text-black text-md font-bold inline-flex items-center gap-2 cursor-help">
+                <label class="peer text-black text-md font-bold inline-flex items-center gap-2 cursor-help"' . ($inputId === '' ? '' : ' for="' . $inputId . '"') . '>
                     <span>' . $languageService->translate($label) . '</span>
                 </label>
                 ' . ($isThemeField ? '<span class="text-[10px] font-semibold uppercase tracking-wide text-brand-1">Theme</span>' : '') . '

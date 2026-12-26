@@ -224,6 +224,8 @@
                   </li>
                   <li class="toctree-l1"><a class="reference internal" href="../faq/go2rtc-troubleshooting/">GO2RTC Troubleshooting</a>
                   </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../faq/ai-themes/">AI Themes</a>
+                  </li>
               </ul>
               <p class="caption"><span class="caption-text">Customize & Extend</span></p>
               <ul>
@@ -295,23 +297,42 @@ An updated FAQ can always be found at <a href="http://localhost/faq">localhost/f
 </ul>
 <p><strong>Features</strong></p>
 <ul>
+<li>Add AI theme support, with optional source image uploads for style previews.</li>
+<li>Add selectable AI style sort order (<code>manual</code>, <code>name</code>, <code>most_used</code>, <code>last_used</code>, <code>random</code>, <code>enabled_first</code>) with style pinning, persistent usage tracking in <code>var/ai-jobs/usage.json</code>, and automatic switch to <code>manual</code> on drag or arrow reordering.</li>
 <li>Virtual keyboard for email (layouts/colors, toggle), multi-recipient email, and configurable email fields.</li>
 <li>Uploadable/optional private keying backgrounds; configurable rotation ranges; CollageLayoutEnum; adjustable collage video previews; collage color presets; auto-enable background/frame and preview toggles; placeholder limits.</li>
 <li>Startpage text positioning with centered, left, and right placements across top, middle, and bottom, including centered-logo fallback handling.</li>
 <li>Tailwind CSS v4 migration and dependency bumps; Turkish language option; JPEG quality floor raised.</li>
 <li>Printing: copy prompt, new print-limit endpoint, longer print timeout, multi-print fixes, queued message timing, hardware button photo support, hardware keyboard for admin PIN, Remotebuzzer on chroma capture.</li>
+<li>Select a printer in the admin panel on Linux or Windows and use it in the print command with the <code>{printer}</code> placeholder (@reloxx13).</li>
 <li>Rembg as built-in service with advanced options, logging, compositing fixes, and install script.</li>
 <li>Theme management with categories/docs, custom CSS, git version indicator, clear-cache button, custom <code>stage.start.php</code>, optional result blur, gallery dimension caching, preview URL migration.</li>
+<li>Enter custom CSS in <strong>Admin → User Interface</strong> and include it in saved and exported themes.</li>
+<li>The main Photobooth page exposes an <code>event-</code> ID for custom CSS, derived from the active theme name or the start screen title and subtitle (@reloxx13).</li>
 <li>Setup: whiptail-based Setup Wizard, PHP 8.4.1 requirement, install_rembg improvements, USB sync hardening, installer self-update tweaks.</li>
 <li>QR-Code short text option on result screen and gallery for better understanding, configurable in admin settings.</li>
+<li>Show an optional QR code on the start screen with a configurable link, corner, and caption under <strong>Admin → Frontpage</strong> (@gambijul).</li>
 <li>Introduced a new Screensaver feature with image/video/folder/gallery modes, configurable start timeout and slide interval.</li>
 <li>Added a font configuration section for UI texts so fonts/colors can be set centrally ( fixes #986 )</li>
 <li>Configurable fixed size for gallery detail images and add toogle to use thumbs in gallery for better loading times</li>
 <li>Screensaver images and videos can be uploaded to <code>private/screensavers</code> through the admin upload page (@reloxx13).</li>
 <li>Added edge and alignment guides to the photo and collage test pages (@reloxx13).</li>
+<li>Edit photo and collage captions in the test pages with a live preview, drag controls, sliders, and centering presets. The photo test also lets you preview and adjust frame extension, and saved captions keep their placement when image dimensions change. Collage captions are saved per layout and orientation, and layouts managed by the Collage Editor use its caption settings (@reloxx13).</li>
+<li>Discard unsaved changes in the admin configuration and the photo and collage tests. A loading indicator is shown when opening the admin configuration, importing or loading a theme, and reloading saved settings in the photo and collage tests.</li>
 </ul>
 <p><strong>Bug fixes</strong></p>
 <ul>
+<li>Validate each file separately when an admin upload batch contains duplicate filenames.</li>
+<li>Collage shot previews now follow the live preview rotation.</li>
+<li>Show an error if the result image fails to load after processing a photo or collage.</li>
+<li>Reuse the loaded result photo in the gallery to avoid a second full-image download. Updating a photo's filter replaces its gallery entry.</li>
+<li>When you delete a photo in the gallery viewer, the next photo opens without returning to the gallery overview.</li>
+<li>The print count appears below the gallery controls as soon as the gallery opens when gallery printing and a print limit are enabled.</li>
+<li>Unlocking printing from the start page can show a notice configured under Print. It prompts for a PIN when a rental PIN is configured.</li>
+<li>Admin themes: wait for a theme save to finish before saving the configuration, so the new theme name is saved correctly (@reloxx13).</li>
+<li>Theme ZIPs carry custom collage layouts and their assets. Saved themes also restore the collage layout selection and text positioning for photos and collages.</li>
+<li>Loading older themes preserves saved caption settings. An unresponsive layout lookup no longer blocks the theme form indefinitely.</li>
+<li>Themes now save and restore the screensaver text position and the start screen QR code settings.</li>
 <li>Screensaver folder mode: support folder names containing parentheses or apostrophes on initial display and image changes (@reloxx13).</li>
 <li>GPhoto2 webcam setup: install the required <code>ffmpeg</code> dependency (@reloxx13).</li>
 <li>Remote buzzer: return HTTP 503 for capture and print requests when no client is connected, leaving the trigger armed for retries (@reloxx13).</li>
@@ -319,6 +340,7 @@ An updated FAQ can always be found at <a href="http://localhost/faq">localhost/f
 <li>Selfie rename robustness; chroma preview visibility; loader clearing; hide video background during capture.</li>
 <li>Installer fixes: PHP PPA validation, permissions/source lists/Wayland flag, unavailable PPA removal, software-properties-common fallback.</li>
 <li>Printing: copy casting and deprecations, rotate error surfacing, stop-second timing, iOS preview fixes, admin tooltip/label fixes, default path corrections.</li>
+<li>Debug panel: fix PHP 8.4 CSV warnings in the print database, make tables scrollable on narrow screens, and show full Linux command lines that stay expanded during auto-refresh (@fmiccolis, @reloxx13).</li>
 <li>Rembg typing/logging/error handling; collage/theme path fixes; preview caching; safer uploads/video background handling; collage defaults tightening.</li>
 <li>Rembg: send model, alpha-matting and post-processing options as multipart form fields so the service applies the configured settings; speed up lossless PNG preparation, clean up temporary files on success and failure, decode responses in memory and avoid decoding the background twice (@fmiccolis).</li>
 <li>Docs/link cleanups and various deprecation warnings addressed.</li>

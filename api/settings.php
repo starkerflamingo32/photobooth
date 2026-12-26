@@ -13,6 +13,9 @@ $config['mail']['password'] = 'secret';
 $config['login']['username'] = 'secret';
 $config['login']['password'] = 'secret';
 $config['login']['pin'] = 'secret';
+// Upstream reads this instead of the rental PIN; computed before the PIN is hidden below.
+$config['print']['unlock_requires_pin'] = ($config['login']['rental_pin'] ?? '') !== '';
+unset($config['ui']['custom_css']);
 // Booth (FSD NFR-15.12): the rental keypad PIN too; its hash went to every page, and a 4-digit PIN's hash is
 // found again offline in seconds.
 $config['login']['rental_pin'] = 'secret';
@@ -28,6 +31,8 @@ $config['mail']['admin_password'] = 'secret';
 // Booth (FSD NFR-8e.16): the guest backup account's login.
 $config['mail']['backup_username'] = 'secret';
 $config['mail']['backup_password'] = 'secret';
+$config['ai']['api_key'] = 'secret';
+unset($config['ai']['cached_model_details']);
 
 if (!empty($config['logo']['path'])) {
     $config['logo']['path'] = PathUtility::getPublicPath($config['logo']['path']);

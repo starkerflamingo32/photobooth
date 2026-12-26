@@ -1,13 +1,13 @@
 /* exported initPhotoSwipeFromDOM */
-/* globals photoBooth photoboothTools rotaryController remoteBuzzerClient csrf */
+/* globals photoBooth photoboothTools rotaryController remoteBuzzerClient */
 
-// eslint-disable-next-line no-unused-vars
 let globalGalleryHandle;
 
 // eslint-disable-next-line no-unused-vars
 function initPhotoSwipeFromDOM(gallerySelector) {
     let ssTimeOut,
         ssRunning = false;
+    let deletePending = false;
 
     const ssDelay = config.gallery.pictureTime,
         ssButtonClass = '.pswp__button--playpause',
@@ -15,6 +15,66 @@ function initPhotoSwipeFromDOM(gallerySelector) {
         actionBgClick = config.pswp.bgClickAction === 'none' ? false : config.pswp.bgClickAction,
         actionTap = config.pswp.tapAction === 'none' ? false : config.pswp.tapAction,
         actionDoubleTap = config.pswp.doubleTapAction === 'none' ? false : config.pswp.doubleTapAction;
+
+    function slideFilename(pswp) {
+        const { element, src } = pswp.currSlide.data;
+        return galleryFilename(element?.href ?? src);
+    }
+
+    function galleryFilename(url) {
+        return new URL(url, document.baseURI).pathname.split('/').pop();
+    }
+
+    function updateOpenGallery(isDeleted) {
+        const pswp = globalGalleryHandle?.pswp;
+        if (!pswp || pswp.isDestroying) {
+            return;
+        }
+        if (!pswp.opener.isOpen) {
+            pswp.on('openingAnimationEnd', () => updateOpenGallery(isDeleted));
+            return;
+        }
+        const dataSource = pswp.options.dataSource;
+        const items = dataSource.items;
+        const remaining = items.filter((item) => !isDeleted(item));
+        if (remaining.length === items.length) {
+            return;
+        }
+        if (remaining.length === 0) {
+            pswp.close();
+            return;
+        }
+
+        // Stop any pending swipe before rebuilding the holders, while preserving its destination.
+        const selectedIndex = pswp.potentialIndex;
+        pswp.goTo(pswp.currIndex);
+        const current = items[selectedIndex];
+        const fallback = pswp.options.loop ? remaining[0] : remaining.at(-1);
+        const next = isDeleted(current)
+            ? (items.slice(selectedIndex + 1).find((item) => !isDeleted(item)) ?? fallback)
+            : current;
+        const target = remaining.indexOf(next);
+        dataSource.items = remaining;
+        pswp.currIndex = pswp.potentialIndex = target;
+        pswp.animations.stopAllPan();
+        pswp.contentLoader.destroy();
+        pswp.mainScroll.itemHolders.forEach((holder, i) => pswp.setContent(holder, target + i - 1, true));
+        pswp.contentLoader.updateLazy();
+        pswp.dispatch('change');
+    }
+
+    function removeDeletedImages(filenames) {
+        const deleted = new Set(filenames);
+        const isDeleted = (item) => deleted.has(galleryFilename(item.href));
+        const list = $(gallerySelector);
+        list.children('a')
+            .filter((_, item) => isDeleted(item))
+            .remove();
+        if (!list.children('a').length) {
+            $('<h1>').text(photoboothTools.getTranslation('gallery_no_image')).appendTo(list);
+        }
+        updateOpenGallery(isDeleted);
+    }
 
     const openPhotoSwipe = function (selector, galIndex) {
         const gallery = new PhotoSwipeLightbox({
@@ -74,37 +134,6 @@ function initPhotoSwipeFromDOM(gallerySelector) {
             // counter - 5, zoom button - 10, info - 15, close - 20.
             const orderNumber = [7, 8, 9, 11, 12, 13, 14];
 
-            if (config.print.from_gallery && config.print.limit > 0) {
-                gallery.pswp.ui.registerElement({
-                    name: 'print-counter',
-                    order: 4,
-                    // eslint-disable-next-line no-unused-vars
-                    onInit: (el, pswp) => {
-                        $.ajax({
-                            method: 'GET',
-                            url: 'api/printDB.php',
-                            data: {
-                                action: 'getPrintCount',
-                                [csrf.key]: csrf.token
-                            },
-                            success: (data) => {
-                                el.innerText = photoboothTools.getTranslation('printed') + ' ' + data.count;
-                                if (data.locked) {
-                                    $('.pswp__print-counter').addClass('error');
-                                    $('.pswp__button--print').addClass('error');
-                                }
-                            },
-                            // eslint-disable-next-line no-unused-vars
-                            error: (jqXHR, textStatus) => {
-                                $('.pswp__print-counter').addClass('warning');
-                                el.innerText = photoboothTools.getTranslation('printed') + ' unknown';
-                                $('.pswp__button--print').addClass('warning');
-                            }
-                        });
-                    }
-                });
-            }
-
             if (config.pswp.caption) {
                 gallery.pswp.ui.registerElement({
                     name: 'custom-caption',
@@ -135,7 +164,7 @@ function initPhotoSwipeFromDOM(gallerySelector) {
                     html: '<i class="' + config.icons.mail + '"></i>',
 
                     onClick: (event, el, pswp) => {
-                        photoBooth.showMailForm(pswp.currSlide.data.src.split('\\').pop().split('/').pop());
+                        photoBooth.showMailForm(slideFilename(pswp));
                     }
                 });
             }
@@ -147,6 +176,13 @@ function initPhotoSwipeFromDOM(gallerySelector) {
                     order: orderNumber.shift(),
                     isButton: true,
                     html: '<i class="' + config.icons.print + '"></i>',
+                    onInit: (el) => {
+                        const counter = $('#gallery-print-count');
+                        $(el)
+                            .toggleClass('error', counter.hasClass('error'))
+                            .toggleClass('warning', counter.hasClass('warning'));
+                        photoboothTools.refreshGalleryPrintCount();
+                    },
 
                     onClick: async (event, el, pswp) => {
                         event.preventDefault();
@@ -155,7 +191,7 @@ function initPhotoSwipeFromDOM(gallerySelector) {
                         if (photoboothTools.isPrinting) {
                             photoboothTools.console.log('Printing already in progress!');
                         } else {
-                            const img = pswp.currSlide.data.src.split('\\').pop().split('/').pop();
+                            const img = slideFilename(pswp);
 
                             const copies = config.print.max_multi === 1 ? 1 : await photoboothTools.askCopies();
 
@@ -194,9 +230,7 @@ function initPhotoSwipeFromDOM(gallerySelector) {
                                     $('.pswp').append(qrWrapper);
                                 });
                                 qrImage.src =
-                                    environment.publicFolders.api +
-                                    '/qrcode.php?filename=' +
-                                    pswp.currSlide.data.src.split('\\').pop().split('/').pop();
+                                    environment.publicFolders.api + '/qrcode.php?filename=' + slideFilename(pswp);
                                 qrImage.alt = 'QR-Code';
                                 qrImage.classList.add('pswp-qrcode__image');
                                 qrWrapper.append(qrImage);
@@ -213,7 +247,7 @@ function initPhotoSwipeFromDOM(gallerySelector) {
                     },
 
                     onClick: (event, el, pswp) => {
-                        const image = pswp.currSlide.data.src.split('\\').pop().split('/').pop();
+                        const image = slideFilename(pswp);
                         photoBooth.showQrCode(image);
                     }
                 });
@@ -229,10 +263,7 @@ function initPhotoSwipeFromDOM(gallerySelector) {
 
                     onInit: (el, pswp) => {
                         pswp.on('change', () => {
-                            el.href =
-                                environment.publicFolders.api +
-                                '/download.php?image=' +
-                                pswp.currSlide.data.src.split('\\').pop().split('/').pop();
+                            el.href = environment.publicFolders.api + '/download.php?image=' + slideFilename(pswp);
                         });
                     }
                 });
@@ -249,9 +280,7 @@ function initPhotoSwipeFromDOM(gallerySelector) {
                     onInit: (el, pswp) => {
                         pswp.on('change', () => {
                             el.href =
-                                environment.publicFolders.chroma +
-                                '/chromakeying.php?filename=' +
-                                pswp.currSlide.data.src.split('\\').pop().split('/').pop();
+                                environment.publicFolders.chroma + '/chromakeying.php?filename=' + slideFilename(pswp);
                         });
                     }
                 });
@@ -284,15 +313,28 @@ function initPhotoSwipeFromDOM(gallerySelector) {
                     onClick: async (event, el, pswp) => {
                         event.preventDefault();
                         event.stopPropagation();
+                        if (deletePending) {
+                            return;
+                        }
+                        deletePending = true;
 
-                        const img = pswp.currSlide.data.src.split('\\').pop().split('/').pop();
+                        const img = slideFilename(pswp);
                         const msg = photoboothTools.getTranslation('really_delete_image');
                         const really = config.delete.no_request ? true : await photoboothTools.confirm(img + ' ' + msg);
-                        if (really) {
-                            photoBooth.deleteImage(img, () => {
-                                setTimeout(() => photoboothTools.reloadPage(), config.ui.notification_timeout * 1000);
-                            });
+                        if (!really) {
+                            deletePending = false;
+                            return;
                         }
+                        photoBooth.deleteImage(
+                            img,
+                            (data) => {
+                                deletePending = false;
+                                if (data.deletedImages?.length) {
+                                    removeDeletedImages(data.deletedImages);
+                                }
+                            },
+                            { stayOnPage: true }
+                        );
                     }
                 });
             }

@@ -17,23 +17,42 @@ Please read the license notice [here](https://github.com/PhotoboothProject/photo
 
 **Features**
 
+- Add AI theme support, with optional source image uploads for style previews.
+- Add selectable AI style sort order (`manual`, `name`, `most_used`, `last_used`, `random`, `enabled_first`) with style pinning, persistent usage tracking in `var/ai-jobs/usage.json`, and automatic switch to `manual` on drag or arrow reordering.
 - Virtual keyboard for email (layouts/colors, toggle), multi-recipient email, and configurable email fields.
 - Uploadable/optional private keying backgrounds; configurable rotation ranges; CollageLayoutEnum; adjustable collage video previews; collage color presets; auto-enable background/frame and preview toggles; placeholder limits.
 - Startpage text positioning with centered, left, and right placements across top, middle, and bottom, including centered-logo fallback handling.
 - Tailwind CSS v4 migration and dependency bumps; Turkish language option; JPEG quality floor raised.
 - Printing: copy prompt, new print-limit endpoint, longer print timeout, multi-print fixes, queued message timing, hardware button photo support, hardware keyboard for admin PIN, Remotebuzzer on chroma capture.
+- Select a printer in the admin panel on Linux or Windows and use it in the print command with the `{printer}` placeholder (@reloxx13).
 - Rembg as built-in service with advanced options, logging, compositing fixes, and install script.
 - Theme management with categories/docs, custom CSS, git version indicator, clear-cache button, custom `stage.start.php`, optional result blur, gallery dimension caching, preview URL migration.
+- Enter custom CSS in **Admin → User Interface** and include it in saved and exported themes.
+- The main Photobooth page exposes an `event-` ID for custom CSS, derived from the active theme name or the start screen title and subtitle (@reloxx13).
 - Setup: whiptail-based Setup Wizard, PHP 8.4.1 requirement, install_rembg improvements, USB sync hardening, installer self-update tweaks.
 - QR-Code short text option on result screen and gallery for better understanding, configurable in admin settings.
+- Show an optional QR code on the start screen with a configurable link, corner, and caption under **Admin → Frontpage** (@gambijul).
 - Introduced a new Screensaver feature with image/video/folder/gallery modes, configurable start timeout and slide interval.
 - Added a font configuration section for UI texts so fonts/colors can be set centrally ( fixes #986 )
 - Configurable fixed size for gallery detail images and add toogle to use thumbs in gallery for better loading times
 - Screensaver images and videos can be uploaded to `private/screensavers` through the admin upload page (@reloxx13).
 - Added edge and alignment guides to the photo and collage test pages (@reloxx13).
+- Edit photo and collage captions in the test pages with a live preview, drag controls, sliders, and centering presets. The photo test also lets you preview and adjust frame extension, and saved captions keep their placement when image dimensions change. Collage captions are saved per layout and orientation, and layouts managed by the Collage Editor use its caption settings (@reloxx13).
+- Discard unsaved changes in the admin configuration and the photo and collage tests. A loading indicator is shown when opening the admin configuration, importing or loading a theme, and reloading saved settings in the photo and collage tests.
 
 **Bug fixes**
 
+- Validate each file separately when an admin upload batch contains duplicate filenames.
+- Collage shot previews now follow the live preview rotation.
+- Show an error if the result image fails to load after processing a photo or collage.
+- Reuse the loaded result photo in the gallery to avoid a second full-image download. Updating a photo's filter replaces its gallery entry.
+- When you delete a photo in the gallery viewer, the next photo opens without returning to the gallery overview.
+- The print count appears below the gallery controls as soon as the gallery opens when gallery printing and a print limit are enabled.
+- Unlocking printing from the start page can show a notice configured under Print. It prompts for a PIN when a rental PIN is configured.
+- Admin themes: wait for a theme save to finish before saving the configuration, so the new theme name is saved correctly (@reloxx13).
+- Theme ZIPs carry custom collage layouts and their assets. Saved themes also restore the collage layout selection and text positioning for photos and collages.
+- Loading older themes preserves saved caption settings. An unresponsive layout lookup no longer blocks the theme form indefinitely.
+- Themes now save and restore the screensaver text position and the start screen QR code settings.
 - Screensaver folder mode: support folder names containing parentheses or apostrophes on initial display and image changes (@reloxx13).
 - GPhoto2 webcam setup: install the required `ffmpeg` dependency (@reloxx13).
 - Remote buzzer: return HTTP 503 for capture and print requests when no client is connected, leaving the trigger armed for retries (@reloxx13).
@@ -41,6 +60,7 @@ Please read the license notice [here](https://github.com/PhotoboothProject/photo
 - Selfie rename robustness; chroma preview visibility; loader clearing; hide video background during capture.
 - Installer fixes: PHP PPA validation, permissions/source lists/Wayland flag, unavailable PPA removal, software-properties-common fallback.
 - Printing: copy casting and deprecations, rotate error surfacing, stop-second timing, iOS preview fixes, admin tooltip/label fixes, default path corrections.
+- Debug panel: fix PHP 8.4 CSV warnings in the print database, make tables scrollable on narrow screens, and show full Linux command lines that stay expanded during auto-refresh (@fmiccolis, @reloxx13).
 - Rembg typing/logging/error handling; collage/theme path fixes; preview caching; safer uploads/video background handling; collage defaults tightening.
 - Rembg: send model, alpha-matting and post-processing options as multipart form fields so the service applies the configured settings; speed up lossless PNG preparation, clean up temporary files on success and failure, decode responses in memory and avoid decoding the background twice (@fmiccolis).
 - Docs/link cleanups and various deprecation warnings addressed.

@@ -100,13 +100,13 @@ try {
     if ($vars['isCollage']) {
         [$vars['collageSrcImagePaths'], $vars['srcImages']] = Collage::getCollageFiles($config['collage'], $vars['tmpFile'], $vars['fileName'], $vars['srcImages']);
 
-        if ($processor !== null && $processor instanceof ImageProcessor && method_exists($processor, 'preCollageProcessing')) {
+        if ($processor !== null && method_exists($processor, 'preCollageProcessing')) {
             [$imageHandler, $vars, $config] = $processor->preCollageProcessing($imageHandler, $vars, $config);
         }
         if (!Collage::createCollage($config, $vars['collageSrcImagePaths'], $vars['tmpFile'], $vars['imageFilter'])) {
             throw new \Exception('Error creating collage image.');
         }
-        if ($processor !== null && $processor instanceof ImageProcessor && method_exists($processor, 'postCollageProcessing')) {
+        if ($processor !== null && method_exists($processor, 'postCollageProcessing')) {
             [$imageHandler, $vars, $config] = $processor->postCollageProcessing($imageHandler, $vars, $config);
         }
     }
@@ -127,7 +127,7 @@ try {
             throw new \Exception('Error creating image resource.');
         }
 
-        if ($processor !== null && $processor instanceof ImageProcessor && method_exists($processor, 'preImageProcessing')) {
+        if ($processor !== null && method_exists($processor, 'preImageProcessing')) {
             [$imageHandler, $vars, $config, $imageResource] = $processor->preImageProcessing($imageHandler, $vars, $config, $imageResource);
         }
         if (!$vars['isChroma']) {
@@ -140,22 +140,7 @@ try {
             }
 
             if (!$vars['isCollage'] || $vars['editSingleCollage']) {
-                $filterProcessSize = intval($config['filters']['process_size'] ?? 0);
-
-                // only downscale if filter not plain, rembg is enabled
-                $originalResource = null;
-                if ($vars['imageFilter'] !== ImageFilterEnum::PLAIN || $config['rembg']['enabled']) {
-                    $originalWidth    = imagesx($imageResource);
-                    $originalHeight   = imagesy($imageResource);
-                    $originalResource = $imageResource;
-
-                    if ($filterProcessSize > 0 && ($originalWidth > $filterProcessSize || $originalHeight > $filterProcessSize)) {
-                        $downscaledResource = $imageHandler->resizeImage($imageResource, $filterProcessSize);
-                        if ($downscaledResource instanceof \GdImage) {
-                            $imageResource = $downscaledResource;
-                        }
-                    }
-                }
+                [$imageResource, $originalWidth] = $imageHandler->resizeForPhotoEffects($imageResource, $vars['imageFilter'], $config['rembg']['enabled'], (int) ($config['filters']['process_size'] ?? 0));
 
                 // apply filter (optionally downscale first for performance)
                 if ($vars['imageFilter'] !== null && $vars['imageFilter'] !== ImageFilterEnum::PLAIN) {
@@ -204,7 +189,7 @@ try {
                     }
                 }
 
-                if (($config['picture']['take_frame'] && !$vars['isCollage']) || ($vars['editSingleCollage'] && ($config['collage']['take_frame'] === 'always' || $config['collage']['take_frame'] !== 'always' && $config['picture']['take_frame']))) {
+                if (($config['picture']['take_frame'] && !$vars['isCollage']) || ($vars['editSingleCollage'] && ($config['collage']['take_frame'] === 'always' || $config['picture']['take_frame']))) {
                     if (!$vars['isCollage'] || $config['collage']['take_frame'] !== 'always') {
                         $imageHandler->frameExtend = $config['picture']['extend_by_frame'];
                         if ($config['picture']['extend_by_frame']) {
@@ -222,21 +207,10 @@ try {
                     }
                 }
 
-                // Maybe we want this later or configurable, will take some time to process upscale again
-                // Upscale back to original size
-                //                if (!empty($originalResource) && $originalResource !== $imageResource) {
-                //                        $restored = $imageHandler->resizeImage($imageResource, $originalWidth, $originalHeight);
-                //                        if ($restored instanceof \GdImage) {
-                //                            if ($imageResource instanceof \GdImage) {
-                //                                unset($imageResource);
-                //                            }
-                //                            $imageResource = $restored;
-                //                        }
-                //                }
             }
         }
 
-        if ($processor !== null && $processor instanceof ImageProcessor && method_exists($processor, 'postImageProcessing')) {
+        if ($processor !== null && method_exists($processor, 'postImageProcessing')) {
             [$imageHandler, $vars, $config, $imageResource] = $processor->postImageProcessing($imageHandler, $vars, $config, $imageResource);
         }
 
@@ -257,25 +231,8 @@ try {
         }
 
         if ($config['textonpicture']['enabled'] && (!$vars['isCollage'] && !$vars['isChroma'] || $vars['editSingleCollage'])) {
-            // calculate and apply text on picture if image got downscaled before
-            $scale = 1.0;
-            if (isset($originalWidth) && isset($originalHeight)) {
-                $currentWidth = imagesx($imageResource);
-                $scale        = $currentWidth / $originalWidth;
-            }
-
-            // Cast after scaling to avoid implicit float-to-int deprecation warnings in PHP 8.4
-            $imageHandler->fontSize        = (int) round($config['textonpicture']['font_size'] * $scale);
-            $imageHandler->textLineSpacing = (int) round($config['textonpicture']['linespace'] * $scale);
-            $imageHandler->fontLocationX   = (int) round($config['textonpicture']['locationx'] * $scale);
-            $imageHandler->fontLocationY   = (int) round($config['textonpicture']['locationy'] * $scale);
-            $imageHandler->fontRotation = $config['textonpicture']['rotation'];
-            $imageHandler->fontColor = $config['textonpicture']['font_color'];
-            $imageHandler->fontPath = $config['textonpicture']['font'];
-            $imageHandler->textLine1 = $config['textonpicture']['line1'];
-            $imageHandler->textLine2 = $config['textonpicture']['line2'];
-            $imageHandler->textLine3 = $config['textonpicture']['line3'];
-            $imageResource = $imageHandler->applyText($imageResource);
+            $scale = isset($originalWidth) ? imagesx($imageResource) / $originalWidth : 1.0;
+            $imageResource = $imageHandler->applyPhotoText($imageResource, $config['textonpicture'], $scale);
             if (!$imageResource instanceof \GdImage) {
                 throw new \Exception('Error applying text to image resource.');
             }
@@ -364,7 +321,11 @@ try {
             $imageHandler->addErrorData('Warning: Failed to change picture permissions.');
         }
 
-        if (!$config['picture']['keep_original']) {
+        $aiKeepTmp = !empty($config['ai']['enabled']) && (
+            ($vars['isCollage'] && !empty($config['ai']['enable_collage']))
+            || (!$vars['isCollage'] && !$vars['isChroma'] && (!array_key_exists('enable_picture', $config['ai']) || !empty($config['ai']['enable_picture'])))
+        );
+        if (!$config['picture']['keep_original'] && !$aiKeepTmp) {
             if (!unlink($vars['tmpFile'])) {
                 $imageHandler->addErrorData('Warning: Failed to remove temporary photo.');
             }

@@ -18,6 +18,7 @@ class ConfigurationService
     protected array $defaultConfiguration;
     protected array $configuration;
     protected array $processedConfiguration;
+    private ?string $configurationRevision;
 
     public function __construct()
     {
@@ -36,26 +37,56 @@ class ConfigurationService
         $this->defaultConfiguration = (new Processor())->processConfiguration(new PhotoboothConfiguration(), [[]]);
 
         // configuration
+        $userConfigurationFile = PathUtility::getAbsolutePath('config/my.config.inc.php');
+        $this->configurationRevision = self::readConfigurationRevision($userConfigurationFile);
         $userConfiguration = [];
-        if (file_exists(PathUtility::getAbsolutePath('config/my.config.inc.php'))) {
+        if (file_exists($userConfigurationFile)) {
             $userConfiguration = $loader->load('my.config.inc.php', 'php_array');
             $userConfiguration = $this->processMigration($userConfiguration);
         }
-        $configuration = (new Processor())->processConfiguration(new PhotoboothConfiguration(), [$userConfiguration]);
-        $configuration = $this->addDefaults($configuration);
-        $this->configuration = $configuration;
+        $this->processedConfiguration = (new Processor())->processConfiguration(new PhotoboothConfiguration(), [$userConfiguration]);
+        $this->configuration = $this->addDefaults($this->processedConfiguration);
     }
 
-    public function update(array $data): void
+    public function getConfigurationRevision(): string
+    {
+        return $this->configurationRevision ?? '';
+    }
+
+    public function getProcessedConfiguration(): array
+    {
+        return $this->processedConfiguration;
+    }
+
+    public function isCurrentRevision(string $revision): bool
+    {
+        return $revision === $this->configurationRevision
+            && $revision === self::readConfigurationRevision(PathUtility::getAbsolutePath('config/my.config.inc.php'));
+    }
+
+    private static function readConfigurationRevision(string $path): ?string
+    {
+        clearstatcache(true, $path);
+        return file_exists($path) ? (@hash_file('sha256', $path) ?: null) : 'missing';
+    }
+
+    public function update(array $data, ?string $expectedRevision = null): bool
+    {
+        return $this->updateWithRevision($data, $expectedRevision) !== null;
+    }
+
+    public function updateWithRevision(array $data, ?string $expectedRevision = null): ?string
     {
         $data = (new Processor())->processConfiguration(new PhotoboothConfiguration(), [$data]);
         $content = "<?php\n\nreturn " . ArrayUtility::export(ArrayUtility::diffRecursive($data, $this->defaultConfiguration)) . ";\n";
         $userConfigurationFile = PathUtility::getAbsolutePath('config/my.config.inc.php');
+        if ($expectedRevision !== null && !$this->isCurrentRevision($expectedRevision)) {
+            return null;
+        }
         if (file_put_contents($userConfigurationFile, $content)) {
             Helper::clearCache($userConfigurationFile);
-            return;
+            return hash('sha256', $content);
         }
-
         throw new \RuntimeException('Config can not be saved!');
     }
 

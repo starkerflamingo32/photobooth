@@ -3,6 +3,9 @@
 namespace Photobooth\Service;
 
 use Photobooth\Enum\FolderEnum;
+use Photobooth\Environment;
+use Photobooth\Utility\AdminKeypad;
+use Photobooth\Utility\PathUtility;
 
 class PrintManagerService
 {
@@ -141,6 +144,48 @@ class PrintManagerService
         }
     }
 
+    public function unlockPrintWithPin(string $userPin, ?string $rentalPin, ?string $adminPin): bool
+    {
+        if (($rentalPin ?? '') === '') {
+            return $this->unlockPrint();
+        }
+        if (!preg_match('/\A[0-9]{4}\z/', $userPin)) {
+            throw new \DomainException('print_unlock_pin_invalid', 403);
+        }
+
+        $attemptsFile = @fopen(PathUtility::getAbsolutePath('var/run/print_unlock_attempts.json'), 'c+');
+        if ($attemptsFile === false) {
+            throw new \RuntimeException('Cannot open print unlock attempts.');
+        }
+
+        try {
+            if (!flock($attemptsFile, LOCK_EX)) {
+                throw new \RuntimeException('Cannot lock print unlock attempts.');
+            }
+
+            $now = time();
+            $attempts = json_decode((string)stream_get_contents($attemptsFile), true);
+            if (!is_array($attempts) || $now >= ($attempts['expires'] ?? 0)) {
+                $attempts = ['count' => 0, 'expires' => $now + 300];
+            }
+            if ($attempts['count'] >= 10) {
+                throw new \DomainException('print_unlock_pin_throttled', 429);
+            }
+            if (AdminKeypad::isValidPin($userPin, $rentalPin) || AdminKeypad::isValidPin($userPin, $adminPin)) {
+                return $this->unlockPrint();
+            }
+
+            $attempts['count']++;
+            $encoded = json_encode($attempts, JSON_THROW_ON_ERROR);
+            if (!rewind($attemptsFile) || !ftruncate($attemptsFile, 0) || fwrite($attemptsFile, $encoded) !== strlen($encoded) || !fflush($attemptsFile)) {
+                throw new \RuntimeException('Cannot save print unlock attempts.');
+            }
+            throw new \DomainException('print_unlock_pin_invalid', 403);
+        } finally {
+            fclose($attemptsFile);
+        }
+    }
+
     /**
      * Remove the print database file.
      */
@@ -183,6 +228,44 @@ class PrintManagerService
         } catch (\Exception $e) {
             return;
         }
+    }
+
+    public static function getPrinters(): array
+    {
+        if (!function_exists('exec')) {
+            return [];
+        }
+
+        if (Environment::isWindows()) {
+            exec('powershell.exe -NoProfile -NonInteractive -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; ConvertTo-Json -InputObject @(Get-Printer -ErrorAction Stop | Select-Object -ExpandProperty Name) -Compress" 2>NUL', $output, $status);
+            $names = $status === 0 ? json_decode(implode("\n", $output), true) : null;
+            $names = is_array($names) ? array_filter($names, 'is_string') : [];
+            return array_combine($names, $names);
+        }
+
+        exec('LC_ALL=C lpstat -p 2>/dev/null', $output, $status);
+        if ($status !== 0) {
+            return [];
+        }
+
+        preg_match_all('/^printer (\S+) /m', implode("\n", $output), $matches);
+        return array_combine($matches[1], $matches[1]);
+    }
+
+    public static function getPrintCommand(string $printer, string $command): string
+    {
+        if (!str_contains($command, '{printer}')) {
+            return $command;
+        }
+        if ($printer === '') {
+            throw new \InvalidArgumentException('Select a printer for the {printer} placeholder.');
+        }
+        if (Environment::isWindows() && strpbrk($printer, '"%!') !== false) {
+            throw new \InvalidArgumentException('The Windows print command cannot safely pass a printer name containing ", % or !.');
+        }
+
+        // sprintf still processes the filename and copy placeholders afterwards.
+        return str_replace('{printer}', str_replace('%', '%%', escapeshellarg($printer)), $command);
     }
 
     public static function getInstance(): self

@@ -46,6 +46,12 @@ Use the Admin Panel → General → Screensaver and follow [Screensaver function
 
 ---
 
+## How do I set up AI Themes?
+
+Go to **Admin → AI** to get started. The [AI Themes guide](ai-themes.md) compares all seven providers and explains how to set up and test a theme.
+
+---
+
 ## How to change the language?
 
 Open [http://localhost/admin](http://localhost/admin) (
@@ -68,6 +74,8 @@ Your language is missing? Don't worry, create a [localization request here](http
 ## How can I test my current photo settings?
 
 Open [http://localhost/test/photo.php](http://localhost/test/photo.php) (or [http://localhost/photobooth/test/photo.php](http://localhost/photobooth/test/photo.php)) in your Webbrowser and you can find a photo that is created with your current settings.
+
+The text position, font size, and line spacing use pixels of the rendered preview, including any resizing for filters and extension by the frame. Saving from the test page preserves the text position and scales the typography to the final image size. Text that fits in the preview keeps its relative distance from the image edges. Existing absolute positions apply until saved from the test page.
 
 ---
 

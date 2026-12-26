@@ -56,6 +56,8 @@ try {
 
     $printManager = PrintManagerService::getInstance();
     if ($printManager->isPrintLocked()) {
+        $data['locked'] = true;
+        $data['count'] = $printManager->getPrintCountFromCounter();
         throw new \Exception($config['print']['limit_msg']);
     }
 
@@ -102,7 +104,7 @@ try {
     $_SESSION['print']['count'] = ($_SESSION['print']['count'] ?? 0) + 1;
 } catch (\Exception $e) {
     // Handle the exception
-    $data = [
+    $data += [
         'status' => 'error',
         'error' => $e->getMessage(),
     ];
@@ -138,8 +140,16 @@ if (!file_exists($vars['printFile'])) {
         if (class_exists('Photobooth\Processor\PrintProcessor')) {
             $processor = new PrintProcessor($imageHandler, $logger, $printManager, $vars, $config);
         }
-        if ($processor !== null && $processor instanceof PrintProcessor && method_exists($processor, 'preProcessing')) {
-            [$imageHandler, $vars, $config, $source] = $processor->preProcessing($imageHandler, $vars, $config, $source);
+        $resolveProcessorHook = static function (?object $processor, string $hook): ?\Closure {
+            if ($processor === null || !method_exists($processor, $hook) || !is_callable([$processor, $hook])) {
+                return null;
+            }
+
+            return \Closure::fromCallable([$processor, $hook]);
+        };
+        $preProcessing = $resolveProcessorHook($processor, 'preProcessing');
+        if ($preProcessing !== null) {
+            [$imageHandler, $vars, $config, $source] = $preProcessing($imageHandler, $vars, $config, $source);
         }
 
         // rotate image if needed
@@ -207,8 +217,9 @@ if (!file_exists($vars['printFile'])) {
             }
         }
 
-        if ($processor !== null && $processor instanceof PrintProcessor && method_exists($processor, 'postProcessing')) {
-            [$imageHandler, $vars, $config, $source] = $processor->postProcessing($imageHandler, $vars, $config, $source);
+        $postProcessing = $resolveProcessorHook($processor, 'postProcessing');
+        if ($postProcessing !== null) {
+            [$imageHandler, $vars, $config, $source] = $postProcessing($imageHandler, $vars, $config, $source);
         }
         $imageHandler->jpegQuality = 100;
         if (!$imageHandler->saveJpeg($source, $vars['printFile'])) {
@@ -219,9 +230,7 @@ if (!file_exists($vars['printFile'])) {
         unset($source);
     } catch (\Exception $e) {
         // Try to clear cache
-        if ($source instanceof \GdImage) {
-            unset($source);
-        }
+        unset($source);
 
         $logger->error($e->getMessage());
 
@@ -244,15 +253,26 @@ die();
 // @phpstan-ignore deadCode.unreachable
 $status = 'ok';
 
+try {
+    $printCommand = PrintManagerService::getPrintCommand(
+        $config['print']['printer'],
+        $config['commands']['print']
+    );
+} catch (\InvalidArgumentException $e) {
+    $logger->error($e->getMessage());
+    echo json_encode(['status' => 'error', 'error' => $e->getMessage()]);
+    die();
+}
+
 if ($config['print']['max_multi'] > 1) {
     $cmd = sprintf(
-        $config['commands']['print'],
+        $printCommand,
         (int) $vars['copies'],
         escapeshellarg($vars['printFile'])
     );
 } else {
     $cmd = sprintf(
-        $config['commands']['print'],
+        $printCommand,
         escapeshellarg($vars['printFile'])
     );
 }
