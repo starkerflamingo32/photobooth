@@ -159,6 +159,11 @@ namespace Photobooth\Tests\Unit\Booth\Naming {
                 'api/sendPic.php' => ['time()', 'microtime('], // the guest's waiting time (FR-8e.13)
                 'api/controller.php' => ['time()'],
                 'lib/boot.php' => ['time()'],
+                // Upstream 2026-12 (#1698, #1713): the unlock PIN's throttle window; AI job deadlines, ages and
+                // usage times. AI file names come from random_bytes or the photo's own name.
+                'src/Service/PrintManagerService.php' => ['time()'],
+                'src/Ai/AiQueueService.php' => ['time()', 'microtime('],
+                'src/Ai/AiJobStore.php' => ['time()'],
                 // HTML element ids in the admin panel.
                 'src/Utility/AdminInput.php' => ['microtime('],
                 // Name of a deleted photo inside the private `deleted` folder: out of scope (§8h.1).

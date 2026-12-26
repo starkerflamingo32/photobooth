@@ -51,7 +51,11 @@ final class Tracker
         return $log;
     }
 
-    /** A new request (the Busy Gate has let it through). */
+    /**
+     * A new request (the Busy Gate has let it through).
+     *
+     * @return list<array<int, mixed>>
+     */
     public function start(string $id, string $photo, int $n, float $t): array
     {
         $this->request = new Request($id, $photo, max(1, $n), $t);
@@ -60,7 +64,11 @@ final class Tracker
         return [['submit', 1]];
     }
 
-    /** E1: CUPS accepted the current copy's job. */
+    /**
+     * E1: CUPS accepted the current copy's job.
+     *
+     * @return list<array<int, mixed>>
+     */
     public function accepted(int $job, float $t): array
     {
         $copy = $this->currentCopy();
@@ -74,7 +82,11 @@ final class Tracker
         return [];
     }
 
-    /** E2: CUPS refused the current copy's job. */
+    /**
+     * E2: CUPS refused the current copy's job.
+     *
+     * @return list<array<int, mixed>>
+     */
     public function refused(string $reason, float $t): array
     {
         $copy = $this->currentCopy();
@@ -87,7 +99,11 @@ final class Tracker
         return [];
     }
 
-    /** E3 / E4 (message) / unknown: a backend printer-state message for $job. */
+    /**
+     * E3 / E4 (message) / unknown: a backend printer-state message for $job.
+     *
+     * @return list<array<int, mixed>>
+     */
     public function message(int $job, BackendMessage $msg, float $t): array
     {
         $copy = $this->copyForJob($job);
@@ -130,7 +146,11 @@ final class Tracker
         return [];
     }
 
-    /** E4 (CUPS): the job reached *completed* in CUPS. */
+    /**
+     * E4 (CUPS): the job reached *completed* in CUPS.
+     *
+     * @return list<array<int, mixed>>
+     */
     public function completed(int $job, float $t): array
     {
         $copy = $this->copyForJob($job);
@@ -144,6 +164,7 @@ final class Tracker
      * E5: CUPS printer error / queue stopped while the current copy is active.
      *
      * @param array{paper: ?int}|null $counts the supply counts at this moment (FR-8.6)
+     * @return list<array<int, mixed>>
      */
     public function printerError(string $text, float $t, ?array $counts = null): array
     {
@@ -167,6 +188,7 @@ final class Tracker
      * E7: the job was cancelled or aborted in CUPS. With the last message
      * `Printer error: Incorrect media for job (0a)` it is a printer error
      * instead (FR-5.18).
+     * @return list<array<int, mixed>>
      */
     public function cancelled(int $job, ?string $lastMessage, float $t): array
     {
@@ -188,7 +210,10 @@ final class Tracker
     }
 
     /** E14: a printer status query result while the queue is stopped. */
-    /** @param array<string, mixed> $extra logged only (e.g. the query's start and end) */
+    /**
+     * @param array<string, mixed> $extra logged only (e.g. the query's start and end)
+     * @return list<array<int, mixed>>
+     */
     public function query(string $result, float $t, ?string $text = null, array $extra = []): array
     {
         $copy = $this->currentCopy();
@@ -208,6 +233,7 @@ final class Tracker
      * waits (FR-12b.17); the first one wins (FR-12b.18, FR-12b.34).
      *
      * @param array<string, mixed> $extra logged with the decision (browser, power-cycle confirmation)
+     * @return list<array<int, mixed>>
      */
     public function decide(string $decision, string $source, float $t, array $extra = []): array
     {
@@ -272,7 +298,7 @@ final class Tracker
     {
         $r = $this->request;
         $copy = null;
-        foreach ($r?->copies ?? [] as $c) {
+        foreach ($r->copies ?? [] as $c) {
             if ($c->k === $k) {
                 $copy = $c;
             }
@@ -300,7 +326,11 @@ final class Tracker
         $this->log($t, $source, 'decision-ignored', ['decision' => $decision, 'reason' => 'already decided'] + $extra);
     }
 
-    /** E9 (stall) and the timed steps between copies (FR-7.18, FR-7.19). */
+    /**
+     * E9 (stall) and the timed steps between copies (FR-7.18, FR-7.19).
+     *
+     * @return list<array<int, mixed>>
+     */
     public function tick(float $t): array
     {
         $r = $this->request;
@@ -332,6 +362,7 @@ final class Tracker
      * to AWAIT_OPERATOR (FR-5.13); the service keeps the queue disabled.
      *
      * @param list<int> $unfinishedJobs
+     * @return list<array<int, mixed>>
      */
     public function restart(array $unfinishedJobs, float $t): array
     {
@@ -392,6 +423,7 @@ final class Tracker
         return $copy !== null && $copy->job === $job ? $copy : null;
     }
 
+    /** @return list<array<int, mixed>> */
     private function complete(Copy $copy, float $t, string $source, string $text): array
     {
         $stage = $copy->stage;
@@ -414,6 +446,7 @@ final class Tracker
         return array_merge([['done', $copy->k]], $this->afterDone($t));
     }
 
+    /** @return list<array<int, mixed>> */
     private function afterDone(float $t): array
     {
         $r = $this->req();
@@ -440,6 +473,7 @@ final class Tracker
         }
     }
 
+    /** @return list<array<int, mixed>> */
     private function finish(float $t): array
     {
         $r = $this->req();

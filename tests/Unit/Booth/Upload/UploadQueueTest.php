@@ -32,6 +32,7 @@ final class UploadQueueTest extends TestCase
         return new UploadQueue($this->dir . '/q');
     }
 
+    /** @param list<string> $sections */
     private function enqueue(UploadQueue $queue, string $photo, array $sections = ['webdav', 'ftp'], ?string $qr = 'webdav'): bool
     {
         return $queue->enqueue($photo, $this->dir . '/src/a.jpg', $this->dir . '/src/a-thumb.jpg', $sections, $qr);

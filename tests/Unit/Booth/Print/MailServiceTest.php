@@ -172,18 +172,25 @@ final class MailServiceTest extends TestCase
     }
 
     /**
+     * @param list<string> $usable
+     * @return list<string|null> the first $n accounts tried
+     */
+    private function accountRound(array $usable, int $n): array
+    {
+        $out = [];
+        for ($i = 0, $last = null; $i < $n; $i++) {
+            $out[] = $last = MailSettings::next($usable, $last);
+        }
+        return $out;
+    }
+
+    /**
      * FR-8c.29, FR-8c.31, FR-8c.36: the accounts in order, going round; only
      * those that can send; the guest account left out while it pauses.
      */
     public function testAccountOrder(): void
     {
-        $round = function (array $usable, int $n): array {
-            $out = [];
-            for ($i = 0, $last = null; $i < $n; $i++) {
-                $out[] = $last = MailSettings::next($usable, $last);
-            }
-            return $out;
-        };
+        $round = $this->accountRound(...);
         $of = fn (bool $admin, bool $guest, bool $backup, bool $paused = false): array => MailSettings::usable(['admin' => $admin, 'guest' => $guest, 'backup' => $backup], $paused);
         $this->assertSame(['admin', 'guest', 'admin', 'guest'], $round($of(true, true, false), 4));
         $this->assertSame(['admin', 'admin'], $round($of(true, false, false), 2));

@@ -78,7 +78,7 @@ final class Request
         $r->phase = (string) $a['phase'];
         $r->nextAt = isset($a['next_at']) ? (float) $a['next_at'] : null;
         $r->finishedAt = isset($a['finished_at']) ? (float) $a['finished_at'] : null;
-        $r->copies = array_map(fn (array $c) => Copy::fromArray($c), $a['copies'] ?? []);
+        $r->copies = array_values(array_map(fn (array $c) => Copy::fromArray($c), $a['copies'] ?? []));
         return $r;
     }
 }

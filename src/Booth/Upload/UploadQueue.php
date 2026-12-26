@@ -77,7 +77,7 @@ final class UploadQueue
         }
         $ok = self::copyFile($imageFile, $tmp . '/image')
             && self::copyFile($thumbFile, $tmp . '/thumb')
-            && file_put_contents($tmp . '/job.json', json_encode(['photo' => $photo, 'sections' => array_values($sections)])) !== false;
+            && file_put_contents($tmp . '/job.json', json_encode(['photo' => $photo, 'sections' => $sections])) !== false;
         // A job becomes visible to the worker only complete (rename is atomic).
         if (!$ok || !@rename($tmp, $this->dir . '/jobs/' . sprintf('%012d', $this->nextSeq()) . '-' . $photo)) {
             self::removeDir($tmp);
@@ -110,7 +110,7 @@ final class UploadQueue
         $jobs = glob($this->dir . '/jobs/[0-9]*', GLOB_ONLYDIR) ?: [];
         sort($jobs, SORT_STRING);
 
-        return array_values($jobs);
+        return $jobs;
     }
 
     /**

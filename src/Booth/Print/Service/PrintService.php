@@ -150,7 +150,11 @@ final class PrintService
         return array_merge($prefix, ['/usr/bin/env', 'BACKEND=canonselphyneo', '/usr/lib/cups/backend/gutenprint53+usb', '-s']);
     }
 
-    /** `sudo -n` on the laptop (BOOTH_PRINT_SUDO=1), nothing in Docker. @return list<string> */
+    /**
+     * `sudo -n` on the laptop (BOOTH_PRINT_SUDO=1), nothing in Docker.
+     *
+     * @return list<string>
+     */
     public static function adminPrefix(): array
     {
         return getenv('BOOTH_PRINT_SUDO') === '1' ? ['sudo', '-n'] : [];

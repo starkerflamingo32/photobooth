@@ -53,6 +53,7 @@ final class TrackerTest extends TestCase
         return $c;
     }
 
+    /** @phpstan-impure the tracker moves on between calls */
     private function stage(Tracker $t): ?Stage
     {
         return $t->currentCopy()?->stage;

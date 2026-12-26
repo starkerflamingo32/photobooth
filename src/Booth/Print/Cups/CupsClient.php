@@ -71,7 +71,7 @@ final class CupsClient implements CupsPort
         return [
             'state' => (int) ($a['printer-state'][0] ?? 0),
             'message' => (string) ($a['printer-state-message'][0] ?? ''),
-            'reasons' => array_values(array_map('strval', $a['printer-state-reasons'] ?? [])),
+            'reasons' => array_map('strval', $a['printer-state-reasons'] ?? []),
             'accepting' => (bool) ($a['printer-is-accepting-jobs'][0] ?? false),
         ];
     }
@@ -190,7 +190,7 @@ final class CupsClient implements CupsPort
             'id' => (int) ($a['job-id'][0] ?? 0),
             'state' => (int) ($a['job-state'][0] ?? 0),
             'message' => (string) ($a['job-printer-state-message'][0] ?? ''),
-            'reasons' => array_values(array_map('strval', $a['job-state-reasons'] ?? [])),
+            'reasons' => array_map('strval', $a['job-state-reasons'] ?? []),
         ];
     }
 }

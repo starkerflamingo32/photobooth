@@ -37,6 +37,10 @@ final class MailCopiesTest extends TestCase
         return new MailCopies($this->dir . '/copies', ['cp']);
     }
 
+    /**
+     * @param int<1, max> $w
+     * @param int<1, max> $h
+     */
     private function png(string $name, int $w, int $h): string
     {
         $img = imagecreatetruecolor($w, $h);

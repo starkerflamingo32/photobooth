@@ -58,12 +58,14 @@ final class PushSender
     /** Called from the loop: takes the finished ones off the process list. */
     public function step(): void
     {
-        foreach ($this->running as $i => $p) {
-            if (!proc_get_status($p)['running']) {
+        $running = [];
+        foreach ($this->running as $p) {
+            if (proc_get_status($p)['running']) {
+                $running[] = $p;
+            } else {
                 proc_close($p);
-                unset($this->running[$i]);
             }
         }
-        $this->running = array_values($this->running);
+        $this->running = $running;
     }
 }

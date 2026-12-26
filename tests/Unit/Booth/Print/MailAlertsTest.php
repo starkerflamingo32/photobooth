@@ -108,8 +108,8 @@ final class MailAlertsTest extends TestCase
         $this->assertSame([MailAlerts::KIND_EMPTY, 'Photobooth: Papier laut Zähler leer – bitte nachfüllen'], [$empty['kind'] ?? null, $empty['subject'] ?? null]);
         $this->assertNull(MailAlerts::lowered('prints', 3, 2, ['paper' => 5, 'prints' => 2], 1000.0), 'ink already low');
         $ink = MailAlerts::lowered('prints', 4, 3, ['paper' => 5, 'prints' => 3], 1000.0);
-        $this->assertSame('Photobooth: Farbkassette fast leer – noch 3 Drucke', $ink['subject'] ?? null);
         $this->assertNotNull($ink);
+        $this->assertSame('Photobooth: Farbkassette fast leer – noch 3 Drucke', $ink['subject']);
         $this->assertStringContainsString('Nach dem Nachfüllen die Anzahl auf der Druckerseite eingeben.', $ink['body']);
     }
 

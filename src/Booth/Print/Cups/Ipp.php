@@ -44,7 +44,7 @@ final class Ipp
             [self::V_LANGUAGE, 'attributes-natural-language', ['en']],
         ], $attributes);
         foreach ($all as [$tag, $name, $values]) {
-            foreach (array_values($values) as $i => $value) {
+            foreach ($values as $i => $value) {
                 $out .= chr($tag) . self::str($i === 0 ? $name : '') . self::str(self::encodeValue($tag, $value));
             }
         }

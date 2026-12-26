@@ -266,13 +266,11 @@ final class PrintServiceTest extends TestCase
         $job = array_key_first($this->cups->jobs);
         $this->assertIsInt($job);
         $this->cups->state = CupsClient::PRINTER_PROCESSING;
-        $this->cups->jobs[$job]['state'] = CupsClient::JOB_PROCESSING;
-        $this->cups->jobs[$job]['message'] = 'INFO: Printer state: Printing MAGENTA';
+        $this->cups->jobs[$job] = ['state' => CupsClient::JOB_PROCESSING, 'message' => 'INFO: Printer state: Printing MAGENTA'] + $this->cups->jobs[$job];
         $this->runUntil($s, fn () => ($s->state(microtime(true))['request']['copies'][0]['stage'] ?? '') === 'LAYER_2', 3.0);
         // Cable pulled: the backend fails; CUPS (retry-job) leaves the queue enabled.
         $this->cups->state = CupsClient::PRINTER_IDLE;
-        $this->cups->jobs[$job]['state'] = CupsClient::JOB_PENDING;
-        $this->cups->jobs[$job]['message'] = 'Failure to receive data from printer (libusb error -4: (12/12 from 0x82))';
+        $this->cups->jobs[$job] = ['state' => CupsClient::JOB_PENDING, 'message' => 'Failure to receive data from printer (libusb error -4: (12/12 from 0x82))'] + $this->cups->jobs[$job];
         $this->runUntil($s, fn () => count($this->queryEvidence()) >= 4, 5.0);
 
         $copy = $s->state(microtime(true))['request']['copies'][0];

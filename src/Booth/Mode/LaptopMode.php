@@ -14,6 +14,7 @@ final class LaptopMode
 {
     public const FILE = '/var/lib/photobooth-mode/mode';
 
+    /** @phpstan-impure reads the mode file */
     public static function current(string $file = self::FILE): string
     {
         $mode = trim((string) @file_get_contents($file));
