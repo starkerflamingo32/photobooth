@@ -1224,7 +1224,7 @@ Built in v0.98 in place of the printer page; since v0.103 it is a page of its ow
 | FR-12c.27 | Must | A push message shall contain no guest data, and nothing readable about the problem shall leave the booth network. `[derived]` NFR-12c.22 | approved |
 | FR-12c.28 | Must | The laptop shall play an alarm sound for the problems of FR-12c.26, switched on or off on the panel. `[user]` 2026-12-22 | approved |
 | FR-12c.29 | Must | The upstream menu after login shall show a "Quick Settings" button that opens Quick Settings, next to "Drucker", which opens the printer status page (FR-12b.13), both under the same condition. `[user]` 2026-12-28 | approved |
-| FR-12c.30 | Must | A printer function shall work the same on the printer status page and in Quick Settings; a decision, count or switch changed on one shall show on the other within {{T_ui}}. `[derived]` FR-12c.1, FR-12b.35 | proposed |
+| FR-12c.30 | Must | A printer function shall work the same on the printer status page and in Quick Settings; a decision, count or switch changed on one shall show on the other within {{T_ui}}. `[derived]` FR-12c.1, FR-12b.35; `[user]` 2026-12-28 | approved |
 
 **Tabs (FR-12c.2, FR-12c.8).**
 
@@ -2397,7 +2397,7 @@ change_history:
       2026-12-28 v0.103: the operator panel is its own page "Quick Settings" at /quick-settings/ with its own menu
       button, and the printer status page is back at /printer/ with its section "Einstellungen" [user] 2026-12-28:
       FR-12c.1, FR-12b.12, FR-12b.44, FR-12b.45, FR-8.18, FR-8c.25 changed, FR-12c.29 added; FR-12c.30 (same
-      printer functions on both pages) proposed
+      printer functions on both pages) added, approved [user] 2026-12-28
 superseded_requirements:
   # v0.95
   - >-
