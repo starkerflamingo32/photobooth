@@ -7,20 +7,30 @@ export const choice = (page: Page, decision: 'foto-da' | 'foto-fehlt' | 'behoben
 
 export type Tab = 'uebersicht' | 'drucker' | 'aufnahme' | 'teilen' | 'system';
 
-/** Tap a tab of the operator panel (FR-12c.2). */
+/** Tap a tab of Quick Settings (FR-12c.2); opens the page first when another one is shown. */
 export async function openTab(page: Page, tab: Tab) {
+    if (!/\/quick-settings\//.test(page.url())) {
+        await page.goto('/quick-settings/');
+        await expect(bp(page, 'stage')).not.toHaveText('…');
+    }
     await page.locator(`[data-tab-link="${tab}"]`).click();
     await expect(page.locator(`[data-tab-link="${tab}"]`)).toHaveAttribute('aria-current', 'page');
 }
 
 /**
- * Open the operator panel on a tab, by default Drucker, where the printer status page (§12b) is
+ * Open the printer status page (§12b), or Quick Settings (§12c) when a tab is given
  * (login is off in the test stack unless a test turns it on). Always a fresh page load.
  */
-export async function openPrinterPage(page: Page, tab: Tab = 'drucker') {
-    await page.goto('/printer/');
+export async function openPrinterPage(page: Page, tab?: Tab) {
+    await page.goto(tab ? '/quick-settings/' : '/printer/');
     await expect(bp(page, 'stage')).not.toHaveText('…');
-    await openTab(page, tab);
+    if (tab) await openTab(page, tab);
+}
+
+/** Open the printer page's section "Einstellungen" (FR-12b.44). */
+export async function openSettings(page: Page) {
+    await bp(page, 'settings-toggle').click();
+    await expect(bp(page, 'settings')).toBeVisible();
 }
 
 /**

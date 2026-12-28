@@ -1,7 +1,7 @@
 /* eslint n/no-unsupported-features/node-builtins: "off" */
 /* globals boothPrinterConfig boothDecision */
 
-// Printer status page (FSD §12b): polls booth-printd's state, shows it in
+// Printer status page (FSD §12b), and the printer cards of Quick Settings (§12c): polls booth-printd's state, shows it in
 // full and sends the operator's decisions. Texts: Appendix B (from the
 // server's `screen`) and Appendix C.
 (function () {
@@ -26,6 +26,8 @@
         // The queue release confirmation is open (FR-12b.43).
         releaseConfirm: false,
         // The mail recipient entry is open (FR-8c.22).
+        // The printer page's settings section is open (FR-12b.44); closed on every load (FR-12b.45).
+        settings: false,
         // The threshold entry is open (FR-8.18).
         thresholdEntry: false,
         notices: []
@@ -403,9 +405,15 @@
         renderSettings(s);
     }
 
-    // Threshold (FR-8.18, tab Drucker) and the supply mail switches (FR-8c.25, FR-8c.26, tab System);
-    // Appendix C.
+    // Threshold (FR-8.18) and the supply mail switches (FR-8c.25, FR-8c.26); Appendix C. On the printer
+    // page in the section "Einstellungen", in Quick Settings on the tabs Drucker and System.
     function renderSettings(s) {
+        const toggle = $('settings-toggle');
+        if (toggle) {
+            toggle.setAttribute('aria-expanded', page.settings ? 'true' : 'false');
+            toggle.textContent = page.settings ? 'Einstellungen ▾' : 'Einstellungen ▸';
+            $('settings').hidden = !page.settings;
+        }
         const sup = s.supplies || {};
         if (Number.isInteger(sup.low_threshold)) {
             $('threshold').textContent = 'Warnung „fast leer“ ab ' + sup.low_threshold + ' (Papier und Farbe)';
@@ -542,7 +550,7 @@
             clearTimeout(timer);
         }
         render();
-        // The rest of the operator panel (booth-panel.js, FSD §12c).
+        // The rest of Quick Settings (booth-panel.js, FSD §12c).
         document.dispatchEvent(new CustomEvent('booth-panel', { detail: page }));
     }
 
@@ -598,6 +606,15 @@
         await post('mail-alerts.php', { on: !page.state.mail.on });
         await poll();
     });
+    if ($('settings-toggle')) {
+        $('settings-toggle').addEventListener('click', () => {
+            page.settings = !page.settings;
+            if (!page.settings) {
+                page.thresholdEntry = false;
+            }
+            render();
+        });
+    }
     $('threshold-change').addEventListener('click', () => {
         const sup = (page.state && page.state.supplies) || {};
         page.thresholdEntry = true;

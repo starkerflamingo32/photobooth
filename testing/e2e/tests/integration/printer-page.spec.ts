@@ -349,9 +349,11 @@ test('T-12b-a, T-12b-b with the admin login on: not logged in, the page sends to
     await sim.scenario('normal');
     await adminSet(admin, { 'login[enabled]': true, 'login[username]': 'operator', 'login[password]': 'test-only-password' });
     try {
-        await operator.goto('/printer/');
-        await expect(operator).toHaveURL(/\/login\/?/);
-        await expect(operator.locator('[data-bp="stage"]')).toHaveCount(0);
+        for (const url of ['/quick-settings/', '/printer/']) {
+            await operator.goto(url);
+            await expect(operator, url).toHaveURL(/\/login\/?/);
+            await expect(operator.locator('[data-bp="stage"]')).toHaveCount(0);
+        }
         await openBooth(booth);
         const r = await postDecision(booth, { decision: 'foto-da', copy: 1, browser: 'intruder' });
         expect(r.status).toBe(403);

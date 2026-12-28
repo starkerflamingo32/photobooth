@@ -90,9 +90,12 @@ Printer check after any installation or CUPS update: `FAST_RETURN 0` must be set
 Without the phone or Wi-Fi, the same printer page opens on the booth laptop: admin login → menu → **Drucker**; or use
 standalone mode (below).
 
-### The operator panel (FSD §12c, v0.98)
+The menu has two pages for the event: **Drucker** (`/printer/`) is only the printer; **Quick Settings**
+(`/quick-settings/`) has the printer and everything else. A decision or count entered on one shows on the other.
 
-**Drucker** in the menu opens the panel: everything needed at the event on one page, made for the phone. On an iPhone,
+### Quick Settings (FSD §12c, v0.103)
+
+**Quick Settings** in the menu opens it: everything needed at the event on one page, made for the phone. On an iPhone,
 Safari → Teilen → **Zum Home-Bildschirm** puts it next to the other apps.
 
 **At the top, on every tab**: one line that says **Alles in Ordnung** (green) or the most urgent problem (amber or
@@ -119,7 +122,7 @@ that photo by itself. The row says **Wartet auf nächstes Foto**, then **Aktiv s
 - **Event-Check**: green or red for camera, printer, paper and ink, internet, mail account, uploads, disk space and
   power. A test photo (deleted at once) and a test print run only when switched on for that check. The check reads
   whether the devices are connected; only the test photo and the test print prove that they work.
-- **Zurück auf Event-Start** puts all settings of the panel back to how they were at `booth-mode event`.
+- **Zurück auf Event-Start** puts all settings of this page back to how they were at `booth-mode event`.
 - **Hilfe bei Störungen**: reload the booth page, restart the print service, restart or shut down the laptop. All are
   refused while a photo is being printed. After **Herunterfahren** the laptop can only be switched on by hand.
 - **Booth-Bildschirm antwortet nicht**: the booth page has not reported for 15 s. Try **Booth-Seite neu laden**, then
@@ -143,7 +146,7 @@ Once per problem, not again while it lasts.
 **Standalone mode** (FSD §12d, v0.99): printer problems without a phone, at the booth screen.
 
 1. Once: admin panel → **Login** → **Personal-PIN**, exactly 6 digits. It is never shown again; a new one replaces it.
-2. On the panel, tab **Übersicht**, section **Booth**: switch on **Standalone-Modus**.
+2. In **Quick Settings**, tab **Übersicht**, section **Booth**: switch on **Standalone-Modus**.
 3. When paper or ink runs out during a print, the booth screen shows **Personal** at the bottom right. Tap it, enter the
    PIN, fix the printer, enter the new count (**Papier nachgefüllt** or **Farbkassette gewechselt**), then
    **Foto ist da** or **Foto fehlt**, with the same questions as on the phone. The booth goes on by itself.
@@ -282,8 +285,8 @@ counter (*Papier fast leer – noch 3 Blatt*, *Papier laut Zähler leer – bitt
 count, not from the printer, and ask you to enter the new count after refilling; a mail about a printer error quotes
 the printer's message. Decide on the printer page, not in the mail.
 
-**Threshold and mail switches** (FSD v0.98: threshold on the tab **Drucker**, mail switches on the tab **System**
-under **Alarme**):
+**Threshold and mail switches** (FSD v0.103: on the printer page under **Einstellungen ▸** at the bottom; in **Quick
+Settings** the threshold on the tab **Drucker**, the mail switches on the tab **System** under **Alarme**):
 
 - **Warnung „fast leer“ ab n (Papier und Farbe)** — **Ändern**, enter a whole number from 2 to 60, **Speichern**
   (3 until changed; one value for paper and ink). The warning on the printer page and the *fast leer* mail start at

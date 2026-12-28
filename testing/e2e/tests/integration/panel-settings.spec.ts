@@ -184,7 +184,7 @@ test('T-12c-l a print running, then the result open · "Drucken erlauben" off, "
     test.setTimeout(180_000);
     await mailReady(admin);
     await sim.scenario('normal');
-    await openPrinterPage(operator);
+    await openPrinterPage(operator, 'drucker');
     await openBooth(booth);
     await takePhoto(booth);
     await printFromResult(booth);

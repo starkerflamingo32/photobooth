@@ -335,7 +335,7 @@ test('T-12c-v with login: photos and guest mails exist · every page and answer 
         expect(Object.keys(open)).not.toContain('operator_panel');
         const bodies: string[] = [];
         operator.on('response', async (r) => {
-            if (/\/api\/booth\/|\/printer\//.test(r.url())) bodies.push(await r.text().catch(() => ''));
+            if (/\/api\/booth\/|\/quick-settings\//.test(r.url())) bodies.push(await r.text().catch(() => ''));
             expect(r.headers()['content-type'] ?? '', r.url()).not.toMatch(/^image\/jpe?g/);
         });
         await login(operator);

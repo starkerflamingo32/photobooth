@@ -1,7 +1,7 @@
 /* eslint n/no-unsupported-features/node-builtins: "off" */
 /* globals boothDecision boothPrinter */
 
-// Operator panel (FSD §12c, printer/index.php): tabs, status header, settings, pause, actions,
+// Quick Settings, the operator panel (FSD §12c, quick-settings/index.php): tabs, status header, settings, pause, actions,
 // Event-Check and log. The poll and the printer's own cards are booth-printer.js; every answer comes
 // here as the event "booth-panel". Texts: Appendix C.
 (function () {

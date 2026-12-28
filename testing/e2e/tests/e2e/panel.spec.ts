@@ -1,10 +1,10 @@
-// The operator panel on the phone (FSD §12c): tabs, status header, decision card. Test IDs are the test plan's.
+// Quick Settings, the operator panel, on the phone (FSD §12c): tabs, status header, decision card. Test IDs are the test plan's.
 import type { Page } from '@playwright/test';
 import { test, expect, snap } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint } from '../../lib/booth-print';
 import { openBooth, printFromResult, takePhoto } from '../../lib/booth';
-import { bp, choice, openPrinterPage, openTab, setAutoResume, setSupplies, type Tab } from '../../lib/printer-page';
+import { bp, choice, enterSupply, openPrinterPage, openSettings, openTab, setAutoResume, setSupplies, type Tab } from '../../lib/printer-page';
 import { T_PRESENCE, T_UI, setting, testOp, usb } from '../../lib/panel';
 
 const TABS: Tab[] = ['uebersicht', 'drucker', 'aufnahme', 'teilen', 'system'];
@@ -52,6 +52,53 @@ test('T-12c-a 360×800 · open each tab → five tabs, every setting and functio
         expect(l.width, tab + ': page width').toBeLessThanOrEqual(360);
         expect(l.small, tab + ': targets under 48×48').toEqual([]);
     }
+});
+
+test('T-12c-ac phone: menu → "Drucker" opens the printer page without tabs; menu → "Quick Settings" opens its own page with five tabs (FR-12c.29)', async ({ operator }) => {
+    await operator.goto('/login/');
+    await snap(operator, 'menu.png');
+    await operator.locator('a', { hasText: 'Drucker' }).click();
+    await expect(operator).toHaveURL(/\/printer\/?$/);
+    await expect(operator.locator('h1')).toHaveText('Drucker');
+    await expect(bp(operator, 'stage')).toHaveText('Kein Druckauftrag');
+    await expect(operator.locator('[data-tab-link], [data-setting]')).toHaveCount(0);
+    await snap(operator, 'printer.png');
+    await bp(operator, 'menu').click();
+    await operator.locator('a', { hasText: 'Quick Settings' }).click();
+    await expect(operator).toHaveURL(/\/quick-settings\/?$/);
+    await expect(operator.locator('h1')).toHaveText('Quick Settings');
+    await expect(operator.locator('[data-tab-link]')).toHaveCount(5);
+    await expect(bp(operator, 'overall-text')).not.toHaveText('…');
+});
+
+test('T-12c-ad printer page and Quick Settings open, ERROR · count changed on one, switch on the other, decided on the printer page → each on both within T_ui, one decision (FR-12c.30)', async ({ booth, operator, operator2 }) => {
+    await setSupplies(operator, 12, 31);
+    await setAutoResume(operator, false);
+    await openPrinterPage(operator2, 'drucker');
+    await expect(bp(operator2, 'paper')).toHaveText('Papier: 12 Blatt');
+    await sim.scenario('empty-tray');
+    await openBooth(booth);
+    await takePhoto(booth);
+    await printFromResult(booth);
+    await boothPrint.waitFor((s) => s.request?.copies.at(-1)?.stage === 'ERROR', 'ERROR');
+    for (const page of [operator, operator2]) await expect(choice(page, 'foto-da')).toBeVisible({ timeout: T_UI });
+
+    await enterSupply(operator, 'paper', 9);
+    await expect(bp(operator2, 'paper')).toHaveText('Papier: 9 Blatt', { timeout: T_UI });
+    await openTab(operator2, 'system');
+    await bp(operator2, 'mail-low').click();
+    await openSettings(operator);
+    await expect(bp(operator, 'mail-low')).toHaveText('E-Mail bei fast leer: aus', { timeout: T_UI });
+
+    await sim.action('refill_paper');
+    await expect.poll(async () => (await sim.state()).outputs.length, { timeout: 60_000 }).toBe(1);
+    await choice(operator, 'foto-da').click();
+    await bp(operator, 'confirm-yes').click();
+    for (const page of [operator, operator2]) await expect(choice(page, 'foto-da')).toBeHidden({ timeout: T_UI });
+    await boothPrint.waitFor((s) => s.request === null || s.request.phase === 'finished', 'over', 60_000);
+    expect((await sim.state()).outputs).toHaveLength(1);
+    const listed = (await boothPrint.state()).history.at(-1) as { decisions: unknown[] };
+    expect(listed.decisions).toHaveLength(1);
 });
 
 test('T-12c-b, T-12c-e on every tab, scrolled to its end: header with all values, red with the error text and the decision card on top during ERROR, green afterwards (FR-12c.3, FR-12c.6)', async ({ booth, operator }) => {

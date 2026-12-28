@@ -80,7 +80,9 @@ while busy, and loads the start page with `location.replace` when the request is
   warnings are worded once in `ScreenText::supplyNotices` and shown on the page and as a staff notice on the print
   screen. booth-printd checks "Foto fehlt" against the prompt the evidence needs (power-cycle > wait > confirm,
   FR-12b.22, FR-12b.40), so a stale page cannot skip one. `state.php` gives the full state only with operator access.
-- **Operator panel** (§12c): the same page, in tabs. `src/Booth/Panel/` holds it: `PanelSettings` (the settings a phone may
+- **Quick Settings** (§12c, the operator panel): `quick-settings/index.php` in tabs, `assets/js/booth-panel.js`. Its printer
+  cards are the printer page's: both pages include `template/booth/printer-*.php` and load `booth-printer.js`, so change a
+  printer function there, once. `src/Booth/Panel/` holds the rest: `PanelSettings` (the settings a phone may
   change, and only those), `Panel` (held changes, pause, event start, log), `KioskScreen` (what the kiosk reported),
   `PanelWatch` (runs inside `booth-printd`: USB bus from sysfs, internet probe, no printer query), `PanelStatus`
   (problems in order of urgency), `PanelAnswer` (the operator's part of `state.php`), `Today` (counts; prints from the

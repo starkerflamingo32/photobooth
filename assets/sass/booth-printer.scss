@@ -310,7 +310,7 @@ body {
   font-weight: 600;
 }
 
-// Operator panel (FSD §12c): status header on top, tab bar at the bottom, both always visible.
+// Quick Settings (FSD §12c): status header on top, tab bar at the bottom, both always visible.
 :root {
   --bp-off: #7b8391;
 }
@@ -321,7 +321,7 @@ body {
   }
 }
 
-.bp {
+.bp--panel {
   padding: 0 12px calc(84px + env(safe-area-inset-bottom));
 }
 
@@ -356,14 +356,22 @@ body {
   font-size: 18px;
 }
 
+// Title and uptime in two lines: next to the mode they do not fit a 360 px phone.
+.bp-title {
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
 .bp-top .bp-mode {
+  margin-left: auto;
   margin-right: 0;
+  white-space: nowrap;
   background: var(--bp-bg);
   box-shadow: none;
 }
 
 .bp-uptime {
-  margin-right: auto;
+  display: block;
   font-size: 13px;
   color: var(--bp-muted);
 }
@@ -546,7 +554,7 @@ body {
   color: var(--bp-error);
 }
 
-.bp-card[data-bp='mail-card'] .bp-switch {
+.bp--panel .bp-card[data-bp='mail-card'] .bp-switch {
   margin-bottom: 10px;
 }
 

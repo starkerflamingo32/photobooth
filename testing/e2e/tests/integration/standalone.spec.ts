@@ -60,7 +60,7 @@ test('T-12d-b no PIN · switch on → refused with the reason; PIN set → only 
     await expect(bp(operator, 'standalone-note')).toBeHidden();
     await openBooth(booth);
     const hash = /\$2[aby]\$|\$argon2/;
-    for (const url of ['/', '/admin/', '/printer/', '/login/', '/gallery/', '/api/settings.php', '/api/booth/state.php']) {
+    for (const url of ['/', '/admin/', '/printer/', '/quick-settings/', '/login/', '/gallery/', '/api/settings.php', '/api/booth/state.php']) {
         const text = await (await admin.request.get(url)).text();
         expect(text.includes(PIN), url + ': the PIN').toBe(false);
         expect(text, url + ': its hash').not.toMatch(hash);
@@ -84,7 +84,7 @@ test('T-12d-c PIN entered → only the problem\'s functions; the same browser ge
             fetch('/api/booth/' + f, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ op: 'pause', csrf: csrf.token }) }).then((r) => r.status)))`)) as number[];
         expect(answers).toEqual([403, 403, 403, 403, 403]);
         const other = await booth.context().newPage();
-        for (const url of ['/printer/', '/admin/']) {
+        for (const url of ['/printer/', '/quick-settings/', '/admin/']) {
             await other.goto(url);
             await expect(other, url).toHaveURL(/\/login\/?/);
         }

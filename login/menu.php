@@ -35,6 +35,8 @@ if (!$config['protect']['admin'] || (!$config['protect']['localhost_admin'] && (
     echo getMenuBtn(PathUtility::getPublicPath('admin'), 'admin_panel', $config['icons']['admin']);
     // booth: printer status page (FSD FR-12b.13), same condition as the admin panel.
     echo getMenuBtn(PathUtility::getPublicPath('printer'), 'Drucker', 'fa fa-print');
+    // booth: Quick Settings (FSD FR-12c.29), same condition.
+    echo getMenuBtn(PathUtility::getPublicPath('quick-settings'), 'Quick Settings', 'fa fa-sliders');
     echo getMenuBtn(PathUtility::getPublicPath('test'), 'testMenu', $config['icons']['admin']);
 }
 

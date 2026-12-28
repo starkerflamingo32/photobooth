@@ -7,7 +7,7 @@ import { test, expect } from '../../lib/fixtures';
 import { sim } from '../../lib/sim';
 import { boothPrint, type BoothState } from '../../lib/booth-print';
 import { openBooth, printFromResult, takePhoto } from '../../lib/booth';
-import { bp, choice, openPrinterPage, openTab, setAutoResume, setSupplies, type Tab } from '../../lib/printer-page';
+import { bp, choice, openPrinterPage, openSettings, openTab, setAutoResume, setSupplies, type Tab } from '../../lib/printer-page';
 import { mailReady, mailSink } from '../../lib/mail';
 
 type Scheme = 'light' | 'dark';
@@ -79,8 +79,10 @@ test('T-12b-bc colour setting dark · printer page with ERROR, supply warning, s
         const p = PALETTE[scheme];
         await operator.emulateMedia({ colorScheme: scheme });
         await openPrinterPage(operator);
+        await openSettings(operator);
         await bp(operator, 'threshold-change').click();
         await expect(bp(operator, 'threshold-value')).toBeVisible();
+        expect(await lowContrast(operator), scheme + ' texts under 4.5 : 1').toEqual([]);
         expect(await css(operator, 'body', 'background-color'), scheme + ' page').toBe(rgb(p.bg));
         expect(await css(operator, '[data-bp="supplies"]', 'background-color'), scheme + ' card').toBe(rgb(p.card));
         expect(await css(operator, 'body', 'color'), scheme + ' text').toBe(rgb(p.text));
@@ -93,6 +95,7 @@ test('T-12b-bc colour setting dark · printer page with ERROR, supply warning, s
 test('T-12b-bd page open light, settings and threshold entry open with a typed value · colour setting → dark → dark within T_ui, no reload, entry still open with the value (FR-12b.47)', async ({ operator }) => {
     await operator.emulateMedia({ colorScheme: 'light' });
     await openPrinterPage(operator);
+    await openSettings(operator);
     await bp(operator, 'threshold-change').click();
     await bp(operator, 'threshold-value').fill('7');
     let loads = 0;

@@ -7,7 +7,7 @@
 | Lifecycle | |
 |---|---|
 | Created | 2026-11-23 |
-| Last updated | 2026-12-22 |
+| Last updated | 2026-12-28 |
 | Load defined | **Yes** (v0.36, 2026-11-27) — every Must/Should has a verification contract, every phase can be entered from the ones before it, the three planes exist and are committed, no `(assumed)` on anything architecture-critical. Gate run by hand (no `testing/gates/` checker yet). Known exception, deferred by the owner: dated P-1/B-1 results in §17.3.1–17.3.2 stay in the FSD until evidence moves to `test-results/` (Method → test infrastructure). Approval (Appendix D `approval_status`) is the owner's sign-off. |
 
 Full lifecycle metadata: Appendix D.
@@ -532,7 +532,7 @@ Tracks how much paper is left in the tray and how many prints are left on the in
 | FR-8.15 | Must | "Ja" shall lower *paper left* by one, and *prints left* by one if `LAYER_1` (`Printing YELLOW`) was reported for that copy (the ink panels are then assumed used, A7). `[user]` (split from FR-8.10 v0.36) | approved |
 | FR-8.16 | Must | "Nein", or no answer before the request finishes, shall leave both counts unchanged. `[user]` (split from FR-8.10 v0.36) | approved |
 | FR-8.17 | Must | The resend of the copy (FR-5.12) shall not wait for the answer to "Blatt verbraucht?". `[user]` (split from FR-8.10 v0.36) | approved |
-| FR-8.18 | Must | On the operator panel (FR-12b.44) the operator shall be able to set {{LOW_THRESHOLD}}, one whole number for both *paper left* and *prints left*, from 2 to 60; until it is set, it is 3 (Appendix A). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5); upper bound 60 `[user]` 2026-12-15 | approved |
+| FR-8.18 | Must | On the printer status page and in Quick Settings (FR-12b.44) the operator shall be able to set {{LOW_THRESHOLD}}, one whole number for both *paper left* and *prints left*, from 2 to 60; until it is set, it is 3 (Appendix A). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5); upper bound 60 `[user]` 2026-12-15 | approved |
 | FR-8.19 | Must | An entry that is not a whole number from 2 to 60 shall be refused with "Ungültiger Wert – bitte 2 bis 60 eingeben" (Appendix C) and the threshold left unchanged. `[derived]` FR-8.18 | approved |
 | FR-8.20 | Must | The threshold shall survive a booth restart; each change shall be logged with the old and new value and the browser, each refused entry with the browser (FR-14.1). `[derived]` as FR-8.12, FR-8c.23 | approved |
 | FR-8.21 | Must | Every open printer status page shall show the warnings of FR-8.2 by a changed threshold, and the threshold itself, within {{T_ui}} of the change, without a reload. `[derived]` as FR-12b.39 | approved |
@@ -635,7 +635,7 @@ For the alerts a known count is in one of four levels: *ok* (above {{LOW_THRESHO
 | FR-8c.22 | Must | The printer status page shall show where admin mails go (the recipient of FR-8c.35, FR-8c.19) without a way to change it there; "Empfänger ändern" is gone. `[user]` 2026-12-15 (v0.71; replaces the entry on the printer page) | approved |
 | FR-8c.23 | Must | A recipient changed in the admin panel shall apply from the next send attempt, also to alerts already waiting, without a booth restart. `[derived]` FR-8c.35 (v0.71; replaces the printer page's storage and log) | approved |
 | FR-8c.24 | Must | When the booth lowers *paper left* or *prints left* (FR-8.1, FR-8.15) from 2 or more to 1, it shall queue one last alert for that count ("Papier – nur noch 1 Blatt" / "Farbkassette – nur noch 1 Druck", Appendix C). `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §4) | approved |
-| FR-8c.25 | Must | The operator panel (FR-12b.44) shall have a switch "E-Mail bei fast leer" on / off, on by default; while it is off, no low alert (FR-8c.4) is queued, and each one not queued is logged as `mail-skipped` with cause `low-off`. The warnings on the printer status page (FR-8.2, FR-8.4) and the last and empty alerts (FR-8c.24, FR-8c.5) do not depend on it. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | approved |
+| FR-8c.25 | Must | The printer status page and Quick Settings (FR-12b.44) shall each have a switch "E-Mail bei fast leer" on / off, on by default; while it is off, no low alert (FR-8c.4) is queued, and each one not queued is logged as `mail-skipped` with cause `low-off`. The warnings on the printer status page (FR-8.2, FR-8.4) and the last and empty alerts (FR-8c.24, FR-8c.5) do not depend on it. `[user]` 2026-12-15 (event 1, photobooth-setup `event-1-findings.md` §5) | approved |
 | FR-8c.26 | Must | The settings section shall have a switch "E-Mail bei letztem Blatt / Druck" on / off, on by default; while it is off, no last alert (FR-8c.24) is queued, and each one not queued is logged as `mail-skipped` with cause `last-off`. `[user]` 2026-12-15 (the last alert switchable too) | approved |
 | FR-8c.27 | Must | The switches of FR-8c.25 and FR-8c.26 shall survive a booth restart and apply from the next alert; each change shall be logged with time and browser, and every open printer status page shall show the current setting within {{T_ui}}. `[derived]` as FR-8c.17, FR-12b.39 | approved |
 | FR-8c.28 | Must | The admin panel's mail section shall have a block "Konto für Admin-Mails" (German UI) with a switch `mail.admin_account` "Separates Mailkonto für Admin-Mails verwenden", off by default, and the account's settings `mail.admin_host`, `mail.admin_port` (default 587), `mail.admin_secure` (default `tls`, choices as `mail.secure`), `mail.admin_username`, `mail.admin_password` and `mail.admin_fromAddress`, text fields empty by default; shown in the same admin views as upstream's SMTP settings. Admin mails are the alerts of §8c and the test mail of `booth-mode event` (FR-16b.14). `[user]` 2026-12-15 (spread the sending over two accounts so one account's count rises less) | approved |
@@ -1077,7 +1077,7 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.32 | Must | Every button, link and switch shall be at least 48×48 CSS px. `[user]` (split from FR-12b.9 v0.36) | approved |
 | FR-12b.10 | Should | Shall list the print requests since the booth service last started: requested, printed and failed copies, and each operator decision; older requests are found in the logs (FR-14.2). `[user]` (boundary v0.33) | approved |
 | FR-12b.11 | Must | The supply counter functions of §8 (counts and warnings FR-8.2, 8.4, 8.9; entry FR-8.3, 8.11; "Blatt verbraucht?" FR-8.10) shall be on the printer status page itself. `[user]` (v0.36: stated as one obligation, the functions are in §8) | approved |
-| FR-12b.12 | Must | Shall not offer actions beyond those in this section and FR-12c.18 (no cancelling jobs, no re-enabling the queue directly, FR-6.11). `[derived]` R3 | approved |
+| FR-12b.12 | Must | Shall not offer actions beyond those in this section; Quick Settings (§12c) adds those of FR-12c.18 (no cancelling jobs, no re-enabling the queue directly, FR-6.11). `[derived]` R3 | approved |
 | FR-12b.20 | Must | The printer status page shall also be usable on the booth laptop itself, reached the same way as on the phone (admin login → menu → "Drucker"), with the same content, decisions and confirmation step; no hidden gesture. Besides it, standalone mode (§12d) offers a staff view for the printer problem at hand, opened by a visible button and a PIN (v0.99). `[user]` OD12 | approved |
 | FR-12b.19 | Should | Shall show a warning when the startup check finds `FAST_RETURN=0` missing (NFR-13.4): "Druckstatus unzuverlässig – FAST_RETURN nicht gesetzt". `[derived]` R2 | approved |
 | FR-12b.43 | Must | While a queue release is possible (FR-6.18) the printer status page shall offer "Warteschlange freigeben" with the stopped-queue line (FR-12b.29); the release is sent only after a confirmation (as FR-12b.25). `[user]` 2026-11-28 | approved |
@@ -1092,8 +1092,8 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.40 | Must | When the operator chooses "Foto fehlt", the latest printer status query result is *Idle* with no printer error, *printing* has not been seen since the copy's error, and the printer has not been unreachable (switched off) since, the printer status page shall show the wait prompt (Appendix C), which asks whether the photo really did not print and suggests waiting {{T_selfprint_wait}}, instead of the normal confirmation. `[user]` 2026-11-28, R18 (after a paper or ink fix the printer is *Idle* for up to ~16 s before it prints the held photo by itself, B-1; the simulator models this) | approved |
 | FR-12b.41 | Must | The wait prompt shall offer "Abbrechen und warten", which closes it, sends nothing and leaves the copy in its state, and "Trotzdem senden", which applies "Foto fehlt" at once without a further confirmation step. `[user]` 2026-11-28 | approved |
 | FR-12b.42 | Must | A "Foto fehlt" applied through the wait prompt shall be logged as sent through it (FR-14.1). `[derived]` FR-12b.24 | approved |
-| FR-12b.44 | Must | The threshold entry (FR-8.18) shall be on the tab Drucker and the switches of FR-8c.25 and FR-8c.26 on the tab System of the operator panel (§12c); the section "Einstellungen" is gone. `[user]` 2026-12-15 (event 1), tabs `[user]` 2026-12-22 | approved |
-| FR-12b.45 | Must | The chosen tab and an open entry shall stay as the operator left them while the page updates (FR-12b.6); the chosen tab stays after a reload. `[user]` 2026-12-15 (event 1), tabs `[user]` 2026-12-22 | approved |
+| FR-12b.44 | Must | The printer status page shall have a section "Einstellungen" holding the threshold entry (FR-8.18) and the switches of FR-8c.25 and FR-8c.26, opened and closed by a button "Einstellungen". In Quick Settings (§12c) the threshold entry shall be on the tab Drucker and the switches on the tab System. `[user]` 2026-12-15 (event 1), tabs `[user]` 2026-12-22, section back with the printer page `[user]` 2026-12-28 | approved |
+| FR-12b.45 | Must | The section "Einstellungen" shall be closed whenever the printer status page is loaded; the section, the chosen tab of Quick Settings and an open entry shall stay as the operator left them while the page updates (FR-12b.6); the chosen tab stays after a reload. `[user]` 2026-12-15 (event 1), tabs `[user]` 2026-12-22 | approved |
 | FR-12b.46 | Must | The printer status page shall follow the browser's colour setting: while the browser reports `prefers-color-scheme: dark` (the phone's or laptop's system setting) it shall use the dark palette of the table below, otherwise the light palette; its input fields, switches and buttons use the same palette. The page shall have no switch of its own for the palette. `[user]` 2026-12-15 (system setting, no toggle); palette `[user]` 2026-12-16 (neutral dark greys; upstream has no dark theme) | approved |
 | FR-12b.47 | Must | A change of the colour setting while the page is open shall apply within {{T_ui}}, without reloading the page and without changing the tab or closing an open entry (FR-12b.45). `[derived]` FR-12b.46, FR-12b.45 | approved |
 | FR-12b.48 | Must | In both palettes the same elements shall carry the same state colour: green for ok, amber for a warning, red for an error. `[derived]` FR-12b.46 | approved |
@@ -1157,7 +1157,9 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 | FR-12b.41 | Wait prompt shown · "Abbrechen und warten"; the printer then prints the held photo | nothing sent; copy stays in `ERROR`; evidence "Drucker hat gedruckt"; exactly one photo | copy resent; duplicate photo | integration |
 | FR-12b.41 | Wait prompt shown · "Trotzdem senden" | "Foto fehlt" applied at once, copy resent once | another confirmation step; decision not applied | integration |
 | FR-12b.42 | "Trotzdem senden" | log entry for the decision marks the wait prompt, with time and browser | decision logged without it | unit |
+| FR-12b.44 | Printer page loaded · tap "Einstellungen"; tap it again | threshold entry and both switches hidden on load; shown after the first tap; hidden after the second | settings visible on load; button does not close them | e2e |
 | FR-12b.44 | Panel open · tab Drucker; tab System | threshold entry on Drucker only; both switches on System only | either missing, on both, or behind a further button | e2e |
+| FR-12b.45 | Settings open · a print runs (page updates for its stages); then reload | section still open after the print; closed after the reload | closed by an update; open after a reload | e2e |
 | FR-12b.45 | Tab Drucker, threshold entry open with a typed value · a print runs (page updates for its stages); then reload | tab, entry and typed value unchanged after the print; tab Drucker after the reload | another tab; typed value lost by an update | e2e |
 | FR-12b.46 | Browser colour setting dark (Playwright `colorScheme: 'dark'`) · open the printer status page with an `ERROR` copy, a supply warning and the settings section open; the same with `light` | dark: page background, card and text colours of the dark column, input fields dark; light: the light column | the light palette while dark is set; a palette switch on the page | e2e |
 | FR-12b.47 | Page open, light, settings and threshold entry open with a typed value · colour setting changed to dark | dark palette within T_ui; no page load; settings section and entry still open with the typed value | a reload; entry or section closed; still light | e2e |
@@ -1179,21 +1181,21 @@ Access reuses upstream's admin login `[user]`: the operator opens the login page
 
 ---
 
-## 12c. Operator Panel (phone)
+## 12c. Quick Settings (operator panel, phone)
 
 ### 12c.1 Purpose
 
-The printer page grows into the one page the operator needs at the event; everything else is set up beforehand in the admin panel. `[user]` 2026-12-22 One operator, no helpers, so the admin login is enough; phone: iPhone, with an Android phone as spare. `[user]` 2026-12-22 
+Quick Settings is the one page with everything the operator needs at the event, the printer included; everything else is set up beforehand in the admin panel. `[user]` 2026-12-22 One operator, no helpers, so the admin login is enough; phone: iPhone, with an Android phone as spare. `[user]` 2026-12-22 
 
 Guests often leave the result screen open and the next guest presses "new photo" there, so the booth may not see its start screen for hours `[user]` 2026-12-22. That is why a press for a new photo is a safe moment too (FR-12c.9).
 
-Built in v0.98; this chapter changed FR-7.24, FR-12b.12, FR-12b.44 and FR-12b.45. The page keeps its address `/printer/` and its menu entry "Drucker"; `#uebersicht`, `#drucker`, `#aufnahme`, `#teilen` and `#system` open a tab.
+Built in v0.98 in place of the printer page; since v0.103 it is a page of its own and the printer status page (§12b) is back at `/printer/` `[user]` 2026-12-28. "Operator panel" and "panel" in this document mean Quick Settings. This chapter changed FR-7.24, FR-12b.12, FR-12b.44 and FR-12b.45. Address `/quick-settings/`, menu entry "Quick Settings"; `#uebersicht`, `#drucker`, `#aufnahme`, `#teilen` and `#system` open a tab.
 
 ### 12c.2 Requirements
 
 | ID | Pri | Requirement | Status |
 |---|---|---|---|
-| FR-12c.1 | Must | The printer status page (§12b) shall become the **operator panel**: one page with everything the operator needs during an event. All functions of §12b stay, with their access rule (FR-12b.2). `[user]` 2026-12-22 | approved |
+| FR-12c.1 | Must | The operator panel shall be a page of its own, **Quick Settings**, with everything the operator needs during an event, including all functions of the printer status page (§12b), with the same access rule (FR-12b.2). `[user]` 2026-12-22, own page and name `[user]` 2026-12-28 | approved |
 | FR-12c.2 | Must | The panel shall have five tabs in a bar at the bottom of the screen: Übersicht, Drucker, Aufnahme, Teilen, System; each function is on the tab the table below names. `[user]` 2026-12-22 | approved |
 | FR-12c.3 | Must | A status header shall stay visible on every tab, with: the overall state (green „Alles in Ordnung“, else the most urgent problem in amber or red), what the booth shows now (FR-12c.4), printer, paper and ink counts, power, internet, laptop mode and uptime. `[user]` 2026-12-22 | approved |
 | FR-12c.4 | Must | The panel shall name the kiosk's current screen within {{T_ui}} of a change: start screen, screensaver, countdown, photo being taken, photo being processed, result, QR code, mail dialog, gallery, print screen with its stage (FR-12b.3), pause screen, error. `[user]` 2026-12-22 | approved |
@@ -1221,6 +1223,8 @@ Built in v0.98; this chapter changed FR-7.24, FR-12b.12, FR-12b.44 and FR-12b.45
 | FR-12c.26 | Must | Push messages and the alarm sound shall be sent for: printer error or copy waiting for a decision, paper or ink low or empty, power cut in event mode, kiosk not answering, camera missing; once per problem. A problem that comes back within {{T_alarm_forget}} is the same one; camera and power count after {{T_alarm_persist}}; kiosk and camera not during the first {{T_alarm_boot}} after the laptop's start. `[user]` 2026-12-22, times approved `[user]` 2026-12-22 | approved |
 | FR-12c.27 | Must | A push message shall contain no guest data, and nothing readable about the problem shall leave the booth network. `[derived]` NFR-12c.22 | approved |
 | FR-12c.28 | Must | The laptop shall play an alarm sound for the problems of FR-12c.26, switched on or off on the panel. `[user]` 2026-12-22 | approved |
+| FR-12c.29 | Must | The upstream menu after login shall show a "Quick Settings" button that opens Quick Settings, next to "Drucker", which opens the printer status page (FR-12b.13), both under the same condition. `[user]` 2026-12-28 | approved |
+| FR-12c.30 | Must | A printer function shall work the same on the printer status page and in Quick Settings; a decision, count or switch changed on one shall show on the other within {{T_ui}}. `[derived]` FR-12c.1, FR-12b.35 | proposed |
 
 **Tabs (FR-12c.2, FR-12c.8).**
 
@@ -1262,6 +1266,8 @@ Built in v0.98; this chapter changed FR-7.24, FR-12b.12, FR-12b.44 and FR-12b.45
 | FR-12c.26 | Cause each problem and leave it longer than T_alarm_forget; push and sound off · another problem | one message and one alarm per problem; none while off | none; repeats for the same problem | integration |
 | FR-12c.27 | Push on, outgoing traffic recorded · printer error during a guest's print | outside: only a message ID and hashed topic; no guest data in the message | the problem's text outside the network | integration |
 | FR-12c.28 | Sound on · printer error; sound off · printer error | audible at the booth; silent | sound while off | bench |
+| FR-12c.29 | Phone, menu open · tap "Drucker"; back, tap "Quick Settings" | printer status page at `/printer/` without tabs; Quick Settings at `/quick-settings/` with its five tabs | both open the same page; one missing | e2e |
+| FR-12c.30 | Printer page and Quick Settings (tab Drucker) open, `ERROR` · change a count on one, a switch on the other; decide on the printer page | each change on both within T_ui; the decision card gone from both, one decision logged | a stale value; a second decision accepted | e2e |
 
 ---
 
@@ -1850,7 +1856,7 @@ Removed in v0.16 with the ESP32 unit: `T_sent_to_pass1`, `T_pass`, `T_eject` (re
 | Mail recipient (FR-8c.22) v0.55, approved 2026-12-05; v0.71 shown only, approved 2026-12-15 | E-Mail an *(address)* · E-Mail an *(address)* (Absenderadresse) |
 | Admin panel, mail section (FR-8c.28, FR-8c.35) v0.71, approved 2026-12-15 | Konto für Admin-Mails · Separates Mailkonto für Admin-Mails verwenden · Empfänger der Admin-Mails |
 | Admin panel, guest backup account (FR-8e.10) v0.94, approved 2026-12-22 | Ersatzkonto für Gast-Mails · Ersatzkonto für Gast-Mails verwenden |
-| Panel header (FR-12c.3–12c.7) v0.98, approved 2026-12-22 | Fotobox · Übersicht · Drucker · Aufnahme · Teilen · System · an seit h h min min · Alles in Ordnung · Booth zeigt: Startseite / Bildschirmschoner / Countdown läuft / Foto wird aufgenommen / Collage: nächstes Foto / Foto wird verarbeitet / Ergebnisseite / QR-Code / E-Mail-Eingabe / Galerie / Druckanzeige / Pause – „Gleich geht's weiter“ / Fehlermeldung / Andere Seite · Booth-Bildschirm antwortet nicht · Papier/Farbe · Strom · Internet · bereit · druckt · wartet · aus · angehalten · gesperrt · Netz · Akku n % · ok · keins |
+| Panel header (FR-12c.3–12c.7) v0.98, approved 2026-12-22; title v0.103 `[user]` 2026-12-28 | Quick Settings · Übersicht · Drucker · Aufnahme · Teilen · System · an seit h h min min · Alles in Ordnung · Booth zeigt: Startseite / Bildschirmschoner / Countdown läuft / Foto wird aufgenommen / Collage: nächstes Foto / Foto wird verarbeitet / Ergebnisseite / QR-Code / E-Mail-Eingabe / Galerie / Druckanzeige / Pause – „Gleich geht's weiter“ / Fehlermeldung / Andere Seite · Booth-Bildschirm antwortet nicht · Papier/Farbe · Strom · Internet · bereit · druckt · wartet · aus · angehalten · gesperrt · Netz · Akku n % · ok · keins |
 | Panel warnings (FR-12c.7, FR-12c.21) v0.98, approved 2026-12-22 | Hinweise · Drucker aus oder nicht verbunden · Kamera nicht verbunden · Akkubetrieb – n % · Kein Internet · Druckdienst antwortet nicht · Upload wartet seit n min · E-Mail wartet seit n min · Wenig Speicherplatz: n GB frei · Booth pausiert |
 | Panel, tab Übersicht (FR-12c.16, FR-12c.20) v0.98, approved 2026-12-22 | Booth · Booth pausieren · Pause · Weiter · Gäste sehen „Gleich geht’s weiter“ · Heute · Seit Event-Start · Fotos · Drucke · Letztes Foto · Event-Check · Mit Testfoto (wird gelöscht) · Mit Testdruck (1 Blatt) · Prüfen · Wird geprüft … · Letzte Ereignisse |
 | Panel settings (FR-12c.8, FR-12c.12) v0.98, approved 2026-12-22 | Drucken · Drucken erlauben · Drucken von Ergebnisseite erlauben · Drucken von Galerie erlauben · Kopien höchstens · Fotos und Bildschirm · Fotoaufnahme erlauben · Foto-Collage erlauben · Bild mit Rahmen aufnehmen · Countdown Timer · Auslöse-Taste(n) verstecken · Bildschirmschoner aktiv · Ergebnisseite schließen nach · Teilen und Kopien · QR-Codes aktivieren · E-Mail aktivieren · Original-Foto zusätzlich anhängen · FTP Upload einschalten · WebDAV Upload einschalten · USB-Sync aktivieren · Warnschwelle · n s · Wartet auf nächstes Foto · Aktiv seit hh:mm |
@@ -1896,7 +1902,7 @@ The panel texts (old Appendix C, first table) were removed with the panel in v0.
 
 ```yaml
 document_status: draft
-fsd_version: 0.102
+fsd_version: 0.103
 repository: starkerflamingo32/photobooth (branch booth)
 baseline_commit: e8c2cbd3
 applicable_firmware_version: n/a (no ESP32 unit since v0.16)
@@ -2387,6 +2393,11 @@ change_history:
       2026-12-22 v0.102: after `Paper jam (0b)` and `Unknown Error (0c)` auto-resume never applies "Foto fehlt" by
       itself; the operator does once the printer is clear (FR-6.15 (b), R21, finding F-A7-2) [user] 2026-12-22; their
       Appendix B hints reworded to match, wording approved [user] 2026-12-22
+  - >-
+      2026-12-28 v0.103: the operator panel is its own page "Quick Settings" at /quick-settings/ with its own menu
+      button, and the printer status page is back at /printer/ with its section "Einstellungen" [user] 2026-12-28:
+      FR-12c.1, FR-12b.12, FR-12b.44, FR-12b.45, FR-8.18, FR-8c.25 changed, FR-12c.29 added; FR-12c.30 (same
+      printer functions on both pages) proposed
 superseded_requirements:
   # v0.95
   - >-

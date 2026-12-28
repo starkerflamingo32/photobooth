@@ -28,6 +28,8 @@ queue is stopped, and re-enabling the queue can print a photo twice. The full pr
 - **Printer status page for staff** (`/printer/`, `assets/js/booth-printer.js`, admin login): the current copy,
   the printer's own status answers as evidence, the decisions "Foto ist da" / "Foto fehlt" / "Behoben – nochmal
   drucken", automatic resume on clean evidence, queue release, paper and ink counters, and the list of requests.
+- **Quick Settings for staff** (`/quick-settings/`, `assets/js/booth-panel.js`, admin login): the same printer
+  functions plus the state of the booth and the settings needed during an event, in five tabs for the phone.
 - **Print image** (`bin/booth-print-image`): every photo is prepared at the SELPHY's native 1248 × 1871 px at
   300 dpi before it is sent.
 - **Log** of every print event with time, job, copy and source, for counting after an event.

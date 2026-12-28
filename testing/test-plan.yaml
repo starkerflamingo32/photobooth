@@ -3290,13 +3290,7 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: retired
-  note: the settings section is gone since FSD v0.98 (tabs of the operator panel); replaced by T-12b-bg
-  last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+  status: written
 - id: T-12b-ay
   verifies:
   - FR-12b.45
@@ -3304,13 +3298,7 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: retired
-  note: the settings section is gone since FSD v0.98 (tabs of the operator panel); replaced by T-12b-bh
-  last_run:
-    date: '2026-12-19'
-    commit: 381b9b89
-    where: GitHub Actions run 50495459959 at 381b9b89 (e2e)
-    evidence: test-results/ (Playwright report, traces, stack logs)
+  status: written
 - id: T-12b-az
   verifies:
   - FR-12b.9
@@ -5789,3 +5777,29 @@ tests:
     commit: 921222c7
     where: local (rerun and jam tests, 13 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
+- id: T-12c-ac
+  verifies:
+  - FR-12c.29
+  contract: Phone, menu open · tap "Drucker"; back, tap "Quick Settings" → printer status page at `/printer/` without tabs; Quick Settings at `/quick-settings/` with its five tabs
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null
+- id: T-12c-ad
+  verifies:
+  - FR-12c.30
+  contract: Printer page and Quick Settings (tab Drucker) open, `ERROR` · change a count on one, a switch on the other; decide on the printer page → each change on both within T_ui; the decision card gone from both, one decision logged
+  tier: e2e
+  file: null
+  scenario: null
+  status: planned
+  last_run:
+    date: null
+    commit: null
+    where: null
+    evidence: null

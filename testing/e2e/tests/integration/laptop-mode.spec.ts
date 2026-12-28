@@ -3,7 +3,7 @@
 // switch in dev mode. The test hook writes the mode file as photobooth-setup's
 // booth-mode does on the laptop and runs bin/booth-mode-app. Test IDs are the test plan's.
 import type { Page } from '@playwright/test';
-import { test, expect } from '../../lib/fixtures';
+import { test, expect, snap } from '../../lib/fixtures';
 import { adminSet, openBooth, printFromResult, printScreen, printScreenClosed, resultPhoto, takePhoto } from '../../lib/booth';
 import { boothPrint } from '../../lib/booth-print';
 import { mailReady } from '../../lib/mail';
@@ -49,6 +49,15 @@ test('T-16b-d mode file event / dev / none · printer page shows "Event-Modus" /
     await setMode('event');
     await openPrinterPage(operator);
     await expect(bp(operator, 'mode')).toHaveText('Event-Modus', { timeout: T_UI });
+    // Quick Settings: title, uptime, mode and menu button side by side on the 360 px phone.
+    const quick = await operator.context().newPage();
+    await openPrinterPage(quick, 'uebersicht');
+    await expect(bp(quick, 'mode')).toHaveText('Event-Modus', { timeout: T_UI });
+    await expect(bp(quick, 'uptime')).toHaveText(/^an seit /);
+    await snap(quick, 'quick-settings-event.png');
+    expect(await quick.evaluate('document.documentElement.scrollWidth')).toBeLessThanOrEqual(360);
+    expect((await quick.locator('.bp-top .bp-head').boundingBox())!.height, 'header in one row').toBeLessThanOrEqual(52);
+    await quick.close();
     await setMode('dev');
     await expect(bp(operator, 'mode')).toHaveText('Dev-Modus', { timeout: T_UI + 1_000 });
     await setMode('none');
