@@ -11,9 +11,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-b
   verifies:
@@ -24,9 +24,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-c
   verifies:
@@ -37,9 +37,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-d
   verifies:
@@ -50,9 +50,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-e
   verifies:
@@ -63,9 +63,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-f
   verifies:
@@ -76,9 +76,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-g
   verifies:
@@ -89,9 +89,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-h
   verifies:
@@ -102,9 +102,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-i
   verifies:
@@ -115,9 +115,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-j
   verifies:
@@ -128,9 +128,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-k
   verifies:
@@ -141,9 +141,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.1-l
   verifies:
@@ -154,9 +154,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-a
   verifies:
@@ -180,9 +180,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-c
   verifies:
@@ -271,9 +271,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-j
   verifies:
@@ -284,9 +284,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-k
   verifies:
@@ -297,9 +297,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-l
   verifies:
@@ -351,9 +351,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-p
   verifies:
@@ -364,9 +364,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-q
   verifies:
@@ -377,9 +377,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-a
   verifies:
@@ -390,9 +390,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-b
   verifies:
@@ -403,9 +403,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-c
   verifies:
@@ -416,9 +416,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-d
   verifies:
@@ -429,9 +429,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-e
   verifies:
@@ -442,9 +442,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-f
   verifies:
@@ -455,9 +455,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-g
   verifies:
@@ -468,9 +468,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-h
   verifies:
@@ -481,9 +481,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-i
   verifies:
@@ -494,9 +494,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: b0166568
+    where: local (rerun alone, 4 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-j
   verifies:
@@ -520,9 +520,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-l
   verifies:
@@ -533,9 +533,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-m
   verifies:
@@ -546,9 +546,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-n
   verifies:
@@ -585,9 +585,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-b
   verifies:
@@ -598,9 +598,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-c
   verifies:
@@ -611,9 +611,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-d
   verifies:
@@ -624,9 +624,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-e
   verifies:
@@ -637,9 +637,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-f
   verifies:
@@ -650,9 +650,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-g
   verifies:
@@ -663,9 +663,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-h
   verifies:
@@ -676,9 +676,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-i
   verifies:
@@ -689,9 +689,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-j
   verifies:
@@ -702,9 +702,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-k
   verifies:
@@ -781,9 +781,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-q
   verifies:
@@ -794,9 +794,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-r
   verifies:
@@ -820,9 +820,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-t
   verifies:
@@ -833,9 +833,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-u
   verifies:
@@ -859,9 +859,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-b
   verifies:
@@ -872,9 +872,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-c
   verifies:
@@ -885,9 +885,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-d
   verifies:
@@ -898,9 +898,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-e
   verifies:
@@ -911,9 +911,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-f
   verifies:
@@ -924,9 +924,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-g
   verifies:
@@ -937,9 +937,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: b0166568
+    where: local (rerun alone, 1 test)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-h
   verifies:
@@ -950,9 +950,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-i
   verifies:
@@ -963,9 +963,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-j
   verifies:
@@ -989,9 +989,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-l
   verifies:
@@ -1015,9 +1015,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-n
   verifies:
@@ -1028,9 +1028,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-o
   verifies:
@@ -1041,9 +1041,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-p
   verifies:
@@ -1054,9 +1054,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-q
   verifies:
@@ -1080,9 +1080,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-s
   verifies:
@@ -1093,9 +1093,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-t
   verifies:
@@ -1106,9 +1106,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8b-a
   verifies:
@@ -1119,9 +1119,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: b0166568
+    where: local (rerun alone, 4 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8b-b
   verifies:
@@ -1145,9 +1145,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8b-d
   verifies:
@@ -1158,9 +1158,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8b-e
   verifies:
@@ -1184,9 +1184,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-b
   verifies:
@@ -1197,9 +1197,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-c
   verifies:
@@ -1210,9 +1210,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-d
   verifies:
@@ -1236,9 +1236,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-f
   verifies:
@@ -1249,9 +1249,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-g
   verifies:
@@ -1262,9 +1262,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-h
   verifies:
@@ -1288,9 +1288,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-j
   verifies:
@@ -1301,9 +1301,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: b0166568
+    where: local (rerun alone, 4 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-k
   verifies:
@@ -1314,9 +1314,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-l
   verifies:
@@ -1392,9 +1392,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-b
   verifies:
@@ -1405,9 +1405,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-c
   verifies:
@@ -1418,9 +1418,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-d
   verifies:
@@ -1431,9 +1431,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-e
   verifies:
@@ -1444,9 +1444,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-f
   verifies:
@@ -1457,9 +1457,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-g
   verifies:
@@ -1470,9 +1470,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-h
   verifies:
@@ -1483,9 +1483,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-i
   verifies:
@@ -1496,9 +1496,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-j
   verifies:
@@ -1509,9 +1509,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-k
   verifies:
@@ -1522,9 +1522,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-l
   verifies:
@@ -1535,9 +1535,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-m
   verifies:
@@ -1548,9 +1548,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-n
   verifies:
@@ -1574,9 +1574,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-p
   verifies:
@@ -1587,9 +1587,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-q
   verifies:
@@ -1600,9 +1600,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-r
   verifies:
@@ -1613,9 +1613,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-s
   verifies:
@@ -1626,9 +1626,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-t
   verifies:
@@ -1639,9 +1639,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-u
   verifies:
@@ -1652,9 +1652,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-v
   verifies:
@@ -1665,9 +1665,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-w
   verifies:
@@ -1678,9 +1678,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-x
   verifies:
@@ -1691,9 +1691,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-y
   verifies:
@@ -1704,9 +1704,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-z
   verifies:
@@ -1717,9 +1717,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-aa
   verifies:
@@ -1730,9 +1730,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ab
   verifies:
@@ -1743,9 +1743,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ac
   verifies:
@@ -1756,9 +1756,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ad
   verifies:
@@ -1769,9 +1769,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ae
   verifies:
@@ -1782,9 +1782,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-af
   verifies:
@@ -1808,9 +1808,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ah
   verifies:
@@ -1834,9 +1834,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-aj
   verifies:
@@ -1847,9 +1847,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ak
   verifies:
@@ -1860,9 +1860,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-al
   verifies:
@@ -1873,9 +1873,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-am
   verifies:
@@ -1886,9 +1886,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-an
   verifies:
@@ -1899,9 +1899,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ao
   verifies:
@@ -1912,9 +1912,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ap
   verifies:
@@ -1925,9 +1925,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-a
   verifies:
@@ -1938,9 +1938,9 @@ tests:
   scenario: normal
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-b
   verifies:
@@ -1977,9 +1977,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-e
   verifies:
@@ -2003,9 +2003,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-14-b
   verifies:
@@ -2016,9 +2016,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-a
   verifies:
@@ -2068,9 +2068,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-e
   verifies:
@@ -2108,9 +2108,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-s
   verifies: *id001
@@ -2134,9 +2134,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-5-u
   verifies: *id002
@@ -2161,9 +2161,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-17.5-a
   verifies:
@@ -2239,9 +2239,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ar
   verifies:
@@ -2252,9 +2252,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-as
   verifies:
@@ -2265,9 +2265,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-at
   verifies:
@@ -2278,9 +2278,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-au
   verifies:
@@ -2317,9 +2317,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-q
   verifies:
@@ -2330,9 +2330,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-av
   verifies:
@@ -2343,9 +2343,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-q
   verifies:
@@ -2356,9 +2356,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-aw
   verifies:
@@ -2369,9 +2369,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-f
   verifies:
@@ -2382,9 +2382,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-13-g
   verifies:
@@ -2408,9 +2408,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-w
   verifies:
@@ -2421,9 +2421,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-r
   verifies:
@@ -2460,9 +2460,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-i
   verifies:
@@ -2499,9 +2499,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-s
   verifies:
@@ -2525,9 +2525,9 @@ tests:
   scenario: empty-tray-laptop-hangs
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-u
   verifies:
@@ -2538,9 +2538,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-9-s
   verifies:
@@ -2564,9 +2564,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-y
   verifies:
@@ -2577,9 +2577,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-z
   verifies:
@@ -2590,9 +2590,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-aa
   verifies:
@@ -2603,9 +2603,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ab
   verifies:
@@ -2642,9 +2642,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ae
   verifies:
@@ -2655,9 +2655,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-a
   verifies:
@@ -2668,9 +2668,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-b
   verifies:
@@ -2694,9 +2694,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-d
   verifies:
@@ -2707,9 +2707,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-e
   verifies:
@@ -2720,9 +2720,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-f
   verifies:
@@ -2746,9 +2746,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-h
   verifies:
@@ -2785,9 +2785,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-k
   verifies:
@@ -2798,9 +2798,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-l
   verifies:
@@ -2811,9 +2811,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-m
   verifies:
@@ -2824,9 +2824,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-n
   verifies:
@@ -2863,9 +2863,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-q
   verifies:
@@ -2876,9 +2876,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-r
   verifies:
@@ -2889,9 +2889,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-s
   verifies:
@@ -2902,9 +2902,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-t
   verifies:
@@ -2915,9 +2915,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-u
   verifies:
@@ -2928,9 +2928,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-v
   verifies:
@@ -2941,9 +2941,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-w
   verifies:
@@ -2980,9 +2980,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-z
   verifies:
@@ -3032,9 +3032,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-b
   verifies:
@@ -3058,9 +3058,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-d
   verifies:
@@ -3071,9 +3071,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-e
   verifies:
@@ -3084,9 +3084,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-v
   verifies:
@@ -3110,9 +3110,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-x
   verifies:
@@ -3136,9 +3136,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-z
   verifies:
@@ -3162,9 +3162,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8-ab
   verifies:
@@ -3201,9 +3201,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ae
   verifies:
@@ -3240,9 +3240,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ah
   verifies:
@@ -3279,9 +3279,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ax
   verifies:
@@ -3290,7 +3290,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: written
+  status: passing
+  last_run:
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ay
   verifies:
   - FR-12b.45
@@ -3298,7 +3303,12 @@ tests:
   tier: e2e
   file: testing/e2e/tests/e2e/settings.spec.ts
   scenario: null
-  status: written
+  status: passing
+  last_run:
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-az
   verifies:
   - FR-12b.9
@@ -3308,9 +3318,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-ba
   verifies:
@@ -3321,9 +3331,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bb
   verifies:
@@ -3334,9 +3344,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-af
   verifies:
@@ -3347,9 +3357,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ag
   verifies:
@@ -3360,9 +3370,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ah
   verifies:
@@ -3373,9 +3383,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ai
   verifies:
@@ -3386,9 +3396,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-aj
   verifies:
@@ -3399,9 +3409,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-ak
   verifies:
@@ -3412,9 +3422,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-7-al
   verifies:
@@ -3425,9 +3435,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-a
   verifies:
@@ -3438,9 +3448,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-b
   verifies:
@@ -3451,9 +3461,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-c
   verifies:
@@ -3464,9 +3474,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-d
   verifies:
@@ -3477,9 +3487,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-e
   verifies:
@@ -3490,9 +3500,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-f
   verifies:
@@ -3503,9 +3513,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-g
   verifies:
@@ -3516,9 +3526,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-h
   verifies:
@@ -3529,9 +3539,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-i
   verifies:
@@ -3542,9 +3552,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-j
   verifies:
@@ -3555,9 +3565,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-k
   verifies:
@@ -3568,9 +3578,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-l
   verifies:
@@ -3581,9 +3591,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-m
   verifies:
@@ -3594,9 +3604,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-n
   verifies:
@@ -3607,9 +3617,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-o
   verifies:
@@ -3620,9 +3630,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-p
   verifies:
@@ -3633,9 +3643,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-f
   verifies:
@@ -3646,9 +3656,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-g
   verifies:
@@ -3672,9 +3682,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-i
   verifies:
@@ -3685,9 +3695,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8d-j
   verifies:
@@ -3698,9 +3708,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-a
   verifies:
@@ -3751,9 +3761,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-e
   verifies:
@@ -3778,9 +3788,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-g
   verifies:
@@ -3791,9 +3801,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-h
   verifies:
@@ -3818,9 +3828,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-l
   verifies:
@@ -3870,9 +3880,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-b
   verifies:
@@ -3883,9 +3893,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-c
   verifies:
@@ -3909,9 +3919,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-e
   verifies:
@@ -3922,9 +3932,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-f
   verifies:
@@ -3935,9 +3945,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-g
   verifies:
@@ -3961,9 +3971,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-i
   verifies:
@@ -3974,9 +3984,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-j
   verifies:
@@ -3987,9 +3997,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-k
   verifies:
@@ -4013,9 +4023,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-m
   verifies:
@@ -4052,9 +4062,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-p
   verifies:
@@ -4065,9 +4075,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-q
   verifies:
@@ -4078,9 +4088,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-r
   verifies:
@@ -4105,9 +4115,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-as
   verifies:
@@ -4118,9 +4128,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-at
   verifies:
@@ -4131,9 +4141,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-au
   verifies:
@@ -4144,9 +4154,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-av
   verifies:
@@ -4157,9 +4167,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-aw
   verifies:
@@ -4170,9 +4180,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ax
   verifies:
@@ -4183,9 +4193,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ay
   verifies:
@@ -4196,9 +4206,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-az
   verifies:
@@ -4209,9 +4219,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ba
   verifies:
@@ -4235,9 +4245,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-bc
   verifies:
@@ -4248,9 +4258,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-bd
   verifies:
@@ -4261,9 +4271,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bc
   verifies:
@@ -4274,9 +4284,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bd
   verifies:
@@ -4287,9 +4297,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-be
   verifies:
@@ -4300,9 +4310,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bf
   verifies:
@@ -4313,9 +4323,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-a
   verifies:
@@ -4326,9 +4336,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-b
   verifies:
@@ -4339,9 +4349,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-c
   verifies:
@@ -4352,9 +4362,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-d
   verifies:
@@ -4365,9 +4375,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-e
   verifies:
@@ -4378,9 +4388,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-f
   verifies:
@@ -4391,9 +4401,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-g
   verifies:
@@ -4404,9 +4414,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-h
   verifies:
@@ -4417,9 +4427,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-i
   verifies:
@@ -4430,9 +4440,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-j
   verifies:
@@ -4443,9 +4453,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-k
   verifies:
@@ -4456,9 +4466,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-l
   verifies:
@@ -4469,9 +4479,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-m
   verifies:
@@ -4482,9 +4492,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-n
   verifies:
@@ -4495,9 +4505,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-o
   verifies:
@@ -4508,9 +4518,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-p
   verifies:
@@ -4521,9 +4531,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-q
   verifies:
@@ -4534,9 +4544,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-r
   verifies:
@@ -4547,9 +4557,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-s
   verifies:
@@ -4560,9 +4570,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-t
   verifies:
@@ -4573,9 +4583,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8g-u
   verifies:
@@ -4586,9 +4596,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-a
   verifies:
@@ -4625,9 +4635,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-d
   verifies:
@@ -4638,9 +4648,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-e
   verifies:
@@ -4664,9 +4674,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-g
   verifies:
@@ -4690,9 +4700,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-i
   verifies:
@@ -4703,9 +4713,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-j
   verifies:
@@ -4729,9 +4739,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-l
   verifies:
@@ -4742,9 +4752,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-m
   verifies:
@@ -4795,9 +4805,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-m
   verifies:
@@ -4821,9 +4831,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-o
   verifies:
@@ -4834,9 +4844,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-p
   verifies:
@@ -4847,9 +4857,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-q
   verifies:
@@ -4860,9 +4870,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-r
   verifies:
@@ -4873,9 +4883,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-15-s
   verifies:
@@ -4938,9 +4948,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-z
   verifies:
@@ -4951,9 +4961,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8f-aa
   verifies:
@@ -4977,9 +4987,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8h-o
   verifies:
@@ -4990,9 +5000,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-j
   verifies:
@@ -5016,9 +5026,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-16b-o
   verifies:
@@ -5069,9 +5079,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-r
   verifies:
@@ -5082,9 +5092,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-s
   verifies:
@@ -5095,9 +5105,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-t
   verifies:
@@ -5108,9 +5118,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-u
   verifies:
@@ -5121,9 +5131,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-v
   verifies:
@@ -5134,9 +5144,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-w
   verifies:
@@ -5160,9 +5170,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-y
   verifies:
@@ -5173,9 +5183,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-z
   verifies:
@@ -5186,9 +5196,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-ak
   verifies:
@@ -5199,9 +5209,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8c-al
   verifies:
@@ -5225,9 +5235,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-8e-ab
   verifies:
@@ -5264,9 +5274,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-b
   verifies:
@@ -5277,9 +5287,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-c
   verifies:
@@ -5290,9 +5300,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-d
   verifies:
@@ -5303,9 +5313,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: b0166568
+    where: local (rerun alone, 4 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-e
   verifies:
@@ -5316,9 +5326,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-f
   verifies:
@@ -5329,9 +5339,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-g
   verifies:
@@ -5342,9 +5352,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-h
   verifies:
@@ -5355,9 +5365,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-i
   verifies:
@@ -5368,9 +5378,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-j
   verifies:
@@ -5381,9 +5391,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-k
   verifies:
@@ -5394,9 +5404,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-l
   verifies:
@@ -5407,9 +5417,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-m
   verifies:
@@ -5420,9 +5430,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-n
   verifies:
@@ -5433,9 +5443,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-o
   verifies:
@@ -5446,9 +5456,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-p
   verifies:
@@ -5459,9 +5469,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-q
   verifies:
@@ -5472,9 +5482,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-r
   verifies:
@@ -5499,9 +5509,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-t
   verifies:
@@ -5512,9 +5522,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-u
   verifies:
@@ -5525,9 +5535,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-v
   verifies:
@@ -5538,9 +5548,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-w
   verifies:
@@ -5551,9 +5561,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-x
   verifies:
@@ -5564,9 +5574,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-y
   verifies:
@@ -5591,9 +5601,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-aa
   verifies:
@@ -5604,9 +5614,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 1/2, 48 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-ab
   verifies:
@@ -5630,9 +5640,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12d-b
   verifies:
@@ -5643,9 +5653,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12d-c
   verifies:
@@ -5656,9 +5666,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12d-d
   verifies:
@@ -5669,9 +5679,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12d-e
   verifies:
@@ -5682,9 +5692,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12d-f
   verifies:
@@ -5695,9 +5705,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12d-g
   verifies:
@@ -5708,9 +5718,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12d-h
   verifies:
@@ -5721,9 +5731,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bg
   verifies:
@@ -5734,9 +5744,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12b-bh
   verifies:
@@ -5747,9 +5757,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (e2e, 74 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12d-i
   verifies:
@@ -5760,9 +5770,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: d8d8a025
-    where: local (integration 2/2, 179 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-6-v
   verifies:
@@ -5773,9 +5783,9 @@ tests:
   scenario: null
   status: passing
   last_run:
-    date: '2026-12-22'
-    commit: 921222c7
-    where: local (rerun and jam tests, 13 tests)
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (integration, 229 tests)
     evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-ac
   verifies:
@@ -5784,12 +5794,12 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
+    evidence: test-results/ (Playwright report, traces, stack logs)
 - id: T-12c-ad
   verifies:
   - FR-12c.30
@@ -5797,9 +5807,9 @@ tests:
   tier: e2e
   file: null
   scenario: null
-  status: planned
+  status: passing
   last_run:
-    date: null
-    commit: null
-    where: null
-    evidence: null
+    date: '2026-12-28'
+    commit: 4df76a81
+    where: local (e2e, 78 tests)
+    evidence: test-results/ (Playwright report, traces, stack logs)
