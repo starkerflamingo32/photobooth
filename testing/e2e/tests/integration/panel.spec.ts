@@ -63,6 +63,7 @@ test('T-12c-d kiosk page closed → "Booth-Bildschirm antwortet nicht" in red af
     test.setTimeout(90_000);
     await usb(true, true);
     await setSupplies(operator, 12, 31);
+    await openTab(operator, 'uebersicht');
     await openBooth(booth);
     await expect(kiosk(operator)).toHaveText('Booth zeigt: Startseite', { timeout: T_UI + POLL });
     await booth.goto('about:blank');
